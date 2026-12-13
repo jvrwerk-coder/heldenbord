@@ -87,12 +87,12 @@ sch.CSS += """
 .balk i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#e0705f,#9a2e1c 60%,#6e1c10)}
 .balk i.verlies{background:#e8c9a0;opacity:.75}
 .balk.mana i{background:linear-gradient(180deg,#8bb6e6,#2e5c96 60%,#1b3560)}
-.balk::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100% / var(--n) - 1px),rgba(0,0,0,.6) calc(100% / var(--n) - 1px),rgba(0,0,0,.6) calc(100% / var(--n)))}
+.balk::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 45%,rgba(0,0,0,.25))}
 .vbalk{position:absolute;width:18px;border:1px solid #5d4e3c;background:#140f0c;border-radius:2px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.8)}
 .vbalk i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,#e0705f,#9a2e1c 60%,#6e1c10)}
 .vbalk i.verlies{background:#e8c9a0;opacity:.75}
 .vbalk.mana i{background:linear-gradient(90deg,#8bb6e6,#2e5c96 60%,#1b3560)}
-.vbalk::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0,transparent calc(100% / var(--n) - 1px),rgba(0,0,0,.6) calc(100% / var(--n) - 1px),rgba(0,0,0,.6) calc(100% / var(--n)))}
+.vbalk::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 45%,rgba(0,0,0,.25))}
 .getal{font-family:Cinzel,serif;font-size:17px;color:#ebe6dc}
 .pk .getal{color:#24170c}
 .vak{position:absolute;width:68px;height:68px;border:1px solid #5d4e3c;background:radial-gradient(ellipse at 50% 40%,#211c17,#110e0c);box-shadow:inset 0 0 10px rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center}
@@ -271,7 +271,7 @@ def vel_dranken():
     h += f'<p class="letter" style="font-size:17px">leven · 7 van 10 · net 2 verloren</p><div style="margin-top:8px">{balk(7, 10, "", 2, 520)}</div>'
     h += f'<p class="letter" style="font-size:17px;margin-top:20px">mana · 4 van 6</p><div style="margin-top:8px">{balk(4, 6, "mana", 0, 520)}</div>'
     h += f'<p class="letter" style="font-size:17px;margin-top:20px">bijna verslagen · onder een kwart gloeit de balk</p><div style="margin-top:8px;box-shadow:0 0 14px rgba(224,112,95,.7)">{balk(2, 10, "", 0, 520)}</div>'
-    h += '<p style="font-size:16px;color:#b8b1a5;margin-top:16px;line-height:1.45">Eén streepje per punt, het getal ernaast. Net verloren leven blijft één tel licht staan. Bij de held staan de balken rechtop naast het portret (zoals MM7), op kaarten liggend.</p></div>'
+    h += '<p style="font-size:16px;color:#b8b1a5;margin-top:16px;line-height:1.45">Traploos zoals in Morrowind, het getal ernaast. Net verloren leven blijft één tel licht staan. Bij de held staan de balken rechtop naast het portret (zoals MM7), op kaarten liggend.</p></div>'
     regels = ["<b>Leven</b>: huidig en maximum, en wat er net af ging (voor het lichte stuk).",
               "<b>Mana</b>: huidig en maximum; per spreuk de kosten.",
               "<b>Dranken</b>: per drank wat hij doet (soort en hoeveel).",

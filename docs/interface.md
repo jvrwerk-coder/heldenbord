@@ -72,7 +72,7 @@ Alle schermen staan in de stijl Nevel in [`prototype/schermen.html`](../prototyp
 
 Staat in [`prototype/voorstel-hud.html`](../prototype/voorstel-hud.html) (gemaakt met `bouw-voorstel.py`).
 
-- **Leven en mana als balken** in plaats van hartjes. Bij de held staan ze rechtop naast het portret (zoals MM7), op kaarten liggend. Eén streepje per punt, het getal erbij, en net verloren leven blijft even licht staan.
+- **Leven en mana als balken** in plaats van hartjes. Bij de held staan ze rechtop naast het portret (zoals MM7), op kaarten liggend. Traploos zoals in Morrowind, het getal erbij, en net verloren leven blijft even licht staan.
 - **Lijn-iconen in inkt en silhouetten** in plaats van emoji, met rechtere hoeken.
 - **Manakosten** op elke spreukkaart.
 - **Gordel:** vier snelvakken per held, alleen voor dranken. Twee keer tikken drinkt; vullen door een drank uit de rugzak te slepen.
