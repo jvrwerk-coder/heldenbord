@@ -48,6 +48,7 @@ Gekozen uit vijf voorstellen in [`prototype/stijl.html`](../prototype/stijl.html
 
 - Alles wat je aanraakt is een **kaart van oud perkament** zoals in de MM7-grimoire: vlekken, verbrande randen, gerafelde kanten, en een rand in inkt (rood = monster, blauw = magie, goud = gekozen). Tekst op perkament 8 : 1.
 - De ondergrond is een **bijna zwarte mistwolk**.
+- **Papier alleen voor kaarten en de grimoire.** Panelen, menu's, knoppen, het heldenboek en de winkel zijn donkere omlijstingen met een dunne gouden lijn, soms met een kaart erin. Geen grote perkamenten vlakken.
 - De **mist drijft en golft traag** in de release, en staat stil bij "minder beweging".
 - **Kleuren met één betekenis:** goud = aan de beurt en goud, rood = monster en leven, blauw = magie.
 - **Letters:** Cinzel voor namen en koppen, Alegreya Sans voor alle tekst, nooit onder 16 px.
@@ -61,7 +62,7 @@ Alle schermen staan in de stijl Nevel in [`prototype/schermen.html`](../prototyp
 - **Monsterbeurt:** rode band, één monsterkaart met wat hij doet, dan "Wie kan hij raken?" met de helden en "Niemand".
 - **Buit:** rood zegel "Verslagen" op de kaart, een perkamentje met goud, voorwerp en XP; slepen geeft het voorwerp aan een ander.
 - **Nieuw niveau:** drie talentkaarten in een waaier; tik kiest, dubbeltik neemt, "later kiezen" mag.
-- **Heldenboek:** werkt als de grimoire, met tabs aan de snede: 🎒 rugzak (vier draagplekken en acht vakken), ⭐ groei (XP, meesterschap, talenten, waar de XP vandaan kwam), 🛡️ waarden (elke waarde met zijn bron, twee keer tikken geeft − en +).
+- **Heldenboek:** een omlijsting met tabs rechts, voorwerpen en talenten als kaarten erin: 🎒 rugzak (vier draagplekken en acht vakken), ⭐ groei (XP, meesterschap, talenten, waar de XP vandaan kwam), 🛡️ waarden (elke waarde met zijn bron, twee keer tikken geeft − en +).
 - **Monster aanpassen:** dubbeltik op een monster; hartjes, waarden, effecten, kleurteken, "van tafel halen".
 - **Spelleider (🎲):** blad van rechts met Goed idee!, Doel bereikt, Buit geven, Winkel, Terug (laatste stap ongedaan) en ⚙️ Spel.
 - **Logboek (📜):** het verhaal van het avontuur in zinnen, nieuwste bovenaan.

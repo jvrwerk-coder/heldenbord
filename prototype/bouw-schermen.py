@@ -56,7 +56,7 @@ p{margin:0}
 .pk.glad.gloei::before{filter:drop-shadow(0 0 10px rgba(255,200,90,.85)) drop-shadow(0 6px 10px rgba(0,0,0,.6))}
 .pk.vaag{opacity:.55}
 .leeg{position:absolute;border:2px dashed rgba(200,185,160,.45);border-radius:8px;color:#b8b1a5;display:flex;align-items:center;justify-content:center;text-align:center}
-.pk .leegvak{border:2px dashed rgba(60,35,15,.35);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#6b5640;font-size:16px}
+.leegvak{border:2px dashed rgba(60,35,15,.35);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#6b5640;font-size:16px}
 
 /* knoppen die geen kaart zijn */
 .goudknop{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:40px;
@@ -105,8 +105,8 @@ p{margin:0}
 .leer{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#3a2418 0%,#1e130d 75%)}
 .blad{left:34px;top:26px;width:1090px;height:632px;padding:34px 44px}
 .snede{position:absolute;left:1124px;top:30px;width:58px;height:624px;background:repeating-linear-gradient(90deg,#cdb483 0 3px,#a8915f 3px 4px);border-radius:0 6px 6px 0;box-shadow:inset -4px 0 8px rgba(60,35,10,.5)}
-.tab{position:absolute;left:1130px;width:62px;height:70px;display:flex;align-items:center;justify-content:center;font-size:30px}
-.tab.open{left:1100px;width:92px}
+.tab{position:absolute;left:1132px;border-radius:0 6px 6px 0;width:62px;height:70px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.tab.open{left:1112px;width:80px;border-left-color:transparent;border-radius:0 6px 6px 0}
 .onderbalk{position:absolute;left:14px;right:14px;top:686px;height:100px;border:1px solid #5a4632;border-radius:12px;background:linear-gradient(180deg,#24190f,#1a120b);padding:14px 26px}
 .onderbalk .t{font-family:Cinzel,serif;font-size:28px;color:#f0c676}
 .onderbalk .r{font-size:19px;color:#e9dcc4;margin-top:4px}
@@ -124,6 +124,29 @@ p{margin:0}
 .pm{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-family:Cinzel,serif}
 .pm span{width:52px;height:52px;border-radius:50%;border:2px solid #4e3a24;display:inline-flex;align-items:center;justify-content:center;font-family:'Alegreya Sans';font-size:30px;color:#4e3a24}
 """.replace("PERKBG", PERKBG)
+
+CSS += """
+/* omlijsting: alles wat geen kaart is (panelen, menu's, knoppen, het heldenboek) */
+.lijst{position:absolute;color:#ebe6dc;background:linear-gradient(180deg,rgba(30,27,24,.95),rgba(15,14,13,.95));border:1.5px solid #8a7458;border-radius:6px;
+  box-shadow:0 12px 30px rgba(0,0,0,.65),inset 0 0 0 4px rgba(10,10,11,.85),inset 0 0 0 5px rgba(207,169,94,.3)}
+.lijst::after{content:'';position:absolute;inset:-6px;pointer-events:none;background:
+  radial-gradient(circle,#e3c07a 0 2.5px,#6b4c18 3.5px,transparent 4.5px) 0 0/12px 12px no-repeat,
+  radial-gradient(circle,#e3c07a 0 2.5px,#6b4c18 3.5px,transparent 4.5px) 100% 0/12px 12px no-repeat,
+  radial-gradient(circle,#e3c07a 0 2.5px,#6b4c18 3.5px,transparent 4.5px) 0 100%/12px 12px no-repeat,
+  radial-gradient(circle,#e3c07a 0 2.5px,#6b4c18 3.5px,transparent 4.5px) 100% 100%/12px 12px no-repeat}
+.lijst.rond{border-radius:50%}.lijst.rond::after{display:none}
+.lijst.kp::after,.lijst.zk::after,.lijst.tab::after{display:none}
+.lijst.goud,.lijst.gloei{border-color:#cfa95e;box-shadow:0 12px 30px rgba(0,0,0,.65),0 0 16px rgba(207,169,94,.35),inset 0 0 0 4px rgba(10,10,11,.85),inset 0 0 0 5px rgba(207,169,94,.45)}
+.lijst.rood{border-color:#b0402f;box-shadow:0 12px 30px rgba(0,0,0,.65),inset 0 0 0 4px rgba(10,10,11,.85),inset 0 0 0 5px rgba(176,64,47,.4)}
+.lijst .sub,.lijst .zacht{color:#b8b1a5}
+.lijst b{color:#f0c676}
+.lijst .harten{color:#e07a6c}.lijst .harten b{color:#ebe6dc}
+.lijst .med{border-color:#7aa8dc;color:#9cc0ea;background:none}
+.lijst .pm span{border-color:#8a8073;color:#ebe6dc}
+.lijst .inkt{border-color:#8a7458;background:rgba(255,255,255,.05)}.lijst .inkt i{background:linear-gradient(90deg,#8a5a12,#cfa95e)}
+.lijst .leegvak{border-color:rgba(200,185,160,.35);color:#b8b1a5}
+.pk b{color:inherit}
+"""
 
 RAFEL = stijl.RAFEL_SVG
 
@@ -174,20 +197,20 @@ def tafel(gekozen=None, monsters=None, volg_nu=0, hand=True):
     return f"""
 {mist()}
 <p class="verteller">“De trol snuift en stampt op je af…”</p>
-<div class="pk glad rond ik" style="{st(1110, 20)}" title="Logboek">📜</div>
-<div class="pk glad rond ik" style="{st(1188, 20)}" title="Spelleider">🎲</div>
+<div class="lijst rond ik" style="{st(1110, 20)}" title="Logboek">📜</div>
+<div class="lijst rond ik" style="{st(1188, 20)}" title="Spelleider">🎲</div>
 {monsters}
 <div class="leeg" style="{st(792, 46, 130, 262)}flex-direction:column;font-size:16px"><span style="font-size:52px;color:#cfa95e">+</span>📷 · kiezen</div>
 <div class="midden"><span class="ronde">Ronde 3</span><span class="goudtal">● 20 goud</span><span class="volg">{vi}</span></div>
 <div class="goudknop" style="{st(1040, 344, 216, 80)}font-size:25px">Beurt klaar</div>
 <div class="held"><div class="portret">🧙</div><p class="hnaam">Tovenaar <small>niveau 2</small></p>
   <p class="harten">♥♥♥♥<span class="weg">♥</span> <b>4/5</b> <span class="med r">🔥 2</span><span class="med">+1 ⚔</span></p></div>
-<div class="pk glad kp" style="{st(252, 470)}"><span class="gez">🦉</span>Uil <b>2/2</b></div>
-<div class="pk glad kp" style="{st(252, 590)}"><span class="gez">🛡️</span>Strijder <b>7/7</b></div>
+<div class="lijst kp" style="{st(252, 470)}"><span class="gez">🦉</span>Uil <b>2/2</b></div>
+<div class="lijst kp" style="{st(252, 590)}"><span class="gez">🛡️</span>Strijder <b>7/7</b></div>
 {h}
-<div class="pk glad zk" style="{st(1050, 470)}">🎒 Rugzak <b>5/8</b></div>
-<div class="pk glad zk" style="{st(1050, 542)}">📖 Grimoire <b></b></div>
-<div class="pk glad zk" style="{st(1050, 614)}">⭐ Groei <b>14/20</b></div>
+<div class="lijst zk" style="{st(1050, 470)}">🎒 Rugzak <b>5/8</b></div>
+<div class="lijst zk" style="{st(1050, 542)}">📖 Grimoire <b></b></div>
+<div class="lijst zk" style="{st(1050, 614)}">⭐ Groei <b>14/20</b></div>
 """
 
 
@@ -195,10 +218,9 @@ def boek(tabs, open_i, inhoud, titel, regel, hint):
     t = ""
     for i, ico in enumerate(tabs):
         y = 54 + i * 82
-        t += f'<div class="pk glad tab{" open gloei" if i == open_i else ""}" style="top:{y}px">{ico}</div>'
-    return f"""<div class="leer"></div>
-<div class="snede"></div>{t}
-<div class="pk blad">{inhoud}</div>
+        t += f'<div class="lijst tab{" open goud" if i == open_i else ""}" style="top:{y}px">{ico}</div>'
+    return f"""{mist()}
+<div class="lijst blad">{inhoud}</div>{t}
 <div class="onderbalk"><p class="t">{titel}</p><p class="r">{regel}</p><p class="hint">{hint}</p></div>"""
 
 
@@ -218,11 +240,11 @@ def v_start():
     return f"""{mist()}
 <p class="abs disp" style="{st(0, 70, 1280)}text-align:center;font-size:72px;color:#e3c07a;letter-spacing:6px;text-shadow:0 0 30px rgba(207,169,94,.35)">HELDENBORD</p>
 <p class="abs" style="{st(0, 160, 1280)}text-align:center;font-size:22px;font-style:italic;color:#b8b1a5">Waar waren we gebleven?</p>
-<div class="pk goud gloei" style="{st(170, 250, 420, 300)}padding:28px 30px">
+<div class="lijst goud" style="{st(170, 250, 420, 300)}padding:28px 30px">
   <p class="kop">Het IJsbos</p><p class="sub" style="margin-top:4px">ronde 3 · gisteren</p>
   <p style="font-size:46px;margin-top:22px">🧙 🦉 🛡️</p><p style="font-size:19px;margin-top:6px">Tovenaar, Uil en Strijder · niveau 2</p>
-  <p style="font-size:19px;margin-top:22px;color:#5c2a10">● 20 goud · 2 monsters op tafel</p></div>
-<div class="pk r2" style="{st(640, 250, 300, 300)}padding:28px 26px">
+  <p style="font-size:19px;margin-top:22px;color:#f0c676">● 20 goud · 2 monsters op tafel</p></div>
+<div class="lijst" style="{st(640, 250, 300, 300)}padding:28px 26px">
   <p class="kop" style="font-size:26px">De Trollenbrug</p><p class="sub" style="margin-top:4px">klaar · vorige week</p>
   <p style="font-size:40px;margin-top:26px">🧙 🛡️</p><p style="font-size:19px;margin-top:22px">Doel bereikt ✓</p></div>
 <div class="leeg" style="{st(990, 250, 140, 300)}flex-direction:column;font-size:18px;color:#d8d0c2"><span style="font-size:56px;color:#cfa95e">+</span>Nieuw<br>avontuur</div>
@@ -241,8 +263,8 @@ def v_doelwit():
     return t + f"""
 <svg class="abs" style="left:0;top:0" width="1280" height="800"><defs><marker id="pijl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#f0c676"/></marker></defs>
 <path d="M 770 470 C 760 400, 520 380, 455 318" fill="none" stroke="#f0c676" stroke-width="5" stroke-dasharray="14 10" marker-end="url(#pijl)" style="filter:drop-shadow(0 0 6px rgba(240,198,118,.8))"/></svg>
-<div class="pk glad" style="{st(560, 214, 250, 96)}padding:12px 18px;text-align:center"><p style="font-size:19px">binnen <b>4 vakjes</b>?</p>
-<p style="font-size:30px;margin-top:4px"><span style="color:#2f6a2a">✓</span> &nbsp;&nbsp; <span style="color:#8a2a1a">✗</span></p></div>"""
+<div class="lijst" style="{st(560, 214, 250, 96)}padding:12px 18px;text-align:center"><p style="font-size:19px">binnen <b>4 vakjes</b>?</p>
+<p style="font-size:30px;margin-top:4px"><span style="color:#8fd08a">✓</span> &nbsp;&nbsp; <span style="color:#f08a7e">✗</span></p></div>"""
 
 
 @vel("Actie: worp", "<b>Tik de dobbelsteen</b> en de app gooit, of <b>houd hem vast</b> en kies het getal dat je zelf met een echte d20 gooide. Raak of mis staat er in gewone woorden; schade en effect vliegen meteen naar de kaart. Na twee tellen verdwijnt de worp vanzelf.")
@@ -253,8 +275,8 @@ def v_worp():
 <polygon points="0,-24 21,13 -21,13" fill="none" stroke="#24170c" stroke-width="2"/><path d="M0,-46 L0,-24 M40,-23 L21,13 M40,23 L21,13 M0,46 L21,13 M0,46 L-21,13 M-40,23 L-21,13 M-40,-23 L-21,13 M-40,-23 L0,-24 M40,-23 L0,-24" stroke="#24170c" stroke-width="1.4" opacity=".7"/>
 <text x="0" y="8" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="22" fill="#24170c">17</text></svg>"""
     return t + f"""<div class="zwevend" style="{st(470, 120)}">−2 ♥</div>
-<div class="pk goud" style="{st(800, 120, 380, 190)}padding:16px 20px;display:flex;gap:14px;align-items:center">{d20}
-<div><p class="kop" style="color:#2f6a2a">Raak!</p><p style="font-size:19px">17 + 2 kracht = 19</p><p class="sub">nodig: 13</p><p style="font-size:18px;margin-top:6px">2 schade · bevroren 2 rondes</p></div></div>"""
+<div class="lijst goud" style="{st(800, 120, 380, 190)}padding:16px 20px;display:flex;gap:14px;align-items:center">{d20}
+<div><p class="kop" style="color:#8fd08a">Raak!</p><p style="font-size:19px">17 + 2 kracht = 19</p><p class="sub">nodig: 13</p><p style="font-size:18px;margin-top:6px">2 schade · bevroren 2 rondes</p></div></div>"""
 
 
 @vel("Beurtwissel", "Bij elke nieuwe beurt schuift kort een band over het scherm: <b>goud</b> voor een held, <b>rood</b> voor de monsters. Hij verdwijnt vanzelf na anderhalve seconde, of eerder met een tik. Draaien de spelers de tablet om, dan draait de band mee.")
@@ -266,25 +288,25 @@ def v_beurt():
 
 @vel("Monsterbeurt", "De app vertelt wat het monster doet, in één kaart. De spelers verschuiven de figuur op tafel en <b>tikken wie hij kan raken</b>, of <b>Niemand</b>. Daarna gooit de app voor het monster en toont raak of mis, net als bij een held.")
 def v_monsterbeurt():
-    held = lambda x, g, n: f'<div class="pk glad kp" style="{st(x, 522, 120, 120)}"><span class="gez" style="font-size:46px">{g}</span>{n}</div>'
+    held = lambda x, g, n: f'<div class="lijst kp" style="{st(x, 522, 120, 120)}"><span class="gez" style="font-size:46px">{g}</span>{n}</div>'
     return tafel(volg_nu=3, hand=False) + f"""<div class="dim"></div>
 <div class="banner" style="top:0;height:84px;background:linear-gradient(90deg,transparent,rgba(70,14,8,.95) 20%,rgba(70,14,8,.95) 80%,transparent);border-bottom:2px solid #b0402f;color:#f5c9bd;font-size:34px">Beurt van de monsters</div>
-<div class="pk rood r2" style="{st(330, 120, 620, 320)}padding:24px 30px;display:flex;gap:26px">
-  <div style="width:170px;height:220px;background:rgba(70,40,15,.22);box-shadow:inset 0 0 12px rgba(50,25,5,.5);display:flex;align-items:center;justify-content:center;font-size:110px">🧌</div>
+<div class="lijst rood" style="{st(330, 120, 620, 320)}padding:24px 30px;display:flex;gap:26px">
+  <div class="pk rood" style="position:relative;flex:none;width:170px;height:240px;display:flex;align-items:center;justify-content:center;font-size:110px">🧌</div>
   <div style="flex:1"><p class="kop">Trol 1</p>{harten(6, 8)}
   <p style="font-size:21px;margin-top:14px;line-height:1.35">Loopt <b>4 vakjes</b> naar de dichtstbijzijnde held en slaat met zijn knots.</p>
-  <p style="font-size:21px;margin-top:10px;color:#7a2414"><b>⚔ 3 schade</b> · naast hem</p></div></div>
+  <p style="font-size:21px;margin-top:10px;color:#f0a093"><b style="color:#f0a093">⚔ 3 schade</b> · naast hem</p></div></div>
 <p class="abs disp" style="{st(0, 478, 1280)}text-align:center;font-size:24px;color:#f0c676">Wie kan hij raken?</p>
 {held(420, "🧙", "Tovenaar")}{held(560, "🦉", "Uil")}{held(700, "🛡️", "Strijder")}
 <div class="lijnknop" style="{st(560, 676, 160, 56)}">Niemand</div>"""
 
 
-@vel("Buit", "Een verslagen monster krijgt een rood zegel. Wat hij achterlaat verschijnt even op een perkamentje: goud naar de groep, een voorwerp naar de held met de leegste rugzak, XP naar wie de laatste klap gaf. <b>Sleep</b> het voorwerp naar een andere held als jullie dat anders willen. Een tik ruimt het op.")
+@vel("Buit", "Een verslagen monster krijgt een rood zegel. Wat hij achterlaat verschijnt even in een omlijsting: goud naar de groep, een voorwerp naar de held met de leegste rugzak, XP naar wie de laatste klap gaf. <b>Sleep</b> het voorwerp naar een andere held als jullie dat anders willen. Een tik ruimt het op.")
 def v_buit():
     m = (monsterkaart(360, 46, "Trol 1", "🧌", 0, 8, None, "", "vaag")
          + monsterkaart(576, 46, "IJsheks", "🧙‍♀️", 5, 5, "🏹 1 · 4 vakjes", "", r2=True))
     return tafel(monsters=m) + f"""<div class="stempel" style="{st(375, 110)}">Verslagen</div>
-<div class="pk goud r2" style="{st(470, 190, 400, 250)}padding:22px 28px">
+<div class="lijst goud" style="{st(470, 190, 400, 250)}padding:22px 28px">
 <p class="kop" style="font-size:26px">Buit</p>
 <p style="font-size:21px;margin-top:12px">● <b>+12 goud</b> voor de groep</p>
 <p style="font-size:21px;margin-top:8px">🧪 Helende drank → <b>Uil</b> <span class="sub">(rugzak het leegst)</span></p>
@@ -307,7 +329,7 @@ def v_niveau():
 TABS = ["🎒", "⭐", "🛡️"]
 
 
-@vel("Heldenboek: rugzak", "Het heldenboek werkt als de grimoire: tabs aan de snede (🎒 rugzak, ⭐ groei, 🛡️ waarden). <b>Tik</b> een voorwerp om te lezen wat het doet, <b>twee keer tikken</b> gebruikt of draagt het. <b>Slepen</b> naar een held links onderin geeft het weg; naar een plek links draagt het.")
+@vel("Heldenboek: rugzak", "Het heldenboek is een omlijsting met tabs rechts (🎒 rugzak, ⭐ groei, 🛡️ waarden). <b>Tik</b> een voorwerp om te lezen wat het doet, <b>twee keer tikken</b> gebruikt of draagt het. <b>Slepen</b> naar een held links onderin geeft het weg; naar een plek links draagt het.")
 def v_rugzak():
     slot = lambda x, y, n, g, naam: (f'<div style="position:absolute;{st(x, y, 190, 86)}"><p class="sub" style="font-size:16px">{n}</p>'
                                      + (f'<div class="pk glad" style="{st(0, 22, 190, 64)}display:flex;align-items:center;gap:10px;padding:0 12px;font-size:18px"><span style="font-size:30px">{g}</span>{naam}</div>' if g
@@ -324,7 +346,7 @@ def v_rugzak():
   {slot(0, 230, "lichaam", "🧥", "Sterrenmantel")}{slot(250, 230, "sieraad", "💍", "Ring van vuur")}</div>
 <p class="abs sub" style="left:560px;top:84px;font-size:18px">Rugzak 5 van 8</p>{vakken}
 <p class="abs sub" style="left:44px;top:500px;font-size:16px">geven aan</p>
-<div class="pk glad rond ik" style="{st(44, 526)}">🦉</div><div class="pk glad rond ik" style="{st(116, 526)}">🛡️</div>"""
+<div class="lijst rond ik" style="{st(44, 526)}">🦉</div><div class="lijst rond ik" style="{st(116, 526)}">🛡️</div>"""
     return boek(TABS, 0, inhoud, "Helende drank", "+3 hartjes. Drinken mag altijd, ook buiten je beurt.", "tik twee keer om te drinken")
 
 
@@ -338,7 +360,7 @@ def v_groei():
 <p style="font-size:20px;margin-top:22px">🪄 Toverstaf: 7 van 10 treffers tot meesterschap</p><div class="inkt" style="width:520px;margin-top:8px"><i style="width:70%"></i></div>
 <p class="abs sub" style="left:44px;top:262px;font-size:18px">talenten</p>
 {tal(44, "Heet vuur", "🔥", "Vuur doet 1 schade meer")}{tal(234, "Twee kansen", "🎲", "gooi twee keer, de beste telt", "r2")}
-<div class="leeg" style="{st(424, 290, 170, 220)}border-color:rgba(60,35,15,.35);color:#6b5640;font-size:17px">volgend talent<br>op niveau 3</div>
+<div class="leeg" style="{st(424, 290, 170, 220)}font-size:17px">volgend talent<br>op niveau 3</div>
 <div style="position:absolute;left:660px;top:100px;width:360px">
 <p class="sub" style="font-size:18px">verdiend</p>
 <p style="font-size:19px;margin-top:8px;line-height:1.6">🧌 Trol verslagen · 6 XP<br>💡 Goed idee! (de brug) · 3 XP<br>🏁 Doel bereikt · 5 XP</p></div>"""
@@ -357,8 +379,8 @@ def v_waarden():
 {rij(240, "🛡️", "Verdediging", "1", "basis 1")}
 {rij(310, "👣", "Snelheid", "4", "vakjes per beurt")}
 <p class="abs sub" style="left:700px;top:84px;font-size:18px">effecten</p>
-<div class="pk glad" style="{st(700, 116, 320, 64)}display:flex;align-items:center;gap:12px;padding:0 16px;font-size:19px"><span style="font-size:28px">🔥</span>Brandt · <b>2 rondes</b></div>
-<div class="pk glad" style="{st(700, 196, 320, 64)}display:flex;align-items:center;gap:12px;padding:0 16px;font-size:19px"><span style="font-size:28px">⚔️</span>Moed +1 · <b>1 ronde</b></div>
+<div class="lijst" style="{st(700, 116, 320, 64)}display:flex;align-items:center;gap:12px;padding:0 16px;font-size:19px"><span style="font-size:28px">🔥</span>Brandt · <b>2 rondes</b></div>
+<div class="lijst" style="{st(700, 196, 320, 64)}display:flex;align-items:center;gap:12px;padding:0 16px;font-size:19px"><span style="font-size:28px">⚔️</span>Moed +1 · <b>1 ronde</b></div>
 <div class="leegvak" style="position:absolute;{st(700, 276, 320, 64)}">+ effect</div>"""
     return boek(TABS, 2, inhoud, "Kracht 2", "Telt op bij je d20 als je aanvalt.", "− en + om aan te passen")
 
@@ -394,16 +416,16 @@ def v_carrousel():
 def v_maken():
     rij = lambda y, n, w: f'<div style="position:absolute;left:330px;top:{y}px;display:flex;align-items:center;gap:20px"><span style="font-size:21px;width:120px">{n}</span><span class="pm"><span>−</span>{w}<span>+</span></span></div>'
     keus = lambda y, n, opts, aan: (f'<div style="position:absolute;left:330px;top:{y}px;display:flex;align-items:center;gap:10px"><span style="font-size:21px;width:130px">{n}</span>'
-                                    + "".join(f'<span style="padding:8px 16px;border-radius:20px;border:2px solid {"#8a5a12" if o == aan else "rgba(60,35,15,.4)"};font-size:19px;{"background:rgba(207,169,94,.3);font-weight:700" if o == aan else ""}">{o}</span>' for o in opts) + "</div>")
+                                    + "".join(f'<span style="padding:8px 16px;border-radius:20px;border:2px solid {"#cfa95e" if o == aan else "rgba(200,185,160,.4)"};font-size:19px;{"background:rgba(207,169,94,.18);color:#f0c676;font-weight:700" if o == aan else ""}">{o}</span>' for o in opts) + "</div>")
     return tafel(hand=False) + f"""<div class="dim"></div>
-<div class="pk r2" style="{st(170, 50, 940, 610)}padding:30px 40px">
-  <div style="position:absolute;left:40px;top:40px;width:240px;height:300px;border:2px dashed rgba(60,35,15,.45);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:90px">🐸<p style="font-size:17px;color:#4e3a24">tik: foto of plaatje</p></div>
-  <p style="position:absolute;left:330px;top:36px;font-size:17px;color:#4e3a24">naam</p>
-  <p class="disp" style="position:absolute;left:330px;top:58px;width:520px;font-size:38px;border-bottom:2px solid #4e3a24;padding-bottom:4px">Moerasbeest<span style="opacity:.5">|</span></p>
+<div class="lijst" style="{st(170, 50, 940, 610)}padding:30px 40px">
+  <div style="position:absolute;left:40px;top:40px;width:240px;height:300px;border:2px dashed rgba(200,185,160,.45);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:90px">🐸<p style="font-size:17px;color:#b8b1a5">tik: foto of plaatje</p></div>
+  <p style="position:absolute;left:330px;top:36px;font-size:17px;color:#b8b1a5">naam</p>
+  <p class="disp" style="position:absolute;left:330px;top:58px;width:520px;font-size:38px;border-bottom:2px solid #b8b1a5;padding-bottom:4px">Moerasbeest<span style="opacity:.5">|</span></p>
   {rij(140, "♥ Hartjes", "6")}{rij(210, "⚔️ Schade", "2")}{rij(280, "👣 Snelheid", "3")}
   {keus(360, "Aanval", ["naast", "ver weg"], "naast")}
   {keus(430, "Zwak voor", ["🔥", "❄️", "⚡", "niets"], "🔥")}
-  <p style="position:absolute;left:40px;top:520px;font-size:20px"><span style="display:inline-block;width:26px;height:26px;border:2px solid #4e3a24;border-radius:4px;vertical-align:middle;text-align:center;line-height:22px">✓</span> &nbsp;ook bewaren bij Zelf gemaakt</p>
+  <p style="position:absolute;left:40px;top:520px;font-size:20px"><span style="display:inline-block;width:26px;height:26px;border:2px solid #b8b1a5;border-radius:4px;vertical-align:middle;text-align:center;line-height:22px">✓</span> &nbsp;ook bewaren bij Zelf gemaakt</p>
 </div>
 <div class="goudknop" style="{st(880, 560, 200, 72)}font-size:24px">Op tafel</div>"""
 
@@ -428,29 +450,29 @@ def v_foto():
 @vel("Monster aanpassen", "Twee keer tikken op een monster opent zijn kaart. Hier pas je alles aan wat er aan tafel gebeurt: hartjes, waarden, effecten (× haalt weg), een kleurteken dat ook op de figuur kan. <b>Van tafel halen</b> telt niet als verslagen (geen buit, geen XP).")
 def v_aanpassen():
     return tafel(hand=False) + f"""<div class="dim"></div>
-<div class="pk rood r2" style="{st(240, 50, 800, 600)}padding:30px 36px">
-  <div style="position:absolute;left:36px;top:36px;width:240px;height:300px;background:rgba(70,40,15,.22);box-shadow:inset 0 0 12px rgba(50,25,5,.5);display:flex;align-items:center;justify-content:center;font-size:150px">🧌</div>
+<div class="lijst rood" style="{st(240, 50, 800, 600)}padding:30px 36px">
+  <div class="pk rood" style="left:36px;top:36px;width:240px;height:300px;display:flex;align-items:center;justify-content:center;font-size:150px">🧌</div>
   <div style="position:absolute;left:310px;top:30px"><p class="kop" style="font-size:36px">Trol 1</p><p class="sub">Trol · niveau 2</p></div>
-  <div style="position:absolute;left:310px;top:120px;display:flex;align-items:center;gap:20px"><span style="font-size:22px;width:160px;color:#8a2a1a">♥ Hartjes</span><span class="pm"><span>−</span>6 / 8<span>+</span></span></div>
+  <div style="position:absolute;left:310px;top:120px;display:flex;align-items:center;gap:20px"><span style="font-size:22px;width:160px;color:#e07a6c">♥ Hartjes</span><span class="pm"><span>−</span>6 / 8<span>+</span></span></div>
   <div style="position:absolute;left:310px;top:190px;display:flex;align-items:center;gap:20px"><span style="font-size:22px;width:160px">⚔️ Kracht</span><span class="pm"><span>−</span>3<span>+</span></span></div>
   <div style="position:absolute;left:310px;top:260px;display:flex;align-items:center;gap:20px"><span style="font-size:22px;width:160px;white-space:nowrap">🛡️ Verdediging</span><span class="pm"><span>−</span>2<span>+</span></span></div>
-  <p style="position:absolute;left:36px;top:370px;font-size:18px;color:#4e3a24">effecten</p>
-  <p style="position:absolute;left:36px;top:398px"><span class="med" style="font-size:19px;padding:6px 14px">❄ bevroren · 2 rondes &nbsp;×</span> <span class="med" style="font-size:19px;padding:6px 14px;border-style:dashed;color:#4e3a24;border-color:#4e3a24">+ effect</span></p>
-  <p style="position:absolute;left:36px;top:470px;font-size:18px;color:#4e3a24">kleurteken</p>
-  <p style="position:absolute;left:36px;top:498px;display:flex;gap:14px">{''.join(f'<span style="width:44px;height:44px;border-radius:50%;background:{c};border:3px solid {"#24170c" if i == 1 else "rgba(0,0,0,.2)"}"></span>' for i, c in enumerate(["transparent", "#b0402f", "#2e5c96", "#3c7a34", "#cfa95e"]))}</p>
-  <p style="position:absolute;right:40px;bottom:36px;font-size:20px;color:#7a2414;text-decoration:underline">van tafel halen</p>
+  <p style="position:absolute;left:36px;top:370px;font-size:18px;color:#b8b1a5">effecten</p>
+  <p style="position:absolute;left:36px;top:398px"><span class="med" style="font-size:19px;padding:6px 14px">❄ bevroren · 2 rondes &nbsp;×</span> <span class="med" style="font-size:19px;padding:6px 14px;border-style:dashed;color:#b8b1a5;border-color:#b8b1a5">+ effect</span></p>
+  <p style="position:absolute;left:36px;top:470px;font-size:18px;color:#b8b1a5">kleurteken</p>
+  <p style="position:absolute;left:36px;top:498px;display:flex;gap:14px">{''.join(f'<span style="width:44px;height:44px;border-radius:50%;background:{c};border:3px solid {"#ebe6dc" if i == 1 else "rgba(255,255,255,.25)"}"></span>' for i, c in enumerate(["transparent", "#b0402f", "#2e5c96", "#3c7a34", "#cfa95e"]))}</p>
+  <p style="position:absolute;right:40px;bottom:36px;font-size:20px;color:#f0a093;text-decoration:underline">van tafel halen</p>
 </div>"""
 
 
 @vel("Spelleider", "🎲 schuift het spelleiderblad open. Grote knoppen voor wat de spelleider tijdens het spel doet. <b>Goed idee!</b> en <b>Buit</b> vragen daarna één tik op een held. <b>Terug</b> draait de laatste stap terug. Spelinstellingen (leveltempo, opslaan, regels) zitten achter ⚙️, niet in de weg.")
 def v_spelleider():
-    k = lambda y, ico, n, t, c="": (f'<div class="pk glad {c}" style="{st(850, y, 390, 78)}display:flex;align-items:center;gap:16px;padding:0 20px">'
+    k = lambda y, ico, n, t, c="": (f'<div class="lijst {c}" style="{st(850, y, 390, 78)}display:flex;align-items:center;gap:16px;padding:0 20px">'
                                   f'<span style="font-size:36px">{ico}</span><div><p class="disp" style="font-size:22px">{n}</p><p class="sub" style="font-size:16px">{t}</p></div></div>')
     return tafel() + f"""<div class="dim" style="background:rgba(4,4,5,.6)"></div>
 <div class="abs" style="{st(820, 0, 460, 800)}background:linear-gradient(90deg,rgba(10,10,11,.6),#101011 20%);border-left:1px solid #3b3326"></div>
 <p class="abs disp" style="{st(850, 30)}font-size:30px;color:#f0c676">Spelleider</p>
-{k(90, "💡", "Goed idee!", "+3 XP · tik daarna een held", "gloei")}
-<p class="abs" style="{st(870, 178)}display:flex;gap:12px"><span class="pk glad rond ik" style="position:relative">🧙</span><span class="pk glad rond ik" style="position:relative">🦉</span><span class="pk glad rond ik" style="position:relative">🛡️</span></p>
+{k(90, "💡", "Goed idee!", "+3 XP · tik daarna een held", "goud")}
+<p class="abs" style="{st(870, 178)}display:flex;gap:12px"><span class="lijst rond ik" style="position:relative">🧙</span><span class="lijst rond ik" style="position:relative">🦉</span><span class="lijst rond ik" style="position:relative">🛡️</span></p>
 {k(250, "🏁", "Doel bereikt", "+5 XP voor iedereen")}
 {k(340, "🎁", "Buit geven", "goud of een voorwerp")}
 {k(430, "🏪", "Winkel", "kopen en verkopen")}
@@ -467,25 +489,25 @@ def v_logboek():
     h, y = "", 110
     for a, b in regels:
         if b is None:
-            h += f'<p class="disp" style="position:absolute;left:36px;top:{y}px;font-size:20px;color:#5c2a10">{a}</p>'; y += 40
+            h += f'<p class="disp" style="position:absolute;left:36px;top:{y}px;font-size:20px;color:#f0c676">{a}</p>'; y += 40
         else:
             h += f'<p style="position:absolute;left:36px;top:{y}px;width:440px;font-size:19px;line-height:1.3"><span style="font-size:24px;margin-right:8px">{a}</span>{b}</p>'; y += 62
     return tafel() + f"""<div class="dim" style="background:rgba(4,4,5,.6)"></div>
-<div class="pk r2" style="{st(40, 30, 520, 740)}padding:28px 36px"><p class="kop">Logboek</p><p class="sub">Het IJsbos</p>{h}</div>"""
+<div class="lijst" style="{st(40, 30, 520, 740)}padding:28px 36px"><p class="kop">Logboek</p><p class="sub">Het IJsbos</p>{h}</div>"""
 
 
-@vel("Winkel", "De winkel is een bladzijde zoals het heldenboek. Goud is van de groep. <b>Tik</b> leest wat een voorwerp doet, <b>twee keer tikken</b> koopt het voor de held die aan de beurt is (kies een ander portret om voor hem te kopen). Verkopen: sleep uit de rugzak naar de toonbank, voor de halve prijs.")
+@vel("Winkel", "De winkel is een omlijsting zoals het heldenboek, met de voorwerpen als kaarten. Goud is van de groep. <b>Tik</b> leest wat een voorwerp doet, <b>twee keer tikken</b> koopt het voor de held die aan de beurt is (kies een ander portret om voor hem te kopen). Verkopen: sleep uit de rugzak naar de toonbank, voor de halve prijs.")
 def v_winkel():
     w = lambda i, g, n, p, c="": (f'<div class="pk glad {c}" style="{st(44 + (i % 5) * 196, 110 + (i // 5) * 210, 176, 190)}display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">'
                                 f'<span style="font-size:58px">{g}</span><p class="disp" style="font-size:19px;margin-top:4px">{n}</p><p style="font-size:18px;color:#5c2a10;font-weight:700">● {p}</p></div>')
     items = [("🧪", "Helende drank", 5), ("🗡️", "Zwaard", 15, "gloei"), ("🛡️", "Schild", 12), ("🏺", "Vuurpot", 6), ("🍞", "Brood", 1),
              ("🏹", "Boog", 14), ("💍", "Ijsring", 20), ("🕯️", "Kaars", 2)]
     inhoud = f"""<p class="kop">De Gekke Ketel <span class="sub" style="font-family:'Alegreya Sans'">· winkel</span></p>
-<p class="abs" style="right:44px;top:40px;font-size:24px;font-weight:700;color:#5c2a10">● 20 goud</p>
+<p class="abs" style="right:44px;top:40px;font-size:24px;font-weight:700;color:#f0c676">● 20 goud</p>
 {''.join(w(i, *it) for i, it in enumerate(items))}
 <div class="leegvak" style="position:absolute;{st(828, 320, 176, 190)}flex-direction:column">toonbank<br><span style="font-size:15px">sleep hier om te verkopen</span></div>
 <p class="abs sub" style="left:44px;top:548px;font-size:17px">kopen voor</p>
-<div class="pk glad rond ik gloei" style="{st(44, 572)}width:48px;height:48px;font-size:22px">🧙</div><div class="pk glad rond ik" style="{st(104, 572)}width:48px;height:48px;font-size:22px">🦉</div><div class="pk glad rond ik" style="{st(164, 572)}width:48px;height:48px;font-size:22px">🛡️</div>"""
+<div class="lijst rond ik gloei" style="{st(44, 572)}width:48px;height:48px;font-size:22px">🧙</div><div class="lijst rond ik" style="{st(104, 572)}width:48px;height:48px;font-size:22px">🦉</div><div class="lijst rond ik" style="{st(164, 572)}width:48px;height:48px;font-size:22px">🛡️</div>"""
     return boek(["🏪", "🎒"], 0, inhoud, "Zwaard · 15 goud", "+1 kracht zolang je het draagt. Wapen.", "tik twee keer om te kopen")
 
 
