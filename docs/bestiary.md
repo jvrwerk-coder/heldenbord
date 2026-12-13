@@ -215,8 +215,8 @@ Every species gets one **base image**: a full-body creature in one shared art st
 
 - `imagePrompt(species)` in `bestiary.ts` builds the prompt from the data: name, size, description, body traits, plus `ART_STYLE` (ink and muted watercolour on aged parchment, plain background, family-friendly).
 - `node packages/engine/scripts/prompts.ts` writes all prompts to `docs/bestiary-prompts.md`, each with its target file `packages/app/src/beeld/img/wezen/<id>.webp`.
-- **Perchance** (`perchance.org/ai-text-to-image-generator`): free, no sign-up, four images per click, with art-style and shape menus. It has no official API. The "text-to-image-plugin" behind it can be used in a Perchance generator of your own, so a "Heldenbord bestiary" page could hold all prompts with one generate button each. A test from Claude's built-in browser did not show the images (the pane was in the background), so it has not been confirmed yet that the browser can drive it.
-- Workflow: pick the best of four, save it, shrink it to 512 px WebP and put it in `img/wezen/`. Saving files from the browser needs the user's OK each time; doing it by hand takes a minute per species.
+- **Perchance** (`perchance.org/ai-text-to-image-generator`): free, no sign-up, four images per click, with art-style and shape menus. It has no official API. The "text-to-image-plugin" behind it can be used in a Perchance generator of your own, so a "Heldenbord bestiary" page could hold all prompts with one generate button each. **Tested 13 December 2026: Claude cannot drive it.** From Claude's built-in browser the generator runs an anti-bot check ("Anti-bot verification failed"), and the images do not come. Claude does not get around such checks. So Perchance is a route for the user, by hand, with the prompt list.
+- Workflow (by hand): copy a prompt from `docs/bestiary-prompts.md`, set an art style that fits ink and watercolour (not "Painted Anime"), pick the best of four and save it. Claude can then shrink it to 512 px WebP and put it in `img/wezen/<id>.webp`.
 - Check the generator's terms of use before the images go into a release build.
 
 ## 13. Next steps (to discuss)
