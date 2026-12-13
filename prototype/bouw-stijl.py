@@ -14,6 +14,30 @@ TEKSTLETTER = "Alegreya Sans"
 
 STIJLEN = [
     dict(
+        id="lantaarntafel", naam="Lantaarntafel",
+        idee="Kruising: de rustige, warme grijze ondergrond van Lantaarnlicht, met de lichte kaarten van Speltafel. Geen hout; het materiaal zit alleen in de kaarten. Kaarten bot-wit in plaats van geel perkament.",
+        licht="Gemengd: warm grijze ondergrond (L* 13), lichte kaarten (L* 92). Zelfde sprong als Speltafel, minder bruin.",
+        display="Cinzel",
+        bg="radial-gradient(ellipse 120% 90% at 50% 0%, #34302b 0%, #24211e 55%, #1b1917 100%)",
+        rol=dict(achter="#24211e", vlak="#efe9dc", lijn="#8c7b63", tekst="#ece4d4", zacht="#b8ad9b",
+                 accent="#c9a35f", monster="#a3372b", monsterrand="#b0402f", magie="#2e5c96", hart="#a3372b"),
+        kaart_achter="#efe9dc", kaart_tekst="#29231d", kaart_zacht="#665a4a",
+        straal=12, schaduw="0 12px 24px rgba(0,0,0,.5), 0 2px 0 rgba(0,0,0,.2)", lijndikte=1.5,
+        kaartknoppen=True,
+    ),
+    dict(
+        id="speelmat", naam="Speelmat",
+        idee="Kruising, iets koeler: een donkere grafietgrijze speelmat met een fijne vilt-korrel, lichte kaarten erop, en goud alleen voor wie aan de beurt is. Het minst bruin van allemaal.",
+        licht="Gemengd: grafiet (L* 12), lichte kaarten (L* 92).",
+        display="Cinzel",
+        bg="radial-gradient(rgba(255,255,255,.035) 1px, transparent 1.2px) 0 0/7px 7px, radial-gradient(ellipse 120% 90% at 50% 0%, #313130 0%, #222221 60%, #191918 100%)",
+        rol=dict(achter="#222221", vlak="#efeae0", lijn="#857a6a", tekst="#ebe6dc", zacht="#b3ab9d",
+                 accent="#cfa95e", monster="#a3372b", monsterrand="#b0402f", magie="#2e5c96", hart="#a3372b"),
+        kaart_achter="#efeae0", kaart_tekst="#26231f", kaart_zacht="#625a4e",
+        straal=12, schaduw="0 12px 24px rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.2)", lijndikte=1.5,
+        kaartknoppen=True,
+    ),
+    dict(
         id="lantaarn", naam="Lantaarnlicht",
         idee="De huidige richting, naar MM7 en Morrowind: warm donkergrijs, dunne lichtbruine lijnen, perkamentkleurige tekst, veel lucht. Rood alleen voor monsters en de beurt.",
         licht="Donker (L* 14). Rustig in een schemerige kamer; spiegelt wel meer onder een lamp.",
@@ -80,7 +104,7 @@ def scherm(s):
   --k-achter:{s['kaart_achter']};--k-tekst:{s['kaart_tekst']};--k-zacht:{s['kaart_zacht']};
   --straal:{s['straal']}px;--schaduw:{s['schaduw']};--lw:{s['lijndikte']}px;--disp:'{s['display']}';background:{s['bg']};}}"""
     html = f"""
-<div class="vel t-{s['id']}">
+<div class="vel t-{s['id']}{' kaartknoppen' if s.get('kaartknoppen') else ''}">
   <!-- bovenhelft: monsters -->
   <p class="verteller">“De trol snuift en stampt op je af…”</p>
   <div class="hoek"><span class="rondje">Logboek</span><span class="rondje">Spelleider</span></div>
@@ -166,6 +190,9 @@ p{margin:0}
 .zij{position:absolute;left:1050px;top:470px;display:flex;flex-direction:column;gap:12px}
 .zij b{color:var(--accent)}
 /* speltafel: alles wat je aanraakt is een kaart */
+.kaartknoppen .rondje,.kaartknoppen .klein-p{background:var(--k-achter);color:var(--k-tekst);border-color:var(--lijn);box-shadow:0 6px 14px rgba(0,0,0,.45)}
+.kaartknoppen .klein-p b,.kaartknoppen .zij b{color:#7a5216}
+.kaartknoppen .klein-p{color:var(--k-zacht)}
 .t-tafel .rondje,.t-tafel .klein-p{background:var(--k-achter);color:var(--k-tekst);border-color:var(--lijn);box-shadow:0 6px 14px rgba(0,0,0,.45)}
 .t-tafel .klein-p b,.t-tafel .zij b{color:#7a5216}
 .t-tafel .klein-p{color:var(--k-zacht)}
