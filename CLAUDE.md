@@ -6,7 +6,7 @@ Dit bestand is de bron van waarheid voor dit project. Lees het helemaal voordat 
 
 Een **companion-app voor tafelrollenspel**, voor een gezin dat samen speelt (twee ouders en een zoon van 8). De app draait op een **Android-tablet die liggend tussen de spelers op tafel ligt**.
 
-- **De tafel is de kaart.** Figuren (LEGO-minifigs, gekochte of 3D-geprinte miniaturen) staan op echte tegels. De app tekent géén speelveld. Positie, bereik en wie naast wie staat, regelen de spelers aan tafel. De app vraagt hooguit "Staat het doelwit binnen bereik?".
+- **De tafel is de kaart.** Figuren (LEGO-minifigs, gekochte of 3D-geprinte miniaturen) staan op echte tegels. De app tekent géén speelveld. Positie, bereik en wie naast wie staat, regelen de spelers aan tafel. De app vraagt hooguit "Staat het doelwit binnen bereik?". **Het hele afstandssysteem is uit te schakelen** (besloten 13 december 2026; ⚙ Spel → "Afstanden"), omdat het de vrijheid van het spel kan begrenzen: zie §5.13.
 - **De app houdt de administratie bij:** beurten, hartjes, effecten, uitrusting, rugzak, goud, XP en niveaus, en vertelt monsters wat ze doen.
 - **Eén generieke engine** onder een **simpele interface**. Werelden in de stijl van D&D, Gloomhaven, Might and Magic, Elder Scrolls of Fallout moeten later als *regelset + content* kunnen worden toegevoegd, zonder de kern om te gooien. We leveren zelf geen beschermde content uit die spellen mee; de gebruikers voeren hun eigen content in voor thuisgebruik.
 - **De zoon ontwerpt mee.** Monsters, voorwerpen en talentkaarten moeten als **data** te maken zijn: liefst een invulscherm, anders een eenvoudig JSON-bestand. Nooit content die alleen in code kan.
@@ -119,6 +119,12 @@ De app toont per monster één kaart: "Loop tot N vakjes naar de dichtstbijzijnd
 - Meerdere van dezelfde soort krijgen automatisch een nummer (Trol 1, Trol 2), en optioneel een kleurteken dat ook op de figuur aan tafel kan.
 - Monsters schalen bij het plaatsen met het groepsniveau (§5.9).
 - Een monster op tafel is altijd aan te passen (hartjes, waarden) en van tafel te halen zonder dat het als verslagen telt.
+
+### 5.13 Afstanden aan of uit (besloten 13 december 2026)
+- Eén instelling per avontuur, **"Afstanden"**, standaard aan, op elk moment om te zetten (ook midden in een gevecht).
+- **Uit** betekent: geen bereikvraag ("binnen N vakjes?"), geen vakjes op kaarten, intentiebordjes en de monsterbeurt ("Loopt naar de dichtstbijzijnde held en slaat toe"), snelheid niet getoond en niet gebruikt. Bereik, snelheid en effecten op snelheid blijven in de data staan en gaan gewoon weer mee als je het aanzet.
+- De kern rekent hetzelfde; alleen de vraag en de getallen over afstand vallen weg. Wie iets mag raken, bepalen de spelers aan tafel.
+- **Afstandswapens houden hun voordeel zonder vakjes:** wie met een afstandswapen (boog, gooien, en waarschijnlijk ook spreuken op afstand) aanvalt, krijgt meer **uitwijkkans** tegen een **melee-tegenaanval** tot zijn volgende beurt. De HUD toont dat als een medaillon "uitwijken" bij de held, en bij de worp van het monster als extra kans om te missen. Hoeveel, en of het ook met afstanden aan geldt, is backend: later.
 
 ## 6. Content als data
 

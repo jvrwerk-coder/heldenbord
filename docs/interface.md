@@ -80,6 +80,10 @@ Staat in [`prototype/voorstel-hud.html`](../prototype/voorstel-hud.html) (gemaak
 - **Rugzak zoals MM7:** een raster van 40 vakken (8 × 5); voorwerpen hebben een vorm en wat past, mag mee. (Het Morrowind-raster viel af.)
 - **Regels zijn backend.** Getallen in de schetsen zijn vulling. Leven en mana kunnen later met formules uit ras, uithoudingsvermogen, kracht, intelligentie en niveau komen; dat bedenken we als de regels aan de beurt zijn.
 
+## Afstanden uit te schakelen (besloten 13 december 2026)
+
+Onder ⚙ Spel staat de schakelaar **Afstanden**. Uit: geen "binnen N vakjes?", geen vakjes op kaarten en in de monsterbeurt, geen snelheid. De spelers bepalen aan tafel wie wat kan raken. Wie met een afstandswapen aanvalt, krijgt tot zijn volgende beurt een medaillon **uitwijken**: meer kans dat een melee-tegenaanval mist. Zie CLAUDE.md §5.13 en het vel "Spel-instellingen" in `prototype/voorstel-hud.html`.
+
 ## Geschetst, maar nog niet expliciet gekozen
 
 - **Beurtwissel als moment:** een banner schuift over het gedimde scherm, in goud bij helden en in rood bij monsters. Bij een monster blijft hij staan als monsterkaart met "Wie kan hij raken?". Hij draait mee met Draai.

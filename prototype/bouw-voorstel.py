@@ -283,9 +283,49 @@ def vel_dranken():
     return h
 
 
+# ------------------------------------------------------------------ vel E: spel-instellingen, afstanden aan of uit
+sch.CSS += """
+.schakel{display:inline-block;width:64px;height:34px;border-radius:17px;background:#2a241d;border:1px solid #8a7458;position:relative;vertical-align:middle}
+.schakel::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#8a8073;box-shadow:0 2px 4px rgba(0,0,0,.6)}
+.schakel.aan{background:rgba(207,169,94,.35);border-color:#cfa95e}.schakel.aan::after{left:33px;background:#f0c676}
+.instel{position:absolute;left:36px;right:36px;display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(138,116,88,.35)}
+.instel .n{font-size:21px}.instel .u{font-size:15px;color:#b8b1a5;margin-top:2px}
+"""
+
+
+def vel_instellingen():
+    h = mist()
+    rij = lambda y, n, u, ctl: f'<div class="instel" style="top:{y}px"><div><p class="n">{n}</p><p class="u">{u}</p></div>{ctl}</div>'
+    h += f'<div class="lijst" style="{st(30, 30, 520, 740)}">'
+    h += '<p class="disp" style="position:absolute;left:36px;top:28px;font-size:30px;color:#f0c676">Spel</p><p style="position:absolute;left:36px;top:72px;font-size:16px;color:#b8b1a5">Het IJsbos · geldt voor dit avontuur</p>'
+    h += rij(110, "Afstanden", "vakjes, bereik en snelheid; uit = jullie bepalen het aan tafel", '<span class="schakel"></span>')
+    h += rij(200, "Leveltempo", "hoe snel helden een niveau stijgen", '<span class="pm" style="font-size:24px"><span style="width:42px;height:42px;font-size:24px;border-color:#8a8073;color:#ebe6dc">−</span>1×<span style="width:42px;height:42px;font-size:24px;border-color:#8a8073;color:#ebe6dc">+</span></span>')
+    h += rij(290, "Mist beweegt", "staat stil bij batterijbesparing", '<span class="schakel aan"></span>')
+    h += rij(380, "Regels", "welke regelset dit avontuur gebruikt", '<span class="chip aan" style="margin:0">eigen regels</span>')
+    h += f'<div class="lijnknop" style="{st(36, 640, 180, 56)}">Opslaan</div><div class="lijnknop" style="{st(236, 640, 220, 56)}">Avontuur sluiten</div>'
+    h += "</div>"
+    for i, (kop, intentie, spreuk, beurt) in enumerate([
+            ("Afstanden aan", "⚔ 3 · naast", "2 schade, 4 vakjes", "Loopt <b>4 vakjes</b> naar de dichtstbijzijnde held en slaat met zijn knots."),
+            ("Afstanden uit", "⚔ 3", "2 schade", "Valt een held aan met zijn knots.")]):
+        x = 590 + i * 340
+        h += f'<p class="abs disp" style="{st(x, 34)}font-size:22px;color:{"#b8b1a5" if i == 0 else "#f0c676"}">{kop}</p>'
+        h += mkaart(x, 96, "Trol 1", "trol", 6, 8, intentie)
+        h += akaart(x + 190, 126, "Vuur", "vlam", spreuk, "blauw", 0, 1, "#24406b")
+        h += f'<div class="lijst rood" style="{st(x, 390, 330, 100)}padding:16px 18px;font-size:18px;line-height:1.35"><p class="disp" style="font-size:16px;color:#f0a093">monsterbeurt</p>{beurt}</div>'
+    h += (f'<div class="lijst goud" style="{st(930, 520, 330, 250)}padding:16px 18px;font-size:17px;line-height:1.4">'
+          '<p class="disp" style="font-size:16px;color:#f0c676">uitwijken</p>'
+          '<p style="margin-top:6px">Uil schoot met zijn boog. Tot zijn volgende beurt:</p>'
+          '<p style="margin-top:8px"><span class="med" style="background:none;border-color:#cfa95e;color:#f0c676;font-size:17px;padding:3px 12px">uitwijken</span></p>'
+          '<p style="margin-top:10px">Trol 1 slaat Uil: <b>14</b>, nodig was 13, maar Uil wijkt uit: <b>mis</b>.</p>'
+          '<p style="margin-top:8px;font-size:15px;color:#b8b1a5">Hoeveel extra kans: later, in de regels.</p></div>')
+    h += (f'<p class="abs" style="{st(590, 530, 320)}font-size:17px;color:#b8b1a5;line-height:1.45">Met afstanden aan blijft alles zoals nu: bereik op de kaart, de vraag "binnen 4 vakjes?" en hoe ver een monster loopt.</p>')
+    return h
+
+
 VELLEN = [
     ("Spelscherm", "Volwassener: <b>balken</b> in plaats van hartjes (leven rood, mana blauw, rechtop naast het portret zoals MM7, liggend op kaarten), <b>lijn-iconen in inkt</b> en <b>silhouetten</b> in plaats van emoji, rechte hoeken. Spreukkaarten tonen hun <b>manakosten</b>. Onder de hand de <b>gordel</b>: vier snelvakken met dranken, twee keer tikken drinkt.", vel_spel),
     ("Rugzak (MM7)", "Een raster van <b>40 vakken</b> (8 × 5). Voorwerpen hebben een <b>vorm</b> (zwaard 1 × 3, schild 2 × 2, drank 1 × 1) en wat past, mag mee; tijdens het slepen laat een stippellijn zien waar het past. Links het poppetje met de draagplekken en de <b>gordel</b>: sleep een drank erheen. <b>Slepen</b> verplaatst of draait, <b>twee keer tikken</b> gebruikt.", vel_rugzak_mm7),
+    ("Spel-instellingen: afstanden", "Onder <b>⚙ Spel</b> zet je <b>Afstanden</b> aan of uit, ook midden in een gevecht. Uit: geen vakjes op kaarten, intentiebordjes en in de monsterbeurt, geen vraag naar bereik, geen snelheid. Een <b>afstandswapen</b> geeft dan tot je volgende beurt een medaillon <b>uitwijken</b>: een melee-tegenaanval mist vaker.", vel_instellingen),
     ("Dranken en balken", "Drie maten dranken in twee kleuren, elk met een eigen fles (geen nieuw beeld per drank: vorm × kleur). De balken in detail. De <b>getallen zijn vulling</b>: wat leven, mana en dranken precies zijn, rekent later de kern uit.", vel_dranken),
 ]
 
