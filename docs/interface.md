@@ -53,7 +53,7 @@ Gekozen uit vijf voorstellen in [`prototype/stijl.html`](../prototype/stijl.html
 - **Kleuren met één betekenis:** goud = aan de beurt en goud, rood = monster en leven, blauw = magie.
 - **Letters:** Cinzel voor namen en koppen, Alegreya Sans voor alle tekst, nooit onder 16 px.
 
-## Uitgewerkt in de mockup (voorstel, nog te bevestigen)
+## Alle schermen (besloten 13 december 2026)
 
 Alle schermen staan in de stijl Nevel in [`prototype/schermen.html`](../prototype/schermen.html) (gemaakt met `bouw-schermen.py`), elk met een regel uitleg over de bediening. Nieuw ten opzichte van de besluiten hierboven:
 
@@ -77,4 +77,3 @@ Alle schermen staan in de stijl Nevel in [`prototype/schermen.html`](../prototyp
 - Wat een **zwakke plek** precies doet. Voorstel: +1 schade.
 - Hoe de app **kracht, verdediging en XP** afleidt bij een eigen monster.
 - **Interface-framework** voor de echte app (CLAUDE.md §9).
-- Twee aannames die ik zelf heb ingevuld en die je nog kunt omdraaien: sluiten van het boek door naast het boek te tikken, en de hand die zichzelf vult.

@@ -41,7 +41,7 @@ p{margin:0}
 
 /* perkament: alles wat je aanraakt */
 .pk{position:absolute;isolation:isolate;color:#24170c}
-.pk::before{content:'';position:absolute;inset:-3px;z-index:-1;border-radius:4px;background:PERKBG;
+.pk::before{content:'';position:absolute;inset:-3px;z-index:-1;border-radius:4px;background:var(--vlek,linear-gradient(transparent,transparent)),PERKBG;
   box-shadow:inset 0 0 14px 2px rgba(70,35,10,.75),inset 0 0 40px rgba(90,55,20,.35);
   filter:url(#rafel) drop-shadow(0 10px 14px rgba(0,0,0,.7))}
 .pk::after{content:'';position:absolute;inset:6px;z-index:-1;border:2px solid var(--rand,rgba(60,35,15,.5));border-radius:2px;filter:url(#rafel);opacity:.85}
@@ -134,6 +134,25 @@ CSS += """
   radial-gradient(circle,#e3c07a 0 2.5px,#6b4c18 3.5px,transparent 4.5px) 100% 0/12px 12px no-repeat,
   radial-gradient(circle,#e3c07a 0 2.5px,#6b4c18 3.5px,transparent 4.5px) 0 100%/12px 12px no-repeat,
   radial-gradient(circle,#e3c07a 0 2.5px,#6b4c18 3.5px,transparent 4.5px) 100% 100%/12px 12px no-repeat}
+
+/* ---- slijtage: zes sjablonen, vast per kaart gekozen (hash van de naam), zodat geen twee kaarten gelijk ogen ---- */
+.pk.r3::before{filter:url(#rafel3) drop-shadow(0 10px 14px rgba(0,0,0,.7))}
+.pk.r3::after{filter:url(#rafel3)}
+.pk.sl2{--vlek:radial-gradient(circle at 72% 30%,transparent 0 24px,rgba(95,55,18,.38) 26px 29px,transparent 31px)}
+.pk.sl3{--vlek:linear-gradient(0deg,rgba(45,18,2,.6),rgba(45,18,2,.15) 14%,transparent 24%)}
+.pk.sl4::before,.pk.sl4::after{clip-path:polygon(-30px -30px,calc(100% - 34px) -30px,calc(100% - 34px) 0,100% 30px,calc(100% + 30px) 30px,calc(100% + 30px) calc(100% + 40px),-30px calc(100% + 40px))}
+.pk.sl5{--vlek:radial-gradient(circle at 20% 80%,rgba(140,25,15,.9) 0 7px,rgba(140,25,15,.35) 9px,transparent 12px),radial-gradient(circle at 25% 75%,rgba(140,25,15,.7) 0 3px,transparent 4px)}
+.pk.sl6{--vlek:radial-gradient(ellipse 20px 13px at 80% 84%,rgba(20,12,5,.7),transparent 75%),radial-gradient(circle at 73% 90%,rgba(20,12,5,.6) 0 3px,transparent 4px),radial-gradient(circle at 88% 77%,rgba(20,12,5,.5) 0 2px,transparent 3px)}
+/* ---- kaartsoorten: zelfde kaart, eigen versiering in inkt ---- */
+.k-monster::after{background:
+  linear-gradient(118deg,transparent 46%,rgba(122,36,20,.55) 47% 50%,transparent 51%) right 8px top 10px/40px 34px no-repeat,
+  linear-gradient(118deg,transparent 46%,rgba(122,36,20,.55) 47% 50%,transparent 51%) right 16px top 6px/40px 34px no-repeat,
+  linear-gradient(118deg,transparent 46%,rgba(122,36,20,.55) 47% 50%,transparent 51%) right 0 top 14px/40px 34px no-repeat}
+.k-spreuk::after{border-style:double!important;border-width:4px!important;content:'ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ';font-family:'Segoe UI Historic',serif;font-size:12px;letter-spacing:3px;color:rgba(36,64,107,.75);display:flex;justify-content:center;padding-top:1px}
+.k-talent::after{border:3px double #8a5a12!important;background:
+  radial-gradient(circle,#8a5a12 0 3px,transparent 4px) 0 0/14px 14px no-repeat,radial-gradient(circle,#8a5a12 0 3px,transparent 4px) 100% 0/14px 14px no-repeat,
+  radial-gradient(circle,#8a5a12 0 3px,transparent 4px) 0 100%/14px 14px no-repeat,radial-gradient(circle,#8a5a12 0 3px,transparent 4px) 100% 100%/14px 14px no-repeat}
+.k-voorwerp::after{border-width:1.5px!important;outline:1px solid rgba(60,35,15,.35);outline-offset:-6px}
 .lijst.rond{border-radius:50%}.lijst.rond::after{display:none}
 .lijst.kp::after,.lijst.zk::after,.lijst.tab::after{display:none}
 .lijst.goud,.lijst.gloei{border-color:#cfa95e;box-shadow:0 12px 30px rgba(0,0,0,.65),0 0 16px rgba(207,169,94,.35),inset 0 0 0 4px rgba(10,10,11,.85),inset 0 0 0 5px rgba(207,169,94,.45)}
@@ -146,9 +165,18 @@ CSS += """
 .lijst .inkt{border-color:#8a7458;background:rgba(255,255,255,.05)}.lijst .inkt i{background:linear-gradient(90deg,#8a5a12,#cfa95e)}
 .lijst .leegvak{border-color:rgba(200,185,160,.35);color:#b8b1a5}
 .pk b{color:inherit}
+.pk .harten b{color:#24170c}
 """
 
-RAFEL = stijl.RAFEL_SVG
+RAFEL = stijl.RAFEL_SVG.replace("</svg>",
+    "<filter id='rafel3' x='-5%' y='-5%' width='110%' height='110%'><feTurbulence type='fractalNoise' baseFrequency='0.06' numOctaves='2' seed='23'/>"
+    "<feDisplacementMap in='SourceGraphic' scale='6' xChannelSelector='B' yChannelSelector='R'/></filter></svg>")
+
+
+def oud(naam):
+    """Slijtage en rafelrand van een kaart, vast per naam: elke kaart ziet er anders uit zonder eigen beeld."""
+    h = sum((i + 1) * ord(c) for i, c in enumerate(naam))
+    return f"sl{h % 6 + 1}" + ["", " r2", " r3"][(h // 6) % 3]
 
 
 # ---------------------------------------------------------------- bouwstenen
@@ -170,12 +198,13 @@ def harten(n, mx, getal=True):
 
 def monsterkaart(x, y, naam, beeld, n, mx, intentie=None, meds="", cls="", r2=False):
     i = f'<span class="intentie">{intentie}</span>' if intentie else ""
-    return (f'<div class="pk mk rood {cls}{" r2" if r2 else ""}" style="{st(x, y)}">{i}'
+    return (f'<div class="pk mk rood k-monster {oud(naam)} {cls}" style="{st(x, y)}">{i}'
             f'<div class="beeld">{beeld}</div><p class="naam">{naam}</p>{harten(n, mx)}<p>{meds}</p></div>')
 
 
 def actiekaart(x, y, naam, ico, tekst, cls="", rot=0, r2=False):
-    return (f'<div class="pk ak {cls}{" r2" if r2 else ""}" style="{st(x, y)}transform:rotate({rot}deg)">'
+    soort = "k-spreuk" if "blauw" in cls else "k-actie"
+    return (f'<div class="pk ak {soort} {oud(naam)} {cls}" style="{st(x, y)}transform:rotate({rot}deg)">'
             f'<span class="ico">{ico}</span><p class="anaam">{naam}</p><p class="atekst">{tekst}</p></div>')
 
 
@@ -315,7 +344,7 @@ def v_buit():
 
 @vel("Nieuw niveau", "Een held die een niveau stijgt krijgt meteen +1 max hartje en <b>kiest 1 van 3 talentkaarten</b>: tikken kiest, twee keer tikken neemt hem. <b>Later kiezen</b> mag altijd; de kaarten wachten dan onder Groei.")
 def v_niveau():
-    tk = lambda x, rot, dy, n, ico, t, c="": (f'<div class="pk ak {c}" style="{st(x, 300 + dy, 220, 300)}transform:rotate({rot}deg);padding:24px 16px">'
+    tk = lambda x, rot, dy, n, ico, t, c="": (f'<div class="pk ak k-talent {oud(n)} {c}" style="{st(x, 300 + dy, 220, 300)}transform:rotate({rot}deg);padding:24px 16px">'
                                             f'<span class="ico" style="font-size:64px">{ico}</span><p class="anaam" style="font-size:26px">{n}</p><p class="atekst" style="font-size:19px">{t}</p></div>')
     return tafel(hand=False) + f"""<div class="dim"></div>
 <p class="abs disp" style="{st(0, 90, 1280)}text-align:center;font-size:50px;color:#f0c676;text-shadow:0 0 30px rgba(240,198,118,.5)">Tovenaar is nu niveau 3!</p>
@@ -334,7 +363,7 @@ def v_rugzak():
     slot = lambda x, y, n, g, naam: (f'<div style="position:absolute;{st(x, y, 190, 86)}"><p class="sub" style="font-size:16px">{n}</p>'
                                      + (f'<div class="pk glad" style="{st(0, 22, 190, 64)}display:flex;align-items:center;gap:10px;padding:0 12px;font-size:18px"><span style="font-size:30px">{g}</span>{naam}</div>' if g
                                         else f'<div class="leegvak" style="position:absolute;{st(0, 22, 190, 64)}">leeg</div>') + "</div>")
-    vak = lambda i, g, naam, extra="": (f'<div class="pk glad{extra}" style="{st(560 + (i % 4) * 118, 120 + (i // 4) * 150, 104, 132)}display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:16px;line-height:1.2">'
+    vak = lambda i, g, naam, extra="": (f'<div class="pk k-voorwerp {oud(naam or "")}{extra}" style="{st(560 + (i % 4) * 118, 120 + (i // 4) * 150, 104, 132)}display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:16px;line-height:1.2">'
                                         f'<span style="font-size:46px">{g}</span>{naam}</div>' if g else
                                         f'<div class="leegvak" style="position:absolute;{st(560 + (i % 4) * 118, 120 + (i // 4) * 150, 104, 132)}"></div>')
     items = [("🧪", "Helende drank ×2", " gloei"), ("🍞", "Brood", ""), ("🗝️", "Oude sleutel", ""), ("🏺", "Vuurpot", ""), None, None, None]
@@ -352,7 +381,7 @@ def v_rugzak():
 
 @vel("Heldenboek: groei", "Hoe ver de held is, in inkt: XP tot het volgende niveau, zijn talenten en zijn meesterschap per wapen. Talenten die nog gekozen kunnen worden, liggen hier klaar. <b>Goed idee!</b> en <b>Doel bereikt</b> geeft de spelleider, niet de held zelf.")
 def v_groei():
-    tal = lambda x, n, ico, t, c="": (f'<div class="pk ak {c}" style="{st(x, 290, 170, 220)}padding:18px 12px"><span class="ico">{ico}</span>'
+    tal = lambda x, n, ico, t, c="": (f'<div class="pk ak k-talent {oud(n)} {c}" style="{st(x, 290, 170, 220)}padding:18px 12px"><span class="ico">{ico}</span>'
                                     f'<p class="anaam">{n}</p><p class="atekst">{t}</p></div>')
     inhoud = f"""<p class="kop">Tovenaar · niveau 2</p>
 <p style="font-size:20px;margin-top:24px">⭐ 14 van 20 XP</p><div class="inkt" style="width:520px;margin-top:8px"><i style="width:70%"></i></div>
@@ -396,7 +425,7 @@ def v_grimoire():
 
 @vel("Monster kiezen", "De + achter de monsters opent de carrousel over de monsterhelft. <b>Veeg</b> door alle soorten, de tabjes filteren. <b>Tik</b> kiest, − en + zet het aantal, <b>twee keer tikken</b> zet ze op tafel. Ze doen meteen mee, achteraan deze ronde. Achteraan staan <b>📷 Foto</b> en <b>+ Zelf maken</b>.")
 def v_carrousel():
-    klein = lambda x, n, g, c="": (f'<div class="pk {c}" style="{st(x, 110, 150, 216)}padding:10px;text-align:center;opacity:.7"><div style="height:120px;display:flex;align-items:center;justify-content:center;font-size:64px">{g}</div>'
+    klein = lambda x, n, g, c="": (f'<div class="pk rood k-monster {oud(n)} {c}" style="{st(x, 110, 150, 216)}padding:10px;text-align:center;opacity:.7"><div style="height:120px;display:flex;align-items:center;justify-content:center;font-size:64px">{g}</div>'
                                    f'<p class="disp" style="font-size:20px">{n}</p></div>')
     return tafel(monsters="") + f"""<div class="dim" style="height:420px;bottom:auto;background:rgba(4,4,5,.85)"></div>
 <p class="abs" style="left:40px;top:24px"><span class="chip aan">Alle</span><span class="chip">Zelf gemaakt</span><span class="chip">Bos</span><span class="chip">Grot</span><span class="chip">IJs</span></p>
@@ -498,7 +527,7 @@ def v_logboek():
 
 @vel("Winkel", "De winkel is een omlijsting zoals het heldenboek, met de voorwerpen als kaarten. Goud is van de groep. <b>Tik</b> leest wat een voorwerp doet, <b>twee keer tikken</b> koopt het voor de held die aan de beurt is (kies een ander portret om voor hem te kopen). Verkopen: sleep uit de rugzak naar de toonbank, voor de halve prijs.")
 def v_winkel():
-    w = lambda i, g, n, p, c="": (f'<div class="pk glad {c}" style="{st(44 + (i % 5) * 196, 110 + (i // 5) * 210, 176, 190)}display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">'
+    w = lambda i, g, n, p, c="": (f'<div class="pk k-voorwerp {oud(n)} {c}" style="{st(44 + (i % 5) * 196, 110 + (i // 5) * 210, 176, 190)}display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">'
                                 f'<span style="font-size:58px">{g}</span><p class="disp" style="font-size:19px;margin-top:4px">{n}</p><p style="font-size:18px;color:#5c2a10;font-weight:700">● {p}</p></div>')
     items = [("🧪", "Helende drank", 5), ("🗡️", "Zwaard", 15, "gloei"), ("🛡️", "Schild", 12), ("🏺", "Vuurpot", 6), ("🍞", "Brood", 1),
              ("🏹", "Boog", 14), ("💍", "Ijsring", 20), ("🕯️", "Kaars", 2)]
