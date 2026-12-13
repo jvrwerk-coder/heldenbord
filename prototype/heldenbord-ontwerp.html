@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heldenbord</title>
+<meta name="claude:search" content="Heldenbord is een spelbord voor tafelrollenspel op de tablet: de figuren staan op tafel, het scherm houdt beurten, hartjes, effecten, rugzak, goud en niveaus bij. Wie aan de beurt is staat groot op een podium met grote actieknoppen; onderaan loopt een groepsbalk met alle portretten, zoals in klassieke computer-RPG's als Might and Magic VII. Warm, donker en rustig, met een gedempt havenstadje als achtergrond.">
+<style>
+@font-face{font-family:"Cinzel";src:url(assets/fonts/Cinzel.ttf) format("truetype");font-weight:400 900;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(assets/fonts/EBGaramond.ttf) format("truetype");font-weight:400 800;font-display:swap}
+:root{color-scheme:dark;--panel:#1d1915;--raise:#2a241e;--line:#8c7a5a55;--line2:#b49e74;--tan:#dcc8a0;--ink:#e8e0cf;--soft:#a69a85;--red:#a8342a;--red2:#d65b4f;--ice:#7fb0d0;--green:#7fa877}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{color:var(--ink);font:500 19px/1.4 "EB Garamond",Georgia,serif;background:#14110e;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--tan);outline-offset:3px}
+button:disabled{cursor:default}
+.t{font-family:"Cinzel",Georgia,serif;font-weight:700;letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- de wereld erachter ---------- */
+.scene{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.46) saturate(.75) sepia(.2) blur(1.5px);transform:scale(1.03)}
+.vig{position:fixed;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 42%,#0000 30%,#0b0907cc 100%),linear-gradient(#0b090700 55%,#0b0907 92%)}
+
+/* ---------- indeling ---------- */
+#app{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+
+/* bovenbalk: titel, ronde, goud, laatste gebeurtenis, spelleider en logboek */
+#top{display:flex;align-items:center;gap:22px;padding:10px 28px 6px}
+#top h1{margin:0;font-size:28px;color:var(--tan);text-shadow:0 2px 8px #000}
+.rnd,.gold{font:600 16px "Cinzel",serif;color:var(--soft);white-space:nowrap}
+.rnd b,.gold b{color:var(--tan);font-size:20px;margin:0 3px}
+.gold i{display:inline-block;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a8,#c9953f 60%,#6e4a1c);vertical-align:-1px;margin-right:5px;box-shadow:0 1px 2px #000}
+#last{flex:1;margin:0;text-align:center;font-style:italic;color:var(--soft);font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hudbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;font:600 15px "Cinzel",serif;color:var(--tan)}
+.hudbtn img{width:44px;height:44px;filter:drop-shadow(0 2px 4px #000)}
+.hudbtn:hover img{filter:brightness(1.25) drop-shadow(0 0 8px #dcc8a055)}
+
+/* ---------- podium: wie je bekijkt, groot ---------- */
+#stage{margin:8px auto 0;width:min(1180px,calc(100% - 40px));display:grid;grid-template-columns:250px minmax(0,1fr);gap:34px;padding:26px 32px 22px;
+  background:linear-gradient(#221d18e6,#191512eb);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--line2);border-radius:6px;
+  box-shadow:inset 0 0 0 4px #1e1a16,inset 0 0 0 5px var(--line),0 24px 60px #000b;overflow:hidden}
+#stage.evil{background:linear-gradient(#2a1a17f2,#1b1110f5);border-color:#b8564b}
+.who{display:flex;flex-direction:column;align-items:center;gap:14px}
+.who .por{width:230px}
+.who .hearts{justify-content:center}
+.who .hearts svg{width:26px;height:26px}
+.main{display:flex;flex-direction:column;min-height:0;gap:12px}
+.nm h2{margin:0;font-size:clamp(40px,5vw,60px);line-height:1;color:var(--tan);text-shadow:0 3px 10px #000}
+#stage.evil .nm h2{color:#f0b8ae}
+.nm .sub{margin:6px 0 0;color:var(--soft);font-style:italic;font-size:20px}
+.xp{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px;color:var(--soft)}
+.xp span{flex:0 1 300px;height:6px;border-radius:3px;background:#0008;overflow:hidden;box-shadow:inset 0 1px 2px #000}
+.xp i{display:block;height:100%;background:linear-gradient(90deg,#9c7a46,var(--tan))}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{padding:8px 16px;min-height:46px;font:600 16px "Cinzel",serif;color:var(--soft);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{color:var(--tan);border-bottom-color:var(--tan)}
+.tabs .n{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;border-radius:10px;background:var(--red);color:#fff;font-size:12px}
+.pane{flex:1;min-height:0;overflow:auto;padding:4px 4px 8px;scrollbar-width:thin;scrollbar-color:#8c7a5a55 #0000}
+.foot{display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:14px}
+.foot p{flex:1;margin:0;color:var(--soft)}
+.foot p b{color:var(--ink)}
+
+/* knoppen */
+.gbtn{min-height:56px;padding:0 30px;border-radius:4px;font:700 18px "Cinzel",serif;letter-spacing:.03em;color:#221b13;background:linear-gradient(#ecdcb7,#cdb486);border:1px solid #8c7a5a;box-shadow:0 3px 0 #5a4a32,0 6px 16px #0008}
+.gbtn:not(:disabled):hover{background:linear-gradient(#f5e8c8,#d8c194)}
+.gbtn:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 #5a4a32}
+.wbtn{min-height:48px;padding:0 18px;border-radius:4px;font:600 15px "Cinzel",serif;color:var(--tan);border:1px solid var(--line);background:#0003}
+.wbtn:not(:disabled):hover{border-color:var(--line2);background:#ffffff0a}
+
+/* acties: vaardigheidskaarten */
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.act{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 10px 10px;min-height:128px;border-radius:5px;
+  background:linear-gradient(#2e2721,#221d18);border:1px solid var(--line);box-shadow:0 4px 0 #0e0c0a,0 8px 18px #0006;transition:transform .12s,border-color .12s}
+.act:not(:disabled):hover{border-color:var(--line2);transform:translateY(-2px)}
+.act:not(:disabled):active{transform:translateY(1px)}
+.act:disabled{opacity:.42}
+.act b{font:700 18px/1.1 "Cinzel",serif;color:var(--tan)}
+.act small{color:var(--soft);font-size:15px;line-height:1.25}
+.slot{display:grid;place-items:center;width:66px;height:66px;border-radius:6px;background:radial-gradient(circle at 50% 38%,#3a322a,#120f0c 75%);border:1px solid #6e5f46;box-shadow:inset 0 0 0 3px #120f0c,inset 0 0 0 4px #8c7a5a44,0 2px 6px #000}
+.slot svg{width:44px;height:44px;filter:drop-shadow(0 2px 2px #000)}
+.slot img{width:64px;height:64px}
+.act.loot{border-color:#c9953f88}
+
+/* rugzak */
+.inv{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:26px;align-items:start}
+.inv h3{margin:0 0 8px;font:600 15px "Cinzel",serif;color:var(--soft);letter-spacing:.06em}
+.eq{display:grid;grid-template-columns:repeat(2,68px);gap:8px}
+.bag{display:grid;grid-template-columns:repeat(4,68px);gap:8px}
+.cell{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:6px;background:radial-gradient(circle at 50% 38%,#332c25,#120f0c 80%);border:1px solid #5a4d3a;box-shadow:inset 0 0 0 3px #120f0c}
+.cell svg{width:62%;height:62%}
+.cell.empty{background:#0003;border-style:dashed;border-color:#5a4d3a88}
+.cell.sel{border-color:var(--tan);box-shadow:inset 0 0 0 3px #120f0c,0 0 0 2px var(--tan)}
+.cell .lab{position:absolute;left:0;right:0;bottom:-2px;font:600 10px "Cinzel",serif;color:var(--soft);text-align:center;text-shadow:0 1px 2px #000}
+.cell .cnt{position:absolute;right:5px;top:3px;font:700 14px "Cinzel",serif;color:var(--tan)}
+.detail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px;padding:12px 14px;border:1px solid var(--line);border-radius:5px;background:#0003}
+.detail .slot{width:60px;height:60px}.detail .slot svg{width:40px;height:40px}
+.detail .tx{flex:1 1 180px}.detail .tx b{font:700 18px "Cinzel",serif;color:var(--tan);display:block}
+.detail .gbtn{min-height:48px;padding:0 18px;font-size:15px}
+.shopbar{display:flex;align-items:center;gap:14px;margin-top:16px}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:12px}
+.ware{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:5px;background:#0003}
+.ware:not(:disabled):hover{border-color:var(--line2)}.ware:disabled{opacity:.4}
+.ware .slot{width:52px;height:52px}.ware .slot svg{width:34px;height:34px}
+.ware b{display:block;font:600 15px "Cinzel",serif;color:var(--tan)}.ware small{color:var(--soft);font-size:14px}
+.ware .p{font:700 15px "Cinzel",serif;color:#e0c06a}
+
+/* groei en waarden */
+.blok{padding:12px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+.blok b{color:var(--ink)}
+.stats{display:grid;gap:4px}
+.stat{display:grid;grid-template-columns:170px 64px minmax(0,1fr);gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid #8c7a5a2a}
+.stat b{font:600 16px "Cinzel",serif;color:var(--soft)}
+.stat .v{font:700 28px "Cinzel",serif;color:var(--tan)}
+.stat small{color:var(--soft)}
+
+/* ---------- portret in de ijzeren HUD-lijst ---------- */
+.por{position:relative;display:block;aspect-ratio:240/308;flex:none}
+.por .in{position:absolute;inset:14% 17%;border-radius:16%/12%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 36%,var(--k),#0b0908 92%)}
+.por .in svg{width:76%;height:auto;filter:drop-shadow(0 3px 3px #000a)}
+.por .fr{position:absolute;inset:0;width:100%;height:100%}
+.por .gl{position:absolute;left:-7.3%;top:-5.7%;width:114.6%;height:111.4%;display:none}
+.por.cur .gl{display:block;animation:gloed 2.6s ease-in-out infinite}
+.por.down{filter:grayscale(1) brightness(.55)}
+.por .zz{position:absolute;right:-10%;bottom:-3%;width:50%;display:none}
+.por.down .zz{display:block}
+@keyframes gloed{50%{opacity:.5}}
+
+/* hartjes en toestanden */
+.hearts{display:flex;flex-wrap:wrap;gap:3px}
+.hearts svg{width:18px;height:18px}
+.hearts .on{fill:#cf3f35;stroke:#ff9a8a66}.hearts .off{fill:#0007;stroke:#8c7a5a66}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;font:600 14px/1.7 "Cinzel",serif;padding:0 10px;border-radius:4px;border:1px solid var(--line);background:#0004;color:var(--ink)}
+.chip img{width:30px;height:30px;margin:-6px 0 -6px -8px}
+.chip.ice{border-color:var(--ice);color:#c4dcea}.chip.bad{border-color:var(--red2);color:#f0b8ae}.chip.good{border-color:var(--green);color:#c6dcc0}.chip.res{color:#b4cad8}
+
+/* ---------- groepsbalk onderaan, zoals in MM7 ---------- */
+#party{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:flex-end;gap:30px;padding:12px 28px 12px;overflow-x:auto}
+.grp{display:flex;flex-direction:column;gap:4px}
+.grp .lbl{font:600 13px "Cinzel",serif;letter-spacing:.12em;color:var(--soft)}
+.grp.evil .lbl{color:#d68b80;text-align:right}
+.grp .row{display:flex;align-items:flex-end;gap:16px}
+.pm{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 8px 4px;border-radius:6px}
+.pm:hover{background:#ffffff08}
+.pm.view{background:#ffffff0d;box-shadow:inset 0 -2px 0 var(--tan)}
+.pf{position:relative;padding-right:16px}
+.pm .por{width:74px}
+.pm.fam .por{width:58px}
+.bar{position:absolute;right:0;top:9%;bottom:9%;width:13px;background:url(assets/bar_frame.png) center/100% 100%;border-radius:2px}
+.bar i{position:absolute;left:2px;right:2px;bottom:2px;background:url(assets/bar_fill_health.png) bottom/100% 100%;max-height:calc(100% - 4px);border-radius:1px}
+.pm .st{position:absolute;left:-4px;top:-4px;display:flex;gap:1px}
+.pm .st img{width:24px;height:24px;filter:drop-shadow(0 1px 2px #000)}
+.pm b{font:600 14px "Cinzel",serif;color:var(--tan);white-space:nowrap;text-shadow:0 1px 3px #000}
+.grp.evil .pm b{color:#e8aa9e}
+.pm .hp{font-size:13px;color:var(--soft)}
+.pm .tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 10px/1.7 "Cinzel",serif;letter-spacing:.06em;padding:0 7px;border-radius:3px;background:var(--red);color:#fff;box-shadow:0 2px 6px #000}
+.pm .tag.new{background:#c9953f;color:#221b13}
+.pm.dead b{color:var(--soft)}
+
+/* ---------- kaarten (overlays) ---------- */
+.ov{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:#0d0a08cc}
+.ov[hidden]{display:none}
+.card{width:100%;max-width:820px;max-height:92vh;overflow:auto;padding:28px 30px;border-radius:6px;background:linear-gradient(#26201a,#1a1612);border:1px solid var(--line2);box-shadow:inset 0 0 0 4px #1f1a15,inset 0 0 0 5px var(--line),0 30px 80px #000}
+.card h2{margin:0;font-size:clamp(30px,4vw,44px);line-height:1.05;color:var(--tan)}
+.card p{color:var(--soft)}
+.card.mon{display:grid;grid-template-columns:170px minmax(0,1fr);gap:28px;align-items:start;background:linear-gradient(#33201c,#1d1210);border-color:#c0574b;box-shadow:inset 0 0 0 4px #2c1b18,inset 0 0 0 5px #c0574b55,0 0 80px #a8342a44,0 30px 80px #000}
+.card.mon h2{color:#f2bcb2}
+.card.mon>.por{width:170px}
+.card.mon .say{font-size:22px;line-height:1.35;color:var(--ink);margin:12px 0 4px}
+.card.mon .say b{color:#f2bcb2}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.tgt{display:flex;align-items:center;gap:12px;min-height:72px;padding:6px 18px 6px 8px;border-radius:5px;border:1px solid var(--line);background:linear-gradient(#2e2721,#221d18);box-shadow:0 3px 0 #0e0c0a}
+.tgt:hover{border-color:var(--line2)}
+.tgt .por{width:46px}
+.tgt b{font:700 17px "Cinzel",serif;color:var(--tan);display:block}
+.tgt .hearts svg{width:13px;height:13px}
+.talents{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:18px}
+.tal{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:22px 18px;min-height:230px;border-radius:6px;color:#2e261c;
+  background:radial-gradient(ellipse at 50% 30%,#efe2c4,#dccaa2);border:1px solid #8c7a5a;box-shadow:inset 0 0 0 4px #e6d6b2,inset 0 0 0 5px #8c7a5a77,0 6px 18px #0009;transition:transform .12s}
+.tal:hover{transform:translateY(-4px)}
+.tal svg{width:64px;height:64px;filter:drop-shadow(0 2px 2px #0005)}
+.tal b{font:700 24px/1.05 "Cinzel",serif;color:#3a2c1a}
+.tal .k{font:600 12px "Cinzel",serif;letter-spacing:.08em;color:#8a6f45}
+#logov p{margin:0 0 4px}
+label.set{display:grid;gap:4px;margin-top:14px;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--tan)}
+
+/* ---------- telefoon en smal ---------- */
+@media(max-width:760px){
+  body{overflow:auto;font-size:18px}
+  #app{height:auto;min-height:100%}
+  #top{gap:10px;padding:8px 12px;flex-wrap:wrap}
+  #top h1{font-size:22px}
+  #last{order:5;flex-basis:100%;text-align:left;font-size:15px}
+  #top .hudbtn{font-size:0;gap:0}#top .grow{flex:1}
+  #stage{width:auto;margin:6px 8px 0;grid-template-columns:minmax(0,1fr);gap:16px;padding:18px 14px 16px}
+  .who{flex-direction:row;align-items:center}.who .por{width:96px}
+  .who .hp{display:flex;flex-direction:column;gap:8px}.who .hearts{justify-content:flex-start}.who .hearts svg{width:24px;height:24px}.who .chips{justify-content:flex-start}
+  .nm h2{font-size:34px}
+  .tabs button{padding:8px 9px;font-size:14px}
+  .acts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .act{min-height:150px}
+  .inv{grid-template-columns:minmax(0,1fr)}.bag{grid-template-columns:repeat(4,minmax(0,1fr))}.detail{margin-top:0}
+  .foot{flex-wrap:wrap}.foot .gbtn{flex:1}
+  #party{position:sticky;bottom:0;flex-wrap:nowrap;justify-content:flex-start;background:linear-gradient(#0b090700,#0b0907 22%);padding:18px 10px 8px;gap:14px}
+  .grp{flex:none}.grp .lbl{font-size:11px}
+  .xp span{flex:1}
+  .grp .row{gap:6px}.pm .por{width:56px}.pm.fam .por{width:46px}.pm b{font-size:12px}
+  .card.mon{grid-template-columns:minmax(0,1fr)}.card.mon>.por{width:110px}
+  .card{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+<img class="scene" src="assets/scene.jpg" alt="">
+<div class="vig"></div>
+<div id="app">
+  <header id="top">
+    <h1 class="t">Heldenbord</h1>
+    <span class="rnd">Ronde <b id="rnd"></b></span>
+    <span class="gold"><i></i><b id="gold"></b>goud</span>
+    <p id="last"></p>
+    <span class="grow"></span>
+    <button class="hudbtn" id="dmbtn"><img src="assets/btn_quests.png" alt="">Spelleider</button>
+    <button class="hudbtn" id="logbtn"><img src="assets/btn_journal.png" alt="">Logboek</button>
+  </header>
+  <main id="stage" aria-live="polite"></main>
+  <nav id="party" aria-label="Beurtvolgorde"></nav>
+</div>
+<div class="ov" id="ov" hidden></div>
+<script>
+{
+/* ================= ENGINE =================
+   Geen kaart: positie en bereik regel je aan tafel.
+   Wezen = basiswaarden + lijst actieve effecten (met bron).
+   Waarden worden altijd berekend, nooit overschreven.
+   Soorten: add · mul (groep) · reduce (op restant) · set · state
+   Niveaus, talenten en meesterschap zijn gewoon blijvende effecten.
+   ========================================== */
+const STATS={max:"Hartjes",kracht:"Kracht",verdediging:"Verdediging",snelheid:"Snelheid",reductie:"Schadevermindering"};
+const LIMIT={max:[1,30],kracht:[0,12],verdediging:[0,12],snelheid:[0,8],reductie:[0,.9]};
+const FX={
+  niveau:{naam:"Niveau",mods:[{stat:"max",op:"add",v:1}]},
+  t_taai:{naam:"Taai",mods:[{stat:"max",op:"add",v:1}]},
+  t_sterk:{naam:"Sterk",mods:[{stat:"kracht",op:"add",v:1}]},
+  t_stevig:{naam:"Stevig",mods:[{stat:"verdediging",op:"add",v:1}]},
+  t_snel:{naam:"Snelvoetig",mods:[{stat:"snelheid",op:"add",v:1}]},
+  leer:{naam:"Leren harnas",mods:[{stat:"verdediging",op:"add",v:1}]},
+  malie:{naam:"Maliënkolder",mods:[{stat:"verdediging",op:"add",v:2},{stat:"snelheid",op:"add",v:-1}]},
+  schild:{naam:"Schild",mods:[{stat:"verdediging",op:"add",v:1}]},
+  ring:{naam:"Schildring",mods:[{stat:"reductie",op:"reduce",v:.3}]},
+  veer:{naam:"Veerring",state:"vliegend"},
+  kracht:{naam:"Krachtdrankje",duur:3,stapel:"ververs",mods:[{stat:"kracht",op:"add",v:2}]},
+  kreet:{naam:"Strijdkreet",duur:2,stapel:"ververs",mods:[{stat:"kracht",op:"add",v:2}]},
+  snel:{naam:"Versnellen",duur:2,stapel:"ververs",mods:[{stat:"snelheid",op:"mul",v:1,groep:"magie"}]},
+  vlieg:{naam:"Vliegen",duur:3,stapel:"ververs",state:"vliegend"},
+  ijs:{naam:"Bevroren",duur:2,stapel:"ververs",state:"bevroren",hard:true},
+  verdoofd:{naam:"Verdoofd",duur:1,stapel:"ververs",state:"verdoofd",hard:true},
+  weer:{naam:"Weerstand",duur:2,state:"weerstand"},
+  gif:{naam:"Vergiftigd",duur:3,stapel:"ververs",state:"vergiftigd",tick:1},
+  kikker:{naam:"Kikker",duur:3,stapel:"ververs",state:"kikker",mods:[{stat:"kracht",op:"set",v:0},{stat:"verdediging",op:"set",v:0},{stat:"snelheid",op:"set",v:2}]},
+  zegen:{naam:"Zegen",duur:3,stapel:"ververs",mods:[{stat:"reductie",op:"reduce",v:.3}]},
+  bescherm:{naam:"Beschermd",duur:1,stapel:"ververs",mods:[{stat:"reductie",op:"reduce",v:.5}]}
+};
+const ITEMS={
+  zwaard:{naam:"Zwaard",ic:"sword",slot:"wapen",schade:2,prijs:10,txt:"2 schade, naast je"},
+  boog:{naam:"Boog",ic:"bow",slot:"wapen",schade:1,bereik:4,prijs:12,txt:"1 schade, tot 4 vakjes"},
+  staf:{naam:"Toverstaf",ic:"staff",slot:"wapen",schade:1,prijs:15,txt:"1 schade, voor spreuken"},
+  leer:{naam:"Leren harnas",ic:"armor",slot:"lichaam",fx:"leer",prijs:8,txt:"+1 verdediging"},
+  malie:{naam:"Maliënkolder",ic:"armor",slot:"lichaam",fx:"malie",prijs:20,txt:"+2 verdediging, −1 snelheid"},
+  schild:{naam:"Schild",ic:"shield",slot:"hand",fx:"schild",prijs:8,txt:"+1 verdediging"},
+  ring:{naam:"Schildring",ic:"ring",slot:"sieraad",fx:"ring",prijs:25,txt:"30% minder schade"},
+  veer:{naam:"Veerring",ic:"ring",slot:"sieraad",fx:"veer",prijs:30,txt:"altijd vliegend"},
+  genees:{naam:"Genezing",ic:"potion",kl:"#d94a4a",use:"genees",prijs:5,txt:"+3 hartjes"},
+  kracht:{naam:"Krachtdrankje",ic:"potion",kl:"#e08a2a",use:"kracht",prijs:6,txt:"+2 kracht, 3 rondes"},
+  snel:{naam:"Snelheidsdrankje",ic:"potion",kl:"#4fbf6f",use:"snel",prijs:6,txt:"dubbele snelheid, 2 rondes"},
+  vlieg:{naam:"Vliegdrankje",ic:"potion",kl:"#9ad0f5",use:"vlieg",prijs:8,txt:"vliegen, 3 rondes"},
+  tegengif:{naam:"Tegengif",ic:"potion",kl:"#b6e05a",use:"tegengif",prijs:4,txt:"haalt gif weg"},
+  ijsbom:{naam:"IJsbom",ic:"bomb",kl:"#5aa9e6",aim:"ijs",prijs:10,txt:"bevriest een doelwit"},
+  gifpijl:{naam:"Gifpijl",ic:"dart",aim:"gif",prijs:7,txt:"−1 hartje per ronde, 3 rondes"},
+  kikkerrol:{naam:"Kikkerrol",ic:"scroll",aim:"kikker",prijs:15,txt:"doelwit 3 rondes kikker"}
+};
+const SLOTS={wapen:"Wapen",lichaam:"Lichaam",hand:"Andere hand",sieraad:"Sieraad"};
+const BAG=8,MASTER=10,MAXLVL=10;
+
+/* Acties: tgt = vijand | vriend | ieder | null */
+const ACTS={
+  aanval:{naam:"Aanvallen",ic:"sword",img:"btn_attack",tgt:"vijand",sub:e=>{const w=E.weapon(e);return `${w.naam}: ${E.dmg(e)} schade${w.bereik?`, tot ${w.bereik} vakjes`:", naast je"}`},run:(e,t)=>E.attack(e,t)},
+  vuur:{naam:"Vuur",ic:"fire",tgt:"ieder",sub:e=>`${e.upg?.vuur?3:2} schade, ontdooit`,run:(e,t)=>{if(E.has(t,"bevroren")){E.remove(t,"ijs");E.say(`Vuur ontdooit ${t.naam}.`);E.add(t,"weer")}E.hurt(t,e.upg?.vuur?3:2,`${e.naam}: vuur`,e)}},
+  ijs:{naam:"IJs",ic:"ice",tgt:"ieder",sub:e=>`bevriest ${e.upg?.ijs?3:2} rondes`,run:(e,t)=>E.add(t,"ijs",null,e.upg?.ijs?3:null)},
+  kikker:{naam:"Kikker",ic:"frog",tgt:"ieder",sub:()=>"transmutatie, 3 rondes",run:(e,t)=>E.add(t,"kikker")},
+  zegen:{naam:"Zegen",ic:"bless",tgt:"vriend",sub:()=>"30% minder schade, 3 rondes",run:(e,t)=>E.add(t,"zegen")},
+  heel:{naam:"Genees",ic:"heal",tgt:"vriend",sub:()=>"+3 hartjes",run:(e,t)=>{const o=E.hp(t);t.hp=Math.min(E.stat(t,"max").v,o+3);E.say(`${e.naam} geneest ${t.naam}: ${o} → ${t.hp}.`)}},
+  tele:{naam:"Teleporteren",ic:"tele",img:"btn_cast",tgt:null,sub:()=>"tot 4 vakjes, door muren",run:e=>E.say(`${e.naam} teleporteert: zet hem tot 4 vakjes verder, ook door muren.`)},
+  slag:{naam:"Schildslag",ic:"shield",tgt:"vijand",sub:()=>"1 schade + 1 ronde verdoofd",run:(e,t)=>{E.hurt(t,1,`${e.naam}: schildslag`,e);if(t.hp>0)E.add(t,"verdoofd")}},
+  kreet:{naam:"Strijdkreet",ic:"star",tgt:null,sub:()=>"+2 kracht, 2 rondes",run:e=>E.add(e,"kreet")},
+  bescherm:{naam:"Beschermen",ic:"shield",tgt:"vriend",sub:()=>"50% minder schade, 1 ronde",run:(e,t)=>E.add(t,"bescherm")}
+};
+/* Talentkaarten — data, dus makkelijk uit te breiden (ook door je zoon) */
+const TAL={
+  taai:{naam:"Taai",ic:"heart",kl:"alle",max:3,txt:"+1 hartje erbij",apply:e=>E.add(e,"t_taai","talent")},
+  sterk:{naam:"Sterk",ic:"star",kl:"alle",max:2,txt:"+1 kracht",apply:e=>E.add(e,"t_sterk","talent")},
+  stevig:{naam:"Stevig",ic:"shield",kl:"alle",max:2,txt:"+1 verdediging",apply:e=>E.add(e,"t_stevig","talent")},
+  snelvoet:{naam:"Snelvoetig",ic:"boot",kl:"alle",max:1,txt:"+1 vakje lopen",apply:e=>E.add(e,"t_snel","talent")},
+  kikker:{naam:"Kikkerspreuk",ic:"frog",kl:"magie",max:1,txt:"Nieuwe spreuk: maak iemand 3 rondes kikker",apply:e=>e.acts.push("kikker")},
+  zegen:{naam:"Zegening",ic:"bless",kl:"magie",max:1,txt:"Nieuwe spreuk: 30% minder schade voor een vriend",apply:e=>e.acts.push("zegen")},
+  heel:{naam:"Genezer",ic:"heal",kl:"magie",max:1,txt:"Nieuwe spreuk: +3 hartjes voor een vriend",apply:e=>e.acts.push("heel")},
+  tele:{naam:"Teleportatie",ic:"tele",kl:"magie",max:1,txt:"Nieuwe spreuk: spring tot 4 vakjes, door muren",apply:e=>e.acts.push("tele")},
+  vuurmuur:{naam:"Heet vuur",ic:"fire",kl:"magie",max:1,req:e=>e.acts.includes("vuur"),txt:"Vuur doet 3 schade in plaats van 2",apply:e=>(e.upg??={}).vuur=1},
+  ijsstorm:{naam:"Diepvries",ic:"ice",kl:"magie",max:1,req:e=>e.acts.includes("ijs"),txt:"IJs bevriest 3 rondes in plaats van 2",apply:e=>(e.upg??={}).ijs=1},
+  famband:{naam:"Dierenvriend",ic:"heart",kl:"magie",max:1,req:e=>E.ents.some(f=>f.baas===e.id),txt:"Je familiar krijgt +2 hartjes",apply:e=>E.ents.filter(f=>f.baas===e.id).forEach(f=>E.add(f,"t_taai","talent"))},
+  slag:{naam:"Schildslag",ic:"shield",kl:"strijd",max:1,txt:"Nieuwe actie: 1 schade en verdoven",apply:e=>e.acts.push("slag")},
+  kreet:{naam:"Strijdkreet",ic:"star",kl:"strijd",max:1,txt:"Nieuwe actie: +2 kracht voor 2 rondes",apply:e=>e.acts.push("kreet")},
+  bescherm:{naam:"Beschermer",ic:"shield",kl:"strijd",max:1,txt:"Nieuwe actie: een vriend krijgt 50% minder schade",apply:e=>e.acts.push("bescherm")},
+  dubbel:{naam:"Twee kansen",ic:"sword",kl:"strijd",max:1,txt:"Bij aanvallen gooi je twee keer; de beste telt",apply:e=>(e.upg??={}).adv=1}
+};
+
+const E={
+  ents:[],round:1,log:[],gold:0,cur:null,tempo:1,
+  say(t){this.log.unshift(`R${this.round} · ${t}`);this.log=this.log.slice(0,120)},
+  get(id){return this.ents.find(e=>e.id===id)},
+  heroes(){return this.ents.filter(e=>e.kant==="goed"&&!e.baas)},
+  plvl(){const h=this.heroes();return Math.max(1,Math.round(h.reduce((a,e)=>a+e.level,0)/h.length))},
+  stat(e,k){
+    let base=e.base[k],uit=[`basis ${fmt(k,base)}`];
+    const mods=e.fx.flatMap(f=>(FX[f.k].mods||[]).filter(m=>m.stat===k).map(m=>({...m,bron:FX[f.k].naam})));
+    const set=mods.filter(m=>m.op==="set");
+    if(set.length){base=set.at(-1).v;uit=[`${set.at(-1).bron}: wordt ${fmt(k,base)}`]}
+    let v=base;
+    const adds={};for(const m of mods.filter(m=>m.op==="add")){v+=m.v;adds[m.bron]=(adds[m.bron]||0)+m.v}
+    for(const b in adds)uit.push(`${b} ${adds[b]>0?"+":""}${adds[b]}`);
+    if(e.baas&&k==="max"){const bl=this.get(e.baas).level-1;if(bl>0){v+=bl;uit.push(`groeit mee +${bl}`)}}
+    if(e.kant==="kwaad"&&!set.length){const L=this.plvl()-1;if(L>0&&k==="max"){v+=2*L;uit.push(`groepsniveau +${2*L}`)}if(L>1&&k==="kracht"){v+=Math.floor(L/2);uit.push(`groepsniveau +${Math.floor(L/2)}`)}}
+    const g={};for(const m of mods.filter(m=>m.op==="mul"))(g[m.groep]??=[]).push(m);
+    for(const n in g){const s=g[n].reduce((a,m)=>a+m.v,0);v*=1+s;uit.push(`${g[n].map(m=>m.bron).join(" + ")} ×${1+s}`)}
+    const red=mods.filter(m=>m.op==="reduce");
+    if(red.length){v=1-red.reduce((a,m)=>a*(1-m.v),1-v);uit.push(red.map(m=>`${m.bron} ${m.v*100}%`).join(", ")+" (op restant)")}
+    if(k==="snelheid"&&this.stuck(e)){uit.push("kan niet bewegen: 0");v=0}
+    const [lo,hi]=LIMIT[k],c=Math.min(hi,Math.max(lo,v));if(c!==v)uit.push(`grens ${fmt(k,c)}`);
+    return {v:k==="reductie"?c:Math.floor(c),uit};
+  },
+  has(e,s){return e.fx.some(f=>FX[f.k].state===s)},
+  stuck(e){return e.fx.some(f=>FX[f.k].hard)},
+  add(e,k,src,duur){
+    const d=FX[k];
+    if(d.hard&&this.has(e,"weerstand")){this.say(`${e.naam} heeft weerstand: ${d.naam.toLowerCase()} lukt niet.`);return}
+    const old=e.fx.find(f=>f.k===k&&f.src===(src??null));
+    if(old&&d.stapel==="ververs"){old.left=duur??d.duur;this.say(`${d.naam} op ${e.naam} ververst.`);return}
+    e.fx.push({k,left:duur??d.duur??null,src:src??null});
+    if(!src)this.say(`${e.naam}: ${d.naam}${(duur??d.duur)?` (${duur??d.duur} rondes)`:""}.`);
+  },
+  remove(e,k,src){e.fx=e.fx.filter(f=>!(f.k===k&&(src===undefined||f.src===src)))},
+  hp(e){return Math.min(e.hp,this.stat(e,"max").v)},
+  canAct(e){return e.hp>0&&!this.stuck(e)},
+  weapon(e){if(this.has(e,"kikker"))return {id:"tong",naam:"Kikkertong",schade:1};const id=e.slots?.wapen;return id?{id,...ITEMS[id]}:{id:"eigen",...(e.wapen??{naam:"Vuisten",schade:1})}},
+  dmg(e){const w=this.weapon(e);return w.schade+((e.hits?.[w.id]??0)>=MASTER?1:0)},
+  hurt(e,raw,why,by){
+    const red=this.stat(e,"reductie").v,d=raw>0?Math.max(1,Math.round(raw*(1-red))):0;e.hp=Math.max(0,this.hp(e)-d);
+    this.say(`${why}: ${e.naam} −${d}${red?` (${raw} schade, ${Math.round(red*100)}% minder)`:""}.`);
+    if(e.hp===0){this.say(`${e.naam} is verslagen!`);if(e.kant==="kwaad"&&by){const h=by.baas?this.get(by.baas):by;if(h.kant==="goed")this.xp(h,e.xp+2*(this.plvl()-1),`${e.naam} verslagen`)}}
+  },
+  attack(a,b){
+    const roll=()=>1+Math.floor(Math.random()*20);let r=roll();if(a.upg?.adv){const r2=roll();this.say(`${a.naam} gooit ${r} en ${r2}.`);r=Math.max(r,r2)}
+    const k=this.stat(a,"kracht").v,need=10+this.stat(b,"verdediging").v,w=this.weapon(a);
+    if(r+k<need&&r!==20){this.say(`${a.naam} valt ${b.naam} aan met ${w.naam}: ${r}+${k} tegen ${need}, mis.`);return}
+    if(a.kant==="goed"&&a.hits){const n=(a.hits[w.id]=(a.hits[w.id]||0)+1);if(n===MASTER)this.say(`${a.naam} is nu ${w.naam.toLowerCase()}meester: +1 schade met dit wapen!`)}
+    this.hurt(b,this.dmg(a)*(r===20?2:1),`${a.naam} raakt met ${w.naam} (${r}+${k} tegen ${need}${r===20?", superworp":""})`,a);
+  },
+  need(e){return Math.round(10*e.level*this.tempo)},
+  xp(e,n,why){if(e.level>=MAXLVL)return;e.xp+=n;this.say(`${e.naam} +${n} XP (${why}).`);
+    while(e.level<MAXLVL&&e.xp>=this.need(e)){e.xp-=this.need(e);e.level++;e.pending++;this.add(e,"niveau","niveau"+e.level);e.hp=Math.min(this.stat(e,"max").v,e.hp+1);this.say(`${e.naam} bereikt niveau ${e.level}! Kies een talent.`)}},
+  draw3(e){const ok=Object.entries(TAL).filter(([id,t])=>(t.kl==="alle"||t.kl===e.kl)&&(e.tal[id]||0)<t.max&&(!t.req||t.req(e))).map(([id])=>id);
+    for(let i=ok.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ok[i],ok[j]]=[ok[j],ok[i]]}return ok.slice(0,3)},
+  pickTal(e,id){TAL[id].apply(e);e.tal[id]=(e.tal[id]||0)+1;e.pending--;e.offer=null;this.say(`${e.naam} kiest talent: ${TAL[id].naam}.`)},
+  count(e){return Object.values(e.bag).reduce((a,n)=>a+n,0)},
+  give(e,id){if(this.count(e)+1>BAG){this.say(`${e.naam}: rugzak vol (${BAG}).`);return false}e.bag[id]=(e.bag[id]||0)+1;return true},
+  take(e,id){if(!e.bag[id])return false;if(--e.bag[id]===0)delete e.bag[id];return true},
+  equip(e,id){const it=ITEMS[id],s=it.slot;if(!this.take(e,id))return;if(e.slots[s])this.unequip(e,s,true);e.slots[s]=id;if(it.fx)this.add(e,it.fx,"slot:"+s);this.say(`${e.naam} draagt nu ${it.naam}.`)},
+  unequip(e,s,swap){const id=e.slots[s];if(!id)return;if(!swap&&this.count(e)>=BAG){this.say(`${e.naam}: rugzak vol.`);return}
+    e.bag[id]=(e.bag[id]||0)+1;delete e.slots[s];if(ITEMS[id].fx)this.remove(e,ITEMS[id].fx,"slot:"+s);if(!swap)this.say(`${e.naam} doet ${ITEMS[id].naam} af.`)},
+  use(e,id,t){const it=ITEMS[id];if(!this.take(e,id))return;
+    if(it.use==="genees"){const o=this.hp(e);e.hp=Math.min(this.stat(e,"max").v,o+3);this.say(`${e.naam} drinkt genezing: ${o} → ${e.hp}.`)}
+    else if(it.use==="tegengif"){this.remove(e,"gif");this.say(`${e.naam} drinkt tegengif.`)}
+    else if(it.use)this.add(e,it.use);
+    else if(it.aim){this.say(`${e.naam} gebruikt ${it.naam} op ${t.naam}.`);this.add(t,it.aim)}},
+  order(){const o=[];for(const h of this.heroes()){o.push(h);o.push(...this.ents.filter(f=>f.baas===h.id))}o.push(...this.ents.filter(e=>e.kant==="kwaad"));return o.filter(e=>e.hp>0)},
+  next(){const o=this.order(),i=o.findIndex(e=>e.id===this.cur);
+    if(i<0||i===o.length-1){this.tick();this.cur=this.order()[0]?.id;this.say(`Ronde ${this.round} begint.`)}else this.cur=o[i+1].id;
+    const c=this.get(this.cur);if(c){c.acted=false;if(c.hp>0&&!this.canAct(c))this.say(`${c.naam} kan deze beurt niets doen.`)}},
+  tick(){
+    for(const e of this.ents){
+      if(e.hp>0)for(const f of [...e.fx])if(FX[f.k].tick)this.hurt(e,FX[f.k].tick,FX[f.k].naam);
+      for(const f of e.fx)if(f.left!=null)f.left--;
+      const gone=e.fx.filter(f=>f.left!=null&&f.left<=0);e.fx=e.fx.filter(f=>!(f.left!=null&&f.left<=0));
+      for(const f of gone){this.say(`${e.naam}: ${FX[f.k].naam} is voorbij.`);if(FX[f.k].hard)this.add(e,"weer")}
+      e.acted=false;
+    }
+    this.round++;
+  }
+};
+const fmt=(k,v)=>k==="reductie"?Math.round(v*100)+"%":String(Math.round(v*10)/10);
+
+/* ===== Voorbeeldgroep ===== */
+function fresh(){
+  const hero=(id,naam,kl,kleur,ic,base,slots,bag,acts)=>({id,naam,kl,kleur,ic,kant:"goed",hp:base.max,base,fx:[],slots,bag,acts,level:1,xp:0,pending:0,tal:{},hits:{},upg:{}});
+  E.ents=[
+    hero("tov","Tovenaar","magie","#3f8f6a","staff",{max:5,kracht:1,verdediging:1,snelheid:3,reductie:0},{wapen:"staf"},{genees:1,vlieg:1,ijsbom:1},["aanval","vuur","ijs"]),
+    {id:"uil",naam:"Uil",kleur:"#a07c42",ic:"owl",kant:"goed",baas:"tov",hp:2,base:{max:2,kracht:0,verdediging:4,snelheid:4,reductie:0},fx:[],wapen:{naam:"Snavel",schade:1},acts:["aanval"],bag:{}},
+    hero("str","Strijder","strijd","#4a6fa8","sword",{max:7,kracht:2,verdediging:2,snelheid:3,reductie:0},{wapen:"zwaard"},{genees:2,kracht:1,malie:1,schild:1},["aanval"]),
+    {id:"trol",naam:"Trol",kleur:"#b8322a",ic:"club",kant:"kwaad",hp:8,base:{max:8,kracht:3,verdediging:1,snelheid:2,reductie:0},fx:[],wapen:{naam:"Knots",schade:3},xp:6,loot:{gold:12,items:["malie"]}},
+    {id:"heks",naam:"IJsheks",kleur:"#6a5aa8",ic:"ice",kant:"kwaad",hp:5,base:{max:5,kracht:1,verdediging:2,snelheid:2,reductie:0},fx:[],wapen:{naam:"IJspijl",schade:1,bereik:4},xp:5,loot:{gold:8,items:["ring","ijsbom"]}}
+  ];
+  E.add(E.get("uil"),"veer","aard");
+  for(const e of E.ents)for(const s in e.slots||{}){const f=ITEMS[e.slots[s]].fx;if(f)E.add(e,f,"slot:"+s)}
+  E.round=1;E.log=[];E.gold=20;E.cur="tov";E.say("Het avontuur begint.");
+  ui={view:"tov",tab:"acties",ov:null,sel:null,shop:false};
+}
+
+/* ===== Opslaan op dit apparaat ===== */
+const K="heldenbord-v1";
+let ui={view:"tov",tab:"acties",ov:null,sel:null,shop:false};
+const snap=()=>({ents:E.ents,round:E.round,log:E.log,gold:E.gold,cur:E.cur,tempo:E.tempo});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(snap()))}catch(x){}};
+function load(){try{const s=JSON.parse(localStorage.getItem(K));if(s?.ents){Object.assign(E,s);ui.view=E.cur;return true}}catch(x){}return false}
+window.claude?.hot?.snapshot?.(snap);
+
+/* ===== Plaatjes ===== */
+const G="#d9ad47";
+function ic(t,c){
+  const s=(b)=>`<svg viewBox="0 0 48 48" aria-hidden="true">${b}</svg>`;
+  switch(t){
+  case"sword":return s(`<path d="M34 6l8 0 0 8-18 18-8-8z" fill="#cfd6dc"/><path d="M34 6l8 0 0 8-4 4-8-8z" fill="#eef2f4"/><path d="M12 26l10 10-3 3-10-10z" fill="${G}"/><path d="M14 36l-6 6" stroke="#7a4a22" stroke-width="5" stroke-linecap="round"/>`);
+  case"bow":return s(`<path d="M14 6c20 6 26 22 22 36" fill="none" stroke="#a0662e" stroke-width="5" stroke-linecap="round"/><path d="M14 6l22 36" stroke="#efe3c4" stroke-width="1.5"/><path d="M8 40L34 14" stroke="#cfd6dc" stroke-width="2.5"/><path d="M34 14l-6 1 5 5z" fill="#cfd6dc"/>`);
+  case"staff":return s(`<path d="M14 44L32 14" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="11" r="7" fill="${c||"#5ad1a0"}"/><circle cx="32" cy="9" r="2.5" fill="#fff9"/>`);
+  case"armor":return s(`<path d="M12 10l8-4h8l8 4 4 10-6 2v20H14V22l-6-2z" fill="#9aa4ab"/><path d="M20 6h8l-4 8z" fill="#6d777e"/><path d="M14 30h20" stroke="#6d777e" stroke-width="2"/>`);
+  case"shield":return s(`<path d="M24 4l16 6v12c0 11-7 18-16 22C15 40 8 33 8 22V10z" fill="#8a5a2b"/><path d="M24 8l12 4.5V22c0 8-5 13.5-12 17-7-3.5-12-9-12-17v-9.5z" fill="${G}"/><path d="M24 12v26M14 22h20" stroke="#8a5a2b" stroke-width="3"/>`);
+  case"ring":return s(`<circle cx="24" cy="28" r="12" fill="none" stroke="${G}" stroke-width="5"/><path d="M18 14l6-8 6 8-6 5z" fill="${c||"#7fd3ff"}"/>`);
+  case"potion":return s(`<path d="M19 6h10v4h-2v8c7 2 11 8 11 14a14 14 0 0 1-28 0c0-6 4-12 11-14v-8h-2z" fill="#e9eef2aa"/><path d="M12 32a12 12 0 0 0 24 0c0-2-.5-4-1.5-6h-21C12.5 28 12 30 12 32z" fill="${c||"#d94a4a"}"/><rect x="19" y="4" width="10" height="4" rx="1" fill="#8a5a2b"/>`);
+  case"bomb":return s(`<circle cx="22" cy="28" r="14" fill="${c||"#3a3a44"}"/><circle cx="17" cy="23" r="4" fill="#fff6"/><path d="M30 16l6-6" stroke="#8a5a2b" stroke-width="3"/><circle cx="38" cy="8" r="3" fill="#ffcf4a"/>`);
+  case"dart":return s(`<path d="M8 40L36 12" stroke="#8a5a2b" stroke-width="3"/><path d="M36 12l6-4-2 8z" fill="#8bd16a"/><path d="M8 40l2-8 6 6z" fill="#cfd6dc"/>`);
+  case"scroll":return s(`<rect x="12" y="10" width="24" height="28" fill="#efe3c4"/><rect x="8" y="6" width="32" height="7" rx="3.5" fill="#c9a46a"/><rect x="8" y="35" width="32" height="7" rx="3.5" fill="#c9a46a"/><path d="M17 20h14M17 26h10" stroke="#7a5418" stroke-width="2"/>`);
+  case"fire":return s(`<path d="M24 4c2 8 12 12 12 24a12 12 0 0 1-24 0c0-6 3-9 6-12 0 4 2 6 4 6-2-6 0-12 2-18z" fill="#f07a2a"/><path d="M24 22c1 4 6 6 6 12a6 6 0 0 1-12 0c0-4 4-6 6-12z" fill="#ffd24a"/>`);
+  case"ice":return s(`<path d="M24 4v40M7 14l34 20M7 34l34-20" stroke="${c||"#9ad7ff"}" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="24" r="5" fill="#e6f6ff"/>`);
+  case"frog":return s(`<ellipse cx="24" cy="30" rx="16" ry="11" fill="#5fb04f"/><circle cx="16" cy="18" r="6" fill="#5fb04f"/><circle cx="32" cy="18" r="6" fill="#5fb04f"/><circle cx="16" cy="17" r="2.5" fill="#1a1009"/><circle cx="32" cy="17" r="2.5" fill="#1a1009"/><path d="M16 32q8 5 16 0" stroke="#2d5a24" stroke-width="2.5" fill="none"/>`);
+  case"bless":return s(`<circle cx="24" cy="24" r="9" fill="#ffe9a8"/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M24 24l0-19" stroke="#ffe9a8" stroke-width="3" stroke-linecap="round" transform="rotate(${a} 24 24)"/>`).join("")}`);
+  case"heal":return s(`<rect x="18" y="6" width="12" height="36" rx="3" fill="#e05a5a"/><rect x="6" y="18" width="36" height="12" rx="3" fill="#e05a5a"/>`);
+  case"tele":return s(`<circle cx="24" cy="24" r="16" fill="none" stroke="#b48cff" stroke-width="4" stroke-dasharray="8 5"/><circle cx="24" cy="24" r="7" fill="#d9c4ff"/>`);
+  case"star":return s(`<path d="M24 4l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z" fill="${G}"/>`);
+  case"heart":return s(`<path d="M24 42S6 31 6 18c0-6 4-11 10-11 4 0 7 2 8 5 1-3 4-5 8-5 6 0 10 5 10 11 0 13-18 24-18 24z" fill="#d94a4a"/>`);
+  case"boot":return s(`<path d="M16 6h12v22l12 6v8H12V30z" fill="#8a5a2b"/><path d="M12 38h28" stroke="#5a3a1a" stroke-width="3"/>`);
+  case"owl":return s(`<ellipse cx="24" cy="28" rx="14" ry="16" fill="${c}"/><circle cx="18" cy="22" r="6" fill="#f3e7cf"/><circle cx="30" cy="22" r="6" fill="#f3e7cf"/><circle cx="18" cy="22" r="3" fill="#1a1009"/><circle cx="30" cy="22" r="3" fill="#1a1009"/><path d="M22 28l2 4 2-4z" fill="${G}"/><path d="M12 12l6 4M36 12l-6 4" stroke="${c}" stroke-width="4"/>`);
+  case"club":return s(`<path d="M12 42L28 18" stroke="#7a4a22" stroke-width="6" stroke-linecap="round"/><ellipse cx="32" cy="12" rx="10" ry="8" fill="#8a5a2b" transform="rotate(-35 32 12)"/><circle cx="30" cy="8" r="2" fill="#cfd6dc"/><circle cx="37" cy="14" r="2" fill="#cfd6dc"/>`);
+  default:return s(`<circle cx="24" cy="24" r="14" fill="${c||G}"/>`);
+  }
+}
+/* ===== Weergave (nieuw ontwerp) ===== */
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const PIC={vergiftigd:"poisoned",verdoofd:"unconscious",bevroren:"paralyzed"};
+const HP='<path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.1-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.2C19.5 16.4 12 21 12 21z" stroke-width="1.5"/>';
+const hearts=e=>{const m=E.stat(e,"max").v,h=E.hp(e);return Array.from({length:m},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<h?"on":"off"}" aria-hidden="true">${HP}</svg>`).join("")};
+const por=e=>`<span class="por ${e.id===E.cur?"cur":""} ${e.hp===0?"down":""}"><span class="in" style="--k:${e.kleur}">${ic(E.has(e,"kikker")?"frog":e.ic,e.kleur)}</span><img class="fr" src="assets/portrait_frame.png" alt=""><img class="gl" src="assets/portrait_selected.png" alt=""><img class="zz" src="assets/status_asleep.png" alt=""></span>`;
+const states=e=>e.fx.filter(f=>(f.src===null||f.src==="aard")&&FX[f.k].duur||FX[f.k].state).map(f=>{const d=FX[f.k];return {naam:d.naam,left:f.left,img:PIC[d.state],c:{bevroren:"ice",verdoofd:"ice",vliegend:"",weerstand:"res",vergiftigd:"bad",kikker:"bad"}[d.state]??"good"}});
+const chips=e=>states(e).map(s=>`<span class="chip ${s.c}">${s.img?`<img src="assets/status_${s.img}.png" alt="">`:""}${esc(s.naam)}${s.left!=null?` · ${s.left}`:""}</span>`).join("");
+const slot=(icn,kl)=>`<span class="slot">${ic(icn,kl)}</span>`;
+const actIcon=A=>A.img?`<span class="slot"><img src="assets/${A.img}.png" alt=""></span>`:slot(A.ic);
+
+function party(){
+  const good=E.heroes().flatMap(h=>[h,...E.ents.filter(f=>f.baas===h.id)]),bad=E.ents.filter(e=>e.kant==="kwaad");
+  const pm=e=>{const m=E.stat(e,"max").v,h=E.hp(e),st=states(e).filter(s=>s.img);
+    return `<button class="pm ${e.id===ui.view?"view":""} ${e.baas?"fam":""} ${e.hp===0?"dead":""}" data-view="${e.id}">
+      ${e.id===E.cur?`<span class="tag">aan de beurt</span>`:e.pending?`<span class="tag new">talent!</span>`:""}
+      <span class="pf">${por(e)}<span class="bar"><i style="height:${h/m*100}%"></i></span>${st.length?`<span class="st">${st.map(s=>`<img src="assets/status_${s.img}.png" alt="${esc(s.naam)}">`).join("")}</span>`:""}</span>
+      <b>${esc(e.naam)}</b><span class="hp">${h} / ${m}</span></button>`};
+  $("party").innerHTML=`<div class="grp"><span class="lbl">Helden</span><div class="row">${good.map(pm).join("")}</div></div>`+
+    `<div class="grp evil"><span class="lbl">Vijanden</span><div class="row">${bad.map(pm).join("")}</div></div>`;
+}
+
+function stage(){
+  const e=E.get(ui.view);if(!e)return;
+  const mine=e.id===E.cur,ok=E.canAct(e)&&mine&&!e.acted,hero=e.kant==="goed"&&!e.baas;
+  const sub=e.level?`Niveau ${e.level} · ${e.kl==="magie"?"magiër":"strijder"}`:e.baas?`Familiar van ${esc(E.get(e.baas).naam)}`:`Monster · groepsniveau ${E.plvl()}`;
+  const tabs=[["acties","Acties"]].concat(hero?[["rugzak","Rugzak"],["groei","Groei"]]:[]).concat([["waarden","Waarden"]]);
+  if(!tabs.some(t=>t[0]===ui.tab))ui.tab="acties";
+  let h=`<div class="who">${por(e)}<div class="hp"><div class="hearts">${hearts(e)}</div><div class="chips">${chips(e)}</div></div></div><div class="main">`;
+  h+=`<div class="nm"><h2 class="t">${esc(e.naam)}</h2><p class="sub">${sub}</p>${e.level?`<div class="xp"><span><i style="width:${e.level>=MAXLVL?100:e.xp/E.need(e)*100}%"></i></span>${e.level>=MAXLVL?"hoogste niveau":`${e.xp} / ${E.need(e)} XP`}</div>`:""}</div>`;
+  h+=`<nav class="tabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" class="${ui.tab===k?"on":""}" data-tab="${k}">${n}${k==="groei"&&e.pending?`<span class="n">${e.pending}</span>`:""}</button>`).join("")}</nav><div class="pane">`;
+  if(ui.tab==="acties"){
+    h+=`<div class="acts">${(e.acts||["aanval"]).map(a=>{const A=ACTS[a];return `<button class="act" data-act="${a}" ${!ok?"disabled":""}>${actIcon(A)}<b>${A.naam}</b><small>${esc(A.sub(e))}</small></button>`}).join("")}`;
+    if(e.kant==="kwaad"&&e.hp===0&&e.loot)h+=`<button class="act loot" data-loot="${e.id}">${slot("star")}<b>Buit nemen</b><small>${e.loot.gold} goud${e.loot.items.length?" + "+e.loot.items.map(i=>ITEMS[i].naam).join(", "):""}</small></button>`;
+    h+=`</div>`;
+  }
+  if(ui.tab==="rugzak"){
+    const items=Object.entries(e.bag);
+    h+=`<div class="inv"><div><h3>Uitrusting</h3><div class="eq">${Object.entries(SLOTS).map(([s,n])=>{const id=e.slots[s];return id?`<button class="cell" data-slot="${s}" title="${esc(ITEMS[id].naam)} afdoen">${ic(ITEMS[id].ic,ITEMS[id].kl)}<span class="lab">${n}</span></button>`:`<span class="cell empty"><span class="lab">${n}</span></span>`}).join("")}</div></div>`;
+    h+=`<div><h3>Rugzak ${E.count(e)} / ${BAG}</h3><div class="bag">${Array.from({length:BAG},(_,i)=>{const it=items[i];return it?`<button class="cell ${ui.sel===it[0]?"sel":""}" data-sel="${it[0]}" title="${esc(ITEMS[it[0]].naam)}">${ic(ITEMS[it[0]].ic,ITEMS[it[0]].kl)}${it[1]>1?`<span class="cnt">${it[1]}</span>`:""}</button>`:`<span class="cell empty"></span>`}).join("")}</div></div><div>`;
+    if(!(ui.sel&&e.bag[ui.sel]))h+=`<p class="detail" style="color:var(--soft)">Tik een voorwerp aan om het te dragen, te drinken, te gooien of te geven. Tik een uitrusting aan om hem af te doen.</p>`;
+    if(ui.sel&&e.bag[ui.sel]){const id=ui.sel,it=ITEMS[id],can=E.canAct(e);
+      h+=`<div class="detail">${slot(it.ic,it.kl)}<span class="tx"><b>${esc(it.naam)}</b>${esc(it.txt)}</span>
+      ${it.slot?`<button class="gbtn" data-eq="${id}">Dragen</button>`:""}${it.use?`<button class="gbtn" data-use="${id}" ${!can?"disabled":""}>Drinken</button>`:""}${it.aim?`<button class="gbtn" data-aim="${id}" ${!(can&&mine&&!e.acted)?"disabled":""}>Gooien</button>`:""}
+      <button class="wbtn" data-givepick="${id}">Geven</button>${ui.shop?`<button class="wbtn" data-sell="${id}">Verkoop · ${Math.floor(it.prijs/2)}</button>`:""}</div>`}
+    h+=`</div></div>`;
+    h+=`<div class="shopbar"><span class="gold"><i></i><b>${E.gold}</b>goud van de groep</span><button class="wbtn" data-shop="1">${ui.shop?"Winkel sluiten":"Naar de winkel"}</button></div>`;
+    if(ui.shop)h+=`<div class="shop">${Object.entries(ITEMS).map(([id,it])=>`<button class="ware" data-buy="${id}" ${E.gold<it.prijs?"disabled":""}>${slot(it.ic,it.kl)}<span><b>${esc(it.naam)}</b><small>${esc(it.txt)}</small></span><span class="p">${it.prijs}</span></button>`).join("")}</div>`;
+  }
+  if(ui.tab==="groei"){
+    if(e.pending)h+=`<div class="acts" style="margin-bottom:8px"><button class="act loot" data-lvl="1">${slot("star")}<b>Kies je talent!</b><small>${e.pending} keuze${e.pending>1?"s":""} open</small></button></div>`;
+    const tl=Object.entries(e.tal);
+    h+=`<div class="blok"><b>Talenten</b><br>${tl.length?tl.map(([id,n])=>`${esc(TAL[id].naam)}${n>1?` ×${n}`:""}`).join(" · "):"Nog geen. Bij elk nieuw niveau kies je er één, en krijg je een hartje erbij."}</div>`;
+    const ws=Object.entries(e.hits||{});
+    h+=`<div class="blok"><b>Meesterschap</b> · na ${MASTER} treffers met een wapen +1 schade<br>${ws.length?ws.map(([w,n])=>`${esc(ITEMS[w]?.naam??w)}: ${Math.min(n,MASTER)} / ${MASTER}${n>=MASTER?" · meester":""}`).join("<br>"):"Nog geen treffers."}</div>`;
+    h+=`<div class="row"><button class="wbtn" data-idea="${e.id}">Goed idee! · +3 XP</button></div>`;
+  }
+  if(ui.tab==="waarden")h+=`<div class="stats">${Object.keys(STATS).map(k=>{const s=E.stat(e,k);return `<div class="stat"><b>${STATS[k]}</b><span class="v">${fmt(k,s.v)}</span><small>${esc(s.uit.join(" · "))}</small></div>`}).join("")}</div>`;
+  const sp=E.stat(e,"snelheid").v;
+  const hint=e.hp===0?"<b>Verslagen.</b> Later word je weer wakker.":E.stuck(e)?"<b>Kan niets doen</b> deze beurt.":mine?`Loop tot <b>${sp} vakjes</b>${E.has(e,"vliegend")?", <b>vliegend</b>":""}. ${e.acted?"Actie gedaan.":"Kies één actie."}`:`Nog niet aan de beurt. Mag straks <b>${sp} vakjes</b> lopen.`;
+  const c=E.get(E.cur);
+  h+=`</div><div class="foot"><p>${hint}</p>${mine?`<button class="gbtn" data-next="1">Beurt klaar</button>`:c?`<button class="wbtn" data-view="${c.id}">Naar ${esc(c.naam)}</button>`:""}</div></div>`;
+  const st=$("stage");st.className=e.kant==="kwaad"?"evil":"";st.innerHTML=h;
+}
+
+function overlay(){
+  const o=$("ov"),c=E.get(E.cur);
+  if(!ui.ov&&c&&c.kant==="kwaad"&&c.hp>0)ui.ov={t:"mon"};
+  if(!ui.ov){o.hidden=true;o.innerHTML="";return}
+  o.hidden=false;const v=ui.ov;let h="";
+  const tgt=t=>`<span>${por(t)}</span><span><b>${esc(t.naam)}</b><span class="hearts">${hearts(t)}</span></span>`;
+  if(v.t==="mon"){const m=c,w=E.weapon(m);
+    h=`<div class="card mon">${por(m)}<div><h2 class="t">${esc(m.naam)}</h2><div class="hearts" style="margin-top:8px">${hearts(m)}</div><div class="chips" style="justify-content:flex-start;margin-top:8px">${chips(m)}</div>`;
+    h+=E.canAct(m)?`<p class="say">Loopt tot <b>${E.stat(m,"snelheid").v} vakjes</b> naar de dichtstbijzijnde held${w.bereik?` en schiet met <b>${esc(w.naam)}</b> (tot ${w.bereik} vakjes)`:` en slaat met <b>${esc(w.naam)}</b>`}.</p><p>Wie kan hij raken?</p><div class="row">${E.order().filter(t=>t.kant==="goed").map(t=>`<button class="tgt" data-mhit="${t.id}">${tgt(t)}</button>`).join("")}</div><div class="row"><button class="wbtn" data-mhit="">Niemand binnen bereik</button></div>`
+      :`<p class="say">${esc(m.naam)} kan deze beurt niets doen.</p><div class="row"><button class="gbtn" data-mhit="">Verder</button></div>`;
+    h+=`</div></div>`}
+  if(v.t==="tgt"){const e=E.get(E.cur),kind=v.kind,list=E.order().filter(t=>kind==="ieder"||(kind==="vijand"?t.kant!==e.kant:t.kant===e.kant));
+    h=`<div class="card"><h2 class="t">${esc(v.label)}</h2><p>Kies een doelwit. Staat het op tafel binnen bereik?</p><div class="row">${list.map(t=>`<button class="tgt" data-tgt="${t.id}">${tgt(t)}</button>`).join("")}</div><div class="row"><button class="wbtn" data-close="1">Annuleren</button></div></div>`}
+  if(v.t==="give"){const e=E.get(ui.view);h=`<div class="card"><h2 class="t">Geef ${esc(ITEMS[v.id].naam)} aan</h2><div class="row">${E.heroes().filter(t=>t!==e).map(t=>`<button class="tgt" data-give="${t.id}">${tgt(t)}</button>`).join("")}</div><div class="row"><button class="wbtn" data-close="1">Annuleren</button></div></div>`}
+  if(v.t==="lvl"){const e=E.get(ui.view);e.offer??=E.draw3(e);
+    h=`<div class="card"><h2 class="t">${esc(e.naam)} · niveau ${e.level}</h2><p>Kies één talentkaart.</p><div class="talents">${e.offer.map(id=>{const t=TAL[id];return `<button class="tal" data-tal="${id}">${ic(t.ic)}<b>${esc(t.naam)}</b><span class="k">${t.kl==="alle"?"VOOR IEDEREEN":t.kl==="magie"?"MAGIE":"STRIJD"}</span><span>${esc(t.txt)}</span></button>`}).join("")}</div><div class="row"><button class="wbtn" data-close="1">Later kiezen</button></div></div>`}
+  if(v.t==="dm"){h=`<div class="card"><h2 class="t">Spelleider</h2>
+    <div class="row"><button class="gbtn" data-goal="1">Doel bereikt · +5 XP voor elke held</button><button class="wbtn" data-gold="10">+10 goud</button></div>
+    <label class="set" for="tempo">Leveltempo: <span id="tv">${tempoTxt()}</span><input id="tempo" type="range" min="0.5" max="3" step="0.25" value="${E.tempo}"></label>
+    <p>Van niveau 1 naar 2 kost nu ${Math.round(10*E.tempo)} XP. Een trol levert 6 XP op.</p>
+    <div class="row"><button class="wbtn" data-reset="1">Nieuw avontuur</button><button class="gbtn" data-close="1">Sluiten</button></div></div>`}
+  if(v.t==="log")h=`<div class="card" id="logov"><h2 class="t">Logboek</h2>${E.log.map(l=>`<p>${esc(l)}</p>`).join("")}<div class="row"><button class="gbtn" data-close="1">Sluiten</button></div></div>`;
+  o.innerHTML=h;
+}
+const tempoTxt=()=>E.tempo<=.75?"snel":E.tempo<=1.25?"middel":E.tempo<=2?"rustig":"langzaam";
+function draw(){
+  $("rnd").textContent=E.round;$("gold").textContent=E.gold;$("last").textContent=(E.log[0]||"").replace(/^R\d+ · /,"");
+  party();stage();overlay();save();
+}
+/* ===== Invoer ===== */
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("button");if(!b||b.disabled)return;const d=b.dataset,cur=E.get(E.cur),me=E.get(ui.view);
+  if(b.id==="dmbtn")ui.ov={t:"dm"};
+  else if(b.id==="logbtn")ui.ov={t:"log"};
+  else if(d.close){ui.ov=null}
+  else if(d.view){ui.view=d.view;ui.sel=null}
+  else if(d.tab){ui.tab=d.tab;ui.sel=null}
+  else if(d.next){E.next();ui.view=E.get(E.cur)?.kant==="goed"?E.cur:ui.view;ui.tab="acties";ui.ov=null}
+  else if(d.act){const A=ACTS[d.act];if(!A.tgt){A.run(cur);cur.acted=true}else ui.ov={t:"tgt",kind:A.tgt,act:d.act,label:A.naam}}
+  else if(d.tgt){const t=E.get(d.tgt),v=ui.ov;ui.ov=null;if(v.act){ACTS[v.act].run(cur,t)}else if(v.aim){E.use(cur,v.aim,t);ui.sel=null}cur.acted=true}
+  else if(d.mhit!==undefined){const m=cur;ui.ov=null;if(d.mhit)E.attack(m,E.get(d.mhit));E.next();if(E.get(E.cur)?.kant==="goed")ui.view=E.cur}
+  else if(d.sel){ui.sel=ui.sel===d.sel?null:d.sel}
+  else if(d.slot){E.unequip(me,d.slot)}
+  else if(d.eq){E.equip(me,d.eq);ui.sel=null}
+  else if(d.use){E.use(me,d.use);ui.sel=me.bag[d.use]?d.use:null}
+  else if(d.aim){ui.ov={t:"tgt",kind:"ieder",aim:d.aim,label:ITEMS[d.aim].naam}}
+  else if(d.givepick){ui.ov={t:"give",id:d.givepick}}
+  else if(d.give){const t=E.get(d.give),id=ui.ov.id;ui.ov=null;if(E.give(t,id)){E.take(me,id);E.say(`${me.naam} geeft ${ITEMS[id].naam} aan ${t.naam}.`)}ui.sel=me.bag[id]?id:null}
+  else if(d.shop){ui.shop=!ui.shop}
+  else if(d.buy){const it=ITEMS[d.buy];if(E.gold>=it.prijs&&E.give(me,d.buy)){E.gold-=it.prijs;E.say(`${me.naam} koopt ${it.naam} (${it.prijs} goud).`)}}
+  else if(d.sell){const it=ITEMS[d.sell];if(E.take(me,d.sell)){const p=Math.floor(it.prijs/2);E.gold+=p;E.say(`${me.naam} verkoopt ${it.naam} (+${p} goud).`)}ui.sel=me.bag[d.sell]?d.sell:null}
+  else if(d.loot){const m=E.get(d.loot),to=E.heroes().filter(t=>t.hp>0).sort((a,b)=>E.count(a)-E.count(b))[0];E.gold+=m.loot.gold;const got=[];for(const i of m.loot.items)if(to&&E.give(to,i))got.push(ITEMS[i].naam);E.say(`Buit van ${m.naam}: ${m.loot.gold} goud${got.length?`, ${got.join(", ")} naar ${to.naam}`:""}.`);m.loot=null}
+  else if(d.lvl){ui.ov={t:"lvl"}}
+  else if(d.tal){E.pickTal(me,d.tal);ui.ov=me.pending?{t:"lvl"}:null}
+  else if(d.idea){E.xp(E.get(d.idea),3,"goed idee")}
+  else if(d.goal){for(const h of E.heroes())E.xp(h,5,"doel bereikt");ui.ov=null}
+  else if(d.gold){E.gold+=+d.gold;E.say(`De groep krijgt ${d.gold} goud.`)}
+  else if(d.reset){fresh()}
+  else return;
+  draw();
+});
+document.addEventListener("input",ev=>{if(ev.target.id==="tempo"){E.tempo=+ev.target.value;$("tv").textContent=tempoTxt();save();const p=ev.target.closest(".card").querySelector("p");if(p)p.textContent=`Van niveau 1 naar 2 kost nu ${Math.round(10*E.tempo)} XP. Een trol levert 6 XP op.`}});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&ui.ov&&ui.ov.t!=="mon"){ui.ov=null;draw()}});
+
+if(!load())fresh();
+draw();
+}
+</script>
+</body>
+</html>
