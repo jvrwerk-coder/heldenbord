@@ -10,3 +10,4 @@ android/.gradle/
 # screenshots van andere games: alleen lokaal, niet in git
 referentie/hud-screenshots/*
 !referentie/hud-screenshots/scripts/
+__pycache__/
