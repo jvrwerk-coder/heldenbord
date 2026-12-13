@@ -234,14 +234,14 @@ def vel_rugzak_mm7():
     h += f'<p class="abs disp" style="{st(56, 40)}font-size:28px">Tovenaar</p><p class="abs" style="{st(56, 80)}font-size:17px;color:#b8b1a5">● 20 goud van de groep</p>'
     h += poppetje(56, 150)
     h += gordel(56, 560, [("leven", 3, 1), ("leven", 2, 2), ("mana", 2, 3), None])
-    k, r, s = 12, 7, 56
+    k, r, s = 8, 5, 86
     x0, y0 = 470, 74
-    h += f'<p class="abs letter" style="{st(x0, 40)}font-size:18px">Rugzak <span style="color:#b8b1a5">12 × 7 vakjes · wat past, past</span></p>'
+    h += f'<p class="abs letter" style="{st(x0, 40)}font-size:18px">Rugzak <span style="color:#b8b1a5">40 vakken · wat past, past</span></p>'
     h += f'<div class="abs" style="{st(x0, y0, k * s, r * s)}border:1px solid #5d4e3c;background:repeating-linear-gradient(90deg,transparent 0 {s - 1}px,rgba(93,78,60,.6) {s - 1}px {s}px),repeating-linear-gradient(0deg,transparent 0 {s - 1}px,rgba(93,78,60,.6) {s - 1}px {s}px),#110e0c;box-shadow:inset 0 0 20px rgba(0,0,0,.9)"></div>'
     stukken = [  # kolom, rij, breedte, hoogte, inhoud
-        (0, 0, 1, 4, "staf"), (1, 0, 1, 3, "zwaard"), (2, 0, 2, 2, "schild"), (4, 0, 2, 3, "boog"), (6, 0, 1, 1, ("fles", "leven", 3)),
-        (7, 0, 1, 1, ("fles", "leven", 2)), (8, 0, 1, 1, ("fles", "leven", 1)), (6, 1, 1, 1, ("fles", "mana", 2)), (7, 1, 1, 1, ("fles", "mana", 1)),
-        (2, 2, 2, 1, "brood"), (9, 0, 2, 2, "mantel"), (8, 1, 1, 1, "sleutel"), (6, 2, 1, 1, "edelsteen"), (7, 2, 2, 1, "rol"),
+        (0, 0, 1, 4, "staf"), (1, 0, 1, 3, "zwaard"), (2, 0, 2, 2, "schild"), (4, 0, 2, 3, "boog"), (6, 0, 2, 2, "mantel"),
+        (2, 2, 1, 1, ("fles", "leven", 3)), (3, 2, 1, 1, ("fles", "leven", 2)), (6, 2, 1, 1, ("fles", "leven", 1)), (7, 2, 1, 1, ("fles", "mana", 2)),
+        (6, 3, 1, 1, ("fles", "mana", 1)), (2, 3, 2, 1, "brood"), (1, 3, 1, 1, "sleutel"), (7, 3, 1, 1, "edelsteen"), (0, 4, 2, 1, "rol"),
     ]
     for c, rr, w, hh, it in stukken:
         maat = min(w, hh) * s - 6
@@ -249,9 +249,9 @@ def vel_rugzak_mm7():
             inhoud = fles(it[1], it[2], maat)
         else:
             inhoud = (f'<svg width="{w * s - 8}" height="{hh * s - 8}" viewBox="{'-10 -24 20 48' if hh > w else '-24 -24 48 48'}" preserveAspectRatio="xMidYMid meet"><path d="{ICOON[it]}" fill="none" stroke="#d8cfbf" stroke-width="{2.2 / max(w, hh) * 1.6:.2f}" stroke-linecap="round" stroke-linejoin="round" transform="rotate({-45 if hh > w and it in ("zwaard", "staf") else 0})"/></svg>')
-        h += f'<div class="abs" style="{st(x0 + c * s + 2, y0 + rr * s + 2, w * s - 4, hh * s - 4)}display:flex;align-items:center;justify-content:center;background:rgba(207,169,94,.06);border:1px solid rgba(207,169,94,.25)">{inhoud}</div>'
-    h += f'<div class="abs" style="{st(x0 + 9 * s + 2, y0 + 3 * s + 2, 2 * s - 4, 3 * s - 4)}border:2px dashed #f08a7e;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;color:#f0a093;background:rgba(176,64,47,.12)">past<br>niet</div>'
-    h += '<div class="onderbalk"><p class="t">Variant MM7: voorwerpen hebben een vorm</p><p class="r">Een zwaard is 1 × 3, een schild 2 × 2, een drank 1 × 1. Wat in het raster past, mag mee; er is geen getal-maximum.</p><p class="hint">sleep om te verplaatsen of te draaien</p></div>'
+        h += f'<div class="abs" style="{st(x0 + c * s + 2, y0 + rr * s + 2, w * s - 4, hh * s - 4)}display:flex;align-items:center;justify-content:center;background:rgba(207,169,94,.06);border:{'2px solid #cfa95e;box-shadow:0 0 12px rgba(207,169,94,.5)' if (c, rr) == (2, 2) else '1px solid rgba(207,169,94,.25)'}">{inhoud}</div>'
+    h += f'<div class="abs" style="{st(x0 + 4 * s + 2, y0 + 3 * s + 2, 2 * s - 4, 2 * s - 4)}border:2px dashed #cfa95e;display:flex;align-items:center;justify-content:center;text-align:center;font-size:16px;color:#f0c676;background:rgba(207,169,94,.08)">hier past<br>een schild</div>'
+    h += '<div class="onderbalk"><p class="t">Grote helende drank</p><p class="r">Geeft leven terug; hoeveel rekent de kern uit. Drinken mag altijd, ook buiten je beurt.</p><p class="hint">sleep naar de gordel · tik twee keer om te drinken</p></div>'
     return h
 
 
@@ -272,22 +272,21 @@ def vel_dranken():
     h += f'<p class="letter" style="font-size:17px;margin-top:20px">mana · 4 van 6</p><div style="margin-top:8px">{balk(4, 6, "mana", 0, 520)}</div>'
     h += f'<p class="letter" style="font-size:17px;margin-top:20px">bijna verslagen · onder een kwart gloeit de balk</p><div style="margin-top:8px;box-shadow:0 0 14px rgba(224,112,95,.7)">{balk(2, 10, "", 0, 520)}</div>'
     h += '<p style="font-size:16px;color:#b8b1a5;margin-top:16px;line-height:1.45">Eén streepje per punt, het getal ernaast. Net verloren leven blijft één tel licht staan. Bij de held staan de balken rechtop naast het portret (zoals MM7), op kaarten liggend.</p></div>'
-    regels = ["<b>Leven</b> in plaats van hartjes: zelfde getallen, als balk. Bij 0 ben je verslagen, zoals nu.",
-              "<b>Mana</b> is nieuw: elke spreuk kost 1 tot 3 mana (het getal op de kaart). Tovenaar 6 mana, +1 per niveau; elke ronde +1 terug.",
-              "<b>Dranken</b> in drie maten: klein +2, gewoon +4, groot +8, voor leven en voor mana. Drinken mag altijd, zoals nu.",
-              "<b>Gordel</b>: vier snelvakken per held, alleen voor dranken. Uit de rugzak erheen slepen; twee keer tikken drinkt.",
-              "<b>Rugzak</b> wordt een raster van 40 vakken (stapels tot 10) in plaats van maximaal 8 voorwerpen."]
-    h += f'<div class="lijst goud" style="{st(600, 340, 640, 420)}padding:22px 28px"><p class="disp" style="font-size:22px;color:#f0c676">Regels die hierdoor veranderen</p>'
+    regels = ["<b>Leven</b>: huidig en maximum, en wat er net af ging (voor het lichte stuk).",
+              "<b>Mana</b>: huidig en maximum; per spreuk de kosten.",
+              "<b>Dranken</b>: per drank wat hij doet (soort en hoeveel).",
+              "<b>Rugzak</b>: per voorwerp zijn vorm (breedte × hoogte) en of het in de gordel mag.",
+              "Hoe leven en mana berekend worden (ras, uithoudingsvermogen, kracht, intelligentie, niveau) bedenken we later, in de regels."]
+    h += f'<div class="lijst goud" style="{st(600, 340, 640, 300)}padding:22px 28px"><p class="disp" style="font-size:22px;color:#f0c676">Wat de HUD van de kern vraagt</p>'
     h += "".join(f'<p style="font-size:17px;margin-top:12px;line-height:1.4">{r}</p>' for r in regels)
-    h += '<p style="font-size:15px;color:#b8b1a5;margin-top:14px">Dit zijn voorstellen; de getallen zijn een eerste gok om mee te spelen.</p></div>'
+    h += '</div>'
     return h
 
 
 VELLEN = [
-    ("Voorstel: spelscherm", "Volwassener: <b>balken</b> in plaats van hartjes (leven rood, mana blauw, rechtop naast het portret zoals MM7, liggend op kaarten), <b>lijn-iconen in inkt</b> en <b>silhouetten</b> in plaats van emoji, rechte hoeken. Spreukkaarten tonen hun <b>manakosten</b>. Onder de hand de <b>gordel</b>: vier snelvakken met dranken, twee keer tikken drinkt.", vel_spel),
-    ("Voorstel: rugzak (Morrowind)", "De rugzak als <b>groot raster</b> van 10 × 4 vakken, elk vak één soort met een stapelgetal, zoals de inventaris van Morrowind. Links het poppetje met de vier draagplekken en de <b>gordel</b>. Een drank <b>sleep je naar de gordel</b>; geven door te slepen naar een held. Mijn voorkeur: eenvoudig en snel aan tafel.", vel_rugzak_morrowind),
-    ("Alternatief: rugzak (MM7)", "Zoals in MM7: voorwerpen hebben een <b>vorm</b> in het raster (zwaard 1 × 3, schild 2 × 2, drank 1 × 1) en wat past, mag mee. Leuk puzzelen en het voelt echt, maar schuiven op een tablet is meer gedoe en het kost tijd aan tafel.", vel_rugzak_mm7),
-    ("Voorstel: dranken, balken en regels", "Drie maten dranken in twee kleuren, elk met een eigen fles (geen nieuw beeld per drank: vorm × kleur). De balken in detail. Rechts de <b>regelwijzigingen</b> die dit voorstel meebrengt; die leg ik pas vast als je ze goedkeurt.", vel_dranken),
+    ("Spelscherm", "Volwassener: <b>balken</b> in plaats van hartjes (leven rood, mana blauw, rechtop naast het portret zoals MM7, liggend op kaarten), <b>lijn-iconen in inkt</b> en <b>silhouetten</b> in plaats van emoji, rechte hoeken. Spreukkaarten tonen hun <b>manakosten</b>. Onder de hand de <b>gordel</b>: vier snelvakken met dranken, twee keer tikken drinkt.", vel_spel),
+    ("Rugzak (MM7)", "Een raster van <b>40 vakken</b> (8 × 5). Voorwerpen hebben een <b>vorm</b> (zwaard 1 × 3, schild 2 × 2, drank 1 × 1) en wat past, mag mee; tijdens het slepen laat een stippellijn zien waar het past. Links het poppetje met de draagplekken en de <b>gordel</b>: sleep een drank erheen. <b>Slepen</b> verplaatst of draait, <b>twee keer tikken</b> gebruikt.", vel_rugzak_mm7),
+    ("Dranken en balken", "Drie maten dranken in twee kleuren, elk met een eigen fles (geen nieuw beeld per drank: vorm × kleur). De balken in detail. De <b>getallen zijn vulling</b>: wat leven, mana en dranken precies zijn, rekent later de kern uit.", vel_dranken),
 ]
 
 
