@@ -1,0 +1,55 @@
+# Interface van Heldenbord: wat er tot nu toe gekozen is
+
+Stand: 13 december 2026. Alles hieronder is ontwerp; gebouwd is er nog niets. De schetsen staan in [`prototype/indeling.html`](../prototype/indeling.html) (open in een browser, 1280 × 800 per vel). De besluiten staan ook in [CLAUDE.md](../CLAUDE.md) §2 en §5.12, en die is leidend.
+
+## Principes
+
+1. **Flexibel boven streng.** De app mag het creatieve tafelspel nooit verstoren. Niets is verplicht in te vullen, er zijn geen poorten of maxima, en alles is tijdens het spel aan te passen.
+2. **Zo min mogelijk interface.** Een gebaar gaat voor een knop: tikken kiest, twee keer tikken doet het.
+3. Uit het onderzoek: laat zien wat er gaat gebeuren (intentie van monsters), toestand hoort bij het figuur, kindmaat (niets onder 16 px, tikvlakken van 64 px), en leesbaar van de overkant.
+
+## Het spelscherm: de kaartentafel
+
+Gekozen uit drie varianten (strook, kroon en kaartentafel), naar Elder Scrolls: Legends, Hearthstone en Slay the Spire.
+
+| Zone | Wat erin staat |
+| --- | --- |
+| **Bovenhelft: kant van de monsters** | Monsters als grote kaarten, met boven elke kaart een intentiebordje ("⚔ 3 · naast"). Daarachter een "+"-plek om monsters bij te plaatsen. Logboek en Spelleider rechtsboven. Vertellerszin linksboven. |
+| **Middenlijn** | Ronde, goud, de beurtvolgorde als kleine portretten, de knop Draai, en rechts de grote ronde knop **Beurt klaar**. |
+| **Onderhelft: kant van de helden** | De held die aan de beurt is als groot portret met hartjes en medaillons (toestand met rondes), de andere helden klein ernaast, en de **acties als waaier kaarten**. Rugzak en Groei · Waarden als knoppen rechts. |
+
+**Een actie gebruiken:** tik een kaart, tik dan het doelwit. Er verschijnt een pijl van kaart naar doelwit.
+
+## Monsters op tafel
+
+- De **"+"-plek** achteraan de monsterrij heeft twee wegen: **📷 Foto** en **Kiezen**.
+- **Kiezen** opent een **carrousel** over de monsterhelft. Je bladert door alle soorten (tabjes: Alle, Zelf gemaakt, per omgeving). Elke kaart toont plaatje, hartjes, snelheid, wapen, zwakke plek, XP en een vertellerszin. Je kiest een aantal en zet ze op tafel.
+- **Foto:** de achtercamera opent met een kader in de vorm van een kaart. Daarna kies je optioneel "Lijkt op…": de waarden komen dan van een bestaande soort, of van zwak, gewoon of sterk. Dan zet je hem op tafel. Dat zijn drie tikken. De foto blijft op de tablet.
+- **Zelf maken** (vanuit de carrousel) opent een invulscherm. Alleen de naam is nodig. Hartjes, schade en snelheid stel je in met grote − en +, aanval en zwakke plek kies je uit knoppen. "Bewaren" zet het monster in de carrousel, "Alleen voor nu" niet.
+- **Een nieuw monster doet meteen mee**, achteraan de monsterbeurten van deze ronde.
+- Dezelfde soort krijgt automatisch een nummer (Trol 1, Trol 2). Een kleurteken dat ook op de figuur kan, is optioneel.
+- Monsters schalen met het groepsniveau. Je kunt ze altijd aanpassen, of van tafel halen zonder dat ze als verslagen tellen.
+
+## Grimoire (spreukenboek)
+
+Opgebouwd zoals het boek in Might and Magic VII, maar met eigen tekens.
+
+- **Eén perkamentbladzijde per magieschool.** In het midden een magische cirkel met runen en het gloeiende embleem van de school. Daaromheen de spreuken als **sigils in inkt**, elk met een runenregel en de naam.
+- Een spreuk die je nog niet kent staat er als vage inkt, met het niveau waarop je hem kunt leren.
+- **School wisselen** gaat met kleine vierkante tabs aan de snede van het boek, net als in MM7. Er is alleen een tab voor elke school die de held kent. De open school steekt het verst uit.
+- **Één keer tikken kiest** een spreuk: de sigil gloeit en de onderbalk zegt wat hij doet. **Twee keer tikken spreekt** hem: het boek sluit en je tikt het doelwit.
+- Het boek sluit met een tik naast het boek of de terugknop.
+- De hand vult zichzelf met de laatst gesproken spreuken.
+- Er zijn geen religieuze tekens: geen kruis, pentagram of davidster. Scholen, spreuken en sigils zijn data, dus je zoon kan er zelf een tekenen.
+
+## Geschetst, maar nog niet expliciet gekozen
+
+- **Beurtwissel als moment:** een banner schuift over het gedimde scherm, in goud bij helden en in rood bij monsters. Bij een monster blijft hij staan als monsterkaart met "Wie kan hij raken?". Hij draait mee met Draai.
+- Stijl van de kaartentafel zelf. De schetsen zijn kaal; de stijlrichting staat in de stijlstudie: donker, dun goud, materiaal van de speltafel.
+
+## Nog open
+
+- Wat een **zwakke plek** precies doet. Voorstel: +1 schade.
+- Hoe de app **kracht, verdediging en XP** afleidt bij een eigen monster.
+- **Interface-framework** voor de echte app (CLAUDE.md §9).
+- Twee aannames die ik zelf heb ingevuld en die je nog kunt omdraaien: sluiten van het boek door naast het boek te tikken, en de hand die zichzelf vult.
