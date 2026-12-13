@@ -18,6 +18,8 @@ Een **companion-app voor tafelrollenspel**, voor een gezin dat samen speelt (twe
 - Stijl: **fantasy-spelbord**, donker hout en goud, zoals een videogame-menu (zie het prototype). Monsterbeurten krijgen een rode kaart.
 - Niemand gaat dood: bij 0 hartjes ben je verslagen en word je later weer wakker. Geen gore.
 - Slimme of grappige oplossingen worden net zo beloond als vechten (knop "Goed idee!").
+- **Indeling: kaartentafel** (besloten 13 december 2026, variant C in `prototype/indeling.html`): monsters als grote kaarten in de bovenhelft met hun intentie erboven, een smalle middenlijn met ronde, goud, beurtvolgorde en "Beurt klaar", en in de onderhelft de held die aan de beurt is met zijn acties als hand kaarten.
+- **Flexibel boven streng.** De app mag het creatieve tafelspel nooit verstoren. Niets is verplicht in te vullen (de app vult standaardwaarden in), er zijn geen harde poorten of maxima voor wat spelers mogen doen, en alles is tijdens het spel aan te passen. De snelle weg komt eerst, details staan onder "Meer".
 
 ## 3. Wat er al is
 
@@ -103,6 +105,14 @@ Per beurt: lopen tot je snelheid (aan tafel) + **één actie**. Drankjes drinken
 
 ### 5.11 Monsterbeurt zonder kaart
 De app toont per monster één kaart: "Loop tot N vakjes naar de dichtstbijzijnde held en val aan met X (bereik B). Wie kan hij raken?" De spelers kiezen het doelwit of "Niemand". Een monster dat niets kan doen, slaat over. Later: monstergedrag als data (doelwitvoorkeur, vluchten bij weinig hartjes, speciale acties).
+
+### 5.12 Monsters bijplaatsen (besloten 13 december 2026)
+- Iedereen kan op elk moment een monster op tafel zetten: via de "+"-plek achteraan de monsterrij opent een **carrousel** met alle monstersoorten (Alle, Zelf gemaakt, per omgeving). Je kiest een soort en een aantal.
+- **Een nieuw monster doet meteen mee**: het komt in deze ronde achteraan de monsterbeurten. Dat wijkt af van het prototype, waar de monsters vast bij het begin stonden.
+- **Eigen monster maken** kan altijd, vanuit de carrousel ("+ Zelf maken"). Alleen een naam is nodig; ontbrekende waarden krijgen standaardwaarden. "Bewaren" zet hem bij Zelf gemaakt, "Alleen voor nu" verdwijnt na dit avontuur.
+- Meerdere van dezelfde soort krijgen automatisch een nummer (Trol 1, Trol 2), en optioneel een kleurteken dat ook op de figuur aan tafel kan.
+- Monsters schalen bij het plaatsen met het groepsniveau (§5.9).
+- Een monster op tafel is altijd aan te passen (hartjes, waarden) en van tafel te halen zonder dat het als verslagen telt.
 
 ## 6. Content als data
 
