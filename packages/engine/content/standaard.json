@@ -1,0 +1,1192 @@
+{
+ "effecten": {
+  "niveau": {
+   "naam": "Niveau",
+   "verborgen": true,
+   "stapel": "stapel",
+   "mods": [
+    {
+     "stat": "leven",
+     "op": "add",
+     "v": 1
+    }
+   ]
+  },
+  "t_taai": {
+   "naam": "Taai",
+   "verborgen": true,
+   "mods": [
+    {
+     "stat": "leven",
+     "op": "add",
+     "v": 1
+    }
+   ]
+  },
+  "t_sterk": {
+   "naam": "Sterk",
+   "verborgen": true,
+   "mods": [
+    {
+     "stat": "kracht",
+     "op": "add",
+     "v": 1
+    }
+   ]
+  },
+  "t_stevig": {
+   "naam": "Stevig",
+   "verborgen": true,
+   "mods": [
+    {
+     "stat": "verdediging",
+     "op": "add",
+     "v": 1
+    }
+   ]
+  },
+  "t_snel": {
+   "naam": "Snelvoetig",
+   "verborgen": true,
+   "mods": [
+    {
+     "stat": "snelheid",
+     "op": "add",
+     "v": 1
+    }
+   ]
+  },
+  "t_vlug": {
+   "naam": "Vlugge hand",
+   "verborgen": true,
+   "mods": [
+    {
+     "stat": "aanvalssnelheid",
+     "op": "add",
+     "v": 1
+    }
+   ]
+  },
+  "t_wijs": {
+   "naam": "Diepe bron",
+   "verborgen": true,
+   "mods": [
+    {
+     "stat": "mana",
+     "op": "add",
+     "v": 2
+    }
+   ]
+  },
+  "leer": {
+   "naam": "Leren harnas",
+   "verborgen": true,
+   "mods": [
+    {
+     "stat": "verdediging",
+     "op": "add",
+     "v": 1
+    }
+   ]
+  },
+  "malie": {
+   "naam": "Maliënkolder",
+   "verborgen": true,
+   "mods": [
+    {
+     "stat": "verdediging",
+     "op": "add",
+     "v": 2
+    },
+    {
+     "stat": "snelheid",
+     "op": "add",
+     "v": -1
+    }
+   ]
+  },
+  "schild": {
+   "naam": "Schild",
+   "verborgen": true,
+   "mods": [
+    {
+     "stat": "verdediging",
+     "op": "add",
+     "v": 1
+    }
+   ]
+  },
+  "ring": {
+   "naam": "Schildring",
+   "verborgen": true,
+   "mods": [
+    {
+     "stat": "reductie",
+     "op": "reduce",
+     "v": 0.3
+    }
+   ]
+  },
+  "veer": {
+   "naam": "Vliegend",
+   "toestand": "vliegend"
+  },
+  "vliegend": {
+   "naam": "Vliegend",
+   "toestand": "vliegend"
+  },
+  "kreet": {
+   "naam": "Strijdkreet",
+   "duur": 2,
+   "mods": [
+    {
+     "stat": "kracht",
+     "op": "add",
+     "v": 2
+    }
+   ]
+  },
+  "snel": {
+   "naam": "Versneld",
+   "duur": 2,
+   "mods": [
+    {
+     "stat": "snelheid",
+     "op": "mul",
+     "v": 1,
+     "groep": "magie"
+    },
+    {
+     "stat": "aanvalssnelheid",
+     "op": "mul",
+     "v": 1,
+     "groep": "magie"
+    }
+   ]
+  },
+  "ijs": {
+   "naam": "Bevroren",
+   "duur": 2,
+   "toestand": "bevroren",
+   "hard": true
+  },
+  "verdoofd": {
+   "naam": "Verdoofd",
+   "duur": 1,
+   "toestand": "verdoofd",
+   "hard": true
+  },
+  "weerstand": {
+   "naam": "Weerstand",
+   "duur": 2,
+   "toestand": "weerstand"
+  },
+  "gif": {
+   "naam": "Vergiftigd",
+   "duur": 3,
+   "toestand": "vergiftigd",
+   "tick": 1
+  },
+  "kikker": {
+   "naam": "Kikker",
+   "duur": 3,
+   "toestand": "kikker",
+   "mods": [
+    {
+     "stat": "kracht",
+     "op": "set",
+     "v": 0
+    },
+    {
+     "stat": "verdediging",
+     "op": "set",
+     "v": 0
+    },
+    {
+     "stat": "snelheid",
+     "op": "set",
+     "v": 2
+    }
+   ],
+   "wapen": {
+    "naam": "kikkertong",
+    "schade": 1
+   }
+  },
+  "zegen": {
+   "naam": "Zegen",
+   "duur": 3,
+   "mods": [
+    {
+     "stat": "reductie",
+     "op": "reduce",
+     "v": 0.3
+    }
+   ]
+  },
+  "bescherm": {
+   "naam": "Beschermd",
+   "duur": 1,
+   "mods": [
+    {
+     "stat": "reductie",
+     "op": "reduce",
+     "v": 0.5
+    }
+   ]
+  },
+  "uitwijken": {
+   "naam": "Uitwijken",
+   "duur": "eigenBeurt",
+   "toestand": "uitwijken",
+   "verborgen": true
+  }
+ },
+ "voorwerpen": {
+  "zwaard": {
+   "naam": "Zwaard",
+   "ic": "zwaard",
+   "vorm": [
+    1,
+    3
+   ],
+   "slot": "wapen",
+   "schade": 2,
+   "prijs": 10,
+   "tekst": "2 schade, naast je"
+  },
+  "dolk": {
+   "naam": "Dolk",
+   "ic": "zwaard",
+   "vorm": [
+    1,
+    2
+   ],
+   "slot": "wapen",
+   "schade": 1,
+   "snelheid": 2,
+   "prijs": 6,
+   "tekst": "1 schade, snel"
+  },
+  "bijl": {
+   "naam": "Strijdbijl",
+   "ic": "zwaard",
+   "vorm": [
+    2,
+    3
+   ],
+   "slot": "wapen",
+   "schade": 3,
+   "snelheid": -2,
+   "prijs": 18,
+   "tekst": "3 schade, traag"
+  },
+  "boog": {
+   "naam": "Boog",
+   "ic": "boog",
+   "vorm": [
+    2,
+    3
+   ],
+   "slot": "wapen",
+   "schade": 1,
+   "bereik": 4,
+   "snelheid": 1,
+   "prijs": 12,
+   "tekst": "1 schade, op afstand"
+  },
+  "staf": {
+   "naam": "Toverstaf",
+   "ic": "staf",
+   "vorm": [
+    1,
+    4
+   ],
+   "slot": "wapen",
+   "schade": 1,
+   "prijs": 15,
+   "tekst": "1 schade"
+  },
+  "leer": {
+   "naam": "Leren harnas",
+   "ic": "mantel",
+   "vorm": [
+    2,
+    2
+   ],
+   "slot": "lichaam",
+   "fx": "leer",
+   "prijs": 8,
+   "tekst": "+1 verdediging"
+  },
+  "malie": {
+   "naam": "Maliënkolder",
+   "ic": "mantel",
+   "vorm": [
+    2,
+    3
+   ],
+   "slot": "lichaam",
+   "fx": "malie",
+   "prijs": 20,
+   "tekst": "+2 verdediging, −1 snelheid"
+  },
+  "schild": {
+   "naam": "Schild",
+   "ic": "schild",
+   "vorm": [
+    2,
+    2
+   ],
+   "slot": "hand",
+   "fx": "schild",
+   "prijs": 8,
+   "tekst": "+1 verdediging"
+  },
+  "ring": {
+   "naam": "Schildring",
+   "ic": "ring",
+   "slot": "sieraad",
+   "fx": "ring",
+   "prijs": 25,
+   "tekst": "30% minder schade"
+  },
+  "veer": {
+   "naam": "Veerring",
+   "ic": "ring",
+   "slot": "sieraad",
+   "fx": "veer",
+   "prijs": 30,
+   "tekst": "altijd vliegend"
+  },
+  "leven1": {
+   "naam": "Kleine helende drank",
+   "fles": "leven1",
+   "drank": true,
+   "prijs": 3,
+   "tekst": "+2 leven",
+   "gebruik": {
+    "doel": "zelf",
+    "stappen": [
+     {
+      "soort": "herstel",
+      "bron": "leven",
+      "n": 2
+     }
+    ]
+   }
+  },
+  "leven2": {
+   "naam": "Helende drank",
+   "fles": "leven2",
+   "drank": true,
+   "prijs": 6,
+   "tekst": "+4 leven",
+   "gebruik": {
+    "doel": "zelf",
+    "stappen": [
+     {
+      "soort": "herstel",
+      "bron": "leven",
+      "n": 4
+     }
+    ]
+   }
+  },
+  "leven3": {
+   "naam": "Grote helende drank",
+   "fles": "leven3",
+   "drank": true,
+   "prijs": 12,
+   "tekst": "+8 leven",
+   "gebruik": {
+    "doel": "zelf",
+    "stappen": [
+     {
+      "soort": "herstel",
+      "bron": "leven",
+      "n": 8
+     }
+    ]
+   }
+  },
+  "mana1": {
+   "naam": "Kleine manadrank",
+   "fles": "mana1",
+   "drank": true,
+   "prijs": 3,
+   "tekst": "+2 mana",
+   "gebruik": {
+    "doel": "zelf",
+    "stappen": [
+     {
+      "soort": "herstel",
+      "bron": "mana",
+      "n": 2
+     }
+    ]
+   }
+  },
+  "mana2": {
+   "naam": "Manadrank",
+   "fles": "mana2",
+   "drank": true,
+   "prijs": 6,
+   "tekst": "+4 mana",
+   "gebruik": {
+    "doel": "zelf",
+    "stappen": [
+     {
+      "soort": "herstel",
+      "bron": "mana",
+      "n": 4
+     }
+    ]
+   }
+  },
+  "mana3": {
+   "naam": "Grote manadrank",
+   "fles": "mana3",
+   "drank": true,
+   "prijs": 12,
+   "tekst": "+8 mana",
+   "gebruik": {
+    "doel": "zelf",
+    "stappen": [
+     {
+      "soort": "herstel",
+      "bron": "mana",
+      "n": 8
+     }
+    ]
+   }
+  },
+  "ijsbom": {
+   "naam": "IJsbom",
+   "ic": "edelsteen",
+   "prijs": 10,
+   "tekst": "bevriest een doelwit",
+   "gebruik": {
+    "doel": "ieder",
+    "afstand": true,
+    "stappen": [
+     {
+      "soort": "effect",
+      "fx": "ijs"
+     }
+    ]
+   }
+  },
+  "gifpijl": {
+   "naam": "Gifpijl",
+   "ic": "boog",
+   "vorm": [
+    1,
+    2
+   ],
+   "prijs": 7,
+   "tekst": "−1 leven per ronde, 3 rondes",
+   "gebruik": {
+    "doel": "vijand",
+    "afstand": true,
+    "stappen": [
+     {
+      "soort": "effect",
+      "fx": "gif"
+     }
+    ]
+   }
+  },
+  "kikkerrol": {
+   "naam": "Kikkerrol",
+   "ic": "rol",
+   "vorm": [
+    2,
+    1
+   ],
+   "prijs": 15,
+   "tekst": "doelwit 3 rondes kikker",
+   "gebruik": {
+    "doel": "ieder",
+    "afstand": true,
+    "stappen": [
+     {
+      "soort": "effect",
+      "fx": "kikker"
+     }
+    ]
+   }
+  },
+  "sleutel": {
+   "naam": "Oude sleutel",
+   "ic": "sleutel",
+   "vorm": [
+    2,
+    1
+   ],
+   "prijs": 1,
+   "tekst": "past ergens op"
+  },
+  "edelsteen": {
+   "naam": "Edelsteen",
+   "ic": "edelsteen",
+   "prijs": 20,
+   "tekst": "glinstert"
+  }
+ },
+ "acties": {
+  "aanval": {
+   "naam": "Aanvallen",
+   "ic": "zwaard",
+   "doel": "vijand",
+   "stappen": [
+    {
+     "soort": "aanval"
+    }
+   ],
+   "tekst": "met je wapen"
+  },
+  "vuur": {
+   "naam": "Vuur",
+   "ic": "vlam",
+   "spreuk": true,
+   "kost": 1,
+   "doel": "ieder",
+   "afstand": true,
+   "bereik": 4,
+   "stappen": [
+    {
+     "soort": "weghalen",
+     "toestand": "bevroren"
+    },
+    {
+     "soort": "schade",
+     "n": 2,
+     "upg": {
+      "sleutel": "heetVuur",
+      "n": 3
+     }
+    }
+   ],
+   "tekst": "2 schade, ontdooit"
+  },
+  "ijs": {
+   "naam": "IJs",
+   "ic": "ijs",
+   "spreuk": true,
+   "kost": 2,
+   "doel": "ieder",
+   "afstand": true,
+   "bereik": 4,
+   "stappen": [
+    {
+     "soort": "effect",
+     "fx": "ijs",
+     "upg": {
+      "sleutel": "diepvries",
+      "duur": 3
+     }
+    }
+   ],
+   "tekst": "bevriest 2 rondes"
+  },
+  "genees": {
+   "naam": "Genees",
+   "ic": "blad",
+   "spreuk": true,
+   "kost": 2,
+   "doel": "vriend",
+   "bereik": 4,
+   "stappen": [
+    {
+     "soort": "herstel",
+     "bron": "leven",
+     "n": 3
+    }
+   ],
+   "tekst": "+3 leven"
+  },
+  "kikker": {
+   "naam": "Kikker",
+   "ic": "rol",
+   "spreuk": true,
+   "kost": 3,
+   "doel": "ieder",
+   "afstand": true,
+   "bereik": 4,
+   "stappen": [
+    {
+     "soort": "effect",
+     "fx": "kikker"
+    }
+   ],
+   "tekst": "3 rondes kikker"
+  },
+  "zegen": {
+   "naam": "Zegen",
+   "ic": "ring",
+   "spreuk": true,
+   "kost": 2,
+   "doel": "vriend",
+   "bereik": 4,
+   "stappen": [
+    {
+     "soort": "effect",
+     "fx": "zegen"
+    }
+   ],
+   "tekst": "30% minder schade, 3 rondes"
+  },
+  "snel": {
+   "naam": "Versnellen",
+   "ic": "groei",
+   "spreuk": true,
+   "kost": 2,
+   "doel": "vriend",
+   "bereik": 4,
+   "stappen": [
+    {
+     "soort": "effect",
+     "fx": "snel"
+    }
+   ],
+   "tekst": "dubbel zo snel, 2 rondes"
+  },
+  "tele": {
+   "naam": "Teleporteren",
+   "ic": "boek",
+   "spreuk": true,
+   "kost": 1,
+   "doel": "geen",
+   "stappen": [
+    {
+     "soort": "tekst",
+     "tekst": "zet je figuur tot 4 vakjes verder, ook door muren"
+    }
+   ],
+   "tekst": "spring, ook door muren"
+  },
+  "slag": {
+   "naam": "Schildslag",
+   "ic": "schild",
+   "doel": "vijand",
+   "stappen": [
+    {
+     "soort": "schade",
+     "n": 1
+    },
+    {
+     "soort": "effect",
+     "fx": "verdoofd"
+    }
+   ],
+   "tekst": "1 schade, verdooft"
+  },
+  "kreet": {
+   "naam": "Strijdkreet",
+   "ic": "groei",
+   "doel": "geen",
+   "stappen": [
+    {
+     "soort": "effect",
+     "fx": "kreet",
+     "opZelf": true
+    }
+   ],
+   "tekst": "+2 kracht, 2 rondes"
+  },
+  "bescherm": {
+   "naam": "Beschermen",
+   "ic": "schild",
+   "doel": "vriend",
+   "stappen": [
+    {
+     "soort": "effect",
+     "fx": "bescherm"
+    }
+   ],
+   "tekst": "50% minder schade, 1 ronde"
+  }
+ },
+ "talenten": {
+  "taai": {
+   "naam": "Taai",
+   "ic": "groei",
+   "klasse": "alle",
+   "max": 3,
+   "tekst": "+1 leven erbij",
+   "geeft": [
+    {
+     "effect": "t_taai"
+    }
+   ]
+  },
+  "sterk": {
+   "naam": "Sterk",
+   "ic": "zwaard",
+   "klasse": "alle",
+   "max": 2,
+   "tekst": "+1 kracht",
+   "geeft": [
+    {
+     "effect": "t_sterk"
+    }
+   ]
+  },
+  "stevig": {
+   "naam": "Stevig",
+   "ic": "schild",
+   "klasse": "alle",
+   "max": 2,
+   "tekst": "+1 verdediging",
+   "geeft": [
+    {
+     "effect": "t_stevig"
+    }
+   ]
+  },
+  "snelvoet": {
+   "naam": "Snelvoetig",
+   "ic": "groei",
+   "klasse": "alle",
+   "max": 1,
+   "tekst": "+1 vakje lopen",
+   "geeft": [
+    {
+     "effect": "t_snel"
+    }
+   ]
+  },
+  "vlug": {
+   "naam": "Vlugge hand",
+   "ic": "zwaard",
+   "klasse": "alle",
+   "max": 2,
+   "tekst": "+1 aanvalssnelheid: eerder aan de beurt",
+   "geeft": [
+    {
+     "effect": "t_vlug"
+    }
+   ]
+  },
+  "bron": {
+   "naam": "Diepe bron",
+   "ic": "blad",
+   "klasse": "magie",
+   "max": 2,
+   "tekst": "+2 mana",
+   "geeft": [
+    {
+     "effect": "t_wijs"
+    }
+   ]
+  },
+  "kikker": {
+   "naam": "Kikkerspreuk",
+   "ic": "rol",
+   "klasse": "magie",
+   "max": 1,
+   "tekst": "Nieuwe spreuk: maak iemand 3 rondes kikker",
+   "geeft": [
+    {
+     "actie": "kikker"
+    }
+   ]
+  },
+  "zegen": {
+   "naam": "Zegening",
+   "ic": "ring",
+   "klasse": "magie",
+   "max": 1,
+   "tekst": "Nieuwe spreuk: 30% minder schade voor een vriend",
+   "geeft": [
+    {
+     "actie": "zegen"
+    }
+   ]
+  },
+  "genees": {
+   "naam": "Genezer",
+   "ic": "blad",
+   "klasse": "magie",
+   "max": 1,
+   "tekst": "Nieuwe spreuk: +3 leven voor een vriend",
+   "geeft": [
+    {
+     "actie": "genees"
+    }
+   ]
+  },
+  "snel": {
+   "naam": "Haast",
+   "ic": "groei",
+   "klasse": "magie",
+   "max": 1,
+   "tekst": "Nieuwe spreuk: een vriend dubbel zo snel",
+   "geeft": [
+    {
+     "actie": "snel"
+    }
+   ]
+  },
+  "tele": {
+   "naam": "Teleportatie",
+   "ic": "boek",
+   "klasse": "magie",
+   "max": 1,
+   "tekst": "Nieuwe spreuk: spring tot 4 vakjes, door muren",
+   "geeft": [
+    {
+     "actie": "tele"
+    }
+   ]
+  },
+  "heetvuur": {
+   "naam": "Heet vuur",
+   "ic": "vlam",
+   "klasse": "magie",
+   "max": 1,
+   "tekst": "Vuur doet 3 schade in plaats van 2",
+   "geeft": [
+    {
+     "upgrade": "heetVuur"
+    }
+   ],
+   "eis": [
+    {
+     "heeftActie": "vuur"
+    }
+   ]
+  },
+  "diepvries": {
+   "naam": "Diepvries",
+   "ic": "ijs",
+   "klasse": "magie",
+   "max": 1,
+   "tekst": "IJs bevriest 3 rondes in plaats van 2",
+   "geeft": [
+    {
+     "upgrade": "diepvries"
+    }
+   ],
+   "eis": [
+    {
+     "heeftActie": "ijs"
+    }
+   ]
+  },
+  "dierenvriend": {
+   "naam": "Dierenvriend",
+   "ic": "groei",
+   "klasse": "magie",
+   "max": 1,
+   "tekst": "Je familiar krijgt +1 leven",
+   "geeft": [
+    {
+     "familiarEffect": "t_taai"
+    }
+   ],
+   "eis": [
+    {
+     "heeftFamiliar": true
+    }
+   ]
+  },
+  "slag": {
+   "naam": "Schildslag",
+   "ic": "schild",
+   "klasse": "strijd",
+   "max": 1,
+   "tekst": "Nieuwe actie: 1 schade en verdoven",
+   "geeft": [
+    {
+     "actie": "slag"
+    }
+   ]
+  },
+  "kreet": {
+   "naam": "Strijdkreet",
+   "ic": "groei",
+   "klasse": "strijd",
+   "max": 1,
+   "tekst": "Nieuwe actie: +2 kracht voor 2 rondes",
+   "geeft": [
+    {
+     "actie": "kreet"
+    }
+   ]
+  },
+  "bescherm": {
+   "naam": "Beschermer",
+   "ic": "schild",
+   "klasse": "strijd",
+   "max": 1,
+   "tekst": "Nieuwe actie: een vriend krijgt 50% minder schade",
+   "geeft": [
+    {
+     "actie": "bescherm"
+    }
+   ]
+  },
+  "dubbel": {
+   "naam": "Twee kansen",
+   "ic": "d20",
+   "klasse": "strijd",
+   "max": 1,
+   "tekst": "Bij aanvallen gooi je twee keer; de beste telt",
+   "geeft": [
+    {
+     "upgrade": "adv"
+    }
+   ]
+  }
+ },
+ "wezens": {
+  "tovenaar": {
+   "naam": "Tovenaar",
+   "kant": "goed",
+   "klasse": "magie",
+   "sil": "tovenaar",
+   "basis": {
+    "leven": 6,
+    "mana": 6,
+    "kracht": 1,
+    "verdediging": 1,
+    "snelheid": 5,
+    "aanvalssnelheid": 3,
+    "reductie": 0
+   },
+   "slots": {
+    "wapen": "staf"
+   },
+   "acties": [
+    "aanval",
+    "vuur",
+    "ijs"
+   ],
+   "rugzak": [
+    "leven1",
+    "leven1",
+    "leven2",
+    "mana1",
+    "mana2",
+    "ijsbom"
+   ],
+   "gordel": [
+    "leven1",
+    "leven2",
+    "mana1",
+    null
+   ]
+  },
+  "uil": {
+   "naam": "Uil",
+   "kant": "goed",
+   "klasse": "magie",
+   "sil": "uil",
+   "basis": {
+    "leven": 3,
+    "mana": 0,
+    "kracht": 1,
+    "verdediging": 2,
+    "snelheid": 8,
+    "aanvalssnelheid": 6,
+    "reductie": 0
+   },
+   "wapen": {
+    "naam": "klauwen",
+    "schade": 1
+   },
+   "aard": [
+    "vliegend"
+   ],
+   "acties": [
+    "aanval"
+   ]
+  },
+  "strijder": {
+   "naam": "Strijder",
+   "kant": "goed",
+   "klasse": "strijd",
+   "sil": "strijder",
+   "basis": {
+    "leven": 10,
+    "mana": 0,
+    "kracht": 2,
+    "verdediging": 2,
+    "snelheid": 5,
+    "aanvalssnelheid": 4,
+    "reductie": 0
+   },
+   "slots": {
+    "wapen": "zwaard",
+    "lichaam": "leer",
+    "hand": "schild"
+   },
+   "acties": [
+    "aanval"
+   ],
+   "rugzak": [
+    "leven1",
+    "leven2",
+    "gifpijl",
+    "bijl"
+   ],
+   "gordel": [
+    "leven1",
+    "leven2",
+    null,
+    null
+   ]
+  },
+  "jager": {
+   "naam": "Jager",
+   "kant": "goed",
+   "klasse": "strijd",
+   "sil": "strijder",
+   "basis": {
+    "leven": 8,
+    "mana": 0,
+    "kracht": 2,
+    "verdediging": 1,
+    "snelheid": 6,
+    "aanvalssnelheid": 4,
+    "reductie": 0
+   },
+   "slots": {
+    "wapen": "boog",
+    "lichaam": "leer"
+   },
+   "acties": [
+    "aanval"
+   ],
+   "rugzak": [
+    "dolk",
+    "leven1",
+    "leven1",
+    "kikkerrol"
+   ],
+   "gordel": [
+    "leven1",
+    null,
+    null,
+    null
+   ]
+  },
+  "trol": {
+   "naam": "Trol",
+   "kant": "kwaad",
+   "sil": "trol",
+   "basis": {
+    "leven": 8,
+    "mana": 0,
+    "kracht": 3,
+    "verdediging": 1,
+    "snelheid": 4,
+    "aanvalssnelheid": 2,
+    "reductie": 0
+   },
+   "wapen": {
+    "naam": "knots",
+    "schade": 3
+   },
+   "acties": [
+    "aanval"
+   ],
+   "beloning": {
+    "xp": 6,
+    "goud": 5,
+    "voorwerpen": [
+     "leven2"
+    ]
+   }
+  },
+  "ijsheks": {
+   "naam": "IJsheks",
+   "kant": "kwaad",
+   "sil": "heks",
+   "basis": {
+    "leven": 5,
+    "mana": 4,
+    "kracht": 2,
+    "verdediging": 2,
+    "snelheid": 5,
+    "aanvalssnelheid": 4,
+    "reductie": 0
+   },
+   "wapen": {
+    "naam": "staf",
+    "schade": 1
+   },
+   "acties": [
+    "aanval",
+    "ijs"
+   ],
+   "beloning": {
+    "xp": 6,
+    "goud": 8,
+    "voorwerpen": [
+     "mana1"
+    ]
+   }
+  },
+  "goblin": {
+   "naam": "Goblin",
+   "kant": "kwaad",
+   "sil": "trol",
+   "basis": {
+    "leven": 4,
+    "mana": 0,
+    "kracht": 2,
+    "verdediging": 1,
+    "snelheid": 6,
+    "aanvalssnelheid": 5,
+    "reductie": 0
+   },
+   "wapen": {
+    "naam": "dolk",
+    "schade": 1,
+    "snelheid": 2
+   },
+   "acties": [
+    "aanval"
+   ],
+   "beloning": {
+    "xp": 3,
+    "goud": 3,
+    "voorwerpen": [
+     "sleutel"
+    ]
+   }
+  },
+  "reus": {
+   "naam": "Bergreus",
+   "kant": "kwaad",
+   "sil": "trol",
+   "basis": {
+    "leven": 14,
+    "mana": 0,
+    "kracht": 4,
+    "verdediging": 2,
+    "snelheid": 4,
+    "aanvalssnelheid": 1,
+    "reductie": 0
+   },
+   "wapen": {
+    "naam": "rotsblok",
+    "schade": 4
+   },
+   "acties": [
+    "aanval"
+   ],
+   "beloning": {
+    "xp": 10,
+    "goud": 12,
+    "voorwerpen": [
+     "edelsteen",
+     "malie"
+    ]
+   }
+  }
+ }
+}
