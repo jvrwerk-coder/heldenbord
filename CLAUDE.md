@@ -19,6 +19,7 @@ Een **companion-app voor tafelrollenspel**, voor een gezin dat samen speelt (twe
 - Niemand gaat dood: bij 0 hartjes ben je verslagen en word je later weer wakker. Geen gore.
 - Slimme of grappige oplossingen worden net zo beloond als vechten (knop "Goed idee!").
 - **Indeling: kaartentafel** (besloten 13 december 2026, variant C in `prototype/indeling.html`): monsters als grote kaarten in de bovenhelft met hun intentie erboven, een smalle middenlijn met ronde, goud, beurtvolgorde en "Beurt klaar", en in de onderhelft de held die aan de beurt is met zijn acties als hand kaarten.
+- **Grimoire** (besloten 13 december 2026, schets in `prototype/indeling.html`): het spreukenboek is een open boek over het scherm, opgebouwd zoals het boek in Might and Magic VII maar in eigen beeld. Aan de rechterrand lintjes per magieschool (plus Zelf gemaakt), links de spreuken van die school als iconen (nog niet geleerde als schaduw met het niveau), rechts de gekozen spreuk groot met runen, vertellerszin, "Spreken" en "★ In mijn hand". De hand in de kaartentafel is alleen een snelkoppeling: elke geleerde spreuk mag altijd uit het boek gesproken worden. Scholen en spreuken zijn data.
 - **Flexibel boven streng.** De app mag het creatieve tafelspel nooit verstoren. Niets is verplicht in te vullen (de app vult standaardwaarden in), er zijn geen harde poorten of maxima voor wat spelers mogen doen, en alles is tijdens het spel aan te passen. De snelle weg komt eerst, details staan onder "Meer".
 
 ## 3. Wat er al is
