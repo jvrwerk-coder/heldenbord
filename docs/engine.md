@@ -1,37 +1,33 @@
-# Engine-ontwerp: Heldenbord d20 (voorstel, 13 december 2026)
+# Engine-ontwerp: Heldenbord d20 (13 december 2026)
 
-> **Status: voorstel.** Dit is nog niet besloten. Waar dit ontwerp een regel uit CLAUDE.md §5 of het prototype verandert, staat dat in §13 als vraag. Pas na jouw akkoord komt het in CLAUDE.md.
+> **Status:** de besluiten van 13 december staan al in CLAUDE.md (§1, §5.7, §5.10, §5.13, §5.14): alleen encounters, onzichtbare worpen, uitwijken vanzelf, geen spreuk zonder mana, één actie vast, beurtvolgorde op aanvalssnelheid, volle rugzak weigert. De rest van dit ontwerp is nog een voorstel; de open punten staan in §13.
 
-Dit document ontwerpt de engine onder Heldenbord: een **kern** die voor elke regelset hetzelfde is, plus een eerste regelset **"Heldenbord d20"**, afgeleid van D&D (5e-stijl), maar kleiner en met getallen die een kind van 8 kan volgen. Het ontwerp ondersteunt alles wat tot nu toe besloten is:
+Dit document ontwerpt de engine onder Heldenbord: een **kern** die voor elke regelset hetzelfde is, plus een eerste regelset **"Heldenbord d20"**, afgeleid van D&D (5e-stijl), maar kleiner en met getallen die een kind van 8 kan volgen.
 
-- de kaartentafel;
-- de grimoire;
+**Reikwijdte: alleen encounters.** De engine doet gevechten: wie er meedoet, beurten, acties, spreuken, dranken, effecten, schade, buit en XP. Wat helden van gevecht naar gevecht meenemen (waarden, uitrusting, rugzak, gordel, XP, niveau, talenten) is de *invoer en uitvoer* van een encounter. Het verhaal maken de spelers: de engine kent geen avonturen, plaatsen, opdrachten of personages buiten het gevecht. Een verhaalengine kan later bovenop deze kern; daar houdt het ontwerp rekening mee, maar het bouwt er niets voor.
+
+Het ontwerp ondersteunt wat tot nu toe besloten is:
+
+- de kaartentafel en de grimoire;
 - leven- en manabalken;
-- de gordel met dranken;
-- de MM7-rugzak;
+- de gordel met dranken en de MM7-rugzak;
 - monsters bijplaatsen, zelf maken en per foto toevoegen;
 - afstanden uit kunnen zetten, met uitwijken;
-- Terug en het logboek;
-- "flexibel boven streng".
+- Terug en het gevechtslog.
 
 ---
 
 ## 1. Grondslagen
 
-Zes regels sturen alles.
-
 1. **Reken, overschrijf nooit** (CLAUDE.md §5.2): afgeleide waarden komen altijd uit *formule + effecten*. Alleen hulpbronnen (leven, mana), voorraden (goud, XP) en de inventaris zijn opgeslagen toestand.
-2. **Alles is een opdracht.** Elke verandering, ook een handmatige aanpassing door de spelleider, is een *opdracht* die *gebeurtenissen* oplevert. De stand is wat je krijgt door alle gebeurtenissen af te spelen (event sourcing).
-   - **Terug** = de laatste opdracht weghalen en opnieuw afspelen.
-   - Het **logboek** = elke gebeurtenis als zin.
-3. **Data, geen code.** Effecten, acties, spreuken, voorwerpen, talenten, monsters, klassen, rassen én de formules zijn JSON. Wat een actie *doet*, is een lijstje **bouwstenen** (§7). Een bouwsteen is code; de combinatie is data. De `run: (e, t) => …`-functies uit het prototype verdwijnen.
-4. **De tafel beslist, de app rekent.** De app vraagt, stelt voor en rekent, maar verbiedt bijna niets.
-   - Doelwit, bereik en wie naast wie staat, kiezen de spelers.
-   - Elke worp mag zelf gegooid worden.
-   - Elke waarde mag worden aangepast.
-   - Waar een regel "nee" zou zeggen, zegt de engine "dit kan eigenlijk niet: toch doen?" (een **waarschuwing**, geen weigering).
-5. **Deterministisch.** Er is één random-generator met seed. Elke worp wordt *als uitkomst* in de gebeurtenis opgeslagen, zodat afspelen na Terug precies dezelfde worpen geeft.
-6. **Geen DOM, geen tijd.** De kern is pure TypeScript: geen `Date.now()`, geen `Math.random()`, geen opslag. Daardoor kan dezelfde kern later ook onder de tekst-RPG met AI-verteller draaien.
+2. **Binnen een encounter is alles een opdracht.** Elke verandering in een gevecht is een *opdracht* die *gebeurtenissen* oplevert; de gevechtsstand is wat je krijgt door ze af te spelen.
+   - **Terug** = de laatste opdracht weghalen en de rest van dit gevecht opnieuw afspelen.
+   - Het **gevechtslog** = elke gebeurtenis als zin.
+   - Buiten een gevecht (winkel, heldenboek, niveau omhoog) is er geen geschiedenis: dat zijn gewone bewerkingen op de heldenstand.
+3. **Data, geen code.** Effecten, acties, spreuken, voorwerpen, talenten, monsters, klassen, rassen én de formules zijn JSON. Wat een actie *doet*, is een lijstje **bouwstenen** (§7). De `run: (e, t) => …`-functies uit het prototype verdwijnen.
+4. **Vaste spelregels, vrije tafel.** De engine houdt zich aan een paar harde regels: één actie per beurt, geen spreuk zonder mana, een volle rugzak weigert. Waar de *tafel* beslist (doelwit, bereik, wie naast wie staat, monsters bijplaatsen, waarden aanpassen), vraagt de app of volgt hij, maar verbiedt hij niets.
+5. **Onzichtbaar en deterministisch.** De engine gooit zelf, met één random-generator met seed. De worpen zie je niet. Elke worp wordt wel *als uitkomst* in de gebeurtenis bewaard, zodat Terug precies hetzelfde gevecht teruggeeft, en tests reproduceerbaar zijn.
+6. **Geen DOM, geen tijd.** De kern is pure TypeScript: geen `Date.now()`, geen `Math.random()`, geen opslag. Dezelfde kern kan later onder de tekst-RPG of een verhaalengine draaien.
 
 ---
 
@@ -42,8 +38,8 @@ Zes regels sturen alles.
 │ Interface (Preact/Svelte)  — toont, vertaalt gebaren naar     │
 │                               opdrachten, leest uitleg        │
 ├──────────────────────────────────────────────────────────────┤
-│ Spel (sessie)   opdracht → valideren → gebeurtenissen →       │
-│                 toepassen → stand · Terug · logboek · opslaan │
+│ Encounter       opdracht → valideren → gebeurtenissen →       │
+│                 toepassen → stand · Terug · gevechtslog       │
 ├──────────────────────────────────────────────────────────────┤
 │ Regelset "d20"  formules · beslisser · beurtvolgorde ·        │
 │ (verwisselbaar) progressie · monstergedrag · inventaris-vorm  │
@@ -62,7 +58,8 @@ Mappen (TypeScript-pakket `@heldenbord/engine`):
 engine/
   kern/        wezen.ts  effect.ts  bereken.ts  formule.ts  hulpbron.ts
                bouwstenen.ts  ronde.ts  rng.ts  inventaris.ts  uitleg.ts
-  spel/        sessie.ts  opdrachten.ts  gebeurtenissen.ts  terug.ts  logboek.ts
+  encounter/   encounter.ts  opdrachten.ts  gebeurtenissen.ts  terug.ts  log.ts
+  helden/      heldenstand.ts  winkel.ts  niveau.ts   (buiten het gevecht, zonder geschiedenis)
   regelsets/
     d20/       regelset.ts  formules.json  beslisser.ts  progressie.ts
                gedrag.ts  zinnen.nl.json
@@ -81,7 +78,7 @@ Zoals in D&D zijn er zes attributen, maar we slaan direct de *bonus* op (−1 to
 | Attribuut | Code | Gebruikt voor |
 | --- | --- | --- |
 | Kracht | `kra` | melee-aanval en -schade, dragen |
-| Behendigheid | `beh` | afstandsaanval, verdediging, uitwijken, initiatief |
+| Behendigheid | `beh` | afstandsaanval, verdediging, aanvalssnelheid |
 | Uithouding | `uit` | leven, weerstaan van gif/kou |
 | Verstand | `ver` | spreukaanval, mana |
 | Wijsheid | `wij` | manaherstel, weerstaan van betovering |
@@ -107,7 +104,7 @@ Eerste gok voor "Heldenbord d20". De getallen zijn vulling, zoals afgesproken.
 | `verdediging` | `10 + beh` (harnas en schild komen als effect) | 5–25 |
 | `spreukmoeilijkheid` | `8 + ver + vaardigheid`: het getal dat een doelwit moet halen om te weerstaan | 5–25 |
 | `snelheid` | `ras.snelheid` (vakjes) | 0–8 |
-| `initiatief` | `beh` | −2–10 |
+| `aanvalssnelheid` | `beh + wapen.snelheid` (dolk +2, zwaard 0, strijdbijl −2, staf 0); bepaalt de beurtvolgorde (§6.1) | −5–15 |
 | `schadevermindering` | `0` (alleen via effecten) | 0–0,9 |
 
 - **Klasse** en **ras** zijn data. Voorbeelden:
@@ -159,8 +156,7 @@ Sommige effecten gelden alleen in een bepaalde situatie. Een modificatie krijgt 
 
 ```json
 { "id": "uitwijken", "naam": "Uitwijken", "duur": { "tot": "eigenBeurt" }, "stapel": "ververs",
-  "mods": [ { "doel": "verdediging", "op": "add", "v": 2, "als": { "aanval": "melee" } } ],
-  "medaillon": "uitwijken" }
+  "mods": [ { "doel": "verdediging", "op": "add", "v": 2, "als": { "aanval": "melee" } } ] }
 ```
 
 - Contextsleutels: `aanval` (`melee`/`afstand`/`spreuk`), `school`, `bron`, `doelwitKant`, `tags` van het wapen.
@@ -191,9 +187,8 @@ De beslisser is een **strategy** (CLAUDE.md §4). Hij krijgt een *poging* en gee
 
 - **20** = superworp: altijd raak, dubbele schade (zoals nu).
 - **1** = altijd mis (nieuw, D&D; zie §13).
-- **Voordeel / nadeel** (D&D): gooi twee keer, de hoogste of de laagste telt. Voordeel en nadeel heffen elkaar op; meer dan één van een soort telt niet extra.
-  - Het talent "Twee kansen" wordt *voordeel op aanvallen*. Dat is hetzelfde gedrag als nu.
-  - De HUD toont dan twee dobbelstenen, met de niet-tellende vaag.
+- **Voordeel / nadeel** (D&D): de engine gooit twee keer, de hoogste of de laagste telt. Voordeel en nadeel heffen elkaar op; meer dan één van een soort telt niet extra. Het talent "Twee kansen" wordt *voordeel op aanvallen*: hetzelfde gedrag als nu.
+- **Niets ervan is te zien.** De interface krijgt alleen de uitkomst: `raak`, `mis`, `superworp`, `ontweken`, met hooguit een klein symbool.
 
 ### 5.2 Weerstandsworp (D&D "saving throw")
 
@@ -212,38 +207,36 @@ Het verschil met de huidige regels: bevriezen lukt nu altijd, behalve tijdens we
 - Dan: × 2 bij een superworp, + meesterschap, × (1 − schadevermindering), afgerond, minimaal 1 (zoals nu).
 - **Schadesoorten** (`vuur`, `kou`, `gif`, `fysiek`) zijn tags. Effecten kunnen daarop `reduce` of `zwak` geven. Daar komt de **zwakke plek** uit het invulscherm terecht: "zwak voor vuur" = dubbele vuurschade.
 
-### 5.4 Zelf gooien
+### 5.4 Onzichtbare worpen
 
-Elke worp kan als **getal van buiten** binnenkomen ("vasthouden = zelf gegooid getal kiezen"). De opdracht draagt dan `worp: 14` en de rng wordt overgeslagen. Het logboek zegt "gooide zelf 14".
+- Er is geen worpscherm en geen "zelf gooien" meer (het worp-vel in `schermen.html` vervalt).
+- Een gebeurtenis bewaart de getallen wel (`d20`, `bonus`, `tegen`), voor Terug, voor tests en voor het tabblad Waarden van een ontwikkelaar. De gewone interface en het gevechtslog tonen alleen de uitkomst: "Uil schiet op Trol 1: raak, 2 schade."
 
 ### 5.5 Uitwijken (CLAUDE.md §5.13)
 
-- Een actie met tag `afstand`, zoals een boog, gooien of een spreuk op afstand, voegt na afloop bij de aanvaller het effect `uitwijken` toe, met duur tot de eigen volgende beurt.
-- Twee varianten liggen klaar als regelset-instelling:
-  - **A (aanbevolen): nadeel** voor een melee-aanval op een uitwijkende held. Er hoeft geen getal getuned te worden, en het is te zien als twee dobbelstenen waarvan de laagste telt.
-  - **B: +N verdediging** tegen melee, zoals het voorbeeld in §4.2.
-- Of uitwijken ook geldt als *afstanden aan* staat, is een instelling (`uitwijken: "altijd" | "alleenZonderAfstanden"`).
+- Een actie met tag `afstand` (boog, gooien, spreuk op afstand) geeft de aanvaller na afloop vanzelf het effect `uitwijken`, met duur tot zijn eigen volgende beurt. Er is geen knop en geen medaillon.
+- Een melee-aanval op hem krijgt **nadeel** (aanbevolen; de regelset kan ook "+N verdediging" kiezen).
+- Mist de aanval *door* het uitwijken (de hoogste van de twee worpen was raak geweest), dan zegt de HUD "Uil ontwijkt Trol 1". Anders gewoon "mis".
+- Of uitwijken ook geldt als *afstanden aan* staat, is een instelling (`uitwijkenAls: "altijd" | "alleenZonderAfstanden"`).
 
 ---
 
 ## 6. Ronde, beurt en acties
 
-### 6.1 Beurtvolgorde (strategy)
+### 6.1 Beurtvolgorde: aanvalssnelheid
 
-- **Standaard: vast**, zoals nu. Helden, elk direct gevolgd door zijn familiar, dan monsters.
-- **Optie: initiatief** (D&D). Iedereen gooit `d20 + initiatief` bij het begin van een gevecht.
-- **Bijplaatsen** (CLAUDE.md §5.12): een nieuw monster komt in de *lopende* ronde achteraan de monsterbeurten. De volgorde is een lijst die tijdens de ronde mag groeien. Wie verslagen of weggehaald is, wordt overgeslagen.
+- Aan het begin van elke ronde sorteert de engine alle wezens die meedoen op **aanvalssnelheid** (§3.2), hoogste eerst. Omdat het een afgeleide waarde is, tellen wapen, versnellen, bevroren en talenten vanzelf mee.
+- Gelijke snelheid: helden voor monsters; daarna een vaste, stabiele volgorde (volgorde van binnenkomst). Geen dobbelsteen.
+- Een familiar heeft zijn eigen aanvalssnelheid en dus zijn eigen plek.
+- **Bijplaatsen** (CLAUDE.md §5.12): een nieuw monster speelt nog deze ronde, op zijn plek tussen wie nog niet aan de beurt was. Wie verslagen of weggehaald is, wordt overgeslagen.
+- De beurtvolgorde in de middenlijn toont de volgorde van deze ronde.
+- De beurtvolgorde blijft een *strategy*, zodat een andere regelset het anders kan doen.
 
 ### 6.2 Wat een beurt geeft
 
-De regelset bepaalt het budget per beurt:
-
-- `actie: 1`;
-- `lopen: snelheid` (alleen getoond als afstanden aan staan);
-- `drinken: onbeperkt`, ook buiten de beurt;
-- `geven: onbeperkt`.
-
-Het budget is een **advies**: na de ene actie blijven de kaarten kiesbaar, met de waarschuwing "je hebt je actie al gebruikt: toch?". Zo hindert de app het tafelspel niet.
+- **Eén actie, vast.** Na de actie zijn de actiekaarten vaag tot de volgende beurt.
+- **Lopen** tot `snelheid` vakjes, aan tafel (alleen getoond als afstanden aan staan).
+- **Drinken** (gordel of rugzak) en **geven** mogen altijd, ook buiten de beurt, en kosten geen actie. Gooien (een bom, een pijl) kost wel je actie.
 
 ### 6.3 Rondetick
 
@@ -278,11 +271,11 @@ Hier is "bijMislukt" = het doelwit weerstond niet.
 
 - **Upgrades van talenten** (Heet vuur, Diepvries) zijn **patches op actiedata**: `{"actie": "vuur", "zet": {"schade": 3}}`. Ze zijn geen code meer zoals `e.upg.vuur`.
 - **Dranken** zijn voorwerpen met `gebruik: [ {herstel: leven, hoeveel: "2"} ]` en een tag `drank` (voor de gordel). Klein, gewoon en groot zijn drie data-items met dezelfde flesvorm × kleur.
-- **Manakosten**: is er te weinig mana, dan geeft de engine een waarschuwing, geen verbod. De spelleider mag het toch toestaan; de balk gaat dan niet onder 0.
+- **Manakosten**: te weinig mana = de spreuk **kan niet**. De kaart in de hand en de sigil in het grimoire zijn dan vaag; twee keer tikken doet niets.
 
 ---
 
-## 8. Inventaris: MM7-raster, uitrusting, gordel, groepskist
+## 8. Inventaris: MM7-raster, uitrusting, gordel
 
 ### 8.1 Rugzakraster
 
@@ -290,11 +283,12 @@ Hier is "bijMislukt" = het doelwit weerstond niet.
 - Een voorwerp heeft een **vorm** `b × h`: zwaard 1 × 3, schild 2 × 2, drank 1 × 1. Draaien mag (`draaibaar`, standaard ja).
 - Opgeslagen per voorwerp: `{ item, x, y, gedraaid, aantal }`. Stapelen kan alleen bij items met `stapel > 1`, bijvoorbeeld pijlen.
 - `pastOp(raster, vorm, x, y)` en `eersteVrijePlek(raster, vorm)` zijn pure functies. De HUD gebruikt ze voor de stippellijn "hier past het".
-- **Vol = niet weigeren** ("flexibel boven streng"). Wat niet past, gaat naar de **groepskist**: een onbeperkte, gedeelde lijst onder de spelleider. Er raakt dus nooit iets kwijt. Buit gaat naar de held bij wie het past, anders naar de kist.
+- **Past het niet, dan weigert de rugzak**, met een melding ("Past niet in de rugzak van Uil").
+- **Buit** gaat naar de held bij wie het past (de leegste eerst). Past het bij niemand, dan blijft het op het buitscherm liggen tot iemand ruimte maakt; wat bij het sluiten van het buitscherm nog ligt, blijft achter.
 
 ### 8.2 Uitrusting
 
-Uitrusting werkt zoals in §5.10: vier plekken die een blijvend effect geven met bron `slot:<plek>`. Afdoen zet het voorwerp op de eerste vrije plek in het raster, of anders in de groepskist.
+Uitrusting werkt zoals in §5.10: vier plekken die een blijvend effect geven met bron `slot:<plek>`. Afdoen zet het voorwerp op de eerste vrije plek in het raster; is er geen plek, dan weigert het (test 10).
 
 ### 8.3 Gordel
 
@@ -356,16 +350,16 @@ De progressie blijft zoals nu: XP per held, het instelbare tempo, maximaal nivea
 
 ---
 
-## 11. Spel: opdrachten, gebeurtenissen, Terug en logboek
+## 11. Encounter: opdrachten, gebeurtenissen, Terug en gevechtslog
 
 ### 11.1 Opdrachten (wat de interface stuurt)
 
 ```
-StartGevecht · Actie {wie, actie, doelwit?, worp?} · Gebruik {wie, item, doelwit?}
+StartGevecht · Actie {wie, actie, doelwit?} · Gebruik {wie, item, doelwit?}
 BeurtKlaar · PlaatsMonster {soort|sjabloon, aantal, foto?} · HaalWeg {wezen}
 Verplaats {item, naar: raster|gordel|uitrusting|held|kist|toonbank} · Koop · Verkoop
 KiesTalent · GoedIdee {held} · DoelBereikt · GeefBuit · Pas aan {wezen, waarde, nieuw}
-ZetInstelling {afstanden|tempo|…}
+ZetInstelling {afstanden|tempo|…} · EindeGevecht
 ```
 
 ### 11.2 Gebeurtenissen (wat er gebeurde)
@@ -384,26 +378,25 @@ Gebeurtenissen zijn klein en feitelijk, met de worpen erin:
 
 ### 11.3 Handmatig aanpassen past in de gouden regel
 
-"Pas aan" (heldenboek → waarden, monster aanpassen) wordt nooit een overschreven getal.
+"Pas aan" (heldenboek → waarden, een monster aanpassen) wordt nooit een overschreven getal, in en buiten een gevecht.
 
 - Bij een afgeleide waarde wordt het een **blijvend effect** met bron `handmatig`, als `set` of `add`. In de uitleg staat dan "door jullie aangepast" en het is weer weg te halen.
-- Bij een hulpbron (leven nu) wordt het een gebeurtenis `zet`.
+- Bij een hulpbron (leven nu) wordt het in een gevecht een gebeurtenis `zet` (dus met Terug), daarbuiten een gewone bewerking.
 
-### 11.4 Logboek
+### 11.4 Gevechtslog
 
-- Elke gebeurtenis heeft een **zinsjabloon** in `zinnen.nl.json`, bijvoorbeeld: `"{wie} schiet op {op}: {d20} + {bonus} = {totaal} tegen {tegen}, raak. {op} verliest {hoeveel} leven."`
-- Eén opdracht wordt één alinea in het logboek ("het avontuur in zinnen").
-- Het logboek is dus geen aparte opslag maar een *weergave* van de gebeurtenissen.
-- Andere weergaven van dezelfde gebeurtenissen:
-  - **de hand** in de kaartentafel: de laatst gesproken spreuken van de held, plus zijn vaste acties;
-  - **meesterschap**: het aantal treffers per wapen;
-  - **net verloren** op de balk.
+- Elke gebeurtenis heeft een **zinsjabloon** in `zinnen.nl.json`, zonder getallen van worpen: `"{wie} schiet op {op}: raak. {op} verliest {hoeveel} leven."`, `"{op} ontwijkt {wie}."`
+- Eén opdracht wordt één alinea. Het log hoort bij één gevecht; er is geen verhaal-logboek (dat maken de spelers).
+- Het log is geen aparte opslag maar een *weergave* van de gebeurtenissen. Andere weergaven ervan: **de hand** (laatst gesproken spreuken) en **net verloren** op de balk.
 
-### 11.5 Opslaan
+### 11.5 Einde gevecht en opslaan
 
-- De stand op schijf bestaat uit `{ versie, regelset, seed, contentversie, snapshot, opdrachten[], gebeurtenissen[] }` in IndexedDB.
-- Export is hetzelfde bestand, als JSON.
-- Een `versie` en migratiefuncties zorgen dat oude saves blijven laden.
+- **EindeGevecht** (laatste vijand weg, of de spelleider sluit af) zet de uitkomst om naar de **heldenstand**: leven en mana nu, verbruikte dranken, buit, XP, meesterschapstellers (treffers per wapen) en de laatst gesproken spreuken. Effecten met `tot: eindeGevecht` vervallen. Daarna is het gevecht niet meer terug te draaien.
+- Op schijf (IndexedDB) staan:
+  - de **heldenstand**: helden, inventaris, goud, instellingen;
+  - het **lopende gevecht**, als er een is: `{ seed, snapshot, opdrachten[], gebeurtenissen[] }`, zodat je na het sluiten van de app verder kunt;
+  - de **content-bibliotheek** (zelf gemaakte monsters, voorwerpen).
+- Export en import zijn hetzelfde, als JSON. Een `versie` met migratiefuncties houdt oude saves leesbaar.
 
 ---
 
@@ -425,7 +418,9 @@ interface Regelset {
   instellingen: { afstanden: boolean; uitwijken: "nadeel" | number;
                   uitwijkenAls: "altijd" | "alleenZonderAfstanden";
                   weerstandsworp: boolean; eenIsMis: boolean; tempo: number };
-  zinnen: Zinnen;                      // logboek, monsterbeurt, waarschuwingen
+  // vast in d20, niet instelbaar: 1 actie per beurt, geen spreuk zonder mana,
+  // volle rugzak weigert, worpen onzichtbaar
+  zinnen: Zinnen;                      // gevechtslog, monsterbeurt, meldingen ("past niet", "te weinig mana")
 }
 
 interface Beslisser {
@@ -439,27 +434,40 @@ Een tweede regelset, zoals Gloomhaven met kaarten of Fallout met percentages, ve
 
 ---
 
-## 13. Wat dit verandert: jouw akkoord nodig
+## 13. Wat dit verandert
+
+**Al besloten (13 december 2026, staat in CLAUDE.md):**
+
+| Onderwerp | Besluit |
+| --- | --- |
+| Reikwijdte | alleen encounters; het verhaal maken de spelers |
+| Worpen | onzichtbaar; hooguit een symbool bij de uitkomst; worpscherm vervalt |
+| Uitwijken | vanzelf na een afstandsaanval, alleen gemeld ("Uil ontwijkt Trol 1") |
+| Mana | spreuk zonder genoeg mana kan niet |
+| Actie | één per beurt, vast |
+| Beurtvolgorde | op berekende aanvalssnelheid, elke ronde opnieuw |
+| Rugzak | raster van 40 vakken met vormen; vol = weigeren |
+
+**Nog jouw akkoord nodig:**
 
 | # | Verandering | Nu | Voorstel |
 | --- | --- | --- | --- |
 | 1 | Waarden | vijf vaste waarden (hartjes, kracht, verdediging, snelheid, vermindering) | zes attributen + afgeleide waarden via formules |
-| 2 | Hartjes | max 1–30 | `leven` met formule; grens 1–80 |
-| 3 | Mana | bestaat niet | hulpbron met formule; herstel per beurt; spreuken kosten mana |
-| 4 | Aanval | d20 + kracht ≥ 10 + verdediging | d20 + (attribuut + vaardigheid) ≥ verdediging (= 10 + beh + harnas); voor kinderen hetzelfde gevoel |
-| 5 | Een 1 | geen betekenis | altijd mis (instelbaar) |
+| 2 | Leven | max 1–30 hartjes | `leven` met formule; grens 1–80 |
+| 3 | Mana-formule | bestaat niet | `mana.max` uit klasse + verstand + niveau; herstel per beurt uit wijsheid |
+| 4 | Aanval | d20 + kracht ≥ 10 + verdediging | d20 + (attribuut + vaardigheid) ≥ verdediging (= 10 + beh + harnas) |
+| 5 | Een 1 | geen betekenis | altijd mis |
 | 6 | Bevriezen, kikker, gif | lukt altijd (behalve tijdens weerstand) | weerstandsworp (instelbaar; uit = zoals nu) |
 | 7 | Twee kansen | eigen regel | wordt "voordeel", dezelfde uitkomst |
-| 8 | Rugzak | max 8 voorwerpen, vol = weigeren | raster 40 vakken met vormen; vol = groepskist |
-| 9 | Beurt | één actie (hard) | één actie als advies, met waarschuwing |
-| 10 | Uitwijken | n.v.t. | na afstandsaanval: nadeel voor melee tegen jou, tot je volgende beurt |
-| 11 | Talent-upgrades | code (`e.upg`) | patches op actiedata |
-| 12 | Handmatig aanpassen | overschrijft | blijvend effect `handmatig` |
+| 8 | Uitwijken, hoe | — | nadeel voor de melee-aanval (of +N verdediging) |
+| 9 | Aanvalssnelheid | — | `beh + wapen.snelheid` (dolk +2, zwaard 0, strijdbijl −2) |
+| 10 | Talent-upgrades | code (`e.upg`) | patches op actiedata |
+| 11 | Handmatig aanpassen | overschrijft | blijvend effect `handmatig` |
+| 12 | Buit die nergens past | naar de leegste rugzak | blijft op het buitscherm tot iemand ruimte maakt; daarna achtergelaten |
 
 **Wat gelijk blijft:**
 - het effectensysteem en de rekenvolgorde;
 - weerstand na een hard effect;
-- de grenzen-gedachte;
 - superworp = dubbel;
 - meesterschap;
 - XP, tempo, 1 van 3 talentkaarten;
@@ -474,26 +482,27 @@ Een tweede regelset, zoals Gloomhaven met kaarten of Fallout met percentages, ve
 
 13. Formule: `leven.max` volgt uit ras + klasse + uithouding + niveau; een effect +1 `uit` verhoogt `leven.max`; de uitleg noemt elk deel.
 14. Hulpbron: max daalt onder `nu` → `nu` wordt begrensd; niveau omhoog vult het verschil bij.
-15. Mana: spreuk kost 2; bij 1 mana komt er een waarschuwing en gaat het met akkoord toch, waarbij de balk op 0 blijft; herstel bij het begin van de eigen beurt.
-16. Voordeel + nadeel heffen elkaar op; twee keer voordeel telt als één.
-17. Uitwijken: na een boogschot geeft een melee-aanval op de schutter nadeel, een afstandsaanval niet; het effect is weg bij het begin van zijn volgende beurt.
+15. Mana: spreuk kost 2; bij 1 mana wordt de opdracht geweigerd en verandert er niets; herstel bij het begin van de eigen beurt.
+16. Voordeel + nadeel heffen elkaar op; twee keer voordeel telt als één. Tweede actie in dezelfde beurt wordt geweigerd.
+17. Uitwijken: na een boogschot geeft een melee-aanval op de schutter nadeel, een afstandsaanval niet; mist hij door het nadeel, dan is de uitkomst `ontweken`; het effect is weg bij het begin van zijn volgende beurt.
 18. Afstanden uit: de monsterbeurtzin bevat geen vakjes; uitwijken volgt de instelling.
 19. Weerstandsworp: ijs met `weerstandsworp: false` werkt zoals nu.
-20. Raster: een zwaard van 1 × 3 past niet in een gat van 1 × 2, gedraaid wel waar dat kan; vol → groepskist.
+20. Raster: een zwaard van 1 × 3 past niet in een gat van 1 × 2, gedraaid wel waar dat kan; vol → geweigerd, rugzak ongewijzigd.
 21. Gordel: drinken via een gordelvak haalt één drank uit het raster; het vak blijft vaag als de drank op is.
 22. Terug: actie met worp → Terug → stand is identiek (diep gelijk); opnieuw afspelen geeft dezelfde worpen.
-23. Logboek: elke gebeurtenissoort heeft een zin; geen ontbrekende sjablonen.
-24. Monster bijplaatsen midden in de ronde: het komt achteraan deze ronde.
+23. Gevechtslog: elke gebeurtenissoort heeft een zin; geen zin bevat worpgetallen.
+24. Beurtvolgorde: gesorteerd op aanvalssnelheid; versnellen verschuift iemand naar voren in de volgende ronde; een bijgeplaatst monster speelt nog deze ronde op zijn plek tussen wie nog niet aan de beurt was.
 25. Zelfgemaakt monster met alleen een naam: krijgt het sjabloon "gewoon".
 26. Handmatig aanpassen is weg te halen en staat in de uitleg.
 27. Formulevalidator: een cirkel (`a` hangt van `b` af, `b` van `a`) wordt bij het laden geweigerd, met een Nederlandse foutmelding.
+28. Einde gevecht: leven, mana, buit, XP en meesterschap staan in de heldenstand; `tot: eindeGevecht`-effecten zijn weg; Terug kan niet meer.
 
 ---
 
 ## 15. Volgorde van bouwen (past in fase 1 en 3)
 
 1. `kern/` met effecten, rekenvolgorde, formules, hulpbronnen en uitleg, plus de tests 1–6, 12–14 en 27.
-2. `spel/`: opdrachten, gebeurtenissen, Terug en logboek (tests 22, 23, 26).
+2. `encounter/` en `helden/`: opdrachten, gebeurtenissen, Terug, gevechtslog en einde gevecht (tests 22, 23, 26, 28).
 3. `regelsets/d20`: beslisser, beurtvolgorde, progressie en gedrag (tests 7–9, 11, 15–19, 24, 25).
-4. Inventaris: raster, uitrusting, gordel en groepskist (tests 10, 20, 21).
+4. Inventaris: raster, uitrusting en gordel (tests 10, 20, 21).
 5. `content/`: de prototype-content omzetten naar JSON, met schema's en validatie.

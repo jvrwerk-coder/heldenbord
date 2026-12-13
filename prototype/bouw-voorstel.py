@@ -312,12 +312,12 @@ def vel_instellingen():
         h += mkaart(x, 96, "Trol 1", "trol", 6, 8, intentie)
         h += akaart(x + 190, 126, "Vuur", "vlam", spreuk, "blauw", 0, 1, "#24406b")
         h += f'<div class="lijst rood" style="{st(x, 390, 330, 100)}padding:16px 18px;font-size:18px;line-height:1.35"><p class="disp" style="font-size:16px;color:#f0a093">monsterbeurt</p>{beurt}</div>'
+    ontwijk = '<svg viewBox="0 0 32 32" width="30" height="30" style="flex:none"><path d="M6 24 C 6 12, 14 8, 24 8 M18 3 L24 8 L18 13" fill="none" stroke="#f0c676" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     h += (f'<div class="lijst goud" style="{st(930, 520, 330, 250)}padding:16px 18px;font-size:17px;line-height:1.4">'
           '<p class="disp" style="font-size:16px;color:#f0c676">uitwijken</p>'
-          '<p style="margin-top:6px">Uil schoot met zijn boog. Tot zijn volgende beurt:</p>'
-          '<p style="margin-top:8px"><span class="med" style="background:none;border-color:#cfa95e;color:#f0c676;font-size:17px;padding:3px 12px">uitwijken</span></p>'
-          '<p style="margin-top:10px">Trol 1 slaat Uil: <b>14</b>, nodig was 13, maar Uil wijkt uit: <b>mis</b>.</p>'
-          '<p style="margin-top:8px;font-size:15px;color:#b8b1a5">Hoeveel extra kans: later, in de regels.</p></div>')
+          '<p style="margin-top:6px">Uil schoot met zijn boog. Trol 1 slaat terug:</p>'
+          f'<div style="margin-top:12px;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(207,169,94,.5);background:rgba(0,0,0,.35)">{ontwijk}<span style="font-size:19px"><b>Uil</b> ontwijkt <b>Trol 1</b></span></div>'
+          '<p style="margin-top:12px;font-size:15px;color:#b8b1a5">Gaat vanzelf; geen knop, geen dobbelsteen in beeld. Alleen deze melding.</p></div>')
     h += (f'<p class="abs" style="{st(590, 530, 320)}font-size:17px;color:#b8b1a5;line-height:1.45">Met afstanden aan blijft alles zoals nu: bereik op de kaart, de vraag "binnen 4 vakjes?" en hoe ver een monster loopt.</p>')
     return h
 
@@ -325,7 +325,7 @@ def vel_instellingen():
 VELLEN = [
     ("Spelscherm", "Volwassener: <b>balken</b> in plaats van hartjes (leven rood, mana blauw, rechtop naast het portret zoals MM7, liggend op kaarten), <b>lijn-iconen in inkt</b> en <b>silhouetten</b> in plaats van emoji, rechte hoeken. Spreukkaarten tonen hun <b>manakosten</b>. Onder de hand de <b>gordel</b>: vier snelvakken met dranken, twee keer tikken drinkt.", vel_spel),
     ("Rugzak (MM7)", "Een raster van <b>40 vakken</b> (8 × 5). Voorwerpen hebben een <b>vorm</b> (zwaard 1 × 3, schild 2 × 2, drank 1 × 1) en wat past, mag mee; tijdens het slepen laat een stippellijn zien waar het past. Links het poppetje met de draagplekken en de <b>gordel</b>: sleep een drank erheen. <b>Slepen</b> verplaatst of draait, <b>twee keer tikken</b> gebruikt.", vel_rugzak_mm7),
-    ("Spel-instellingen: afstanden", "Onder <b>⚙ Spel</b> zet je <b>Afstanden</b> aan of uit, ook midden in een gevecht. Uit: geen vakjes op kaarten, intentiebordjes en in de monsterbeurt, geen vraag naar bereik, geen snelheid. Een <b>afstandswapen</b> geeft dan tot je volgende beurt een medaillon <b>uitwijken</b>: een melee-tegenaanval mist vaker.", vel_instellingen),
+    ("Spel-instellingen: afstanden", "Onder <b>⚙ Spel</b> zet je <b>Afstanden</b> aan of uit, ook midden in een gevecht. Uit: geen vakjes op kaarten, intentiebordjes en in de monsterbeurt, geen vraag naar bereik, geen snelheid. Na een aanval met een <b>afstandswapen</b> wijk je vanzelf uit voor een melee-tegenaanval; de app <b>meldt</b> alleen “Uil ontwijkt Trol 1”. Worpen zie je nooit.", vel_instellingen),
     ("Dranken en balken", "Drie maten dranken in twee kleuren, elk met een eigen fles (geen nieuw beeld per drank: vorm × kleur). De balken in detail. De <b>getallen zijn vulling</b>: wat leven, mana en dranken precies zijn, rekent later de kern uit.", vel_dranken),
 ]
 

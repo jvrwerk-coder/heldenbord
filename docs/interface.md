@@ -82,7 +82,15 @@ Staat in [`prototype/voorstel-hud.html`](../prototype/voorstel-hud.html) (gemaak
 
 ## Afstanden uit te schakelen (besloten 13 december 2026)
 
-Onder ⚙ Spel staat de schakelaar **Afstanden**. Uit: geen "binnen N vakjes?", geen vakjes op kaarten en in de monsterbeurt, geen snelheid. De spelers bepalen aan tafel wie wat kan raken. Wie met een afstandswapen aanvalt, krijgt tot zijn volgende beurt een medaillon **uitwijken**: meer kans dat een melee-tegenaanval mist. Zie CLAUDE.md §5.13 en het vel "Spel-instellingen" in `prototype/voorstel-hud.html`.
+Onder ⚙ Spel staat de schakelaar **Afstanden**. Uit: geen "binnen N vakjes?", geen vakjes op kaarten en in de monsterbeurt, geen snelheid. De spelers bepalen aan tafel wie wat kan raken. Wie met een afstandswapen aanvalt, wijkt tot zijn volgende beurt vanzelf makkelijker uit voor een melee-tegenaanval; de app meldt alleen "Uil ontwijkt Trol 1".
+
+## Gevecht: onzichtbare worpen en vaste beurt (besloten 13 december 2026)
+
+- **Worpen zijn onzichtbaar**: geen worpscherm en geen dobbelsteen in beeld, hooguit een klein symbool bij de uitkomst. Het worp-vel in `schermen.html` vervalt.
+- **Eén actie per beurt**, daarna zijn de actiekaarten vaag. **Spreuken zonder genoeg mana** zijn vaag en niet te spreken.
+- **Beurtvolgorde** op berekende aanvalssnelheid, elke ronde opnieuw; de middenlijn toont die volgorde.
+- **Volle rugzak weigert**, met een melding.
+- De engine doet **alleen encounters**; het verhaal maken de spelers. Ontwerp: `docs/engine.md`. Zie CLAUDE.md §5.13 en het vel "Spel-instellingen" in `prototype/voorstel-hud.html`.
 
 ## Geschetst, maar nog niet expliciet gekozen
 
