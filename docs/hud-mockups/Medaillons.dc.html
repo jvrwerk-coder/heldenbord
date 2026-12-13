@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Medaillons met rondeteller</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:Cinzel;src:url(/_blob/7fd875013b4632649a18422526274cda)}
+@font-face{font-family:Garamond;src:url(/_blob/ca2fefd8f1bbd424c6a356e4297d2b9a)}
+body{margin:0}
+.frm{background:url(/_blob/b301926e7f3618abff166cc3018dcae2) 0 0/100% 100%}
+</style>
+</helmet>
+<div style="width:880px;height:560px;box-sizing:border-box;padding:32px 36px;background:#1d1915;font-family:Garamond,serif;color:#e8e0cf;display:flex;flex-direction:column;gap:20px">
+<div>
+<h1 style="margin:0;font:28px Cinzel,serif;color:#dcc8a0">Medaillons met rondeteller</h1>
+<p style="margin:6px 0 0;font-size:19px;color:#a69a85">Toestanden hangen aan het portret, met het aantal rondes dat nog over is. Hooguit drie, de rest als +1.</p>
+</div>
+<div style="display:flex;gap:28px;flex:1;min-height:0">
+<div style="width:230px;display:flex;flex-direction:column;gap:10px;padding:16px;background:#2a241e;border:1px solid #8c7a5a55">
+<div style="font:16px Cinzel,serif;letter-spacing:2px;color:#a69a85">NU</div>
+<div style="font:20px Cinzel,serif;color:#dcc8a0">Boogschutter</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<span style="padding:2px 8px;border:1px solid #7fa877;color:#7fa877;font-size:14px">vergiftigd 2</span>
+<span style="padding:2px 8px;border:1px solid #7fb0d0;color:#7fb0d0;font-size:14px">bevroren 1</span>
+<span style="padding:2px 8px;border:1px solid #a69a85;color:#a69a85;font-size:14px">weerstand 2</span>
+<span style="padding:2px 8px;border:1px solid #dcc8a0;color:#dcc8a0;font-size:14px">zegen 3</span>
+</div>
+<p style="margin:auto 0 0;font-size:17px;color:#a69a85">Kleine tekstjes: lastig voor een kind, en onleesbaar van de overkant.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:16px;background:#2a241e;border:1px solid #b49e74">
+<div style="font:16px Cinzel,serif;letter-spacing:2px;color:#dcc8a0">STRAKS</div>
+<div style="display:flex;gap:30px;align-items:flex-start">
+<div style="position:relative;width:150px;height:192px;flex:none">
+<div style="position:absolute;left:17.9%;top:15.6%;width:63.75%;height:69.5%;background:#4f6a3e"><svg viewBox="0 0 100 120" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true"><circle cx="50" cy="44" r="20" fill="#0005"></circle><path d="M12 120c0-28 17-44 38-44s38 16 38 44z" fill="#0005"></path></svg></div>
+<div class="frm" style="position:absolute;inset:0"></div>
+<div style="position:absolute;right:-22px;top:26px;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{meds}}" as="m" hint-placeholder-count="3">
+<div style="position:relative;width:46px;height:46px"><img src="{{m.src}}" alt="{{m.naam}}" style="width:46px;height:46px"><span style="position:absolute;right:-5px;bottom:-5px;width:22px;height:22px;border-radius:11px;background:#1d1915;border:1px solid #dcc8a0;font:bold 15px Garamond,serif;color:#dcc8a0;display:flex;align-items:center;justify-content:center">{{m.n}}</span></div>
+</sc-for>
+<div style="width:46px;height:28px;border-radius:14px;background:#1d1915;border:1px solid #b49e74;font:bold 16px Garamond,serif;color:#dcc8a0;display:flex;align-items:center;justify-content:center">+1</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;padding-top:8px">
+<div style="padding:12px 14px;background:#1d1915;border:1px solid #b49e74;max-width:260px">
+<div style="display:flex;align-items:center;gap:10px"><img src="/_blob/a1bce4eced7fa5658918f9e2cc54dcce" alt="" style="width:36px;height:36px"><b style="font:19px Cinzel,serif;color:#dcc8a0">Vergiftigd</b></div>
+<div style="font-size:17px;color:#e8e0cf;margin-top:6px">−1 hartje aan het begin van je beurt. Nog 2 rondes.</div>
+</div>
+<div style="font-size:17px;color:#a69a85;max-width:260px">Tik op een medaillon voor de uitleg. Het getal telt elke ronde af; bij 0 verdwijnt het met een glinstering.</div>
+</div>
+</div>
+</div>
+</div>
+<div style="display:flex;gap:22px;align-items:center;font-size:17px;color:#a69a85;border-top:1px solid #8c7a5a55;padding-top:12px">
+<sc-for list="{{alle}}" as="a" hint-placeholder-count="4"><span style="display:flex;align-items:center;gap:6px"><img src="{{a.src}}" alt="" style="width:30px;height:30px">{{a.naam}}</span></sc-for>
+<span>· dezelfde vier beelden, ook voor monsters</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":560}}'>
+class Component extends DCLogic {
+renderVals() {
+const B = '/_blob/';
+const gif = B + 'a1bce4eced7fa5658918f9e2cc54dcce', ijs = B + '11bde3e185e50bdfa425f2e384422765', verd = B + '1d728773d6c86d4e8806fa64cbd9b2b0', slaap = B + '2eedf1dff906bbed97b007952c8cfccf';
+return {
+meds: [{ src: gif, naam: 'vergiftigd', n: 2 }, { src: ijs, naam: 'bevroren', n: 1 }, { src: verd, naam: 'verdoofd', n: 1 }],
+alle: [{ src: gif, naam: 'vergiftigd' }, { src: verd, naam: 'verdoofd' }, { src: ijs, naam: 'bevroren' }, { src: slaap, naam: 'verslagen' }]
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Kindmaat, nu en straks</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:Cinzel;src:url(/_blob/7fd875013b4632649a18422526274cda)}
+@font-face{font-family:Garamond;src:url(/_blob/ca2fefd8f1bbd424c6a356e4297d2b9a)}
+body{margin:0}
+</style>
+</helmet>
+<div style="width:880px;height:560px;box-sizing:border-box;padding:32px 36px;background:#1d1915;font-family:Garamond,serif;color:#e8e0cf;display:flex;flex-direction:column;gap:18px">
+<div>
+<h1 style="margin:0;font:28px Cinzel,serif;color:#dcc8a0">Kindmaat: nu en straks</h1>
+<p style="margin:6px 0 0;font-size:19px;color:#a69a85">Op ware grootte. Het gestippelde rondje is een vingertop van een kind van 8 (75 px).</p>
+</div>
+<div style="flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;min-height:0">
+<div style="padding:16px;background:#2a241e;border:1px solid #8c7a5a55;display:flex;flex-direction:column;gap:16px">
+<div style="font:16px Cinzel,serif;letter-spacing:2px;color:#a69a85">NU</div>
+<div style="display:flex;gap:4px;position:relative">
+<span style="padding:8px 12px;font:14px Cinzel,serif;background:#dcc8a0;color:#1d1915">Acties</span><span style="padding:8px 12px;font:14px Cinzel,serif;border:1px solid #8c7a5a;color:#dcc8a0">Rugzak</span><span style="padding:8px 12px;font:14px Cinzel,serif;border:1px solid #8c7a5a;color:#dcc8a0">Groei</span>
+<div style="position:absolute;left:4px;top:-20px;width:75px;height:75px;border-radius:50%;border:2px dashed #d65b4f"></div>
+</div>
+<div style="display:flex;gap:10px;align-items:center"><span style="width:30px;height:30px;border:1px solid #8c7a5a;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#dcc8a0" stroke-width="2" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM9 9h6M9 13h6"></path></svg></span><span style="font-size:13px;color:#a69a85">alleen een icoontje</span></div>
+<div style="font-size:13px;color:#a69a85">Boogschutter · vergiftigd 2 · 3/6</div>
+<div style="font-size:15px;color:#a69a85">Bijt een vijand naast je, 1d6+Kracht schade.</div>
+<p style="margin:auto 0 0;font-size:17px;color:#d65b4f">Tekst 13–15 px, tikvlakken 30–40 px.</p>
+</div>
+<div style="padding:16px;background:#2a241e;border:1px solid #b49e74;display:flex;flex-direction:column;gap:16px">
+<div style="font:16px Cinzel,serif;letter-spacing:2px;color:#dcc8a0">STRAKS</div>
+<div style="display:flex;gap:6px;position:relative">
+<span style="height:64px;padding:0 18px;display:flex;align-items:center;font:20px Cinzel,serif;background:#dcc8a0;color:#1d1915">Acties</span><span style="height:64px;padding:0 18px;display:flex;align-items:center;font:20px Cinzel,serif;border:1px solid #8c7a5a;color:#dcc8a0">Rugzak</span>
+<div style="position:absolute;left:14px;top:-6px;width:75px;height:75px;border-radius:50%;border:2px dashed #7fa877"></div>
+</div>
+<div style="display:flex;gap:10px;align-items:center;height:56px;padding:0 16px;border:1px solid #b49e74;align-self:flex-start"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#dcc8a0" stroke-width="2" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM9 9h6M9 13h6"></path></svg><span style="font-size:19px;color:#dcc8a0">Logboek</span></div>
+<div style="font-size:19px;color:#e8e0cf">Bijt een vijand naast je: 3 schade.</div>
+<p style="margin:auto 0 0;font-size:17px;color:#7fa877">Nooit onder 16 px, tikvlakken 64–75 px, icoon altijd met woord, uitkomst in plaats van formule.</p>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":560}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

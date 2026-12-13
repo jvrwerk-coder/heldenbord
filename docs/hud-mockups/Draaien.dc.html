@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Leesbaar van de overkant</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:Cinzel;src:url(/_blob/7fd875013b4632649a18422526274cda)}
+@font-face{font-family:Garamond;src:url(/_blob/ca2fefd8f1bbd424c6a356e4297d2b9a)}
+body{margin:0}
+</style>
+</helmet>
+<div style="width:880px;height:560px;box-sizing:border-box;padding:32px 36px;background:#1d1915;font-family:Garamond,serif;color:#e8e0cf;display:flex;flex-direction:column;gap:18px">
+<div>
+<h1 style="margin:0;font:28px Cinzel,serif;color:#dcc8a0">Leesbaar van de overkant</h1>
+<p style="margin:6px 0 0;font-size:19px;color:#a69a85">De tablet ligt plat midden op tafel. Met Draai klapt de beurtbanner om naar wie tegenover zit.</p>
+</div>
+<div style="flex:1;display:flex;gap:36px;align-items:center;min-height:0">
+<div style="position:relative;width:420px;height:360px;flex:none">
+<div style="position:absolute;left:40px;top:50px;width:340px;height:260px;border-radius:40px;background:#4a3826;border:2px solid #6a5238"></div>
+<div style="position:absolute;left:100px;top:90px;width:220px;height:180px;background:#0d0b09;border:6px solid #2a2622;border-radius:12px;box-sizing:border-box;display:flex;flex-direction:column">
+<div style="flex:1;display:flex;align-items:center;justify-content:center;background:{{bannerBg}};transform:{{draai}};transition:transform .4s">
+<span style="font:15px Cinzel,serif;color:#fff;text-align:center;padding:0 8px">De trol is aan de beurt!</span>
+</div>
+<div style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border-top:1px solid #b49e7466">
+<span style="width:40px;height:30px;background:#2a241e;border:1px solid #8c7a5a"></span><span style="width:40px;height:30px;background:#2a241e;border:1px solid #8c7a5a"></span><span style="width:40px;height:30px;background:#a8342a"></span>
+</div>
+</div>
+<sc-for list="{{spelers}}" as="s" hint-placeholder-count="4">
+<div style="position:absolute;left:{{s.x}}px;top:{{s.y}}px;width:96px;display:flex;flex-direction:column;align-items:center;gap:2px">
+<div style="width:40px;height:40px;border-radius:50%;background:{{s.kleur}};border:2px solid #dcc8a0"></div>
+<span style="font-size:16px;color:#a69a85">{{s.naam}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<button onClick="{{wissel}}" style="height:64px;padding:0 24px;align-self:flex-start;display:flex;align-items:center;gap:12px;font:20px Cinzel,serif;color:#1d1915;background:#dcc8a0;border:1px solid #b49e74">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d1915" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v5h-5M20 12a8 8 0 0 1-14 5.3M4 20v-5h5"></path></svg>Draai
+</button>
+<div style="font-size:19px;color:#e8e0cf">Nu leesbaar voor: <b style="color:#dcc8a0">{{voor}}</b></div>
+<div style="font-size:17px;color:#a69a85;line-height:1.35">Alleen de banner en de monsterkaart draaien; de knoppen blijven bij wie de tablet pakt. De app kan het ook vanzelf doen als een held aan de overkant aan de beurt is.</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":560}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { om: true }; }
+renderVals() {
+const om = this.state.om;
+return {
+wissel: () => this.setState({ om: !om }),
+draai: om ? 'rotate(180deg)' : 'none',
+bannerBg: '#7a2018',
+voor: om ? 'de overkant (boven)' : 'deze kant (onder)',
+spelers: [
+{ naam: 'Strijder', x: 162, y: 0, kleur: '#8a4a3a' },
+{ naam: 'Magiër', x: 162, y: 298, kleur: '#3e5a7a' },
+{ naam: 'Boogschutter', x: -14, y: 156, kleur: '#4f6a3e' },
+{ naam: 'Spelleider', x: 338, y: 156, kleur: '#5a5a3a' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

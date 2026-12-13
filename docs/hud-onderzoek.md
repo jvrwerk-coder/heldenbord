@@ -73,3 +73,7 @@ Nog niet goed:
 - [Smashing Magazine: ontwerpen voor kinderen](https://www.smashingmagazine.com/2024/02/practical-guide-design-children/)
 - [NN/g: kinderen en motoriek](https://www.nngroup.com/articles/children-ux-physical-development/)
 - [Google: apps voor kinderen ontwerpen](https://developers.google.com/building-for-kids/designing-engaging-apps)
+
+## Mockups
+
+De voorstellen staan in beeld op een privé ontwerpcanvas: <https://claude.ai/artifact/CZcmNK8ZMvz9n8dKS7N49w>. Er is één tekenvel per voorstel, en één voor het hele scherm. De bronbestanden staan in `docs/hud-mockups/`. Plaatjes en lettertypes verwijzen naar de kopieën op het canvas.
