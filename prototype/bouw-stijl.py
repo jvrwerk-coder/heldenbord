@@ -12,7 +12,33 @@ from pathlib import Path
 # (lees-laag); alleen de displayletter wisselt (thema-laag), zoals de stijlstudie aanraadt.
 TEKSTLETTER = "Alegreya Sans"
 
+# Mist: twee lagen fractale ruis (SVG feTurbulence) als lichte nevel over een donkere ondergrond.
+def _mist(freq, seed, kleur, alpha):
+    svg = (f"<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='800'>"
+           f"<filter id='m'><feTurbulence type='fractalNoise' baseFrequency='{freq}' numOctaves='5' seed='{seed}'/>"
+           f"<feColorMatrix values='0 0 0 0 {kleur[0]} 0 0 0 0 {kleur[1]} 0 0 0 0 {kleur[2]} 0 0 0 {alpha} -{alpha*0.42:.3f}'/></filter>"
+           f"<rect width='100%' height='100%' filter='url(%23m)'/></svg>")
+    return 'url("data:image/svg+xml;utf8,' + svg.replace('"', "'") + '") center/cover no-repeat'
+
+
+MIST = (_mist("0.0022 0.0042", 7, (0.62, 0.61, 0.58), 0.75) + ", "
+        + _mist("0.006 0.011", 3, (0.50, 0.50, 0.52), 0.45) + ", "
+        + "radial-gradient(ellipse 90% 70% at 50% 45%, transparent 35%, rgba(0,0,0,.65) 100%), "
+        + "linear-gradient(180deg, #2a2a2c 0%, #1c1c1e 55%, #141415 100%)")
+
 STIJLEN = [
+    dict(
+        id="nevel", naam="Nevel",
+        idee="Speelmat met een donkere mistwolk als ondergrond: trage grijze nevel, donkerder naar de randen, zodat het midden van de tafel licht vangt. Lichte kaarten liggen er scherp bovenop.",
+        licht="Gemengd: donkere nevel (L* 12 tot 20), lichte kaarten (L* 92).",
+        display="Cinzel",
+        bg=MIST,
+        rol=dict(achter="#1f1f21", vlak="#efeae0", lijn="#8a8073", tekst="#ebe6dc", zacht="#b8b1a5",
+                 accent="#cfa95e", monster="#a3372b", monsterrand="#b0402f", magie="#2e5c96", hart="#a3372b"),
+        kaart_achter="#efeae0", kaart_tekst="#26231f", kaart_zacht="#625a4e",
+        straal=12, schaduw="0 14px 28px rgba(0,0,0,.6), 0 2px 0 rgba(0,0,0,.25)", lijndikte=1.5,
+        kaartknoppen=True,
+    ),
     dict(
         id="lantaarntafel", naam="Lantaarntafel",
         idee="Kruising: de rustige, warme grijze ondergrond van Lantaarnlicht, met de lichte kaarten van Speltafel. Geen hout; het materiaal zit alleen in de kaarten. Kaarten bot-wit in plaats van geel perkament.",
