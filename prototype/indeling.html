@@ -336,68 +336,121 @@
   <div class="titel">Foto van een figuur als monster · snelste weg via de "+"-plek</div>
 </div>
 
-<!-- ============ GRIMOIRE: HET SPREUKENBOEK (opbouw zoals het boek in MM7, eigen uitwerking) ============ -->
-<div class="vel" id="grimoire">
-  <!-- het spel erachter, gedimd: het boek ligt even open op tafel -->
-  <div class="z" style="left:16px;top:12px;width:1248px;height:330px;opacity:.3;"><h4>Kant van de monsters</h4></div>
-  <div class="dim"></div>
+<!-- ============ GRIMOIRE: SIGILS OP PERKAMENT (opbouw zoals het boek in MM7, eigen tekens) ============ -->
+<div class="vel" id="grimoire" style="background:#120e0b;">
+  <svg width="1280" height="800" viewBox="0 0 1280 800" aria-label="Grimoire: een perkamentbladzijde met een magische cirkel en getekende sigils voor de vuurspreuken">
+    <defs>
+      <filter id="perk" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="4" seed="7" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 .55  0 0 0 0 .40  0 0 0 0 .22  0 0 0 .55 0" result="vlek"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="k"/>
+        <feColorMatrix in="k" type="matrix" values="0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .18 0" result="korrel"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="vlek"/><feMergeNode in="korrel"/></feMerge>
+      </filter>
+      <radialGradient id="papier" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#efe0b8"/><stop offset=".7" stop-color="#dcc28c"/><stop offset="1" stop-color="#a98450"/></radialGradient>
+      <filter id="gloed" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="inkt"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+      <radialGradient id="was" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c8443a"/><stop offset="1" stop-color="#6e1a14"/></radialGradient>
+      <path id="ring" d="M 580 92 a 226 226 0 1 1 -0.1 0"/>
+      <!-- tekens: eigen sigils, middelpunt 0,0 -->
+      <g id="t-vlam"><path d="M0,-34 C14,-16 22,-4 16,14 C12,26 -12,26 -16,14 C-20,0 -8,-6 -4,-18 C-2,-8 4,-4 6,-10 C8,-18 4,-26 0,-34 Z"/><path d="M-2,16 C-6,8 -2,2 2,-2 C4,6 6,10 2,16"/></g>
+      <g id="t-bal"><circle r="13"/><path d="M0,-19 L0,-33 M0,19 L0,33 M-19,0 L-33,0 M19,0 L33,0 M13,-13 L23,-23 M-13,13 L-23,23 M13,13 L23,23 M-13,-13 L-23,-23"/><circle r="4"/></g>
+      <g id="t-schild"><path d="M-22,-26 L22,-26 L22,0 C22,18 0,30 0,30 C0,30 -22,18 -22,0 Z"/><path d="M0,-16 C7,-8 10,0 7,8 C5,14 -5,14 -7,8 C-9,2 -3,-2 -2,-8 Z"/></g>
+      <g id="t-fakkel"><path d="M-8,-4 L8,-4 L3,6 L2,34 L-2,34 L-3,6 Z"/><path d="M0,-34 C9,-24 12,-16 9,-9 C7,-4 -7,-4 -9,-9 C-11,-16 -4,-20 -2,-27 Z"/></g>
+      <g id="t-lava"><path d="M-26,10 L0,-30 L26,10 Z M-9,-8 L9,-8"/><path d="M-34,22 q8.5,-9 17,0 t17,0 t17,0 t17,0"/></g>
+      <g id="t-regen"><path d="M-24,-24 L-14,-2 M-4,-30 L6,-8 M16,-24 L26,-2 M-18,6 L-8,28 M4,2 L14,24"/><circle cx="0" cy="0" r="3"/></g>
+    </defs>
 
-  <!-- de band: leer met sloten -->
-  <div style="position:absolute;left:40px;top:28px;width:1150px;height:744px;border-radius:18px;background:#3a2418;border:3px solid #6e4a2c;box-shadow:0 30px 60px rgba(0,0,0,.6);"></div>
-  <div style="position:absolute;left:24px;top:200px;width:30px;height:90px;border-radius:6px;background:#8a7458;"></div>
-  <div style="position:absolute;left:24px;top:500px;width:30px;height:90px;border-radius:6px;background:#8a7458;"></div>
+    <!-- leren band en bladzijde -->
+    <rect x="14" y="10" width="1252" height="664" rx="14" fill="#2c1a10" stroke="#5c3a20" stroke-width="3"/>
+    <rect x="34" y="26" width="1090" height="632" rx="6" fill="url(#papier)" filter="url(#perk)"/>
+    <!-- gerafelde rand en ezelsoor -->
+    <path d="M1124,26 L1124,658 L1100,658 Q1110,620 1104,560 Q1116,500 1106,430 Q1118,360 1108,280 Q1116,200 1106,120 Q1112,60 1100,26 Z" fill="#7a5530" opacity=".55"/>
 
-  <!-- twee bladzijden perkament met de rug in het midden -->
-  <div style="position:absolute;left:64px;top:48px;width:548px;height:700px;border-radius:10px 4px 4px 10px;background:linear-gradient(90deg,#e8dcc0 0%,#efe4ca 85%,#d4c4a0 100%);"></div>
-  <div style="position:absolute;left:612px;top:48px;width:556px;height:700px;border-radius:4px 10px 10px 4px;background:linear-gradient(90deg,#d4c4a0 0%,#efe4ca 15%,#e8dcc0 100%);"></div>
+    <!-- magische cirkel in het midden -->
+    <g fill="none" stroke="#4a2c18" filter="url(#inkt)">
+      <circle cx="580" cy="318" r="244" stroke-width="2.5"/>
+      <circle cx="580" cy="318" r="206" stroke-width="1.5"/>
+      <circle cx="580" cy="318" r="98" stroke-width="2"/>
+      <path d="M580,112 L758,421 L402,421 Z" stroke-width="1.8" opacity=".8"/>
+      <path d="M402,421 L580,318 L758,421 M580,112 L580,220" stroke-width="1" opacity=".4"/>
+    </g>
+    <text font-family="Segoe UI Historic, Segoe UI Symbol, serif" font-size="22" fill="#5a3420" letter-spacing="9" opacity=".85"><textPath href="#ring">ᚠᚢᚦᚨᚱᚲ · ᛖᛗᛚᛜᛞᛟ · ᚹᚺᚾᛁᛃᛇ · ᛈᛉᛊᛏᛒ · ᚠᚱᛁᚦ · ᛞᚨᚷ · ᛟᚦᚨᛚ · ᛊᛟᚹᛁᛚ</textPath></text>
 
-  <!-- linkerbladzijde: de spreuken van één school als iconen -->
-  <div style="position:absolute;left:100px;top:76px;width:480px;color:#3b2a1c;">
-    <p style="font-size:34px;font-family:Georgia,serif;"><span style="font-size:56px;color:#a3372b;float:left;line-height:48px;margin-right:6px;">V</span>uurmagie</p>
-    <p style="font-size:16px;color:#6b5640;margin-top:6px;">5 van de 9 spreuken geleerd</p>
-    <div style="display:grid;grid-template-columns:repeat(3,140px);gap:18px;margin-top:28px;">
-      <div style="height:150px;border:3px solid #a3372b;border-radius:12px;background:#f6eedb;box-shadow:0 0 12px rgba(163,55,43,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;"><span style="font-size:40px;">🔥</span>Vuur</div>
-      <div style="height:150px;border:1.5px solid #8a7458;border-radius:12px;background:#f6eedb;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;"><span style="font-size:40px;">☄</span>Vuurbal</div>
-      <div style="height:150px;border:1.5px solid #8a7458;border-radius:12px;background:#f6eedb;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;"><span style="font-size:40px;">🛡</span>Vuurschild</div>
-      <div style="height:150px;border:1.5px solid #8a7458;border-radius:12px;background:#f6eedb;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;"><span style="font-size:40px;">🕯</span>Fakkel</div>
-      <div style="height:150px;border:1.5px solid #8a7458;border-radius:12px;background:#f6eedb;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;"><span style="font-size:40px;">🌋</span>Lavagrond</div>
-      <div style="height:150px;border:1.5px dashed #b5a88f;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;color:#a8977b;"><span style="font-size:36px;opacity:.35;">?</span>niveau 4</div>
-    </div>
-    <p style="font-size:15px;color:#6b5640;margin-top:16px;">Nog niet geleerd: als schaduw, met het niveau waarop je hem kunt kiezen.</p>
-  </div>
+    <!-- embleem van de school, gloeiend -->
+    <g transform="translate(580 318) scale(2.3)" fill="#f2a23a" stroke="#8a2a1a" stroke-width="1.6" filter="url(#gloed)"><use href="#t-vlam"/></g>
 
-  <!-- rechterbladzijde: de gekozen spreuk groot -->
-  <div style="position:absolute;left:650px;top:76px;width:480px;color:#3b2a1c;">
-    <div style="display:flex;gap:18px;align-items:center;">
-      <div style="width:120px;height:120px;border:3px solid #a3372b;border-radius:50%;background:#f6eedb;display:flex;align-items:center;justify-content:center;font-size:64px;">🔥</div>
-      <div><p style="font-size:38px;font-family:Georgia,serif;">Vuur</p><p style="font-size:17px;color:#6b5640;">Vuurmagie · op een vijand</p></div>
-    </div>
-    <p style="font-size:22px;margin-top:22px;line-height:1.35;">2 schade aan één vijand tot 4 vakjes ver. Ontdooit wie bevroren is.</p>
-    <p style="font-size:18px;margin-top:20px;color:#6b5640;">Runen</p>
-    <div style="display:flex;gap:10px;margin-top:6px;">
-      <span style="padding:8px 14px;border:2px solid #a3372b;border-radius:20px;font-size:16px;">✓ Heet vuur: +1 schade</span>
-      <span style="padding:8px 14px;border:1.5px dashed #b5a88f;border-radius:20px;font-size:16px;color:#a8977b;">Vuurregen · niveau 5</span>
-    </div>
-    <p style="font-size:16px;font-style:italic;color:#6b5640;margin-top:22px;">"Een vonk uit je vingers, en de lucht begint te knetteren."</p>
-    <div style="display:flex;gap:12px;margin-top:40px;">
-      <div style="width:230px;height:68px;border:2.5px solid #a3372b;border-radius:14px;background:#a3372b;color:#f6eedb;display:flex;align-items:center;justify-content:center;font-size:22px;">Spreken</div>
-      <div style="width:230px;height:68px;border:2px solid #8a7458;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:18px;">★ In mijn hand</div>
-    </div>
-    <p style="font-size:15px;color:#6b5640;margin-top:12px;">Spreken sluit het boek; tik dan het doelwit.</p>
-  </div>
+    <!-- sigils rond de cirkel; de gekozen gloeit -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <!-- Vuur (gekozen) -->
+      <g transform="translate(268 150)">
+        <circle r="70" fill="#f6c25a" opacity=".35" filter="url(#gloed)"/>
+        <g fill="none" stroke="#9a2b18" stroke-width="3" filter="url(#inkt)"><circle r="58"/><circle r="50" stroke-width="1.2" stroke-dasharray="3 5"/><use href="#t-vlam"/></g>
+        <text y="88" text-anchor="middle" font-family="Segoe UI Historic, serif" font-size="17" fill="#9a2b18" letter-spacing="4">ᚠᛖᚢᚱ</text>
+        <text y="110" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#5a1e12">Vuur</text>
+      </g>
+      <!-- Vuurbal -->
+      <g transform="translate(892 150)">
+        <g fill="none" stroke="#3b2414" stroke-width="2.6" filter="url(#inkt)"><circle r="58"/><circle r="50" stroke-width="1.2" stroke-dasharray="3 5"/><use href="#t-bal"/></g>
+        <text y="88" text-anchor="middle" font-family="Segoe UI Historic, serif" font-size="17" fill="#5a3420" letter-spacing="4">ᛒᚨᛚ</text>
+        <text y="110" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#3b2414">Vuurbal</text>
+      </g>
+      <!-- Vuurschild -->
+      <g transform="translate(176 400)">
+        <g fill="none" stroke="#3b2414" stroke-width="2.6" filter="url(#inkt)"><circle r="58"/><circle r="50" stroke-width="1.2" stroke-dasharray="3 5"/><use href="#t-schild"/></g>
+        <text y="88" text-anchor="middle" font-family="Segoe UI Historic, serif" font-size="17" fill="#5a3420" letter-spacing="4">ᛊᚲᛁᛚᛞ</text>
+        <text y="110" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#3b2414">Vuurschild</text>
+      </g>
+      <!-- Fakkel -->
+      <g transform="translate(984 400)">
+        <g fill="none" stroke="#3b2414" stroke-width="2.6" filter="url(#inkt)"><circle r="58"/><circle r="50" stroke-width="1.2" stroke-dasharray="3 5"/><use href="#t-fakkel"/></g>
+        <text y="88" text-anchor="middle" font-family="Segoe UI Historic, serif" font-size="17" fill="#5a3420" letter-spacing="4">ᚠᚨᚲᛖᛚ</text>
+        <text y="110" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#3b2414">Fakkel</text>
+      </g>
+      <!-- Lavagrond -->
+      <g transform="translate(372 560)">
+        <g fill="none" stroke="#3b2414" stroke-width="2.6" filter="url(#inkt)"><circle r="52"/><circle r="44" stroke-width="1.2" stroke-dasharray="3 5"/><use href="#t-lava"/></g>
+        <text y="76" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#3b2414">Lavagrond</text>
+      </g>
+      <!-- Vuurregen: nog niet geleerd, vage inkt -->
+      <g transform="translate(788 560)" opacity=".28">
+        <g fill="none" stroke="#3b2414" stroke-width="2.4" filter="url(#inkt)"><circle r="52"/><circle r="44" stroke-width="1.2" stroke-dasharray="3 5"/><use href="#t-regen"/></g>
+        <text y="76" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#3b2414">niveau 5</text>
+      </g>
+    </g>
 
-  <!-- lintjes per school aan de rechterrand, zoals de bladwijzers in MM7 -->
-  <div style="position:absolute;left:1168px;top:70px;display:flex;flex-direction:column;gap:8px;">
-    <span style="width:96px;height:62px;border-radius:0 12px 12px 0;background:#a3372b;color:#f6eedb;display:flex;align-items:center;justify-content:center;font-size:16px;">🔥 Vuur</span>
-    <span style="width:84px;height:62px;border-radius:0 12px 12px 0;background:#3d6fa8;color:#f6eedb;display:flex;align-items:center;justify-content:center;font-size:16px;">❄ IJs</span>
-    <span style="width:84px;height:62px;border-radius:0 12px 12px 0;background:#5f8a8f;color:#f6eedb;display:flex;align-items:center;justify-content:center;font-size:16px;">🌪 Lucht</span>
-    <span style="width:84px;height:62px;border-radius:0 12px 12px 0;background:#6b7a3a;color:#f6eedb;display:flex;align-items:center;justify-content:center;font-size:16px;">🌿 Aarde</span>
-    <span style="width:84px;height:62px;border-radius:0 12px 12px 0;background:#b8963a;color:#2b2015;display:flex;align-items:center;justify-content:center;font-size:16px;">✨ Licht</span>
-    <span style="width:84px;height:62px;border-radius:0 12px 12px 0;background:#6a4a8a;color:#f6eedb;display:flex;align-items:center;justify-content:center;font-size:16px;">🌙 Geest</span>
-    <span style="width:84px;height:62px;border-radius:0 12px 12px 0;background:#8a7458;color:#f6eedb;display:flex;align-items:center;justify-content:center;font-size:14px;text-align:center;">✎ Zelf<br>gemaakt</span>
-  </div>
-  <div class="rond" style="left:1180px;top:700px;width:84px;height:64px;font-size:16px;color:var(--tekst);">Dicht</div>
-  <div class="titel">Grimoire · opent vanaf de knop naast Rugzak; scholen als lintjes, zoals het boek in MM7</div>
+    <!-- losse runenregels in de marge, zoals aantekeningen -->
+    <g font-family="Segoe UI Historic, serif" font-size="16" fill="#5a3420" opacity=".55" letter-spacing="3">
+      <text x="70" y="62">ᛗᚨᚷᛁ ᚠᛖᚢᚱ ᛞᚨᛉ</text><text x="70" y="84">ᛟᚦᚨᛚ ᛊᛁᚷᛁᛚ</text>
+      <text x="930" y="620">ᚹᚱᛁᚦ ᛁᚾ ᚨᛊᚲ</text><text x="960" y="642">ᛚᛟᚷᚨ</text>
+      <text x="70" y="640">ᚺᛖᛚᛞ ᛒᛟᚲ</text>
+    </g>
+    <!-- inktvlek -->
+    <circle cx="1040" cy="70" r="14" fill="#3b2414" opacity=".28" filter="url(#inkt)"/><circle cx="1058" cy="84" r="5" fill="#3b2414" opacity=".25"/>
+
+    <!-- lintjes van de scholen als zegels aan de rechterrand -->
+    <g font-family="Segoe UI Emoji, sans-serif" font-size="24" text-anchor="middle">
+      <g transform="translate(1196 78)"><circle r="34" fill="url(#was)" stroke="#f2c27a" stroke-width="3"/><text y="9">🔥</text></g>
+      <g transform="translate(1196 160)"><circle r="30" fill="#3d6fa8"/><text y="8">❄</text></g>
+      <g transform="translate(1196 236)"><circle r="30" fill="#5f8a8f"/><text y="8">🌪</text></g>
+      <g transform="translate(1196 312)"><circle r="30" fill="#6b7a3a"/><text y="8">🌿</text></g>
+      <g transform="translate(1196 388)"><circle r="30" fill="#b8963a"/><text y="8">✨</text></g>
+      <g transform="translate(1196 464)"><circle r="30" fill="#6a4a8a"/><text y="8">🌙</text></g>
+      <g transform="translate(1196 540)"><circle r="30" fill="#8a7458"/><text y="8">✎</text></g>
+    </g>
+    <text x="1196" y="600" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#b5a88f">scholen</text>
+
+    <!-- onderbalk: wat de gekozen spreuk doet, en de knoppen -->
+    <rect x="14" y="686" width="1252" height="104" rx="12" fill="#2c1a10" stroke="#5c3a20" stroke-width="2"/>
+    <text x="44" y="730" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#f2c27a">Vuur</text>
+    <text x="44" y="766" font-family="Georgia, serif" font-size="20" fill="#e9dfcc">2 schade aan één vijand tot 4 vakjes · ontdooit · rune Heet vuur: +1</text>
+    <g font-family="Georgia, serif" text-anchor="middle">
+      <rect x="784" y="704" width="190" height="68" rx="34" fill="url(#was)" stroke="#f2c27a" stroke-width="2.5"/><text x="879" y="746" font-size="24" fill="#f6eedb">Spreken</text>
+      <rect x="986" y="704" width="160" height="68" rx="14" fill="none" stroke="#8a7458" stroke-width="2"/><text x="1066" y="745" font-size="19" fill="#e9dfcc">★ In hand</text>
+      <rect x="1158" y="704" width="92" height="68" rx="14" fill="none" stroke="#8a7458" stroke-width="2"/><text x="1204" y="745" font-size="19" fill="#e9dfcc">Dicht</text>
+    </g>
+  </svg>
+  <div class="titel" style="bottom:auto;top:2px;">Grimoire · één bladzijde per school, spreuken als sigils rond de cirkel</div>
 </div>
 
 <!-- ============ MOMENT: BEURTWISSEL (geldt voor A en B) ============ -->
