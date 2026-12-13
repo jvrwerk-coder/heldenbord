@@ -12,28 +12,38 @@ from pathlib import Path
 # (lees-laag); alleen de displayletter wisselt (thema-laag), zoals de stijlstudie aanraadt.
 TEKSTLETTER = "Alegreya Sans"
 
-# Mist: twee lagen fractale ruis (SVG feTurbulence) als lichte nevel over een donkere ondergrond.
+# Mist: twee lagen fractale ruis (SVG feTurbulence, naadloos tegelbaar via stitchTiles) die traag
+# over een bijna zwarte ondergrond drijven. Ze bewegen alleen met transform (goedkoop voor de GPU);
+# de ruis zelf wordt één keer getekend. Bij "minder beweging" op de tablet staat de mist stil.
 def _mist(freq, seed, kleur, alpha):
     svg = (f"<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='800'>"
-           f"<filter id='m'><feTurbulence type='fractalNoise' baseFrequency='{freq}' numOctaves='5' seed='{seed}'/>"
+           f"<filter id='m' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='{freq}' numOctaves='5' seed='{seed}' stitchTiles='stitch'/>"
            f"<feColorMatrix values='0 0 0 0 {kleur[0]} 0 0 0 0 {kleur[1]} 0 0 0 0 {kleur[2]} 0 0 0 {alpha} -{alpha*0.42:.3f}'/></filter>"
            f"<rect width='100%' height='100%' filter='url(%23m)'/></svg>")
-    return 'url("data:image/svg+xml;utf8,' + svg.replace('"', "'") + '") center/cover no-repeat'
+    return "url(\"data:image/svg+xml;utf8," + svg + "\")"
 
 
-MIST = (_mist("0.0022 0.0042", 7, (0.62, 0.61, 0.58), 0.75) + ", "
-        + _mist("0.006 0.011", 3, (0.50, 0.50, 0.52), 0.45) + ", "
-        + "radial-gradient(ellipse 90% 70% at 50% 45%, transparent 35%, rgba(0,0,0,.65) 100%), "
-        + "linear-gradient(180deg, #2a2a2c 0%, #1c1c1e 55%, #141415 100%)")
+MIST_CSS = f"""
+.mist{{position:absolute;left:0;top:0;width:2560px;height:1600px;pointer-events:none;background-repeat:repeat;background-size:1280px 800px}}
+.mist.m1{{background-image:{_mist("0.0022 0.0042", 7, (0.50, 0.50, 0.49), 0.55)};animation:drijf1 260s linear infinite, golf1 47s ease-in-out infinite alternate}}
+.mist.m2{{background-image:{_mist("0.006 0.011", 3, (0.42, 0.42, 0.45), 0.32)};animation:drijf2 170s linear infinite, golf2 31s ease-in-out infinite alternate;mix-blend-mode:screen}}
+.mistrand{{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 70% at 50% 45%, transparent 30%, rgba(0,0,0,.72) 100%)}}
+@keyframes drijf1{{from{{translate:0 0}}to{{translate:-1280px 0}}}}
+@keyframes drijf2{{from{{translate:-1280px -800px}}to{{translate:0 -800px}}}}
+@keyframes golf1{{from{{transform:translateY(-40px) scale(1)}}to{{transform:translateY(30px) scale(1.06)}}}}
+@keyframes golf2{{from{{transform:translateY(25px)}}to{{transform:translateY(-35px)}}}}
+@media (prefers-reduced-motion: reduce){{.mist{{animation:none}}}}
+"""
+MIST = "linear-gradient(180deg, #151516 0%, #0f0f10 55%, #0a0a0b 100%)"
 
 STIJLEN = [
     dict(
         id="nevel", naam="Nevel",
         idee="Speelmat met een donkere mistwolk als ondergrond: trage grijze nevel, donkerder naar de randen, zodat het midden van de tafel licht vangt. Lichte kaarten liggen er scherp bovenop.",
-        licht="Gemengd: donkere nevel (L* 12 tot 20), lichte kaarten (L* 92).",
+        licht="Gemengd: bijna zwarte nevel (L* 5 tot 12), lichte kaarten (L* 92). De mist drijft traag en golft.",
         display="Cinzel",
         bg=MIST,
-        rol=dict(achter="#1f1f21", vlak="#efeae0", lijn="#8a8073", tekst="#ebe6dc", zacht="#b8b1a5",
+        rol=dict(achter="#121213", vlak="#efeae0", lijn="#8a8073", tekst="#ebe6dc", zacht="#b8b1a5",
                  accent="#cfa95e", monster="#a3372b", monsterrand="#b0402f", magie="#2e5c96", hart="#a3372b"),
         kaart_achter="#efeae0", kaart_tekst="#26231f", kaart_zacht="#625a4e",
         straal=12, schaduw="0 14px 28px rgba(0,0,0,.6), 0 2px 0 rgba(0,0,0,.25)", lijndikte=1.5,
@@ -130,7 +140,7 @@ def scherm(s):
   --k-achter:{s['kaart_achter']};--k-tekst:{s['kaart_tekst']};--k-zacht:{s['kaart_zacht']};
   --straal:{s['straal']}px;--schaduw:{s['schaduw']};--lw:{s['lijndikte']}px;--disp:'{s['display']}';background:{s['bg']};}}"""
     html = f"""
-<div class="vel t-{s['id']}{' kaartknoppen' if s.get('kaartknoppen') else ''}">
+<div class="vel t-{s['id']}{' kaartknoppen' if s.get('kaartknoppen') else ''}">{'<div class="mist m1"></div><div class="mist m2"></div><div class="mistrand"></div>' if s['id']=='nevel' else ''}
   <!-- bovenhelft: monsters -->
   <p class="verteller">“De trol snuift en stampt op je af…”</p>
   <div class="hoek"><span class="rondje">Logboek</span><span class="rondje">Spelleider</span></div>
@@ -281,7 +291,7 @@ def main():
     pagina = f"""<!doctype html><html lang="nl"><head><meta charset="utf-8">
 <title>Heldenbord — stijlvoorstellen</title>
 <link rel="stylesheet" href="{FONTS}">
-<style>{BASIS.replace('%(tl)s', TEKSTLETTER)}{''.join(css)}</style></head><body>
+<style>{BASIS.replace('%(tl)s', TEKSTLETTER)}{MIST_CSS}{''.join(css)}</style></head><body>
 {''.join(html)}
 {specvel()}
 </body></html>"""

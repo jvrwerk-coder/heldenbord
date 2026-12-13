@@ -42,10 +42,18 @@ Opgebouwd zoals het boek in Might and Magic VII, maar met eigen tekens.
 - De hand vult zichzelf met de laatst gesproken spreuken.
 - Er zijn geen religieuze tekens: geen kruis, pentagram of davidster. Scholen, spreuken en sigils zijn data, dus je zoon kan er zelf een tekenen.
 
+## Stijl: Nevel
+
+Gekozen uit vijf voorstellen in [`prototype/stijl.html`](../prototype/stijl.html) (Lantaarnlicht, Speltafel, Grimoire-licht, en de kruisingen Lantaarntafel en Speelmat). Nevel is Speelmat op een bijna zwarte mistwolk:
+
+- Alles wat je aanraakt is een **lichte kaart** (gebroken wit) op een **donkere ondergrond**: contrast kaart tegen ondergrond ruim 13 : 1.
+- De **mist drijft en golft traag** in de release, en staat stil bij "minder beweging".
+- **Kleuren met één betekenis:** goud = aan de beurt en goud, rood = monster en leven, blauw = magie.
+- **Letters:** Cinzel voor namen en koppen, Alegreya Sans voor alle tekst, nooit onder 16 px.
+
 ## Geschetst, maar nog niet expliciet gekozen
 
 - **Beurtwissel als moment:** een banner schuift over het gedimde scherm, in goud bij helden en in rood bij monsters. Bij een monster blijft hij staan als monsterkaart met "Wie kan hij raken?". Hij draait mee met Draai.
-- Stijl van de kaartentafel zelf. De schetsen zijn kaal; de stijlrichting staat in de stijlstudie: donker, dun goud, materiaal van de speltafel.
 
 ## Nog open
 
