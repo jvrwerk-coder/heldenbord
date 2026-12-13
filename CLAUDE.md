@@ -1,0 +1,166 @@
+# Heldenbord — projectinstructies
+
+Dit bestand is de bron van waarheid voor dit project. Lees het helemaal voordat je iets bouwt. Wijkt de code ervan af, vraag dan welke van de twee moet winnen.
+
+## 1. Wat we maken
+
+Een **companion-app voor tafelrollenspel**, voor een gezin dat samen speelt (twee ouders en een zoon van 8). De app draait op een **Android-tablet die liggend tussen de spelers op tafel ligt**.
+
+- **De tafel is de kaart.** Figuren (LEGO-minifigs, gekochte of 3D-geprinte miniaturen) staan op echte tegels. De app tekent géén speelveld. Positie, bereik en wie naast wie staat, regelen de spelers aan tafel. De app vraagt hooguit "Staat het doelwit binnen bereik?".
+- **De app houdt de administratie bij:** beurten, hartjes, effecten, uitrusting, rugzak, goud, XP en niveaus, en vertelt monsters wat ze doen.
+- **Eén generieke engine** onder een **simpele interface**. Werelden in de stijl van D&D, Gloomhaven, Might and Magic, Elder Scrolls of Fallout moeten later als *regelset + content* kunnen worden toegevoegd, zonder de kern om te gooien. We leveren zelf geen beschermde content uit die spellen mee; de gebruikers voeren hun eigen content in voor thuisgebruik.
+- **De zoon ontwerpt mee.** Monsters, voorwerpen en talentkaarten moeten als **data** te maken zijn: liefst een invulscherm, anders een eenvoudig JSON-bestand. Nooit content die alleen in code kan.
+
+## 2. Spelers en toon
+
+- De interface is in het **Nederlands**, in gewone woorden die een kind van 8 begrijpt.
+- **Grote knoppen** (minimaal 44 px, liever 64+ voor acties), weinig tekst, duidelijk wie aan de beurt is.
+- Stijl: **fantasy-spelbord**, donker hout en goud, zoals een videogame-menu (zie het prototype). Monsterbeurten krijgen een rode kaart.
+- Niemand gaat dood: bij 0 hartjes ben je verslagen en word je later weer wakker. Geen gore.
+- Slimme of grappige oplossingen worden net zo beloond als vechten (knop "Goed idee!").
+
+## 3. Wat er al is
+
+`heldenbord-prototype.html` is een werkend prototype in één bestand: engine en interface samen, getest in de browser. Het is de **referentie voor gedrag en uiterlijk**, niet voor de structuur. Haal de engine eruit en zet hem netjes op volgens dit document.
+
+Wat het prototype al kan: beurtbalk, heldenblad met tabbladen (Acties, Rugzak, Groei, Waarden), monsterbeurtkaart, effecten met duur, bevriezen met weerstand, vergif, transmutatie (kikker), vliegen, versnellen, uitrusting en rugzak, winkel, buit, XP, niveaus, talentkaarten, meesterschap, instelbaar leveltempo, en opslaan in localStorage.
+
+## 4. Ontwerpprincipe: vaste kern, verwisselbare delen
+
+| Vast in de kern | Verwisselbaar per regelset |
+| --- | --- |
+| Wezens, effecten, acties, voorwerpen | Hoe een poging wordt beslist (nu: d20 + kracht tegen 10 + verdediging) |
+| Rekenvolgorde van effecten | Beurtvolgorde (nu: vaste volgorde, helden → familiars → monsters) |
+| Rondes, duur, logboek | Progressie (nu: XP + niveaus + talenten + meesterschap) |
+| Rugzak, uitrusting, goud | Monstergedrag |
+
+Maak die drie verwisselbare delen echte interfaces (strategy-objecten), zodat een "Gloomhaven-regelset" met kaarten of een "Fallout-regelset" met percentages er later naast kan.
+
+## 5. Engine-regels (normatief)
+
+### 5.1 Wezen
+Een wezen heeft `basiswaarden` (max hartjes, kracht, verdediging, snelheid, schadevermindering), een **huidige hartjes**-waarde, een lijst **actieve effecten**, en eventueel: kant (goed/kwaad), baas (voor een familiar), acties, uitrusting, rugzak, niveau, XP, talenten, meesterschap.
+
+### 5.2 Gouden regel: reken, overschrijf nooit
+Afgeleide waarden worden **altijd opnieuw berekend** uit basis + actieve effecten. Een effect past nooit zelf een opgeslagen waarde aan. (Les uit Morrowind: daar bleef een eigenschap te laag staan als versterking en verzwakking door elkaar heen afliepen, omdat waarden direct werden aangepast.) Alleen huidige hartjes en voorraden (goud, XP) zijn opgeslagen toestand.
+
+### 5.3 Soorten effecten
+Elk effect heeft: id, naam, bron (`src`), optionele duur in rondes, stapelregel, en nul of meer modificaties en/of een toestand.
+
+| Soort | Betekenis |
+| --- | --- |
+| `set` | vervangt de basiswaarde (transmutatie). De laatst toegevoegde wint. |
+| `add` | telt op (+2 kracht, −1 snelheid) |
+| `mul` | +x %; binnen dezelfde `groep` optellen, groepen onderling vermenigvuldigen (zoals de schadecategorieën in Diablo III) |
+| `reduce` | vermindering op wat overblijft: totaal = 1 − Π(1 − rᵢ). Twee keer 30% = 51%, nooit 100%. (Zoals wachttijdvermindering in Diablo III.) |
+| `state` | toestand aan/uit: vliegend, bevroren, verdoofd, vergiftigd, kikker, weerstand |
+
+**Rekenvolgorde per waarde:** `set` → `add` → schaling (familiar groeit mee met baas; monsters met groepsniveau) → `mul`-groepen → `reduce` → toestanden die overrulen (bevroren/verdoofd ⇒ snelheid 0) → grenzen (`LIMIT`).
+
+Elke berekening levert ook een **uitleg** op ("basis 2 · Maliënkolder +2 · Schild +1"). Die wordt getoond in het tabblad Waarden en moet blijven werken.
+
+### 5.4 Stapelen
+- Zelfde effect + zelfde bron, met stapelregel "ververs": alleen de duur begint opnieuw.
+- Zelfde effect uit verschillende bronnen telt allebei mee (bijvoorbeeld twee talenten "Taai").
+- Tegenovergestelde getallen tellen gewoon op: +2 en −2 maakt 0.
+- "Niet kunnen" wint van "extra kunnen": bevroren + versneld = snelheid 0. De versnelling telt weer zodra het ijs weg is.
+- Maak stapelen per effect instelbaar, zodat een zwaardere regelset het anders kan doen.
+
+### 5.5 Harde toestanden en weerstand
+`bevroren` en `verdoofd` zijn **hard**: het wezen kan niet bewegen en niets doen. Loopt een hard effect af (of wordt het weggehaald, bijvoorbeeld door vuur), dan krijgt het wezen **2 rondes weerstand**: dan werkt geen enkel hard effect. Dat voorkomt dat iemand de hele avond stilstaat. (Naar het idee van de opbouwende weerstand tegen bevriezen en verdoven in Diablo III, versimpeld.)
+
+### 5.6 Grenzen
+Max hartjes 1–30, kracht 0–12, verdediging 0–12, snelheid 0–8, schadevermindering 0–90%. Zonder grenzen breekt het spel (Morrowind: oneindige intelligentie door stapelende drankjes).
+
+### 5.7 Ronde
+Volgorde: vaste beurtvolgorde (helden, ieder direct gevolgd door zijn familiar, daarna monsters; alleen wie nog leeft). Na de laatste beurt: **tick** → per wezen eerst effecten met `tick` (vergif: 1 schade), dan duur −1, dan verlopen effecten verwijderen (hard → weerstand), dan nieuwe ronde.
+
+Per beurt: lopen tot je snelheid (aan tafel) + **één actie**. Drankjes drinken mag altijd; gooien kost je actie.
+
+### 5.8 Aanval (huidige regelset)
+- Gooi d20. Raak als d20 + kracht ≥ 10 + verdediging van het doelwit, of bij een 20.
+- 20 = superworp: dubbele schade.
+- Schade = wapenschade (+1 bij meesterschap), daarna × (1 − schadevermindering), afgerond, minimaal 1.
+- Talent "Twee kansen": gooi twee keer, de beste telt.
+- Als kikker gebruik je geen wapen: "kikkertong", 1 schade.
+
+### 5.9 Progressie (huidige regelset)
+- **XP per held.** Bronnen: monster verslaan (de held die de laatste klap geeft; bij een familiar krijgt de baas het), "Goed idee!" (+3, door de spelleider) en "Doel bereikt" (+5 voor elke held).
+- **XP voor het volgende niveau** = 10 × huidig niveau × tempo. Het tempo is instelbaar (0,5–3). Restant-XP schuift door. Hoogste niveau 10.
+- **Nieuw niveau:** +1 max hartje (een blijvend effect met bron `niveauN`) en **kies 1 van 3 willekeurige talentkaarten** die passen bij de klasse (alle / magie / strijd), nog niet op het maximum zijn en waarvan de voorwaarde klopt. Kiezen mag later.
+- **Talentkaarten** zijn data: +1 waarde, een nieuwe actie of spreuk, of een verbetering van een bestaande (zoals de runen in Diablo: "Heet vuur", "Diepvries").
+- **Meesterschap:** na 10 treffers met één wapen +1 schade met dat wapen.
+- **Familiar** krijgt +1 max hartje per niveau van zijn baas boven 1.
+- **Monsters schalen** met het groepsniveau (gemiddelde, afgerond): +2 max hartjes per niveau boven 1, +1 kracht per 2 niveaus. XP-beloning: basis + 2 per niveau boven 1.
+
+### 5.10 Inventaris
+- **Uitrusting:** wapen, lichaam, andere hand, sieraad. Dragen geeft een blijvend effect met bron `slot:<plek>`; afdoen haalt het weg. Wisselen zet het oude voorwerp in de rugzak.
+- **Rugzak:** maximaal 8 voorwerpen (stapels tellen per stuk). Vol = weigeren met een melding.
+- **Voorwerpen:** draagbaar (`slot`), verbruikbaar (`use`, op jezelf) of te gooien (`aim`, op een doelwit).
+- **Goud** is van de hele groep. Kopen voor de prijs, verkopen voor de halve prijs.
+- **Buit** van een verslagen monster: goud naar de groep, voorwerpen naar de held met de leegste rugzak.
+- Geven mag altijd. (Open keuze, zie §9.)
+
+### 5.11 Monsterbeurt zonder kaart
+De app toont per monster één kaart: "Loop tot N vakjes naar de dichtstbijzijnde held en val aan met X (bereik B). Wie kan hij raken?" De spelers kiezen het doelwit of "Niemand". Een monster dat niets kan doen, slaat over. Later: monstergedrag als data (doelwitvoorkeur, vluchten bij weinig hartjes, speciale acties).
+
+## 6. Content als data
+
+Alles hieronder moet zonder code toe te voegen zijn, en valideerbaar (schema + duidelijke foutmelding in het Nederlands):
+
+- **Effecten** (`FX`): naam, duur, stapelregel, modificaties, toestand, hard, tick.
+- **Voorwerpen** (`ITEMS`): naam, icoon, plek of gebruik of gooien, effect, schade, bereik, prijs, korte tekst.
+- **Acties en spreuken** (`ACTS`): naam, icoon, soort doelwit (vijand/vriend/ieder/geen), wat het doet, opgebouwd uit bouwstenen: schade, genezing, effect toevoegen, effect weghalen.
+- **Talentkaarten** (`TAL`): naam, icoon, klasse, maximum, voorwaarde, wat het geeft.
+- **Monsters**: basiswaarden, wapen, XP, buit, gedrag.
+- **Helden en klassen.**
+
+Bouw voor de zoon een **invulscherm** voor monsters, voorwerpen en talentkaarten, met dezelfde velden als een kaartje op papier: naam, plaatje kiezen, hartjes, wat doet hij, zwakke plek.
+
+## 7. Architectuur (voorstel, bespreek dit eerst)
+
+- **TypeScript.** De engine is een los pakket zonder DOM: pure functies en data, met een **injecteerbare random-generator** (met seed, voor tests) en een **logboek van gebeurtenissen**.
+- **Interface** apart: Vite + een licht framework (bijvoorbeeld Preact of Svelte). Kies wat het eenvoudigst is voor iemand die het later zelf wil aanpassen, en leg de keuze uit.
+- **Android:** Capacitor rond de web-app, zodat het als echte, installeerbare app op de tablet draait en **offline** werkt.
+- **Opslaan:** lokaal (IndexedDB), plus **export en import van een JSON-bestand** voor de stand en voor eigen content.
+- Houd de engine bruikbaar voor een tweede front-end: er bestaat ook een apart project voor een **tekst-RPG-engine met AI-verteller** (Might and Magic VII, Emerald Island). Op termijn delen die misschien dezelfde kern.
+
+## 8. Tests (Vitest), minimaal deze
+
+1. Maliënkolder: verdediging +2 en snelheid −1; uitleg klopt.
+2. Twee `reduce`-bronnen van 30% geven 51%.
+3. Bevroren + versneld ⇒ snelheid 0; na het ontdooien weer dubbel.
+4. Na bevriezen: 2 rondes weerstand; een nieuw hard effect lukt dan niet.
+5. Kikker vervangt kracht, verdediging en snelheid; daarna weer de oude waarden.
+6. Vergif doet 1 schade per ronde en verloopt na 3 rondes; tegengif haalt het weg.
+7. XP-overloop: van niveau 1 naar 3 in één keer met genoeg XP; restant klopt; open talentkeuzes = 2.
+8. Talentaanbod respecteert klasse, maximum en voorwaarde.
+9. Meesterschap gaat precies na de 10e treffer in.
+10. Uitrusting wisselen zet het oude voorwerp in de rugzak; afdoen bij een volle rugzak wordt geweigerd.
+11. Monsterschaling met het groepsniveau.
+12. Grenzen: niets komt boven het maximum of onder het minimum.
+
+## 9. Open keuzes (vraag de gebruiker voordat je ze vastlegt)
+
+- Goud voor de groep (nu) of per held?
+- Geven altijd (nu), of alleen als helden naast elkaar staan, en kost dat dan een actie?
+- Welk interface-framework?
+- Volgorde van de regelsets na de eigen regelset.
+- Delen van de kern met de tekst-RPG-engine.
+
+## 10. Werkafspraken
+
+- **Overleg en stel voor voordat je grote stukken bouwt.** Begin elke fase met een kort plan.
+- Kleine stappen, kleine commits met duidelijke berichten, tests groen voor elke commit.
+- Interface in gewoon Nederlands; code-namen mogen Engels of Nederlands, maar wees consequent.
+- Leg in eenvoudige taal uit wat je hebt gedaan. De gebruiker is wetenschapper en technisch sterk, maar geen front-endontwikkelaar.
+- Zet het gedrag van het prototype niet stilletjes om. Wil je een regel veranderen, zeg het dan eerst.
+
+## 11. Fasen
+
+1. **Kern:** engine in TypeScript uit het prototype halen, met alle tests uit §8.
+2. **Interface:** het prototype nabouwen op de nieuwe kern (beurtbalk, heldenblad, monsterkaart, rugzak, groei, spelleidermenu).
+3. **Content als data:** JSON-schema's, laden en valideren, export en import.
+4. **Invulschermen** voor de zoon: monster, voorwerp, talentkaart.
+5. **Android-app** via Capacitor, offline.
+6. **Tweede regelset** als bewijs dat de kern echt generiek is.

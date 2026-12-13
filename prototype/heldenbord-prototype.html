@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heldenbord</title>
+<meta name="claude:search" content="Een fantasy-spelbord voor tafelrollenspel op de tablet, zonder kaart: de figuren staan op tafel, de app houdt beurten, hartjes, effecten, uitrusting, rugzak, goud en niveaus bij. Helden verdienen XP, kiezen talentkaarten bij een nieuw niveau en worden meester met wapens; monsters krijgen een beurtkaart. Donker hout en goud, zoals een videogame-menu.">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;700&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--wood:#24170e;--wood2:#2f2014;--panel:#3a2819;--panel2:#46311f;--ink:#f3e7cf;--soft:#c9b392;--gold:#d9ad47;--gold2:#f0cf7a;--red:#b8322a;--ice:#5aa9e6;--green:#4f9a5f;--line:#d9ad4733}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;background:var(--wood) repeating-linear-gradient(92deg,#0000 0 38px,#ffffff05 38px 40px,#0000 40px 90px,#00000014 90px 93px)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0}
+button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+button:disabled{opacity:.38;cursor:default}
+.t{font-family:"Grenze Gotisch",Georgia,serif;font-weight:700;letter-spacing:.01em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+#top{display:flex;align-items:center;gap:14px;padding:10px max(16px,2vw);background:linear-gradient(#1a1009,#24170e);border-bottom:2px solid var(--gold)}
+#top h1{margin:0;font-size:clamp(28px,3.6vw,40px);line-height:1;color:var(--gold2)}
+#top .grow{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-weight:800;white-space:nowrap}
+.gbtn{min-height:44px;padding:0 18px;border-radius:12px;background:linear-gradient(#f0cf7a,#c9952f);color:#2a1a0c;font-weight:800;box-shadow:0 2px 0 #7a5418}
+.wbtn{min-height:44px;padding:0 16px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-weight:700}
+#board{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;padding:16px max(16px,2vw);overflow:hidden}
+@media(max-width:860px){#board{grid-template-columns:minmax(0,1fr);overflow:auto}#top .hide{display:none}}
+</style>
+<div id="app">
+<header id="top">
+  <h1 class="t">Heldenbord</h1>
+  <span class="pill" id="rnd">Ronde 1</span>
+  <span class="pill hide" id="gold">Goud 0</span>
+  <span class="grow"></span>
+  <button class="wbtn" id="dmbtn">Spelleider</button>
+</header>
+
+<style>
+#turns{display:flex;flex-direction:column;gap:8px;overflow:auto;padding-right:4px}
+#turns h2{margin:0 0 2px;font-size:22px;color:var(--gold2)}
+.tile{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 10px;position:relative}
+.tile.view{background:var(--panel2);border-color:var(--gold)}
+.tile.cur{box-shadow:0 0 0 3px var(--gold2),0 0 22px #f0cf7a55}
+.tile.cur::after{content:"aan de beurt";position:absolute;right:8px;top:-9px;background:var(--gold2);color:#2a1a0c;font-size:12px;font-weight:800;border-radius:10px;padding:0 8px}
+.tile.dead{opacity:.4}
+.tile.fam{margin-left:22px}
+.tile b{display:block;line-height:1.15}
+.hearts{display:flex;flex-wrap:wrap;gap:2px;margin-top:3px}
+.hearts svg{width:15px;height:15px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.chip{font-size:13px;font-weight:800;border-radius:20px;padding:1px 9px;background:#ffffff18}
+.chip.ice{background:var(--ice);color:#0d2233}.chip.fly{background:var(--gold2);color:#2a1a0c}.chip.res{background:#5aa9e633}.chip.bad{background:var(--red)}.chip.good{background:var(--green)}
+@media(max-width:860px){#turns{flex-direction:row;overflow-x:auto;padding-bottom:6px}#turns h2{display:none}.tile{flex:0 0 220px}.tile.fam{margin-left:0}}
+</style>
+<div id="board">
+<nav id="turns" aria-label="Beurtvolgorde"></nav>
+
+<style>
+#sheet{background:linear-gradient(var(--panel),#33231600);border:1px solid var(--line);border-radius:20px;padding:18px 20px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.hd{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:16px;align-items:center}
+.hd h2{margin:0;font-size:clamp(36px,4.5vw,52px);line-height:1;color:var(--gold2)}
+.hd .sub{color:var(--soft);font-weight:700}
+.xp{height:10px;border-radius:6px;background:#00000055;border:1px solid var(--line);overflow:hidden;margin-top:6px;max-width:360px}
+.xp i{display:block;height:100%;background:linear-gradient(90deg,#c9952f,#f0cf7a)}
+.big-hearts svg{width:26px;height:26px}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);flex-wrap:wrap}
+.tabs button{padding:10px 18px;border-radius:12px 12px 0 0;font-weight:800;color:var(--soft);min-height:44px}
+.tabs button.on{background:var(--panel2);color:var(--gold2);box-shadow:inset 0 3px 0 var(--gold)}
+.tabs .dotn{display:inline-block;background:var(--red);color:#fff;border-radius:10px;padding:0 7px;font-size:13px;margin-left:4px}
+.info{background:#00000030;border-radius:14px;padding:10px 14px;color:var(--soft)}
+.info b{color:var(--ink)}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.act{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:linear-gradient(#4c3522,#3a2819);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:76px;box-shadow:0 3px 0 #1a1009}
+.act:not(:disabled):hover{border-color:var(--gold)}
+.act b{display:block;font-size:18px;line-height:1.1}
+.act small{color:var(--soft)}
+.act svg{width:48px;height:48px}
+</style>
+<main id="sheet" aria-live="polite"></main>
+</div>
+
+<style>
+#logbar{display:flex;gap:10px;align-items:center;padding:8px max(16px,2vw);background:#1a1009;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+#logbar span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+<footer id="logbar"><span id="last"></span><button class="wbtn" id="logbtn" style="min-height:36px">Logboek</button></footer>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;background:#0b0603cc;display:grid;place-items:center;padding:20px;z-index:5}
+.ov[hidden]{display:none}
+.card{background:linear-gradient(#4a3320,#2f2014);border:2px solid var(--gold);border-radius:22px;padding:22px;max-width:820px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 20px 60px #000a}
+.card h2{margin:0;font-size:clamp(34px,4vw,48px);color:var(--gold2);line-height:1.05}
+.card.mon{border-color:var(--red);background:linear-gradient(#4a1f19,#2a120e)}
+.card.mon h2{color:#ffb4a8}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tgt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:8px 14px 8px 8px;min-height:60px;min-width:180px}
+.tgt svg{width:44px;height:44px}
+.talents{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.tal{background:linear-gradient(#f3e7cf,#e0cda6);color:#2a1a0c;border-radius:16px;padding:16px;text-align:left;border:3px solid var(--gold);display:flex;flex-direction:column;gap:6px;min-height:190px}
+.tal svg{width:56px;height:56px}
+.tal b{font-family:"Grenze Gotisch",Georgia,serif;font-size:26px;line-height:1}
+.tal .k{font-size:13px;font-weight:800;color:#7a5418}
+#logov .card p{margin:0 0 4px;color:var(--soft)}
+label.set{display:grid;gap:4px;margin-top:12px;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--gold)}
+</style>
+<div class="ov" id="ov" hidden></div>
+
+<script>
+{
+/* ================= ENGINE =================
+   Geen kaart: positie en bereik regel je aan tafel.
+   Wezen = basiswaarden + lijst actieve effecten (met bron).
+   Waarden worden altijd berekend, nooit overschreven.
+   Soorten: add · mul (groep) · reduce (op restant) · set · state
+   Niveaus, talenten en meesterschap zijn gewoon blijvende effecten.
+   ========================================== */
+const STATS={max:"Hartjes",kracht:"Kracht",verdediging:"Verdediging",snelheid:"Snelheid",reductie:"Schadevermindering"};
+const LIMIT={max:[1,30],kracht:[0,12],verdediging:[0,12],snelheid:[0,8],reductie:[0,.9]};
+const FX={
+  niveau:{naam:"Niveau",mods:[{stat:"max",op:"add",v:1}]},
+  t_taai:{naam:"Taai",mods:[{stat:"max",op:"add",v:1}]},
+  t_sterk:{naam:"Sterk",mods:[{stat:"kracht",op:"add",v:1}]},
+  t_stevig:{naam:"Stevig",mods:[{stat:"verdediging",op:"add",v:1}]},
+  t_snel:{naam:"Snelvoetig",mods:[{stat:"snelheid",op:"add",v:1}]},
+  leer:{naam:"Leren harnas",mods:[{stat:"verdediging",op:"add",v:1}]},
+  malie:{naam:"Maliënkolder",mods:[{stat:"verdediging",op:"add",v:2},{stat:"snelheid",op:"add",v:-1}]},
+  schild:{naam:"Schild",mods:[{stat:"verdediging",op:"add",v:1}]},
+  ring:{naam:"Schildring",mods:[{stat:"reductie",op:"reduce",v:.3}]},
+  veer:{naam:"Veerring",state:"vliegend"},
+  kracht:{naam:"Krachtdrankje",duur:3,stapel:"ververs",mods:[{stat:"kracht",op:"add",v:2}]},
+  kreet:{naam:"Strijdkreet",duur:2,stapel:"ververs",mods:[{stat:"kracht",op:"add",v:2}]},
+  snel:{naam:"Versnellen",duur:2,stapel:"ververs",mods:[{stat:"snelheid",op:"mul",v:1,groep:"magie"}]},
+  vlieg:{naam:"Vliegen",duur:3,stapel:"ververs",state:"vliegend"},
+  ijs:{naam:"Bevroren",duur:2,stapel:"ververs",state:"bevroren",hard:true},
+  verdoofd:{naam:"Verdoofd",duur:1,stapel:"ververs",state:"verdoofd",hard:true},
+  weer:{naam:"Weerstand",duur:2,state:"weerstand"},
+  gif:{naam:"Vergiftigd",duur:3,stapel:"ververs",state:"vergiftigd",tick:1},
+  kikker:{naam:"Kikker",duur:3,stapel:"ververs",state:"kikker",mods:[{stat:"kracht",op:"set",v:0},{stat:"verdediging",op:"set",v:0},{stat:"snelheid",op:"set",v:2}]},
+  zegen:{naam:"Zegen",duur:3,stapel:"ververs",mods:[{stat:"reductie",op:"reduce",v:.3}]},
+  bescherm:{naam:"Beschermd",duur:1,stapel:"ververs",mods:[{stat:"reductie",op:"reduce",v:.5}]}
+};
+const ITEMS={
+  zwaard:{naam:"Zwaard",ic:"sword",slot:"wapen",schade:2,prijs:10,txt:"2 schade, naast je"},
+  boog:{naam:"Boog",ic:"bow",slot:"wapen",schade:1,bereik:4,prijs:12,txt:"1 schade, tot 4 vakjes"},
+  staf:{naam:"Toverstaf",ic:"staff",slot:"wapen",schade:1,prijs:15,txt:"1 schade, voor spreuken"},
+  leer:{naam:"Leren harnas",ic:"armor",slot:"lichaam",fx:"leer",prijs:8,txt:"+1 verdediging"},
+  malie:{naam:"Maliënkolder",ic:"armor",slot:"lichaam",fx:"malie",prijs:20,txt:"+2 verdediging, −1 snelheid"},
+  schild:{naam:"Schild",ic:"shield",slot:"hand",fx:"schild",prijs:8,txt:"+1 verdediging"},
+  ring:{naam:"Schildring",ic:"ring",slot:"sieraad",fx:"ring",prijs:25,txt:"30% minder schade"},
+  veer:{naam:"Veerring",ic:"ring",slot:"sieraad",fx:"veer",prijs:30,txt:"altijd vliegend"},
+  genees:{naam:"Genezing",ic:"potion",kl:"#d94a4a",use:"genees",prijs:5,txt:"+3 hartjes"},
+  kracht:{naam:"Krachtdrankje",ic:"potion",kl:"#e08a2a",use:"kracht",prijs:6,txt:"+2 kracht, 3 rondes"},
+  snel:{naam:"Snelheidsdrankje",ic:"potion",kl:"#4fbf6f",use:"snel",prijs:6,txt:"dubbele snelheid, 2 rondes"},
+  vlieg:{naam:"Vliegdrankje",ic:"potion",kl:"#9ad0f5",use:"vlieg",prijs:8,txt:"vliegen, 3 rondes"},
+  tegengif:{naam:"Tegengif",ic:"potion",kl:"#b6e05a",use:"tegengif",prijs:4,txt:"haalt gif weg"},
+  ijsbom:{naam:"IJsbom",ic:"bomb",kl:"#5aa9e6",aim:"ijs",prijs:10,txt:"bevriest een doelwit"},
+  gifpijl:{naam:"Gifpijl",ic:"dart",aim:"gif",prijs:7,txt:"−1 hartje per ronde, 3 rondes"},
+  kikkerrol:{naam:"Kikkerrol",ic:"scroll",aim:"kikker",prijs:15,txt:"doelwit 3 rondes kikker"}
+};
+const SLOTS={wapen:"Wapen",lichaam:"Lichaam",hand:"Andere hand",sieraad:"Sieraad"};
+const BAG=8,MASTER=10,MAXLVL=10;
+
+/* Acties: tgt = vijand | vriend | ieder | null */
+const ACTS={
+  aanval:{naam:"Aanvallen",ic:"sword",tgt:"vijand",sub:e=>{const w=E.weapon(e);return `${w.naam}: ${E.dmg(e)} schade${w.bereik?`, tot ${w.bereik} vakjes`:", naast je"}`},run:(e,t)=>E.attack(e,t)},
+  vuur:{naam:"Vuur",ic:"fire",tgt:"ieder",sub:e=>`${e.upg?.vuur?3:2} schade, ontdooit`,run:(e,t)=>{if(E.has(t,"bevroren")){E.remove(t,"ijs");E.say(`Vuur ontdooit ${t.naam}.`);E.add(t,"weer")}E.hurt(t,e.upg?.vuur?3:2,`${e.naam}: vuur`,e)}},
+  ijs:{naam:"IJs",ic:"ice",tgt:"ieder",sub:e=>`bevriest ${e.upg?.ijs?3:2} rondes`,run:(e,t)=>E.add(t,"ijs",null,e.upg?.ijs?3:null)},
+  kikker:{naam:"Kikker",ic:"frog",tgt:"ieder",sub:()=>"transmutatie, 3 rondes",run:(e,t)=>E.add(t,"kikker")},
+  zegen:{naam:"Zegen",ic:"bless",tgt:"vriend",sub:()=>"30% minder schade, 3 rondes",run:(e,t)=>E.add(t,"zegen")},
+  heel:{naam:"Genees",ic:"heal",tgt:"vriend",sub:()=>"+3 hartjes",run:(e,t)=>{const o=E.hp(t);t.hp=Math.min(E.stat(t,"max").v,o+3);E.say(`${e.naam} geneest ${t.naam}: ${o} → ${t.hp}.`)}},
+  tele:{naam:"Teleporteren",ic:"tele",tgt:null,sub:()=>"tot 4 vakjes, door muren",run:e=>E.say(`${e.naam} teleporteert: zet hem tot 4 vakjes verder, ook door muren.`)},
+  slag:{naam:"Schildslag",ic:"shield",tgt:"vijand",sub:()=>"1 schade + 1 ronde verdoofd",run:(e,t)=>{E.hurt(t,1,`${e.naam}: schildslag`,e);if(t.hp>0)E.add(t,"verdoofd")}},
+  kreet:{naam:"Strijdkreet",ic:"star",tgt:null,sub:()=>"+2 kracht, 2 rondes",run:e=>E.add(e,"kreet")},
+  bescherm:{naam:"Beschermen",ic:"shield",tgt:"vriend",sub:()=>"50% minder schade, 1 ronde",run:(e,t)=>E.add(t,"bescherm")}
+};
+/* Talentkaarten — data, dus makkelijk uit te breiden (ook door je zoon) */
+const TAL={
+  taai:{naam:"Taai",ic:"heart",kl:"alle",max:3,txt:"+1 hartje erbij",apply:e=>E.add(e,"t_taai","talent")},
+  sterk:{naam:"Sterk",ic:"star",kl:"alle",max:2,txt:"+1 kracht",apply:e=>E.add(e,"t_sterk","talent")},
+  stevig:{naam:"Stevig",ic:"shield",kl:"alle",max:2,txt:"+1 verdediging",apply:e=>E.add(e,"t_stevig","talent")},
+  snelvoet:{naam:"Snelvoetig",ic:"boot",kl:"alle",max:1,txt:"+1 vakje lopen",apply:e=>E.add(e,"t_snel","talent")},
+  kikker:{naam:"Kikkerspreuk",ic:"frog",kl:"magie",max:1,txt:"Nieuwe spreuk: maak iemand 3 rondes kikker",apply:e=>e.acts.push("kikker")},
+  zegen:{naam:"Zegening",ic:"bless",kl:"magie",max:1,txt:"Nieuwe spreuk: 30% minder schade voor een vriend",apply:e=>e.acts.push("zegen")},
+  heel:{naam:"Genezer",ic:"heal",kl:"magie",max:1,txt:"Nieuwe spreuk: +3 hartjes voor een vriend",apply:e=>e.acts.push("heel")},
+  tele:{naam:"Teleportatie",ic:"tele",kl:"magie",max:1,txt:"Nieuwe spreuk: spring tot 4 vakjes, door muren",apply:e=>e.acts.push("tele")},
+  vuurmuur:{naam:"Heet vuur",ic:"fire",kl:"magie",max:1,req:e=>e.acts.includes("vuur"),txt:"Vuur doet 3 schade in plaats van 2",apply:e=>(e.upg??={}).vuur=1},
+  ijsstorm:{naam:"Diepvries",ic:"ice",kl:"magie",max:1,req:e=>e.acts.includes("ijs"),txt:"IJs bevriest 3 rondes in plaats van 2",apply:e=>(e.upg??={}).ijs=1},
+  famband:{naam:"Dierenvriend",ic:"heart",kl:"magie",max:1,req:e=>E.ents.some(f=>f.baas===e.id),txt:"Je familiar krijgt +2 hartjes",apply:e=>E.ents.filter(f=>f.baas===e.id).forEach(f=>E.add(f,"t_taai","talent"))},
+  slag:{naam:"Schildslag",ic:"shield",kl:"strijd",max:1,txt:"Nieuwe actie: 1 schade en verdoven",apply:e=>e.acts.push("slag")},
+  kreet:{naam:"Strijdkreet",ic:"star",kl:"strijd",max:1,txt:"Nieuwe actie: +2 kracht voor 2 rondes",apply:e=>e.acts.push("kreet")},
+  bescherm:{naam:"Beschermer",ic:"shield",kl:"strijd",max:1,txt:"Nieuwe actie: een vriend krijgt 50% minder schade",apply:e=>e.acts.push("bescherm")},
+  dubbel:{naam:"Twee kansen",ic:"sword",kl:"strijd",max:1,txt:"Bij aanvallen gooi je twee keer; de beste telt",apply:e=>(e.upg??={}).adv=1}
+};
+
+const E={
+  ents:[],round:1,log:[],gold:0,cur:null,tempo:1,
+  say(t){this.log.unshift(`R${this.round} · ${t}`);this.log=this.log.slice(0,120)},
+  get(id){return this.ents.find(e=>e.id===id)},
+  heroes(){return this.ents.filter(e=>e.kant==="goed"&&!e.baas)},
+  plvl(){const h=this.heroes();return Math.max(1,Math.round(h.reduce((a,e)=>a+e.level,0)/h.length))},
+  stat(e,k){
+    let base=e.base[k],uit=[`basis ${fmt(k,base)}`];
+    const mods=e.fx.flatMap(f=>(FX[f.k].mods||[]).filter(m=>m.stat===k).map(m=>({...m,bron:FX[f.k].naam})));
+    const set=mods.filter(m=>m.op==="set");
+    if(set.length){base=set.at(-1).v;uit=[`${set.at(-1).bron}: wordt ${fmt(k,base)}`]}
+    let v=base;
+    const adds={};for(const m of mods.filter(m=>m.op==="add")){v+=m.v;adds[m.bron]=(adds[m.bron]||0)+m.v}
+    for(const b in adds)uit.push(`${b} ${adds[b]>0?"+":""}${adds[b]}`);
+    if(e.baas&&k==="max"){const bl=this.get(e.baas).level-1;if(bl>0){v+=bl;uit.push(`groeit mee +${bl}`)}}
+    if(e.kant==="kwaad"&&!set.length){const L=this.plvl()-1;if(L>0&&k==="max"){v+=2*L;uit.push(`groepsniveau +${2*L}`)}if(L>1&&k==="kracht"){v+=Math.floor(L/2);uit.push(`groepsniveau +${Math.floor(L/2)}`)}}
+    const g={};for(const m of mods.filter(m=>m.op==="mul"))(g[m.groep]??=[]).push(m);
+    for(const n in g){const s=g[n].reduce((a,m)=>a+m.v,0);v*=1+s;uit.push(`${g[n].map(m=>m.bron).join(" + ")} ×${1+s}`)}
+    const red=mods.filter(m=>m.op==="reduce");
+    if(red.length){v=1-red.reduce((a,m)=>a*(1-m.v),1-v);uit.push(red.map(m=>`${m.bron} ${m.v*100}%`).join(", ")+" (op restant)")}
+    if(k==="snelheid"&&this.stuck(e)){uit.push("kan niet bewegen: 0");v=0}
+    const [lo,hi]=LIMIT[k],c=Math.min(hi,Math.max(lo,v));if(c!==v)uit.push(`grens ${fmt(k,c)}`);
+    return {v:k==="reductie"?c:Math.floor(c),uit};
+  },
+  has(e,s){return e.fx.some(f=>FX[f.k].state===s)},
+  stuck(e){return e.fx.some(f=>FX[f.k].hard)},
+  add(e,k,src,duur){
+    const d=FX[k];
+    if(d.hard&&this.has(e,"weerstand")){this.say(`${e.naam} heeft weerstand: ${d.naam.toLowerCase()} lukt niet.`);return}
+    const old=e.fx.find(f=>f.k===k&&f.src===(src??null));
+    if(old&&d.stapel==="ververs"){old.left=duur??d.duur;this.say(`${d.naam} op ${e.naam} ververst.`);return}
+    e.fx.push({k,left:duur??d.duur??null,src:src??null});
+    if(!src)this.say(`${e.naam}: ${d.naam}${(duur??d.duur)?` (${duur??d.duur} rondes)`:""}.`);
+  },
+  remove(e,k,src){e.fx=e.fx.filter(f=>!(f.k===k&&(src===undefined||f.src===src)))},
+  hp(e){return Math.min(e.hp,this.stat(e,"max").v)},
+  canAct(e){return e.hp>0&&!this.stuck(e)},
+  weapon(e){if(this.has(e,"kikker"))return {id:"tong",naam:"Kikkertong",schade:1};const id=e.slots?.wapen;return id?{id,...ITEMS[id]}:{id:"eigen",...(e.wapen??{naam:"Vuisten",schade:1})}},
+  dmg(e){const w=this.weapon(e);return w.schade+((e.hits?.[w.id]??0)>=MASTER?1:0)},
+  hurt(e,raw,why,by){
+    const red=this.stat(e,"reductie").v,d=raw>0?Math.max(1,Math.round(raw*(1-red))):0;e.hp=Math.max(0,this.hp(e)-d);
+    this.say(`${why}: ${e.naam} −${d}${red?` (${raw} schade, ${Math.round(red*100)}% minder)`:""}.`);
+    if(e.hp===0){this.say(`${e.naam} is verslagen!`);if(e.kant==="kwaad"&&by){const h=by.baas?this.get(by.baas):by;if(h.kant==="goed")this.xp(h,e.xp+2*(this.plvl()-1),`${e.naam} verslagen`)}}
+  },
+  attack(a,b){
+    const roll=()=>1+Math.floor(Math.random()*20);let r=roll();if(a.upg?.adv){const r2=roll();this.say(`${a.naam} gooit ${r} en ${r2}.`);r=Math.max(r,r2)}
+    const k=this.stat(a,"kracht").v,need=10+this.stat(b,"verdediging").v,w=this.weapon(a);
+    if(r+k<need&&r!==20){this.say(`${a.naam} valt ${b.naam} aan met ${w.naam}: ${r}+${k} tegen ${need}, mis.`);return}
+    if(a.kant==="goed"&&a.hits){const n=(a.hits[w.id]=(a.hits[w.id]||0)+1);if(n===MASTER)this.say(`${a.naam} is nu ${w.naam.toLowerCase()}meester: +1 schade met dit wapen!`)}
+    this.hurt(b,this.dmg(a)*(r===20?2:1),`${a.naam} raakt met ${w.naam} (${r}+${k} tegen ${need}${r===20?", superworp":""})`,a);
+  },
+  need(e){return Math.round(10*e.level*this.tempo)},
+  xp(e,n,why){if(e.level>=MAXLVL)return;e.xp+=n;this.say(`${e.naam} +${n} XP (${why}).`);
+    while(e.level<MAXLVL&&e.xp>=this.need(e)){e.xp-=this.need(e);e.level++;e.pending++;this.add(e,"niveau","niveau"+e.level);e.hp=Math.min(this.stat(e,"max").v,e.hp+1);this.say(`${e.naam} bereikt niveau ${e.level}! Kies een talent.`)}},
+  draw3(e){const ok=Object.entries(TAL).filter(([id,t])=>(t.kl==="alle"||t.kl===e.kl)&&(e.tal[id]||0)<t.max&&(!t.req||t.req(e))).map(([id])=>id);
+    for(let i=ok.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ok[i],ok[j]]=[ok[j],ok[i]]}return ok.slice(0,3)},
+  pickTal(e,id){TAL[id].apply(e);e.tal[id]=(e.tal[id]||0)+1;e.pending--;e.offer=null;this.say(`${e.naam} kiest talent: ${TAL[id].naam}.`)},
+  count(e){return Object.values(e.bag).reduce((a,n)=>a+n,0)},
+  give(e,id){if(this.count(e)+1>BAG){this.say(`${e.naam}: rugzak vol (${BAG}).`);return false}e.bag[id]=(e.bag[id]||0)+1;return true},
+  take(e,id){if(!e.bag[id])return false;if(--e.bag[id]===0)delete e.bag[id];return true},
+  equip(e,id){const it=ITEMS[id],s=it.slot;if(!this.take(e,id))return;if(e.slots[s])this.unequip(e,s,true);e.slots[s]=id;if(it.fx)this.add(e,it.fx,"slot:"+s);this.say(`${e.naam} draagt nu ${it.naam}.`)},
+  unequip(e,s,swap){const id=e.slots[s];if(!id)return;if(!swap&&this.count(e)>=BAG){this.say(`${e.naam}: rugzak vol.`);return}
+    e.bag[id]=(e.bag[id]||0)+1;delete e.slots[s];if(ITEMS[id].fx)this.remove(e,ITEMS[id].fx,"slot:"+s);if(!swap)this.say(`${e.naam} doet ${ITEMS[id].naam} af.`)},
+  use(e,id,t){const it=ITEMS[id];if(!this.take(e,id))return;
+    if(it.use==="genees"){const o=this.hp(e);e.hp=Math.min(this.stat(e,"max").v,o+3);this.say(`${e.naam} drinkt genezing: ${o} → ${e.hp}.`)}
+    else if(it.use==="tegengif"){this.remove(e,"gif");this.say(`${e.naam} drinkt tegengif.`)}
+    else if(it.use)this.add(e,it.use);
+    else if(it.aim){this.say(`${e.naam} gebruikt ${it.naam} op ${t.naam}.`);this.add(t,it.aim)}},
+  order(){const o=[];for(const h of this.heroes()){o.push(h);o.push(...this.ents.filter(f=>f.baas===h.id))}o.push(...this.ents.filter(e=>e.kant==="kwaad"));return o.filter(e=>e.hp>0)},
+  next(){const o=this.order(),i=o.findIndex(e=>e.id===this.cur);
+    if(i<0||i===o.length-1){this.tick();this.cur=this.order()[0]?.id;this.say(`Ronde ${this.round} begint.`)}else this.cur=o[i+1].id;
+    const c=this.get(this.cur);if(c){c.acted=false;if(c.hp>0&&!this.canAct(c))this.say(`${c.naam} kan deze beurt niets doen.`)}},
+  tick(){
+    for(const e of this.ents){
+      if(e.hp>0)for(const f of [...e.fx])if(FX[f.k].tick)this.hurt(e,FX[f.k].tick,FX[f.k].naam);
+      for(const f of e.fx)if(f.left!=null)f.left--;
+      const gone=e.fx.filter(f=>f.left!=null&&f.left<=0);e.fx=e.fx.filter(f=>!(f.left!=null&&f.left<=0));
+      for(const f of gone){this.say(`${e.naam}: ${FX[f.k].naam} is voorbij.`);if(FX[f.k].hard)this.add(e,"weer")}
+      e.acted=false;
+    }
+    this.round++;
+  }
+};
+const fmt=(k,v)=>k==="reductie"?Math.round(v*100)+"%":String(Math.round(v*10)/10);
+
+/* ===== Voorbeeldgroep ===== */
+function fresh(){
+  const hero=(id,naam,kl,kleur,ic,base,slots,bag,acts)=>({id,naam,kl,kleur,ic,kant:"goed",hp:base.max,base,fx:[],slots,bag,acts,level:1,xp:0,pending:0,tal:{},hits:{},upg:{}});
+  E.ents=[
+    hero("tov","Tovenaar","magie","#3f8f6a","staff",{max:5,kracht:1,verdediging:1,snelheid:3,reductie:0},{wapen:"staf"},{genees:1,vlieg:1,ijsbom:1},["aanval","vuur","ijs"]),
+    {id:"uil",naam:"Uil",kleur:"#a07c42",ic:"owl",kant:"goed",baas:"tov",hp:2,base:{max:2,kracht:0,verdediging:4,snelheid:4,reductie:0},fx:[],wapen:{naam:"Snavel",schade:1},acts:["aanval"],bag:{}},
+    hero("str","Strijder","strijd","#4a6fa8","sword",{max:7,kracht:2,verdediging:2,snelheid:3,reductie:0},{wapen:"zwaard"},{genees:2,kracht:1,malie:1,schild:1},["aanval"]),
+    {id:"trol",naam:"Trol",kleur:"#b8322a",ic:"club",kant:"kwaad",hp:8,base:{max:8,kracht:3,verdediging:1,snelheid:2,reductie:0},fx:[],wapen:{naam:"Knots",schade:3},xp:6,loot:{gold:12,items:["malie"]}},
+    {id:"heks",naam:"IJsheks",kleur:"#6a5aa8",ic:"ice",kant:"kwaad",hp:5,base:{max:5,kracht:1,verdediging:2,snelheid:2,reductie:0},fx:[],wapen:{naam:"IJspijl",schade:1,bereik:4},xp:5,loot:{gold:8,items:["ring","ijsbom"]}}
+  ];
+  E.add(E.get("uil"),"veer","aard");
+  for(const e of E.ents)for(const s in e.slots||{}){const f=ITEMS[e.slots[s]].fx;if(f)E.add(e,f,"slot:"+s)}
+  E.round=1;E.log=[];E.gold=20;E.cur="tov";E.say("Het avontuur begint.");
+  ui={view:"tov",tab:"acties",ov:null,sel:null,shop:false};
+}
+
+/* ===== Opslaan op dit apparaat ===== */
+const K="heldenbord-v1";
+let ui={view:"tov",tab:"acties",ov:null,sel:null,shop:false};
+const snap=()=>({ents:E.ents,round:E.round,log:E.log,gold:E.gold,cur:E.cur,tempo:E.tempo});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(snap()))}catch(x){}};
+function load(){try{const s=JSON.parse(localStorage.getItem(K));if(s?.ents){Object.assign(E,s);ui.view=E.cur;return true}}catch(x){}return false}
+window.claude?.hot?.snapshot?.(snap);
+
+/* ===== Plaatjes ===== */
+const G="#d9ad47";
+function ic(t,c){
+  const s=(b)=>`<svg viewBox="0 0 48 48" aria-hidden="true">${b}</svg>`;
+  switch(t){
+  case"sword":return s(`<path d="M34 6l8 0 0 8-18 18-8-8z" fill="#cfd6dc"/><path d="M34 6l8 0 0 8-4 4-8-8z" fill="#eef2f4"/><path d="M12 26l10 10-3 3-10-10z" fill="${G}"/><path d="M14 36l-6 6" stroke="#7a4a22" stroke-width="5" stroke-linecap="round"/>`);
+  case"bow":return s(`<path d="M14 6c20 6 26 22 22 36" fill="none" stroke="#a0662e" stroke-width="5" stroke-linecap="round"/><path d="M14 6l22 36" stroke="#efe3c4" stroke-width="1.5"/><path d="M8 40L34 14" stroke="#cfd6dc" stroke-width="2.5"/><path d="M34 14l-6 1 5 5z" fill="#cfd6dc"/>`);
+  case"staff":return s(`<path d="M14 44L32 14" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="11" r="7" fill="${c||"#5ad1a0"}"/><circle cx="32" cy="9" r="2.5" fill="#fff9"/>`);
+  case"armor":return s(`<path d="M12 10l8-4h8l8 4 4 10-6 2v20H14V22l-6-2z" fill="#9aa4ab"/><path d="M20 6h8l-4 8z" fill="#6d777e"/><path d="M14 30h20" stroke="#6d777e" stroke-width="2"/>`);
+  case"shield":return s(`<path d="M24 4l16 6v12c0 11-7 18-16 22C15 40 8 33 8 22V10z" fill="#8a5a2b"/><path d="M24 8l12 4.5V22c0 8-5 13.5-12 17-7-3.5-12-9-12-17v-9.5z" fill="${G}"/><path d="M24 12v26M14 22h20" stroke="#8a5a2b" stroke-width="3"/>`);
+  case"ring":return s(`<circle cx="24" cy="28" r="12" fill="none" stroke="${G}" stroke-width="5"/><path d="M18 14l6-8 6 8-6 5z" fill="${c||"#7fd3ff"}"/>`);
+  case"potion":return s(`<path d="M19 6h10v4h-2v8c7 2 11 8 11 14a14 14 0 0 1-28 0c0-6 4-12 11-14v-8h-2z" fill="#e9eef2aa"/><path d="M12 32a12 12 0 0 0 24 0c0-2-.5-4-1.5-6h-21C12.5 28 12 30 12 32z" fill="${c||"#d94a4a"}"/><rect x="19" y="4" width="10" height="4" rx="1" fill="#8a5a2b"/>`);
+  case"bomb":return s(`<circle cx="22" cy="28" r="14" fill="${c||"#3a3a44"}"/><circle cx="17" cy="23" r="4" fill="#fff6"/><path d="M30 16l6-6" stroke="#8a5a2b" stroke-width="3"/><circle cx="38" cy="8" r="3" fill="#ffcf4a"/>`);
+  case"dart":return s(`<path d="M8 40L36 12" stroke="#8a5a2b" stroke-width="3"/><path d="M36 12l6-4-2 8z" fill="#8bd16a"/><path d="M8 40l2-8 6 6z" fill="#cfd6dc"/>`);
+  case"scroll":return s(`<rect x="12" y="10" width="24" height="28" fill="#efe3c4"/><rect x="8" y="6" width="32" height="7" rx="3.5" fill="#c9a46a"/><rect x="8" y="35" width="32" height="7" rx="3.5" fill="#c9a46a"/><path d="M17 20h14M17 26h10" stroke="#7a5418" stroke-width="2"/>`);
+  case"fire":return s(`<path d="M24 4c2 8 12 12 12 24a12 12 0 0 1-24 0c0-6 3-9 6-12 0 4 2 6 4 6-2-6 0-12 2-18z" fill="#f07a2a"/><path d="M24 22c1 4 6 6 6 12a6 6 0 0 1-12 0c0-4 4-6 6-12z" fill="#ffd24a"/>`);
+  case"ice":return s(`<path d="M24 4v40M7 14l34 20M7 34l34-20" stroke="${c||"#9ad7ff"}" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="24" r="5" fill="#e6f6ff"/>`);
+  case"frog":return s(`<ellipse cx="24" cy="30" rx="16" ry="11" fill="#5fb04f"/><circle cx="16" cy="18" r="6" fill="#5fb04f"/><circle cx="32" cy="18" r="6" fill="#5fb04f"/><circle cx="16" cy="17" r="2.5" fill="#1a1009"/><circle cx="32" cy="17" r="2.5" fill="#1a1009"/><path d="M16 32q8 5 16 0" stroke="#2d5a24" stroke-width="2.5" fill="none"/>`);
+  case"bless":return s(`<circle cx="24" cy="24" r="9" fill="#ffe9a8"/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M24 24l0-19" stroke="#ffe9a8" stroke-width="3" stroke-linecap="round" transform="rotate(${a} 24 24)"/>`).join("")}`);
+  case"heal":return s(`<rect x="18" y="6" width="12" height="36" rx="3" fill="#e05a5a"/><rect x="6" y="18" width="36" height="12" rx="3" fill="#e05a5a"/>`);
+  case"tele":return s(`<circle cx="24" cy="24" r="16" fill="none" stroke="#b48cff" stroke-width="4" stroke-dasharray="8 5"/><circle cx="24" cy="24" r="7" fill="#d9c4ff"/>`);
+  case"star":return s(`<path d="M24 4l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z" fill="${G}"/>`);
+  case"heart":return s(`<path d="M24 42S6 31 6 18c0-6 4-11 10-11 4 0 7 2 8 5 1-3 4-5 8-5 6 0 10 5 10 11 0 13-18 24-18 24z" fill="#d94a4a"/>`);
+  case"boot":return s(`<path d="M16 6h12v22l12 6v8H12V30z" fill="#8a5a2b"/><path d="M12 38h28" stroke="#5a3a1a" stroke-width="3"/>`);
+  case"owl":return s(`<ellipse cx="24" cy="28" rx="14" ry="16" fill="${c}"/><circle cx="18" cy="22" r="6" fill="#f3e7cf"/><circle cx="30" cy="22" r="6" fill="#f3e7cf"/><circle cx="18" cy="22" r="3" fill="#1a1009"/><circle cx="30" cy="22" r="3" fill="#1a1009"/><path d="M22 28l2 4 2-4z" fill="${G}"/><path d="M12 12l6 4M36 12l-6 4" stroke="${c}" stroke-width="4"/>`);
+  case"club":return s(`<path d="M12 42L28 18" stroke="#7a4a22" stroke-width="6" stroke-linecap="round"/><ellipse cx="32" cy="12" rx="10" ry="8" fill="#8a5a2b" transform="rotate(-35 32 12)"/><circle cx="30" cy="8" r="2" fill="#cfd6dc"/><circle cx="37" cy="14" r="2" fill="#cfd6dc"/>`);
+  default:return s(`<circle cx="24" cy="24" r="14" fill="${c||G}"/>`);
+  }
+}
+const crest=(e,sz)=>`<svg viewBox="0 0 88 88" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="44" cy="44" r="41" fill="${e.kleur}" stroke="${e.kant==="kwaad"?"#ff8a7a":G}" stroke-width="4"/><circle cx="44" cy="44" r="34" fill="#00000030"/><g transform="translate(20 20)">${ic(E.has(e,"kikker")?"frog":e.ic,e.kleur).replace('<svg viewBox="0 0 48 48" aria-hidden="true">','<svg viewBox="0 0 48 48" width="48" height="48">')}</g></svg>`;
+const heart=f=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.1-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.2C19.5 16.4 12 21 12 21z" fill="${f?"#e04a3e":"#00000055"}" stroke="${f?"#ff8a7a":"#d9ad4755"}" stroke-width="1.5"/></svg>`;
+const hearts=e=>{const m=E.stat(e,"max").v,h=E.hp(e);return Array.from({length:m},(_,i)=>heart(i<h)).join("")};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const chips=e=>e.fx.filter(f=>(f.src===null||f.src==="aard")&&FX[f.k].duur||FX[f.k].state).map(f=>{const d=FX[f.k],c={bevroren:"ice",verdoofd:"ice",vliegend:"fly",weerstand:"res",vergiftigd:"bad",kikker:"bad"}[d.state]||"good";return `<span class="chip ${c}">${esc(d.naam)}${f.left!=null?` ${f.left}`:""}</span>`}).join("");
+
+/* ===== Weergave ===== */
+const $=id=>document.getElementById(id);
+function turns(){
+  const o=E.order(),all=[...E.heroes().flatMap(h=>[h,...E.ents.filter(f=>f.baas===h.id)]),...E.ents.filter(e=>e.kant==="kwaad")];
+  $("turns").innerHTML=`<h2 class="t">Beurtvolgorde</h2>`+all.map(e=>`<button class="tile ${e.id===ui.view?"view":""} ${e.id===E.cur?"cur":""} ${e.hp===0?"dead":""} ${e.baas?"fam":""}" data-view="${e.id}">${crest(e,52)}<span><b>${esc(e.naam)}${e.level?` <small style="color:var(--soft)">niv. ${e.level}</small>`:""}${e.pending?` <span class="chip fly">talent!</span>`:""}</b><span class="hearts">${hearts(e)}</span><span class="chips">${chips(e)}</span></span></button>`).join("");
+}
+function sheet(){
+  const e=E.get(ui.view);if(!e)return;
+  const mine=e.id===E.cur,ok=E.canAct(e)&&mine&&!e.acted,good=e.kant==="goed";
+  let h=`<div class="hd">${crest(e,88)}<div><h2 class="t">${esc(e.naam)}</h2><div class="sub">${e.level?`Niveau ${e.level} ${e.kl==="magie"?"magiër":"strijder"}`:e.baas?`Familiar van ${esc(E.get(e.baas).naam)}`:`Monster · groepsniveau ${E.plvl()}`}</div>
+    ${e.level?`<div class="xp" title="XP"><i style="width:${e.level>=MAXLVL?100:e.xp/E.need(e)*100}%"></i></div><small style="color:var(--soft)">${e.level>=MAXLVL?"Hoogste niveau":`${e.xp} / ${E.need(e)} XP`}</small>`:""}
+    <div class="hearts big-hearts">${hearts(e)}</div><div class="chips">${chips(e)}</div></div>
+    <div>${mine?`<button class="gbtn" data-next="1">Beurt klaar</button>`:`<button class="wbtn" data-view="${E.cur}">Naar wie aan de beurt is</button>`}</div></div>`;
+  const tabs=[["acties","Acties"]].concat(good&&!e.baas?[["rugzak","Rugzak"],["groei","Groei"]]:[]).concat([["waarden","Waarden"]]);
+  if(!tabs.some(t=>t[0]===ui.tab))ui.tab="acties";
+  h+=`<div class="tabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" class="${ui.tab===k?"on":""}" data-tab="${k}">${n}${k==="groei"&&e.pending?`<span class="dotn">${e.pending}</span>`:""}</button>`).join("")}</div>`;
+  if(ui.tab==="acties"){
+    const sp=E.stat(e,"snelheid").v;
+    h+=`<div class="info">${e.hp===0?"<b>Verslagen.</b>":E.stuck(e)?"<b>Kan niets doen deze beurt.</b>":`Mag <b>${sp} vakjes</b> lopen${E.has(e,"vliegend")?". <b>Vliegend</b>: over water, kuilen en lage muren":""}. ${mine?(e.acted?"Actie gedaan; je mag nog lopen.":"Kies één actie."):"Nog niet aan de beurt."}`}</div>`;
+    h+=`<div class="acts">${(e.acts||["aanval"]).map(a=>{const A=ACTS[a];return `<button class="act" data-act="${a}" ${!ok?"disabled":""}>${ic(A.ic)}<span><b>${A.naam}</b><small>${esc(A.sub(e))}</small></span></button>`}).join("")}</div>`;
+    if(e.kant==="kwaad"&&e.hp===0&&e.loot)h+=`<div class="acts"><button class="act" data-loot="${e.id}">${ic("star")}<span><b>Buit nemen</b><small>${e.loot.gold} goud${e.loot.items.length?" + "+e.loot.items.map(i=>ITEMS[i].naam).join(", "):""}</small></span></button></div>`;
+  }
+  if(ui.tab==="rugzak"){
+    h+=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">`;
+    h+=`<div><h3 class="t" style="margin:0 0 6px;font-size:24px;color:var(--gold2)">Uitrusting</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${Object.entries(SLOTS).map(([s,n])=>{const id=e.slots[s];return `<button class="tgt" data-slot="${s}" ${!id?"disabled":""}>${id?ic(ITEMS[id].ic,ITEMS[id].kl):`<span style="width:44px;height:44px;border:2px dashed var(--line);border-radius:10px"></span>`}<span><small style="color:var(--soft)">${n}</small><b style="display:block">${id?esc(ITEMS[id].naam):"leeg"}</b></span></button>`}).join("")}</div></div>`;
+    const items=Object.entries(e.bag);
+    h+=`<div><h3 class="t" style="margin:0 0 6px;font-size:24px;color:var(--gold2)">Rugzak ${E.count(e)}/${BAG}</h3><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">${Array.from({length:BAG},(_,i)=>{const it=items[i];return it?`<button class="tgt" style="min-width:0;grid-template-columns:1fr;justify-items:center;padding:8px;${ui.sel===it[0]?"border-color:var(--gold2);background:#6a4a2a":""}" data-sel="${it[0]}">${ic(ITEMS[it[0]].ic,ITEMS[it[0]].kl)}<small style="text-align:center;line-height:1.1">${esc(ITEMS[it[0]].naam)}${it[1]>1?` ×${it[1]}`:""}</small></button>`:`<span style="aspect-ratio:1;border:2px dashed var(--line);border-radius:14px"></span>`}).join("")}</div></div></div>`;
+    if(ui.sel&&e.bag[ui.sel]){const id=ui.sel,it=ITEMS[id],can=E.canAct(e);
+      h+=`<div class="info" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">${ic(it.ic,it.kl)}<span style="flex:1 1 160px"><b>${esc(it.naam)}</b><br>${esc(it.txt)}</span>
+      ${it.slot?`<button class="gbtn" data-eq="${id}">Dragen</button>`:""}${it.use?`<button class="gbtn" data-use="${id}" ${!can?"disabled":""}>Gebruiken</button>`:""}${it.aim?`<button class="gbtn" data-aim="${id}" ${!(can&&mine&&!e.acted)?"disabled":""}>Gooien</button>`:""}
+      <button class="wbtn" data-givepick="${id}">Geven</button>${ui.shop?`<button class="wbtn" data-sell="${id}">Verkoop ${Math.floor(it.prijs/2)} goud</button>`:""}</div>`}
+    h+=`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill">Groepsgoud ${E.gold}</span><button class="wbtn" data-shop="1">${ui.shop?"Winkel sluiten":"Winkel openen"}</button></div>`;
+    if(ui.shop)h+=`<div class="acts">${Object.entries(ITEMS).map(([id,it])=>`<button class="act" data-buy="${id}" ${E.gold<it.prijs?"disabled":""}>${ic(it.ic,it.kl)}<span><b>${esc(it.naam)}</b><small>${esc(it.txt)} · ${it.prijs} goud</small></span></button>`).join("")}</div>`;
+  }
+  if(ui.tab==="groei"){
+    if(e.pending)h+=`<button class="act" style="border-color:var(--gold2);max-width:420px" data-lvl="1">${ic("star")}<span><b>Kies je talent!</b><small>${e.pending} keuze${e.pending>1?"s":""} open</small></span></button>`;
+    const tl=Object.entries(e.tal);
+    h+=`<div class="info"><b>Talenten</b><br>${tl.length?tl.map(([id,n])=>`${esc(TAL[id].naam)}${n>1?` ×${n}`:""}`).join(" · "):"Nog geen. Bij elk nieuw niveau kies je er één, en krijg je +1 hartje."}</div>`;
+    const ws=Object.entries(e.hits||{});
+    h+=`<div class="info"><b>Meesterschap</b> (na ${MASTER} treffers met een wapen: +1 schade)<br>${ws.length?ws.map(([w,n])=>`${esc(ITEMS[w]?.naam??w)}: ${Math.min(n,MASTER)}/${MASTER}${n>=MASTER?" — meester":""}`).join("<br>"):"Nog geen treffers."}</div>`;
+    h+=`<div class="acts"><button class="act" data-idea="${e.id}">${ic("bless")}<span><b>Goed idee!</b><small>Spelleider: +3 XP voor een slimme oplossing</small></span></button></div>`;
+  }
+  if(ui.tab==="waarden"){
+    h+=`<div style="display:grid;gap:8px">${Object.keys(STATS).map(k=>{const s=E.stat(e,k);return `<div class="info" style="display:grid;grid-template-columns:140px 70px minmax(0,1fr);gap:10px;align-items:center"><b>${STATS[k]}</b><span class="t" style="font-size:30px;color:var(--gold2)">${fmt(k,s.v)}</span><small>${esc(s.uit.join(" · "))}</small></div>`}).join("")}</div>`;
+  }
+  $("sheet").innerHTML=h;
+}
+function overlay(){
+  const o=$("ov"),c=E.get(E.cur);
+  if(!ui.ov&&c&&c.kant==="kwaad"&&c.hp>0)ui.ov={t:"mon"};
+  if(!ui.ov){o.hidden=true;o.innerHTML="";return}
+  o.hidden=false;const v=ui.ov;let h="";
+  if(v.t==="mon"){const m=c,w=E.weapon(m);
+    h=`<div class="card mon"><div class="hd" style="grid-template-columns:88px minmax(0,1fr)">${crest(m,88)}<div><h2 class="t">${esc(m.naam)}</h2><div class="hearts big-hearts">${hearts(m)}</div><div class="chips">${chips(m)}</div></div></div>`;
+    h+=E.canAct(m)?`<p style="font-size:20px">Loop tot <b>${E.stat(m,"snelheid").v} vakjes</b> naar de dichtstbijzijnde held${w.bereik?` en schiet met ${esc(w.naam)} (bereik ${w.bereik})`:` en val aan met ${esc(w.naam)}`}. Wie kan hij raken?</p><div class="row">${E.order().filter(t=>t.kant==="goed").map(t=>`<button class="tgt" data-mhit="${t.id}">${crest(t,44)}<b>${esc(t.naam)}</b></button>`).join("")}<button class="wbtn" data-mhit="">Niemand binnen bereik</button></div>`
+      :`<p style="font-size:20px">${esc(m.naam)} kan niets doen deze beurt.</p><div class="row"><button class="gbtn" data-mhit="">Verder</button></div>`;
+    h+=`</div>`}
+  if(v.t==="tgt"){const e=E.get(E.cur),kind=v.kind;const list=E.order().filter(t=>kind==="ieder"||(kind==="vijand"?t.kant!==e.kant:t.kant===e.kant));
+    h=`<div class="card"><h2 class="t">${esc(v.label)}</h2><p style="color:var(--soft)">Kies een doelwit. Staat het op tafel binnen bereik?</p><div class="row">${list.map(t=>`<button class="tgt" data-tgt="${t.id}">${crest(t,44)}<span><b>${esc(t.naam)}</b><span class="hearts">${hearts(t)}</span></span></button>`).join("")}</div><div class="row"><button class="wbtn" data-close="1">Annuleren</button></div></div>`}
+  if(v.t==="give"){const e=E.get(ui.view);h=`<div class="card"><h2 class="t">Geef ${esc(ITEMS[v.id].naam)} aan</h2><div class="row">${E.heroes().filter(t=>t!==e).map(t=>`<button class="tgt" data-give="${t.id}">${crest(t,44)}<b>${esc(t.naam)}</b></button>`).join("")}</div><div class="row"><button class="wbtn" data-close="1">Annuleren</button></div></div>`}
+  if(v.t==="lvl"){const e=E.get(ui.view);e.offer??=E.draw3(e);
+    h=`<div class="card"><h2 class="t">${esc(e.naam)} · niveau ${e.level}</h2><p style="color:var(--soft)">Kies één talent.</p><div class="talents">${e.offer.map(id=>{const t=TAL[id];return `<button class="tal" data-tal="${id}">${ic(t.ic)}<b>${esc(t.naam)}</b><span class="k">${t.kl==="alle"?"Voor iedereen":t.kl==="magie"?"Magie":"Strijd"}</span><span>${esc(t.txt)}</span></button>`}).join("")}</div><div class="row"><button class="wbtn" data-close="1">Later kiezen</button></div></div>`}
+  if(v.t==="dm"){h=`<div class="card"><h2 class="t">Spelleider</h2>
+    <div class="row"><button class="gbtn" data-goal="1">Doel bereikt: +5 XP voor elke held</button><button class="wbtn" data-gold="10">+10 goud</button></div>
+    <label class="set" for="tempo">Leveltempo: <span id="tv">${tempoTxt()}</span><input id="tempo" type="range" min="0.5" max="3" step="0.25" value="${E.tempo}"></label>
+    <p style="color:var(--soft);margin:6px 0 0">Van niveau 1 naar 2 kost nu ${Math.round(10*E.tempo)} XP. Een trol levert 6 XP op.</p>
+    <div class="row"><button class="wbtn" data-reset="1">Nieuw avontuur</button><button class="gbtn" data-close="1">Sluiten</button></div></div>`}
+  if(v.t==="log"){h=`<div class="card" id="logov"><h2 class="t">Logboek</h2>${E.log.map(l=>`<p>${esc(l)}</p>`).join("")}<div class="row"><button class="gbtn" data-close="1">Sluiten</button></div></div>`}
+  o.innerHTML=h;
+}
+const tempoTxt=()=>E.tempo<=.75?"snel":E.tempo<=1.25?"middel":E.tempo<=2?"rustig":"langzaam";
+function draw(){
+  $("rnd").textContent=`Ronde ${E.round}`;$("gold").textContent=`Goud ${E.gold}`;$("last").textContent=E.log[0]||"";
+  turns();sheet();overlay();save();
+}
+
+/* ===== Invoer ===== */
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("button");if(!b||b.disabled)return;const d=b.dataset,cur=E.get(E.cur),me=E.get(ui.view);
+  if(b.id==="dmbtn")ui.ov={t:"dm"};
+  else if(b.id==="logbtn")ui.ov={t:"log"};
+  else if(d.close){ui.ov=null}
+  else if(d.view){ui.view=d.view;ui.sel=null}
+  else if(d.tab){ui.tab=d.tab;ui.sel=null}
+  else if(d.next){E.next();ui.view=E.get(E.cur)?.kant==="goed"?E.cur:ui.view;ui.tab="acties";ui.ov=null}
+  else if(d.act){const A=ACTS[d.act];if(!A.tgt){A.run(cur);cur.acted=true}else ui.ov={t:"tgt",kind:A.tgt,act:d.act,label:A.naam}}
+  else if(d.tgt){const t=E.get(d.tgt),v=ui.ov;ui.ov=null;if(v.act){ACTS[v.act].run(cur,t)}else if(v.aim){E.use(cur,v.aim,t);ui.sel=null}cur.acted=true}
+  else if(d.mhit!==undefined){const m=cur;ui.ov=null;if(d.mhit)E.attack(m,E.get(d.mhit));E.next();if(E.get(E.cur)?.kant==="goed")ui.view=E.cur}
+  else if(d.sel){ui.sel=ui.sel===d.sel?null:d.sel}
+  else if(d.slot){E.unequip(me,d.slot)}
+  else if(d.eq){E.equip(me,d.eq);ui.sel=null}
+  else if(d.use){E.use(me,d.use);ui.sel=me.bag[d.use]?d.use:null}
+  else if(d.aim){ui.ov={t:"tgt",kind:"ieder",aim:d.aim,label:ITEMS[d.aim].naam}}
+  else if(d.givepick){ui.ov={t:"give",id:d.givepick}}
+  else if(d.give){const t=E.get(d.give),id=ui.ov.id;ui.ov=null;if(E.give(t,id)){E.take(me,id);E.say(`${me.naam} geeft ${ITEMS[id].naam} aan ${t.naam}.`)}ui.sel=me.bag[id]?id:null}
+  else if(d.shop){ui.shop=!ui.shop}
+  else if(d.buy){const it=ITEMS[d.buy];if(E.gold>=it.prijs&&E.give(me,d.buy)){E.gold-=it.prijs;E.say(`${me.naam} koopt ${it.naam} (${it.prijs} goud).`)}}
+  else if(d.sell){const it=ITEMS[d.sell];if(E.take(me,d.sell)){const p=Math.floor(it.prijs/2);E.gold+=p;E.say(`${me.naam} verkoopt ${it.naam} (+${p} goud).`)}ui.sel=me.bag[d.sell]?d.sell:null}
+  else if(d.loot){const m=E.get(d.loot),to=E.heroes().filter(t=>t.hp>0).sort((a,b)=>E.count(a)-E.count(b))[0];E.gold+=m.loot.gold;const got=[];for(const i of m.loot.items)if(to&&E.give(to,i))got.push(ITEMS[i].naam);E.say(`Buit van ${m.naam}: ${m.loot.gold} goud${got.length?`, ${got.join(", ")} naar ${to.naam}`:""}.`);m.loot=null}
+  else if(d.lvl){ui.ov={t:"lvl"}}
+  else if(d.tal){E.pickTal(me,d.tal);ui.ov=me.pending?{t:"lvl"}:null}
+  else if(d.idea){E.xp(E.get(d.idea),3,"goed idee")}
+  else if(d.goal){for(const h of E.heroes())E.xp(h,5,"doel bereikt");ui.ov=null}
+  else if(d.gold){E.gold+=+d.gold;E.say(`De groep krijgt ${d.gold} goud.`)}
+  else if(d.reset){fresh()}
+  else return;
+  draw();
+});
+document.addEventListener("input",ev=>{if(ev.target.id==="tempo"){E.tempo=+ev.target.value;$("tv").textContent=tempoTxt();save();const p=ev.target.closest(".card").querySelector("p");if(p)p.textContent=`Van niveau 1 naar 2 kost nu ${Math.round(10*E.tempo)} XP. Een trol levert 6 XP op.`}});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&ui.ov&&ui.ov.t!=="mon"){ui.ov=null;draw()}});
+
+if(!load())fresh();
+draw();
+}
+</script>
+</body>
+</html>
