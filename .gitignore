@@ -6,3 +6,7 @@ android/app/build/
 android/.gradle/
 *.log
 .DS_Store
+
+# screenshots van andere games: alleen lokaal, niet in git
+referentie/hud-screenshots/*
+!referentie/hud-screenshots/scripts/
