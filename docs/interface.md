@@ -68,6 +68,23 @@ Alle schermen staan in de stijl Nevel in [`prototype/schermen.html`](../prototyp
 - **Logboek (📜):** het verhaal van het avontuur in zinnen, nieuwste bovenaan.
 - **Winkel:** een bladzijde zoals het heldenboek; dubbeltik koopt voor de held die aan de beurt is, verkopen door naar de toonbank te slepen.
 
+## Voorstel: volwassener HUD (13 december 2026, nog niet besloten)
+
+Staat in [`prototype/voorstel-hud.html`](../prototype/voorstel-hud.html) (gemaakt met `bouw-voorstel.py`).
+
+- **Leven en mana als balken** in plaats van hartjes. Bij de held staan ze rechtop naast het portret (zoals MM7), op kaarten liggend. Eén streepje per punt, het getal erbij, en net verloren leven blijft even licht staan.
+- **Lijn-iconen in inkt en silhouetten** in plaats van emoji, met rechtere hoeken.
+- **Manakosten** op elke spreukkaart.
+- **Gordel:** vier snelvakken per held, alleen voor dranken. Twee keer tikken drinkt; vullen door een drank uit de rugzak te slepen.
+- **Dranken** in drie maten (klein, gewoon, groot) voor leven en voor mana. Dat zijn zes dranken uit drie flesvormen en twee kleuren.
+- **Rugzak als raster:**
+  - mijn voorkeur is Morrowind: 10 × 4 vakken, stapels tot 10;
+  - alternatief is MM7: voorwerpen hebben een vorm, en wat past, mag mee.
+- **Regelwijzigingen** (nog goed te keuren):
+  - mana: spreuken kosten 1 tot 3 mana; de tovenaar heeft 6 mana, +1 per niveau, en krijgt elke ronde +1 terug;
+  - dranken: +2, +4 of +8;
+  - rugzak: 40 vakken in plaats van maximaal 8 voorwerpen.
+
 ## Geschetst, maar nog niet expliciet gekozen
 
 - **Beurtwissel als moment:** een banner schuift over het gedimde scherm, in goud bij helden en in rood bij monsters. Bij een monster blijft hij staan als monsterkaart met "Wie kan hij raken?". Hij draait mee met Draai.
