@@ -162,6 +162,62 @@
   <div class="titel">Variant C · kaartentafel — monsters boven, helden onder, acties als hand</div>
 </div>
 
+<!-- ============ MONSTER BIJPLAATSEN: CARROUSEL (op variant C) ============ -->
+<div class="vel" id="carrousel">
+  <!-- de onderhelft blijft zichtbaar maar gedimd: het spel staat even stil -->
+  <div class="z" style="left:16px;top:438px;width:1248px;height:350px;opacity:.35;"><h4>Kant van de helden</h4></div>
+  <div class="dim" style="top:430px;"></div>
+
+  <div class="z" style="left:16px;top:12px;width:1248px;height:600px;border-color:var(--rood);background:#2b211e;">
+    <h4 style="color:#e08a7f;">Monster bijplaatsen</h4>
+    <span class="maat">carrousel over de kant van de monsters</span>
+    <!-- soorten als tabjes: alle, eigen gemaakt, per wereld -->
+    <div style="position:absolute;left:300px;top:14px;"><span class="tab aan">Alle (12)</span><span class="tab">Zelf gemaakt (3)</span><span class="tab">Bos</span><span class="tab">Grot</span><span class="tab">Ijs</span></div>
+
+    <!-- buren: kleiner en gedimd, zodat je ziet dat je kunt vegen -->
+    <div class="por vijand" style="position:absolute;left:150px;top:120px;width:190px;height:260px;opacity:.45;">Wolf<span class="hart">♥ 4</span></div>
+    <div class="por vijand" style="position:absolute;left:920px;top:120px;width:190px;height:260px;opacity:.45;">Spin<span class="hart">♥ 3</span></div>
+    <div class="rond" style="left:40px;top:220px;width:72px;height:72px;font-size:30px;">‹</div>
+    <div class="rond" style="left:1150px;top:220px;width:72px;height:72px;font-size:30px;">›</div>
+
+    <!-- de kaart in het midden: zelfde velden als een papieren kaartje -->
+    <div style="position:absolute;left:420px;top:66px;width:420px;height:400px;box-sizing:border-box;border:3px solid var(--rood);border-radius:16px;background:#3b2622;box-shadow:0 0 30px rgba(184,69,58,.35);padding:16px;">
+      <div style="display:flex;gap:16px;">
+        <div style="width:150px;height:190px;border:1.5px solid var(--rood);border-radius:10px;background:#4a2f2a;display:flex;align-items:center;justify-content:center;color:#f1d3cc;">plaatje</div>
+        <div><p style="font-size:30px;color:var(--tekst);">Trol</p><p class="hart" style="font-size:20px;">♥ 8 hartjes</p><p style="font-size:17px;">Snel: 2 vakjes<br>Kracht 3 · Verdediging 1</p><p style="font-size:17px;margin-top:6px;">Verslaan: 6 XP</p></div>
+      </div>
+      <p style="margin-top:14px;font-size:18px;color:var(--tekst);">⚔ Knots: 3 schade, naast hem</p>
+      <p style="margin-top:6px;font-size:18px;">Zwakke plek: vuur</p>
+      <p style="margin-top:6px;font-size:16px;font-style:italic;">"De trol snuift en stampt op je af…"</p>
+      <p style="position:absolute;left:16px;bottom:10px;font-size:14px;">Past zich aan het groepsniveau aan (nu 2: +2 hartjes)</p>
+    </div>
+    <p style="position:absolute;left:420px;top:474px;width:420px;text-align:center;font-size:20px;letter-spacing:6px;color:var(--goud);">● ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○</p>
+
+    <!-- hoeveel, en met welk kleurteken -->
+    <div style="position:absolute;left:180px;top:520px;display:flex;align-items:center;gap:14px;">
+      <p style="font-size:20px;color:var(--tekst);">Hoeveel?</p>
+      <div class="rond" style="position:static;width:64px;height:64px;font-size:22px;">−</div>
+      <p style="font-size:30px;color:var(--tekst);width:40px;text-align:center;">2</p>
+      <div class="rond" style="position:static;width:64px;height:64px;font-size:22px;">+</div>
+      <p style="margin-left:24px;">Kleurtekens op de figuren:</p>
+      <span style="width:34px;height:34px;border-radius:50%;background:#d94b3d;display:inline-block;"></span>
+      <span style="width:34px;height:34px;border-radius:50%;background:#3d7fd9;display:inline-block;"></span>
+    </div>
+    <div class="knop" style="left:860px;top:520px;width:230px;height:64px;">Op tafel zetten</div>
+    <div class="rond" style="left:1100px;top:520px;width:130px;height:64px;">Annuleren</div>
+  </div>
+
+  <!-- uitsnede: zo staat het daarna in de bovenhelft -->
+  <div style="position:absolute;left:16px;top:624px;width:560px;height:164px;box-sizing:border-box;border:1.5px dashed var(--lijn);border-radius:10px;background:var(--zone);padding:8px 12px;">
+    <h4 style="margin:0;font-size:14px;color:var(--goud);letter-spacing:.06em;text-transform:uppercase;">Daarna in de bovenhelft</h4>
+    <div style="position:absolute;left:14px;top:40px;">
+      <span class="por vijand" style="width:84px;height:110px;">Trol<span style="width:18px;height:18px;border-radius:50%;background:#d94b3d;display:block;margin:2px auto;"></span></span><span class="por vijand" style="width:84px;height:110px;">Trol<span style="width:18px;height:18px;border-radius:50%;background:#3d7fd9;display:block;margin:2px auto;"></span></span><span class="por vijand" style="width:84px;height:110px;">IJsheks</span><span class="por" style="width:84px;height:110px;border-style:dashed;justify-content:center;font-size:30px;color:var(--goud);">+</span>
+    </div>
+    <p style="position:absolute;left:400px;top:44px;width:150px;font-size:14px;">De "+"-plek staat altijd achteraan de monsterrij.</p>
+  </div>
+  <div class="titel">Monster bijplaatsen · carrousel op variant C</div>
+</div>
+
 <!-- ============ MOMENT: BEURTWISSEL (geldt voor A en B) ============ -->
 <div class="vel" id="wissel">
   <div class="z" style="left:16px;top:12px;width:1248px;height:56px;opacity:.5;"><h4>Kopbalk</h4></div>
