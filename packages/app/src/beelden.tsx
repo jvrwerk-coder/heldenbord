@@ -41,3 +41,10 @@ export function initialen(naam: string): string {
   const nr = delen.length > 1 && /^\d+$/.test(delen[delen.length - 1]!) ? delen.pop()! : "";
   return (delen[0]!.slice(0, delen[0]!.startsWith("IJ") ? 2 : 1) + nr).slice(0, 3);
 }
+
+/** schermpunt → punt op het vel van 1280 × 800 (het vel is geschaald) */
+export function opVel(cx: number, cy: number): { x: number; y: number } {
+  const vel = document.querySelector(".vel")!.getBoundingClientRect();
+  const k = vel.width / 1280;
+  return { x: (cx - vel.left) / k, y: (cy - vel.top) / k };
+}

@@ -5,7 +5,7 @@ import {
   RASTER, STAT_KEYS, NAAM, biedTalenten, doeAf, doelBereikt, draag, eindeGevecht, fmt, gebruik, geef, goedIdee,
   isHeld, kiesTalent, levend, nodigXp, plaatsMonster, raapOp, stat, verplaats, vorm, zetGordel, zin, zoek,
 } from "@heldenbord/engine";
-import { Balk, oud, st } from "./beelden.tsx";
+import { Balk, opVel, oud, st } from "./beelden.tsx";
 import { Beeld, isFles } from "./beeld/index.ts";
 import { content as c, sessie } from "./sessie.ts";
 import { doe, meld, tik } from "./App.tsx";
@@ -33,12 +33,6 @@ export function Rugzak({ heldId, sluit, gooi }: { heldId: string; sluit: () => v
   const w = zoek(s, wieId) ?? s.wezens.find(isHeld)!;
   const vrienden = s.wezens.filter((x) => x.kant === "goed" && x.id !== w.id);
 
-  /** stage-coördinaten (het vel van 1280 × 800 is geschaald) */
-  const opVel = (cx: number, cy: number) => {
-    const vel = document.querySelector(".vel")!.getBoundingClientRect();
-    const k = vel.width / 1280;
-    return { x: (cx - vel.left) / k, y: (cy - vel.top) / k };
-  };
 
   function begin(e: PointerEvent, info: Omit<Sleep, "x" | "y" | "bezig" | "sx" | "sy">) {
     const p = opVel(e.clientX, e.clientY);

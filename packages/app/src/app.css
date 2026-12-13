@@ -129,3 +129,8 @@ body.sfeer-tafel .vel.spel { background: var(--sfeer-tafel) center / cover; }
   @keyframes draai { 0%, 25% { transform: rotate(0); } 55%, 100% { transform: rotate(-90deg); } }
 }
 img { -webkit-user-drag: none; }
+
+/* een actiekaart die je naar het doelwit sleept */
+.pk.ak.sleepkaart { width: 120px; height: 150px; pointer-events: none; z-index: 45; transform: rotate(-4deg) scale(1.05); opacity: .95; }
+.pk.ak.sleepkaart .anaam { font-size: 16px; }
+.mb-vraag.wacht { color: #b8b1a5; font-style: italic; animation: kiesbaar 0.9s ease-in-out infinite alternate; }

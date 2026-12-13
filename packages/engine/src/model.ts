@@ -223,6 +223,8 @@ export interface Wezen {
   upg: Record<string, true>;
   /** laatst gesproken spreuken, nieuwste eerst (de hand) */
   recent: string[];
+  /** woede per tegenstander-id: wie hem aanvalt of raakt, wordt eerder zijn doelwit (zakt elke ronde) */
+  woede?: Record<string, number>;
 }
 
 // ---------- content en toestand ----------
@@ -276,6 +278,7 @@ export type LogEvent = { ronde: number } & (
   | { t: "spreekt"; wie: string; actie: string; doel?: string }
   | { t: "verslagen"; wie: string }
   | { t: "niemand"; wie: string }
+  | { t: "boos"; wie: string; op: string }
   | { t: "meester"; wie: string; wapen: string }
   | { t: "xp"; wie: string; n: number; reden: string }
   | { t: "niveau"; wie: string; niveau: number }

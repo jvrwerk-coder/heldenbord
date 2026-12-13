@@ -332,7 +332,7 @@ Alleen een naam is verplicht. De rest komt uit een **sjabloon**:
 
 Aan het begin van de ronde, of bij het plaatsen, kiest het gedrag per monster een **intentie**: actie, doelwitvoorkeur, en of het loopt. De intentie staat op het bordje boven de kaart.
 
-In de monsterbeurt vraagt de app "Wie kan hij raken?"; de spelers kiezen een doelwit of Niemand. Met afstanden uit valt "loopt N vakjes" weg uit de zin; de zinnen komen uit `zinnen.nl.json`, met en zonder afstand.
+In de monsterbeurt kiest de engine zelf het doelwit: gewogen loten op woede (wie hem aanviel of raakte, zakt elke ronde) plus een voorkeur voor flink gewonden; `kiesDoelwit` en `doelwitKansen` in `spel.ts`, zie CLAUDE.md §5. Met afstanden uit valt "loopt N vakjes" weg uit de zin; de zinnen komen uit `zinnen.nl.json`, met en zonder afstand.
 
 Het standaardgedrag is data: `{"voorkeur": "dichtstbij" | "zwakste" | "tovenaar", "vlucht": 0.25}`.
 

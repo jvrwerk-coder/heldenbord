@@ -5,7 +5,7 @@ Stand: 13 december 2026. Alles hieronder is ontwerp; gebouwd is er nog niets. De
 ## Principes
 
 1. **Flexibel boven streng.** De app mag het creatieve tafelspel nooit verstoren. Niets is verplicht in te vullen, er zijn geen poorten of maxima, en alles is tijdens het spel aan te passen.
-2. **Zo min mogelijk interface.** Een gebaar gaat voor een knop: tikken kiest, twee keer tikken doet het.
+2. **Zo min mogelijk interface.** Een gebaar gaat voor een knop: tikken kiest, twee keer tikken doet het. Actiekaarten in de hand sleep je naar het doelwit.
 3. Uit het onderzoek: laat zien wat er gaat gebeuren (intentie van monsters), toestand hoort bij het figuur, kindmaat (niets onder 16 px, tikvlakken van 64 px), en leesbaar van de overkant.
 
 ## Het spelscherm: de kaartentafel
@@ -59,7 +59,7 @@ Alle schermen staan in de stijl Nevel in [`prototype/schermen.html`](../prototyp
 
 - **Start:** de opgeslagen avonturen als perkamentkaarten; tik = verder spelen. Geen instellingen vooraf.
 - **Actie:** gouden lijn van kaart naar doelwit, één vraag "binnen 4 vakjes?" (✓ / ✗). **Worp:** tik de d20 en de app gooit, of houd hem vast en kies wat je zelf gooide. Raak of mis in gewone woorden, schade vliegt naar de kaart.
-- **Monsterbeurt:** rode band, één monsterkaart met wat hij doet, dan "Wie kan hij raken?" met de helden en "Niemand".
+- **Monsterbeurt:** rode band, één monsterkaart met wat hij doet; hij kiest zelf zijn doelwit (woede + toeval) en speelt vanzelf. Na Terug wacht hij op "Verder".
 - **Buit:** rood zegel "Verslagen" op de kaart, een perkamentje met goud, voorwerp en XP; slepen geeft het voorwerp aan een ander.
 - **Nieuw niveau:** drie talentkaarten in een waaier; tik kiest, dubbeltik neemt, "later kiezen" mag.
 - **Heldenboek:** een omlijsting met tabs rechts, voorwerpen en talenten als kaarten erin: 🎒 rugzak (vier draagplekken en acht vakken), ⭐ groei (XP, meesterschap, talenten, waar de XP vandaan kwam), 🛡️ waarden (elke waarde met zijn bron, twee keer tikken geeft − en +).
@@ -94,7 +94,7 @@ Onder ⚙ Spel staat de schakelaar **Afstanden**. Uit: geen "binnen N vakjes?", 
 
 ## Geschetst, maar nog niet expliciet gekozen
 
-- **Beurtwissel als moment:** een banner schuift over het gedimde scherm, in goud bij helden en in rood bij monsters. Bij een monster blijft hij staan als monsterkaart met "Wie kan hij raken?". Hij draait mee met Draai.
+- **Beurtwissel als moment:** een banner schuift over het gedimde scherm, in goud bij helden en in rood bij monsters. Bij een monster blijft hij even staan als monsterkaart, daarna slaat het monster vanzelf toe. Hij draait mee met Draai.
 
 ## Nog open
 

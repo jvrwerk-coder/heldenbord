@@ -3,7 +3,7 @@ import {
   type Content, type GameState, type Wezen,
   beurtKlaar, biedTalenten, doeActie, doeAf, draag, drinkGordel, geef, geefXp, kiesTalent, monsterBeurt,
   nieuwSpel, plaatsMonster, sorteer, stat, standaardContent, verplaats, voegEffectToe, haalEffectWeg,
-  legIn, waarde, zin, zoek, vrijeVakken, past,
+  legIn, waarde, zin, zoek, vrijeVakken, past, kiesDoelwit, doelwitKansen,
 } from "../src/index.ts";
 
 const c: Content = standaardContent;
@@ -330,5 +330,48 @@ describe("gevecht: besluiten van 13 december", () => {
       return s;
     };
     expect(speel()).toEqual(speel());
+  });
+
+  it("monster kiest zelf: meestal wie hem aanviel, soms een ander", () => {
+    const keuzes: Record<string, number> = {};
+    for (let seed = 1; seed <= 400; seed++) {
+      const s = spel(seed);
+      plaatsMonster(s, c, "trol");
+      const trol = wie(s, "Trol 1");
+      const j = wie(s, "Jager");
+      beurtVan(s, j);
+      doeActie(s, c, j.id, "aanval", trol.id);
+      if (!trol.nu.leven) continue;
+      const doel = kiesDoelwit(s, c, trol)!;
+      keuzes[zoek(s, doel)!.naam] = (keuzes[zoek(s, doel)!.naam] ?? 0) + 1;
+    }
+    const totaal = Object.values(keuzes).reduce((a, b) => a + b, 0);
+    expect(keuzes.Jager! / totaal).toBeGreaterThan(0.5);
+    expect(Object.keys(keuzes).length).toBeGreaterThan(2); // anderen worden ook gekozen
+  });
+
+  it("zonder woede is het doelwit gelijk verdeeld; woede zakt elke ronde", () => {
+    const s = spel();
+    plaatsMonster(s, c, "trol");
+    const trol = wie(s, "Trol 1");
+    expect(new Set(doelwitKansen(s, c, trol).map((k) => k.gewicht))).toEqual(new Set([1]));
+    trol.woede = { [wie(s, "Jager").id]: 8 };
+    const ronde = s.ronde;
+    while (s.ronde === ronde) {
+      const w = zoek(s, s.beurt)!;
+      if (w.kant === "kwaad") monsterBeurt(s, c, w.id, null);
+      else beurtKlaar(s, c);
+    }
+    expect(trol.woede![wie(s, "Jager").id]).toBe(4);
+  });
+
+  it("monsterbeurt zonder doelwit kiest zelf en doet iets", () => {
+    const s = spel(3);
+    plaatsMonster(s, c, "trol");
+    const trol = wie(s, "Trol 1");
+    beurtVan(s, trol);
+    const voor = s.log.length;
+    expect(monsterBeurt(s, c, trol.id).ok).toBe(true);
+    expect(s.log.slice(voor).some((e) => e.t === "raak" || e.t === "mis" || e.t === "ontwijkt")).toBe(true);
   });
 });

@@ -73,6 +73,7 @@ export class Sessie {
     const kopie = JSON.parse(voor) as GameState;
     const r = opdracht(kopie, content);
     if (r.ok) {
+      this.netTerug = false;
       this.terugLijst.push(voor);
       if (this.terugLijst.length > MAX_TERUG) this.terugLijst.shift();
       this.vorige = this.stand;
@@ -84,6 +85,9 @@ export class Sessie {
     return r;
   }
 
+  /** net Terug gedaan: dan speelt een monster niet vanzelf meteen opnieuw (anders kun je niet terug voorbij een monster) */
+  netTerug = false;
+
   get kanTerug() {
     return this.terugLijst.length > 0;
   }
@@ -93,6 +97,7 @@ export class Sessie {
     const vorige = this.terugLijst.pop();
     if (!vorige) return;
     this.vorige = null;
+    this.netTerug = true;
     this.stand = vulBeelden(JSON.parse(vorige) as GameState);
     this.bewaar();
     this.meld();

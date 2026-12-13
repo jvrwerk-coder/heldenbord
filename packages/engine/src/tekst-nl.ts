@@ -21,6 +21,7 @@ export function zin(e: LogEvent): string {
     case "spreekt": return e.doel ? `${e.wie} spreekt ${e.actie} op ${e.doel}.` : `${e.wie} spreekt ${e.actie}.`;
     case "verslagen": return `${e.wie} is verslagen!`;
     case "niemand": return `${e.wie} kan niemand raken.`;
+    case "boos": return `${e.wie} is boos op ${e.op}.`;
     case "meester": return `${e.wie} is nu meester met ${e.wapen}: +1 schade.`;
     case "xp": return `${e.wie} krijgt ${e.n} XP (${e.reden}).`;
     case "niveau": return `${e.wie} is nu niveau ${e.niveau}! Kies een talent.`;

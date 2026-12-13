@@ -7,7 +7,7 @@
 import type {
   ActieDef, Content, Doel, GameState, Hulpbron, LogInput, Slot, Stap, Wezen,
 } from "./model.ts";
-import { gooi, schud } from "./rng.ts";
+import { gooi, rnd, schud } from "./rng.ts";
 import { legIn, past, vrijeVakken } from "./rugzak.ts";
 import { MEESTER, groepsniveau, heeft, isHard, isHeld, levend, stat, waarde, wapen, wapenSchade } from "./waarden.ts";
 
@@ -195,6 +195,11 @@ function beginBeurt(s: GameState, c: Content, w: Wezen): void {
 function eindeRonde(s: GameState, c: Content): void {
   for (const w of s.wezens) {
     if (!levend(w)) continue;
+    for (const [id, n] of Object.entries(w.woede ?? {})) {
+      const rest = Math.floor(n * WOEDE_VERVAL);
+      if (rest > 0) w.woede![id] = rest;
+      else delete w.woede![id];
+    }
     for (const a of [...w.fx]) {
       const n = c.effecten[a.fx]?.tick;
       if (n) raak(s, c, w, n, c.effecten[a.fx]!.naam, undefined, true);
@@ -226,6 +231,7 @@ export function raak(s: GameState, c: Content, t: Wezen, n: number, reden: strin
   const dmg = Math.max(1, Math.round(n * (1 - red)));
   t.nu.leven = Math.max(0, t.nu.leven - dmg);
   log(s, { t: "schade", wie: t.naam, n: dmg, reden });
+  if (bron && bron.kant !== t.kant) wordBoos(t, bron, dmg);
   if (!levend(t)) verslagen(s, c, t, bron);
 }
 
@@ -351,6 +357,7 @@ export function doeActie(s: GameState, c: Content, wie: string, actie: string, d
   const fout = doelKlopt(s, a, d.doel, t);
   if (fout) return nee(fout);
   if (t && !levend(t) && d.doel === "vijand") return nee(`${t.naam} is al verslagen.`);
+  if (t && t.kant !== a.kant) wordBoos(t, a, WOEDE_AANVAL);
   a.nu.mana -= d.kost ?? 0;
   if (d.spreuk) {
     log(s, { t: "spreekt", wie: a.naam, actie: d.naam, doel: t && t !== a ? t.naam : undefined });
@@ -373,10 +380,55 @@ export function intentie(c: Content, w: Wezen): string {
   return w.acties.includes("aanval") ? "aanval" : (w.acties[0] ?? "aanval");
 }
 
-/** monsterbeurt: de spelers kiezen wie hij kan raken, of niemand (doelId null) */
-export function monsterBeurt(s: GameState, c: Content, wie: string, doelId: string | null): Uitkomst {
+// ---------------------------------------------------------------- doelwit van een monster
+/** woede: aangevallen worden telt, geraakt worden telt per punt schade erbij */
+const WOEDE_AANVAL = 3;
+/** aan het eind van elke ronde blijft de helft over: oude ruzies zakken weg */
+const WOEDE_VERVAL = 0.5;
+/** een flink gewonde tegenstander (≤ 1/3 leven) trekt extra: monsters ruiken zwakte */
+const GEWOND = 2;
+
+function wordBoos(t: Wezen, op: Wezen, n: number): void {
+  // wie slaat, krijgt het terug: ook een familiar trekt zelf de woede
+  t.woede ??= {};
+  t.woede[op.id] = (t.woede[op.id] ?? 0) + n;
+}
+
+/** gewicht per mogelijk doelwit: 1 + woede + gewond; daarna gewogen loten (onzichtbaar, met de spel-rng) */
+export function doelwitKansen(s: GameState, c: Content, m: Wezen): { id: string; gewicht: number }[] {
+  return s.wezens
+    .filter((w) => w.kant !== m.kant && levend(w))
+    .map((w) => {
+      const gewond = w.nu.leven <= waarde(w, "leven", c) / 3 ? GEWOND : 0;
+      return { id: w.id, gewicht: 1 + (m.woede?.[w.id] ?? 0) + gewond };
+    });
+}
+
+/** kiest wie het monster aanvalt: meestal wie hem het hardst dwarszat, soms iemand anders */
+export function kiesDoelwit(s: GameState, c: Content, m: Wezen): string | null {
+  const kansen = doelwitKansen(s, c, m);
+  if (!kansen.length) return null;
+  const som = kansen.reduce((n, k) => n + k.gewicht, 0);
+  let r = rnd(s) * som;
+  for (const k of kansen) {
+    r -= k.gewicht;
+    if (r < 0) return k.id;
+  }
+  return kansen[kansen.length - 1]!.id;
+}
+
+/**
+ * monsterbeurt. Zonder doelId kiest de engine zelf (kiesDoelwit); null = hij kan niemand raken
+ * (de spelleider kan dat nog steeds zeggen). CLAUDE.md §5.14.
+ */
+export function monsterBeurt(s: GameState, c: Content, wie: string, doelId?: string | null): Uitkomst {
   const m = zoek(s, wie);
   if (!m || m.kant !== "kwaad" || s.beurt !== m.id) return nee("Dit monster is niet aan de beurt.");
+  if (doelId === undefined) {
+    doelId = kiesDoelwit(s, c, m);
+    const boosste = Object.entries(m.woede ?? {}).sort((a, b) => b[1] - a[1])[0];
+    if (doelId && boosste && boosste[0] === doelId && boosste[1] >= WOEDE_AANVAL) log(s, { t: "boos", wie: m.naam, op: zoek(s, doelId)!.naam });
+  }
   if (!doelId) {
     log(s, { t: "niemand", wie: m.naam });
     volgende(s, c);
