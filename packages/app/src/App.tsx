@@ -12,6 +12,7 @@ import { Balk, VBalk, initialen, opVel, oud, st } from "./beelden.tsx";
 import { Beeld, wapenBeeld } from "./beeld/index.ts";
 import { content as c, sessie } from "./sessie.ts";
 import { Carrousel, Groei, Logboek, Rugzak, Spelleider } from "./panelen.tsx";
+import { ZwaarteLabel, useInschatting } from "./zwaarte.tsx";
 
 // ---------------------------------------------------------------- meldingen
 export interface Melding { id: number; tekst: string; ic: string; soort: "goed" | "slecht" | "fout" | "gewoon" }
@@ -149,6 +150,7 @@ export function App() {
   }, []);
 
   const s = sessie.stand;
+  const inschatting = useInschatting(s);
   const nu = zoek(s, s.beurt);
   const heldNu = nu && nu.kant === "goed" ? nu : undefined;
   const monsterNu = nu && nu.kant === "kwaad" ? nu : undefined;
@@ -240,6 +242,7 @@ export function App() {
       <div class="midden">
         <span class="ronde">Ronde {s.ronde}</span>
         <span class="goudtal">● {s.goud} goud</span>
+        {inschatting && <ZwaarteLabel z={inschatting} onClick={(e) => { e.stopPropagation(); meld({ tekst: inschatting.uitleg, ic: "d20", soort: "gewoon" }); }} />}
         <span class="volg">
           {s.volgorde.map((id, i) => {
             const w = zoek(s, id);

@@ -59,6 +59,7 @@ Alle schermen staan in de stijl Nevel in [`prototype/schermen.html`](../prototyp
 
 - **Start:** de opgeslagen avonturen als perkamentkaarten; tik = verder spelen. Geen instellingen vooraf.
 - **Actie:** gouden lijn van kaart naar doelwit, één vraag "binnen 4 vakjes?" (✓ / ✗). **Worp:** tik de d20 en de app gooit, of houd hem vast en kies wat je zelf gooide. Raak of mis in gewone woorden, schade vliegt naar de kaart.
+- **Monster toevoegen:** één tegelijk. In de kiezer toont elke monsterkaart vooraf hoe het gevecht wordt als hij erbij komt (Makkelijk, Leuk gevecht, Spannend, Zwaar, Te zwaar); de knop "… op tafel" zet er één neer. Op de middenlijn staat steeds de inschatting van het gevecht zoals het nu is.
 - **Monsterbeurt:** rode band, één monsterkaart met wat hij doet; hij kiest zelf zijn doelwit (woede + toeval) en speelt vanzelf. Na Terug wacht hij op "Verder".
 - **Buit:** rood zegel "Verslagen" op de kaart, een perkamentje met goud, voorwerp en XP; slepen geeft het voorwerp aan een ander.
 - **Nieuw niveau:** drie talentkaarten in een waaier; tik kiest, de knop "Kies …" in de onderbalk neemt hem, later kiezen mag.

@@ -3,6 +3,7 @@ export * from "./model.ts";
 export * from "./waarden.ts";
 export * from "./rugzak.ts";
 export * from "./spel.ts";
+export * from "./inschatting.ts";
 export { zin } from "./tekst-nl.ts";
 export { gooi, rnd } from "./rng.ts";
 export { standaardContent } from "./content.ts";

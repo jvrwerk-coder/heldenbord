@@ -140,3 +140,14 @@ img { -webkit-user-drag: none; }
 .onderknoppen .lijnknop { height: 52px; padding: 0 24px; font-size: 19px; }
 .vak.gekozen { border-color: #cfa95e; box-shadow: 0 0 12px rgba(207, 169, 94, .5); }
 .paneel .abs > .lijnknop.rel { height: 48px; padding: 0 60px; }
+
+/* is het gevecht haalbaar? vijf treden, van groen-grijs naar rood */
+.zwaarte { display: inline-flex; align-items: center; gap: 8px; padding: 3px 12px 3px 8px; border: 1px solid currentColor; border-radius: 14px; font-size: 16px; white-space: nowrap; background: rgba(10, 8, 6, .6); }
+.zwaarte .treden { display: inline-flex; gap: 2px; }
+.zwaarte .treden i { width: 6px; height: 12px; border-radius: 1px; background: currentColor; opacity: .25; }
+.zwaarte .treden i.aan { opacity: 1; height: 16px; }
+.zwaarte.z0 { color: #a8b89a; } .zwaarte.z1 { color: #f0c676; } .zwaarte.z2 { color: #f0a55a; } .zwaarte.z3 { color: #e07a6c; } .zwaarte.z4 { color: #ff5a4a; }
+.zwaarte.klein { font-size: 13px; padding: 1px 8px 1px 6px; }
+.midden .zwaarte { margin-left: 14px; }
+.met-erbij { margin-top: 6px; min-height: 22px; text-align: center; }
+.nu-gevecht { display: flex; align-items: center; gap: 10px; }

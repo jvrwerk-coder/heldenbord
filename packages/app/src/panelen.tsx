@@ -1,11 +1,12 @@
 /** Panelen boven de tafel: rugzak (MM7-raster), monster kiezen, spelleider, groei en logboek. Donkere omlijsting, kaarten op papier. */
 import { useEffect, useRef, useState } from "preact/hooks";
 import {
-  type Slot, type Stuk, type Wezen,
+  type Inschatting, type Slot, type Stuk, type Wezen, schatMetErbij,
   RASTER, STAT_KEYS, NAAM, biedTalenten, doeAf, doelBereikt, draag, eindeGevecht, fmt, gebruik, geef, goedIdee,
   isHeld, kiesTalent, levend, nodigXp, plaatsMonster, raapOp, stat, verplaats, vorm, zetGordel, zin, zoek,
 } from "@heldenbord/engine";
 import { Balk, opVel, oud, st } from "./beelden.tsx";
+import { NAAM_ZWAARTE, ZwaarteLabel, useInschatting } from "./zwaarte.tsx";
 import { Beeld, isFles } from "./beeld/index.ts";
 import { content as c, sessie } from "./sessie.ts";
 import { doe, meld } from "./App.tsx";
@@ -216,29 +217,52 @@ export function Carrousel({ sluit }: { sluit: () => void }) {
   const soorten = Object.entries(c.wezens).filter(([, d]) => d.kant === "kwaad");
   const [gekozen, setGekozen] = useState(soorten[0]?.[0] ?? "");
   const s = sessie.stand;
+  const nu = useInschatting(s);
+  // per soort: hoe wordt het gevecht als hij erbij komt? Eén voor één uitrekenen, zodat het scherm meteen open is.
+  const [met, setMet] = useState<Record<string, Inschatting | null>>({});
+  useEffect(() => {
+    let stop = false;
+    const rij = soorten.map(([id]) => id);
+    const volgende = (i: number) => {
+      if (stop || i >= rij.length) return;
+      const id = rij[i]!;
+      const r = schatMetErbij(sessie.stand, c, id);
+      setMet((m) => ({ ...m, [id]: r }));
+      setTimeout(() => volgende(i + 1), 0);
+    };
+    setTimeout(() => volgende(0), 30);
+    return () => { stop = true; };
+  }, [s.log.length]);
   const d = c.wezens[gekozen];
+  const zet = () => { if (doe((s, c) => plaatsMonster(s, c, gekozen))) sluit(); };
   return (
     <div class="lijst paneel" style={st(14, 14, 1252, 772)}>
       <Sluit sluit={sluit} />
       <p class="disp pkop">Monster op tafel</p>
-      <p class="psub">tik een monster om het op tafel te zetten · het doet meteen mee (Terug haalt het weg)</p>
+      <p class="psub">tik een monster om te zien hoe het gevecht wordt · daarna één tegelijk op tafel</p>
+      <div class="abs nu-gevecht" style={st(640, 30)}>
+        <span class="letter">nu op tafel</span>{nu ? <ZwaarteLabel z={nu} /> : <span class="psub" style={{ position: "static" }}>nog geen gevecht</span>}
+      </div>
       <div class="carrousel">
         {soorten.map(([id, m]) => {
           const n = s.wezens.filter((w) => w.soort === id && levend(w)).length;
+          const r = met[id];
           return (
-            <div key={id} class={`pk mk rood k-monster ${oud(m.naam)} ${gekozen === id ? "gloei" : ""}`}
-              onClick={() => { setGekozen(id); doe((s, c) => plaatsMonster(s, c, id)); }}>
+            <div key={id} class={`pk mk rood k-monster ${oud(m.naam)} ${gekozen === id ? "gloei" : ""}`} onClick={() => setGekozen(id)}>
               {n > 0 && <span class="intentie">{n} op tafel</span>}
               <div class="beeld" style={{ background: "radial-gradient(ellipse at 50% 30%,#5a2a1e,#1a100c)", overflow: "hidden" }}><Beeld r={m.beeld} standaard="wezen/trol" w={150} h={146} /></div>
               <p class="naam">{m.naam}</p>
               <div class="rij"><Balk nu={m.basis.leven} max={m.basis.leven} w={118} /><span class="getal">{m.basis.leven}</span></div>
+              <div class="met-erbij">{r === undefined ? <span class="psub" style={{ position: "static" }}>…</span> : r && <ZwaarteLabel z={r} klein />}</div>
             </div>
           );
         })}
       </div>
       <div class="onderbalk">
-        {d && <><p class="t">{d.naam}</p><p class="r">{d.basis.leven} leven · kracht {d.basis.kracht} · verdediging {d.basis.verdediging} · {d.wapen?.naam ?? "vuisten"} {d.wapen?.schade ?? 1} schade{d.basis.mana ? ` · ${d.basis.mana} mana` : ""}</p></>}
-        <p class="hint">zelf maken en foto volgen later</p>
+        {d && <><p class="t">{d.naam} erbij: {met[gekozen] ? NAAM_ZWAARTE[met[gekozen]!.zwaarte] : "…"}</p>
+          <p class="r">{met[gekozen]?.uitleg ?? "Even naspelen…"} · {d.basis.leven} leven, {d.wapen?.naam ?? "vuisten"} {d.wapen?.schade ?? 1} schade{d.basis.mana ? `, ${d.basis.mana} mana` : ""}</p></>}
+        {d && <OnderKnoppen knoppen={[{ tekst: `${d.naam} op tafel`, doe: zet }]} />}
+        <p class="hint">de app speelt het gevecht onzichtbaar na; Terug haalt een monster weer weg</p>
       </div>
     </div>
   );
