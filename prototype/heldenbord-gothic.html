@@ -15,7 +15,7 @@
   <span class="pill" id="rnd">Ronde 1</span>
   <span class="pill hide" id="gold">Goud 0</span>
   <span class="grow"></span>
-  <button class="wbtn" id="dmbtn">Spelleider</button>
+  <button class="hudbtn" id="dmbtn"><img src="assets/btn_quests.png" alt="">Spelleider</button>
 </header>
 
 <div id="board">
@@ -24,7 +24,7 @@
 <main id="sheet" class="iron gem" aria-live="polite"></main>
 </div>
 
-<footer id="logbar"><span id="last"></span><button class="wbtn" id="logbtn" style="min-height:36px">Logboek</button></footer>
+<footer id="logbar"><span id="last"></span><button class="hudbtn" id="logbtn"><img src="assets/btn_journal.png" alt="">Logboek</button></footer>
 </div>
 
 <div class="ov" id="ov" hidden></div>
@@ -86,13 +86,13 @@ const BAG=8,MASTER=10,MAXLVL=10;
 
 /* Acties: tgt = vijand | vriend | ieder | null */
 const ACTS={
-  aanval:{naam:"Aanvallen",ic:"sword",tgt:"vijand",sub:e=>{const w=E.weapon(e);return `${w.naam}: ${E.dmg(e)} schade${w.bereik?`, tot ${w.bereik} vakjes`:", naast je"}`},run:(e,t)=>E.attack(e,t)},
+  aanval:{naam:"Aanvallen",ic:"sword",img:"btn_attack",tgt:"vijand",sub:e=>{const w=E.weapon(e);return `${w.naam}: ${E.dmg(e)} schade${w.bereik?`, tot ${w.bereik} vakjes`:", naast je"}`},run:(e,t)=>E.attack(e,t)},
   vuur:{naam:"Vuur",ic:"fire",tgt:"ieder",sub:e=>`${e.upg?.vuur?3:2} schade, ontdooit`,run:(e,t)=>{if(E.has(t,"bevroren")){E.remove(t,"ijs");E.say(`Vuur ontdooit ${t.naam}.`);E.add(t,"weer")}E.hurt(t,e.upg?.vuur?3:2,`${e.naam}: vuur`,e)}},
   ijs:{naam:"IJs",ic:"ice",tgt:"ieder",sub:e=>`bevriest ${e.upg?.ijs?3:2} rondes`,run:(e,t)=>E.add(t,"ijs",null,e.upg?.ijs?3:null)},
   kikker:{naam:"Kikker",ic:"frog",tgt:"ieder",sub:()=>"transmutatie, 3 rondes",run:(e,t)=>E.add(t,"kikker")},
   zegen:{naam:"Zegen",ic:"bless",tgt:"vriend",sub:()=>"30% minder schade, 3 rondes",run:(e,t)=>E.add(t,"zegen")},
   heel:{naam:"Genees",ic:"heal",tgt:"vriend",sub:()=>"+3 hartjes",run:(e,t)=>{const o=E.hp(t);t.hp=Math.min(E.stat(t,"max").v,o+3);E.say(`${e.naam} geneest ${t.naam}: ${o} → ${t.hp}.`)}},
-  tele:{naam:"Teleporteren",ic:"tele",tgt:null,sub:()=>"tot 4 vakjes, door muren",run:e=>E.say(`${e.naam} teleporteert: zet hem tot 4 vakjes verder, ook door muren.`)},
+  tele:{naam:"Teleporteren",ic:"tele",img:"btn_cast",tgt:null,sub:()=>"tot 4 vakjes, door muren",run:e=>E.say(`${e.naam} teleporteert: zet hem tot 4 vakjes verder, ook door muren.`)},
   slag:{naam:"Schildslag",ic:"shield",tgt:"vijand",sub:()=>"1 schade + 1 ronde verdoofd",run:(e,t)=>{E.hurt(t,1,`${e.naam}: schildslag`,e);if(t.hp>0)E.add(t,"verdoofd")}},
   kreet:{naam:"Strijdkreet",ic:"star",tgt:null,sub:()=>"+2 kracht, 2 rondes",run:e=>E.add(e,"kreet")},
   bescherm:{naam:"Beschermen",ic:"shield",tgt:"vriend",sub:()=>"50% minder schade, 1 ronde",run:(e,t)=>E.add(t,"bescherm")}
@@ -280,7 +280,7 @@ function sheet(){
   if(ui.tab==="acties"){
     const sp=E.stat(e,"snelheid").v;
     h+=`<div class="info">${e.hp===0?"<b>Verslagen.</b>":E.stuck(e)?"<b>Kan niets doen deze beurt.</b>":`Mag <b>${sp} vakjes</b> lopen${E.has(e,"vliegend")?". <b>Vliegend</b>: over water, kuilen en lage muren":""}. ${mine?(e.acted?"Actie gedaan; je mag nog lopen.":"Kies één actie."):"Nog niet aan de beurt."}`}</div>`;
-    h+=`<div class="acts">${(e.acts||["aanval"]).map(a=>{const A=ACTS[a];return `<button class="act" data-act="${a}" ${!ok?"disabled":""}>${ic(A.ic)}<span><b>${A.naam}</b><small>${esc(A.sub(e))}</small></span></button>`}).join("")}</div>`;
+    h+=`<div class="acts">${(e.acts||["aanval"]).map(a=>{const A=ACTS[a];return `<button class="act" data-act="${a}" ${!ok?"disabled":""}>${A.img?`<img class="hudic" src="assets/${A.img}.png" alt="">`:ic(A.ic)}<span><b>${A.naam}</b><small>${esc(A.sub(e))}</small></span></button>`}).join("")}</div>`;
     if(e.kant==="kwaad"&&e.hp===0&&e.loot)h+=`<div class="acts"><button class="act" data-loot="${e.id}">${ic("star")}<span><b>Buit nemen</b><small>${e.loot.gold} goud${e.loot.items.length?" + "+e.loot.items.map(i=>ITEMS[i].naam).join(", "):""}</small></span></button></div>`;
   }
   if(ui.tab==="rugzak"){
