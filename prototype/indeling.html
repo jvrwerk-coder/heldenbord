@@ -177,6 +177,7 @@
     <!-- buren: kleiner en gedimd, zodat je ziet dat je kunt vegen -->
     <div class="por vijand" style="position:absolute;left:150px;top:120px;width:190px;height:260px;opacity:.45;">Wolf<span class="hart">♥ 4</span></div>
     <div class="por vijand" style="position:absolute;left:920px;top:120px;width:190px;height:260px;opacity:.45;">Spin<span class="hart">♥ 3</span></div>
+    <div class="rond" style="left:1050px;top:12px;width:180px;height:52px;border:2px dashed var(--goud);color:var(--tekst);">+ Zelf maken</div>
     <div class="rond" style="left:40px;top:220px;width:72px;height:72px;font-size:30px;">‹</div>
     <div class="rond" style="left:1150px;top:220px;width:72px;height:72px;font-size:30px;">›</div>
 
@@ -216,6 +217,67 @@
     <p style="position:absolute;left:400px;top:44px;width:150px;font-size:14px;">De "+"-plek staat altijd achteraan de monsterrij.</p>
   </div>
   <div class="titel">Monster bijplaatsen · carrousel op variant C</div>
+</div>
+
+<!-- ============ EIGEN MONSTER MAKEN (vanuit de carrousel) ============ -->
+<div class="vel" id="maken">
+  <div class="z" style="left:16px;top:12px;width:1248px;height:776px;border-color:var(--rood);background:#2b211e;">
+    <h4 style="color:#e08a7f;">Eigen monster maken</h4>
+    <span class="maat">opent vanuit "+ Zelf maken" in de carrousel</span>
+
+    <!-- links: de kaart zoals hij wordt, live bijgewerkt -->
+    <div style="position:absolute;left:24px;top:56px;width:360px;height:520px;box-sizing:border-box;border:3px solid var(--rood);border-radius:16px;background:#3b2622;padding:16px;">
+      <div style="height:220px;border:1.5px dashed var(--rood);border-radius:10px;background:#4a2f2a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#f1d3cc;">
+        <span>Plaatje</span>
+        <span class="rond" style="position:static;width:150px;height:48px;">Kies plaatje</span>
+        <span class="rond" style="position:static;width:150px;height:48px;">Foto van tekening</span>
+      </div>
+      <p style="font-size:30px;color:var(--tekst);margin-top:14px;">Slijmkoning</p>
+      <p class="hart" style="font-size:20px;">♥ 6 hartjes</p>
+      <p style="font-size:18px;color:var(--tekst);margin-top:6px;">⚔ Slijmklodder: 2 schade, 3 vakjes</p>
+      <p style="font-size:18px;margin-top:6px;">Zwakke plek: ijs</p>
+      <p style="font-size:16px;font-style:italic;margin-top:6px;">"Het slijm borrelt en kruipt naar je toe…"</p>
+      <p style="position:absolute;left:16px;bottom:12px;font-size:14px;">Zo ziet de kaart eruit in de carrousel</p>
+    </div>
+
+    <!-- rechts: de velden, alles met grote knoppen; getallen met − en + -->
+    <div style="position:absolute;left:420px;top:56px;width:800px;">
+      <p style="font-size:18px;color:var(--tekst);">Naam</p>
+      <div style="height:56px;border:1.5px solid var(--lijn);border-radius:10px;background:#3a332c;margin:6px 0 16px;padding:0 14px;display:flex;align-items:center;font-size:22px;">Slijmkoning</div>
+
+      <div style="display:flex;gap:28px;flex-wrap:wrap;">
+        <div><p style="font-size:18px;color:var(--tekst);">Hartjes</p><div style="display:flex;align-items:center;gap:8px;margin-top:6px;"><span class="rond" style="position:static;width:56px;height:56px;font-size:22px;">−</span><span style="font-size:28px;width:40px;text-align:center;">6</span><span class="rond" style="position:static;width:56px;height:56px;font-size:22px;">+</span></div></div>
+        <div><p style="font-size:18px;color:var(--tekst);">Schade</p><div style="display:flex;align-items:center;gap:8px;margin-top:6px;"><span class="rond" style="position:static;width:56px;height:56px;font-size:22px;">−</span><span style="font-size:28px;width:40px;text-align:center;">2</span><span class="rond" style="position:static;width:56px;height:56px;font-size:22px;">+</span></div></div>
+        <div><p style="font-size:18px;color:var(--tekst);">Snelheid (vakjes)</p><div style="display:flex;align-items:center;gap:8px;margin-top:6px;"><span class="rond" style="position:static;width:56px;height:56px;font-size:22px;">−</span><span style="font-size:28px;width:40px;text-align:center;">2</span><span class="rond" style="position:static;width:56px;height:56px;font-size:22px;">+</span></div></div>
+      </div>
+
+      <p style="font-size:18px;color:var(--tekst);margin-top:18px;">Hoe valt hij aan?</p>
+      <div style="display:flex;gap:10px;margin-top:6px;">
+        <span class="rond" style="position:static;width:150px;height:60px;">⚔ Van dichtbij</span>
+        <span class="rond" style="position:static;width:150px;height:60px;border:2px solid var(--goud);color:var(--tekst);">🏹 Van ver</span>
+        <span class="rond" style="position:static;width:150px;height:60px;">✨ Met magie</span>
+        <span style="align-self:center;margin-left:8px;color:var(--zacht);">bereik: − 3 +</span>
+      </div>
+
+      <p style="font-size:18px;color:var(--tekst);margin-top:18px;">Zwakke plek</p>
+      <div style="display:flex;gap:10px;margin-top:6px;">
+        <span class="rond" style="position:static;width:110px;height:56px;">🔥 Vuur</span>
+        <span class="rond" style="position:static;width:110px;height:56px;border:2px solid var(--goud);color:var(--tekst);">❄ IJs</span>
+        <span class="rond" style="position:static;width:110px;height:56px;">⚔ Zwaard</span>
+        <span class="rond" style="position:static;width:110px;height:56px;">Geen</span>
+      </div>
+
+      <p style="font-size:18px;color:var(--tekst);margin-top:18px;">Wat zegt de verteller? <span style="color:var(--zacht);">(mag leeg)</span></p>
+      <div style="height:52px;border:1.5px solid var(--lijn);border-radius:10px;background:#3a332c;margin-top:6px;padding:0 14px;display:flex;align-items:center;font-size:18px;font-style:italic;">Het slijm borrelt en kruipt naar je toe…</div>
+      <p style="margin-top:10px;font-size:15px;">Kracht, verdediging en XP vult de app zelf in uit hartjes en schade. Wie wil, past ze aan onder "Meer".</p>
+    </div>
+
+    <div class="rond" style="left:24px;top:600px;width:360px;height:56px;">Meer: kracht, verdediging, XP, buit</div>
+    <div class="knop" style="left:600px;top:690px;width:300px;height:64px;">Bewaren en op tafel</div>
+    <div class="rond" style="left:910px;top:690px;width:180px;height:64px;color:var(--tekst);">Alleen voor nu</div>
+    <div class="rond" style="left:1100px;top:690px;width:130px;height:64px;">Annuleren</div>
+  </div>
+  <div class="titel">Eigen monster maken · bewaard komt hij in de carrousel onder "Zelf gemaakt"</div>
 </div>
 
 <!-- ============ MOMENT: BEURTWISSEL (geldt voor A en B) ============ -->
