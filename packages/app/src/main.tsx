@@ -28,9 +28,29 @@ function schaal() {
   document.documentElement.style.setProperty("--schaal", String(k));
 }
 window.addEventListener("resize", schaal);
+window.addEventListener("orientationchange", () => setTimeout(schaal, 200));
 schaal();
+
+// telefoon en tablet: bij de eerste tik schermvullend en liggend (Android; op iPhone blijft de draai-melding)
+const aanraak = matchMedia("(pointer: coarse)").matches;
+if (aanraak) {
+  const vol = () => {
+    const el = document.documentElement;
+    window.removeEventListener("pointerup", vol); // één keer; wie eruit gaat, wil eruit
+    if (document.fullscreenElement || !el.requestFullscreen) return;
+    el.requestFullscreen({ navigationUI: "hide" })
+      .then(() => (screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> }).lock?.("landscape"))
+      .catch(() => { /* niet toegestaan: dan gewoon in de browser */ });
+  };
+  window.addEventListener("pointerup", vol);
+}
+// geen vasthoud-menu of sleepbeeld van de browser
+window.addEventListener("contextmenu", (e) => e.preventDefault());
 
 // #beelden: welke beelden er zijn, wie ze gebruikt en wat het meeste oplevert om te maken
 const Scherm = () => (location.hash === "#beelden" ? <Beeldenoverzicht /> : <App />);
 window.addEventListener("hashchange", () => render(<Scherm />, document.getElementById("app")!));
 render(<Scherm />, document.getElementById("app")!);
+
+// rechtop gehouden: vraag om te draaien (de tafel is liggend)
+document.body.insertAdjacentHTML("beforeend", `<div class="draai"><div class="draai-tel"></div><p>Draai je telefoon</p><p class="u">Heldenbord is een liggende speeltafel.</p></div>`);
