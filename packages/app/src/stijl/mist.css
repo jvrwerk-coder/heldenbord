@@ -1,0 +1,10 @@
+
+.mist{position:absolute;left:0;top:0;width:2560px;height:1600px;pointer-events:none;background-repeat:repeat;background-size:1280px 800px}
+.mist.m1{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='800'><filter id='m' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.0022 0.0042' numOctaves='5' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.49 0 0 0 0.55 -0.231'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");animation:drijf1 260s linear infinite, golf1 47s ease-in-out infinite alternate}
+.mist.m2{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='800'><filter id='m' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.006 0.011' numOctaves='5' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.42 0 0 0 0 0.45 0 0 0 0.32 -0.134'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");animation:drijf2 170s linear infinite, golf2 31s ease-in-out infinite alternate;mix-blend-mode:screen}
+.mistrand{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 70% at 50% 45%, transparent 30%, rgba(0,0,0,.72) 100%)}
+@keyframes drijf1{from{translate:0 0}to{translate:-1280px 0}}
+@keyframes drijf2{from{translate:-1280px -800px}to{translate:0 -800px}}
+@keyframes golf1{from{transform:translateY(-40px) scale(1)}to{transform:translateY(30px) scale(1.06)}}
+@keyframes golf2{from{transform:translateY(25px)}to{transform:translateY(-35px)}}
+@media (prefers-reduced-motion: reduce){.mist{animation:none}}
