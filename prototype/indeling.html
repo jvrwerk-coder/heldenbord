@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Heldenbord — indeling van het spelscherm</title>
+<!--
+  Schets van de indeling, geen stijl. Elk vlak is een zone met zijn naam en inhoud.
+  Formaat: 1280 x 800 (liggende Android-tablet, 10 inch).
+  Drie vellen: variant A (strook), variant B (kroon) en de beurtwissel als moment.
+-->
+<style>
+  :root{--bg:#24201c;--zone:#2f2a25;--lijn:#8a7458;--tekst:#e9dfcc;--zacht:#b5a88f;--rood:#b8453a;--goud:#c9a35f;}
+  body{margin:0;background:#151210;font-family:Georgia,serif;color:var(--tekst);}
+  .vel{width:1280px;height:800px;box-sizing:border-box;background:var(--bg);position:relative;overflow:hidden;margin-bottom:24px;}
+  .titel{position:absolute;right:16px;bottom:-1px;font-size:14px;color:#6d6252;}
+  .z{position:absolute;box-sizing:border-box;border:1.5px dashed var(--lijn);border-radius:10px;background:var(--zone);padding:10px 12px;}
+  .z h4{margin:0 0 4px;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--goud);}
+  .z p{margin:0;font-size:16px;color:var(--zacht);line-height:1.3;}
+  .maat{position:absolute;right:8px;top:6px;font-size:13px;color:#7d705d;}
+  .por{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;box-sizing:border-box;border:1.5px solid var(--lijn);border-radius:8px;background:#3a332c;font-size:14px;color:var(--zacht);margin-right:8px;vertical-align:top;padding-bottom:4px;position:relative;}
+  .por.nu{border:2.5px solid var(--goud);box-shadow:0 0 14px rgba(201,163,95,.5);color:var(--tekst);}
+  .por.vijand{border-color:var(--rood);}
+  .bord{position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#4a1f1a;border:1.5px solid var(--rood);border-radius:6px;font-size:13px;padding:1px 6px;color:#f1d3cc;}
+  .hart{font-size:13px;color:#d9736a;}
+  .med{display:inline-block;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--lijn);background:#463d34;font-size:12px;line-height:26px;text-align:center;color:var(--tekst);margin-right:3px;}
+  .kaart{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;border:1.5px solid var(--lijn);border-radius:10px;background:#3a332c;margin-right:10px;font-size:16px;color:var(--tekst);vertical-align:top;}
+  .knop{position:absolute;box-sizing:border-box;border:2px solid var(--goud);border-radius:12px;background:#4d4132;display:flex;align-items:center;justify-content:center;font-size:20px;letter-spacing:.05em;color:var(--tekst);}
+  .rond{position:absolute;box-sizing:border-box;border:1.5px solid var(--lijn);border-radius:12px;background:#3a332c;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--zacht);}
+  .tab{display:inline-block;padding:8px 14px;border-bottom:2px solid transparent;font-size:16px;color:var(--zacht);margin-right:4px;}
+  .tab.aan{border-color:var(--goud);color:var(--tekst);}
+  .dim{position:absolute;inset:0;background:rgba(10,8,6,.62);}
+</style>
+</head>
+<body>
+
+<!-- ============ VARIANT A: STROOK (MM7, Pathfinder) ============ -->
+<div class="vel" id="a">
+  <div class="z" style="left:16px;top:12px;width:1248px;height:56px;padding:8px 14px;">
+    <h4 style="display:inline;">Kopbalk</h4>
+    <p style="display:inline;margin-left:16px;">Ronde 3 · 20 goud · verteller: "De trol snuift en stampt op je af…"</p>
+  </div>
+  <div class="rond" style="left:988px;top:18px;width:84px;height:44px;">Draai</div>
+  <div class="rond" style="left:1080px;top:18px;width:84px;height:44px;">Logboek</div>
+  <div class="rond" style="left:1172px;top:18px;width:84px;height:44px;">Spelleider</div>
+
+  <div class="z" style="left:16px;top:80px;width:1248px;height:470px;">
+    <h4>Podium: wie aan de beurt is</h4>
+    <span class="maat">1248 × 470</span>
+    <div style="position:absolute;left:20px;top:44px;width:220px;height:300px;border:1.5px solid var(--lijn);border-radius:10px;background:#3a332c;display:flex;align-items:center;justify-content:center;color:var(--zacht);">groot portret</div>
+    <div style="position:absolute;left:20px;top:356px;width:220px;"><span class="hart">♥♥♥♥♡ 4/5</span><br><span class="med">🔥2</span><span class="med">❄1</span><span class="med">+1</span></div>
+    <div style="position:absolute;left:270px;top:44px;"><p style="font-size:28px;color:var(--tekst);">Tovenaar</p><p>Niveau 2 · magiër · XP-balk</p></div>
+    <div style="position:absolute;left:270px;top:118px;"><span class="tab aan">Acties</span><span class="tab">Rugzak</span><span class="tab">Groei</span><span class="tab">Waarden</span></div>
+    <div style="position:absolute;left:270px;top:176px;">
+      <span class="kaart" style="width:170px;height:200px;">Aanvallen<br><small style="color:var(--zacht)">1 schade</small></span><span class="kaart" style="width:170px;height:200px;">Vuur<br><small style="color:var(--zacht)">2 schade</small></span><span class="kaart" style="width:170px;height:200px;">IJs<br><small style="color:var(--zacht)">bevriest 2</small></span><span class="kaart" style="width:170px;height:200px;">Genees<br><small style="color:var(--zacht)">+2 hartjes</small></span>
+    </div>
+    <p style="position:absolute;left:270px;top:400px;">Loop tot 3 vakjes. Kies één actie.</p>
+  </div>
+  <div class="knop" style="left:1040px;top:470px;width:208px;height:64px;">Beurt klaar</div>
+
+  <div class="z" style="left:16px;top:562px;width:1248px;height:226px;">
+    <h4>Groepsstrook = beurtvolgorde, van links naar rechts</h4>
+    <span class="maat">1248 × 226</span>
+    <div style="position:absolute;left:14px;top:52px;">
+      <span class="por nu" style="width:120px;height:150px;">Tovenaar<span class="hart">♥ 4/5</span></span><span class="por" style="width:100px;height:130px;">Uil<span class="hart">♥ 2/2</span></span><span class="por" style="width:100px;height:130px;">Strijder<span class="hart">♥ 7/7</span></span>
+    </div>
+    <div style="position:absolute;left:470px;top:110px;font-size:28px;color:#6d6252;">→ → →</div>
+    <div style="position:absolute;right:14px;top:52px;">
+      <span class="por vijand" style="width:100px;height:130px;"><span class="bord">⚔ 3 · naast</span>Trol<span class="hart">♥ 8/8</span></span><span class="por vijand" style="width:100px;height:130px;margin-right:0;"><span class="bord">🏹 1 · 4 vakjes</span>IJsheks<span class="hart">♥ 5/5</span></span>
+    </div>
+  </div>
+  <div class="titel">Variant A · strook — beurtvolgorde en groep zijn één rij onderaan</div>
+</div>
+
+<!-- ============ VARIANT B: KROON (BG3, DOS2) ============ -->
+<div class="vel" id="b">
+  <div class="z" style="left:16px;top:12px;width:1248px;height:112px;">
+    <h4>Kroon: beurtvolgorde bovenaan</h4>
+    <span class="maat">1248 × 112</span>
+    <p style="position:absolute;left:14px;top:40px;width:150px;">Ronde 3<br>20 goud</p>
+    <div style="position:absolute;left:300px;top:30px;">
+      <span class="por nu" style="width:76px;height:72px;">Tovenaar</span><span class="por" style="width:64px;height:62px;">Uil</span><span class="por" style="width:64px;height:62px;">Strijder</span><span class="por vijand" style="width:64px;height:62px;">Trol</span><span class="por vijand" style="width:64px;height:62px;">IJsheks</span>
+    </div>
+  </div>
+  <div class="rond" style="left:1000px;top:44px;width:76px;height:64px;">Draai</div>
+  <div class="rond" style="left:1084px;top:44px;width:76px;height:64px;">Logboek</div>
+  <div class="rond" style="left:1168px;top:44px;width:84px;height:64px;">Spelleider</div>
+
+  <div class="z" style="left:16px;top:136px;width:170px;height:652px;">
+    <h4>Helden</h4>
+    <span class="por nu" style="width:140px;height:150px;margin:6px 0 12px;">Tovenaar<span class="hart">♥ 4/5</span></span>
+    <span class="por" style="width:140px;height:130px;margin-bottom:12px;">Uil<span class="hart">♥ 2/2</span></span>
+    <span class="por" style="width:140px;height:130px;">Strijder<span class="hart">♥ 7/7</span></span>
+  </div>
+
+  <div class="z" style="left:198px;top:136px;width:884px;height:652px;">
+    <h4>Podium: wie aan de beurt is</h4>
+    <span class="maat">884 × 652</span>
+    <div style="position:absolute;left:20px;top:44px;width:200px;height:270px;border:1.5px solid var(--lijn);border-radius:10px;background:#3a332c;display:flex;align-items:center;justify-content:center;color:var(--zacht);">groot portret</div>
+    <div style="position:absolute;left:20px;top:326px;"><span class="hart">♥♥♥♥♡ 4/5</span><br><span class="med">🔥2</span><span class="med">❄1</span><span class="med">+1</span></div>
+    <div style="position:absolute;left:250px;top:44px;"><p style="font-size:28px;color:var(--tekst);">Tovenaar</p><p>Niveau 2 · magiër · XP-balk</p></div>
+    <div style="position:absolute;left:250px;top:118px;"><span class="tab aan">Acties</span><span class="tab">Rugzak</span><span class="tab">Groei</span><span class="tab">Waarden</span></div>
+    <p style="position:absolute;left:250px;top:180px;width:600px;">Verteller: "De trol snuift en stampt op je af…"</p>
+    <div style="position:absolute;left:20px;top:420px;">
+      <span class="kaart" style="width:150px;height:150px;">Aanvallen</span><span class="kaart" style="width:150px;height:150px;">Vuur</span><span class="kaart" style="width:150px;height:150px;">IJs</span><span class="kaart" style="width:150px;height:150px;">Genees</span>
+    </div>
+    <p style="position:absolute;left:20px;top:590px;">Loop tot 3 vakjes. Kies één actie.</p>
+  </div>
+  <div class="knop" style="left:880px;top:712px;width:190px;height:64px;">Beurt klaar</div>
+
+  <div class="z" style="left:1094px;top:136px;width:170px;height:652px;border-color:var(--rood);">
+    <h4 style="color:#e08a7f;">Vijanden</h4>
+    <span class="por vijand" style="width:140px;height:130px;margin:22px 0 30px;"><span class="bord">⚔ 3 · naast</span>Trol<span class="hart">♥ 8/8</span></span>
+    <span class="por vijand" style="width:140px;height:130px;"><span class="bord">🏹 1 · 4 vakjes</span>IJsheks<span class="hart">♥ 5/5</span></span>
+  </div>
+  <div class="titel">Variant B · kroon — beurtvolgorde boven, helden links, vijanden rechts</div>
+</div>
+
+<!-- ============ MOMENT: BEURTWISSEL (geldt voor A en B) ============ -->
+<div class="vel" id="wissel">
+  <div class="z" style="left:16px;top:12px;width:1248px;height:56px;opacity:.5;"><h4>Kopbalk</h4></div>
+  <div class="z" style="left:16px;top:80px;width:1248px;height:470px;opacity:.5;"><h4>Podium</h4></div>
+  <div class="z" style="left:16px;top:562px;width:1248px;height:226px;opacity:.5;"><h4>Groepsstrook</h4></div>
+  <div class="dim"></div>
+  <div style="position:absolute;left:140px;top:250px;width:1000px;height:200px;box-sizing:border-box;border:3px solid var(--rood);border-radius:16px;background:#3b1a16;display:flex;align-items:center;gap:32px;padding:0 40px;">
+    <div style="width:130px;height:150px;border:2px solid var(--rood);border-radius:10px;background:#4a2520;display:flex;align-items:center;justify-content:center;color:#f1d3cc;">Trol</div>
+    <div><p style="margin:0;font-size:44px;">De trol is aan de beurt!</p><p style="margin:8px 0 0;font-size:22px;color:#e8c1b9;">Loopt 3 vakjes naar de dichtstbijzijnde held en slaat met zijn knots (3 schade).</p></div>
+  </div>
+  <div class="rond" style="left:540px;top:470px;width:200px;height:64px;font-size:20px;color:var(--tekst);">Wie kan hij raken?</div>
+  <p style="position:absolute;left:140px;top:560px;width:1000px;text-align:center;font-size:18px;color:var(--zacht);">De banner schuift ~1,5 s over het scherm (goud bij helden, rood bij monsters) en draait mee met de knop Draai.<br>Bij een monster blijft hij staan als monsterkaart tot iemand het doelwit kiest.</p>
+  <div class="titel">Moment · beurtwissel — geldt voor beide varianten</div>
+</div>
+
+</body>
+</html>
