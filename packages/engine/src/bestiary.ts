@@ -303,7 +303,7 @@ export function imagePrompt(s: Species, b: Bestiary = standardBestiary): string 
   const looks = traitsOf(s, b)
     .filter((t) => t.category === "body")
     .map((t) => t.name.toLowerCase());
-  return [`${s.size} ${s.name.toLowerCase()}`, s.description ?? "", looks.length ? `features: ${looks.join(", ")}` : "", ART_STYLE]
-    .filter(Boolean)
-    .join(". ");
+  const wat = s.size === "medium" ? s.name.toLowerCase() : `${s.size} ${s.name.toLowerCase()}`;
+  const beschrijving = (s.description ?? "").replace(/\.\s*$/, "");
+  return [wat, beschrijving, looks.length ? `features: ${looks.join(", ")}` : "", ART_STYLE].filter(Boolean).join(". ");
 }
