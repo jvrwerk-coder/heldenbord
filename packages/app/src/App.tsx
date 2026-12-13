@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import {
   type GameState, type LogEvent, type Wezen,
   beurtKlaar, doeActie, drinkGordel, gebruik, intentie, isHard, isHeld, kanActie, levend, monsterBeurt,
-  telSoort, waarde, wapen, wapenSchade, zin, zoek,
+  WAKKER_LEVEN, eindeGevecht, telSoort, verloren, waarde, wapen, wapenSchade, zin, zoek,
 } from "@heldenbord/engine";
 import { Balk, VBalk, initialen, opVel, oud, st } from "./beelden.tsx";
 import { Beeld, wapenBeeld } from "./beeld/index.ts";
@@ -38,7 +38,7 @@ function meldNieuw(nieuw: LogEvent[]) {
     if (e.t === "schade") zweef(e.wie, `−${e.n}`, "#ff8a70");
     if (e.t === "herstel" && e.naar > e.van) zweef(e.wie, `+${e.naar - e.van}`, e.bron === "mana" ? "#8bb6e6" : "#9ee08a");
   }
-  const belangrijk = nieuw.filter((e) => ["raak", "mis", "ontwijkt", "verslagen", "niveau", "weerstand", "opGrond", "kanNiet", "meester", "spreekt", "gebruikt", "niemand", "boos"].includes(e.t));
+  const belangrijk = nieuw.filter((e) => ["raak", "mis", "ontwijkt", "verslagen", "niveau", "weerstand", "opGrond", "kanNiet", "meester", "spreekt", "gebruikt", "niemand", "boos", "verloren", "wakker"].includes(e.t));
   for (const e of belangrijk.slice(-3)) {
     const ic = e.t === "raak" ? (e.superworp ? "groei" : "zwaard") : e.t === "ontwijkt" ? "boog" : e.t === "verslagen" ? "schild" : e.t === "niveau" ? "groei" : e.t === "spreekt" ? "vlam" : "d20";
     const soort = e.t === "verslagen" || e.t === "niveau" || e.t === "ontwijkt" ? "goed" : e.t === "mis" || e.t === "niemand" ? "gewoon" : "gewoon";
@@ -242,7 +242,7 @@ export function App() {
       <div class="midden">
         <span class="ronde">Ronde {s.ronde}</span>
         <span class="goudtal">● {s.goud} goud</span>
-        {inschatting && <ZwaarteLabel z={inschatting} onClick={(e) => { e.stopPropagation(); meld({ tekst: inschatting.uitleg, ic: "d20", soort: "gewoon" }); }} />}
+        {inschatting && !verloren(s) && <ZwaarteLabel z={inschatting} onClick={(e) => { e.stopPropagation(); meld({ tekst: inschatting.uitleg, ic: "d20", soort: "gewoon" }); }} />}
         <span class="volg">
           {s.volgorde.map((id, i) => {
             const w = zoek(s, id);
@@ -337,6 +337,19 @@ export function App() {
     </div>
   );
 
+  // alle helden verslagen: het gevecht is voorbij. Niemand gaat dood (CLAUDE.md §2).
+  const verlorenPaneel = (
+    <div class="lijst rood monsterbeurt verloren" style={st(32, 446, 980, 330)} onClick={(e) => e.stopPropagation()}>
+      <div class="mb-beeld"><Beeld r={held.beeld} standaard="wezen/trol" w={180} h={210} vul="#2a2420" /></div>
+      <p class="disp mb-kop">De helden zijn verslagen</p>
+      <p class="mb-tekst">Niemand gaat dood. De monsters trekken zich terug en de helden worden wakker met {WAKKER_LEVEN} leven; buit, goud en XP houden ze.</p>
+      <div class="mb-knoppen">
+        <div class="lijnknop rel" onClick={() => doe((s, c) => eindeGevecht(s, c))}>Wakker worden</div>
+        <div class={`lijnknop rel ${sessie.kanTerug ? "" : "uit"}`} onClick={() => { if (sessie.kanTerug) sessie.terug(); }}>Terug</div>
+      </div>
+    </div>
+  );
+
   const zijknoppen = (
     <>
       {([["rugzak", "Rugzak", `${40 - vrijeVakkenVan(held)}/40`], ["groei", "Groei", held.niveau ? `${held.xp}/${Math.round(10 * held.niveau * s.tempo)}` : ""]] as const).map(([p, n, w], i) => (
@@ -358,7 +371,7 @@ export function App() {
         <div class="lijst rond ik knop" style={st(1188, 20)} onClick={(e) => { e.stopPropagation(); setPaneel("spelleider"); }}><Beeld r="icoon/d20" kleur="#e3c07a" w={30} op="donker" /></div>
         {monsterRij}
         {middenlijn}
-        {monsterPaneel ?? <>{heldPaneel}{hand}{zijknoppen}</>}
+        {verloren(s) ? verlorenPaneel : monsterPaneel ?? <>{heldPaneel}{hand}{zijknoppen}</>}
         <div class="meldingen">
           {meldingen.map((m) => (
             <div key={m.id} class={`lijst melding ${m.soort}`}><Beeld r={`icoon/${m.ic}`} op="donker" kleur={m.soort === "fout" ? "#f0a093" : "#f0c676"} w={28} /><span>{m.tekst}</span></div>

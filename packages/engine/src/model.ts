@@ -279,6 +279,8 @@ export type LogEvent = { ronde: number } & (
   | { t: "verslagen"; wie: string }
   | { t: "niemand"; wie: string }
   | { t: "boos"; wie: string; op: string }
+  | { t: "verloren" }
+  | { t: "wakker"; wie: string }
   | { t: "meester"; wie: string; wapen: string }
   | { t: "xp"; wie: string; n: number; reden: string }
   | { t: "niveau"; wie: string; niveau: number }

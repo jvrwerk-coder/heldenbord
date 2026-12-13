@@ -157,6 +157,12 @@ function startRonde(s: GameState, c: Content): void {
 
 /** naar de volgende in de volgorde; een bevroren of verdoofd wezen slaat over */
 export function volgende(s: GameState, c: Content): void {
+  // alle helden verslagen: het gevecht is voorbij, niemand is meer aan de beurt (anders draaien de monsters eindeloos door)
+  if (verloren(s)) {
+    if (s.beurt !== null || s.log[s.log.length - 1]?.t !== "verloren") log(s, { t: "verloren" });
+    s.beurt = null;
+    return;
+  }
   for (let veilig = 0; veilig < 200; veilig++) {
     const start = s.beurt ? s.volgorde.indexOf(s.beurt) + 1 : 0;
     let gevonden = false;
@@ -181,6 +187,12 @@ export function volgende(s: GameState, c: Content): void {
     s.volgorde = sorteer(s, c, s.wezens.filter(levend).map((w) => w.id));
     s.beurt = null;
   }
+}
+
+/** zijn alle helden en familiars verslagen? (en waren er wel) */
+export function verloren(s: GameState): boolean {
+  const goed = s.wezens.filter((w) => w.kant === "goed");
+  return goed.length > 0 && !goed.some(levend);
 }
 
 function beginBeurt(s: GameState, c: Content, w: Wezen): void {
@@ -666,16 +678,22 @@ export function doelBereikt(s: GameState, c: Content): Uitkomst {
 }
 
 /** einde gevecht: monsters weg, tijdelijke effecten weg; helden houden leven, mana, buit en XP */
+/** wie na het gevecht verslagen is, wordt wakker met dit leven (CLAUDE.md §2: niemand gaat dood) */
+export const WAKKER_LEVEN = 1;
+
 export function eindeGevecht(s: GameState, c: Content): Uitkomst {
   s.wezens = s.wezens.filter((w) => w.kant === "goed");
+  const wakker: string[] = [];
   for (const w of s.wezens) {
     w.fx = w.fx.filter((a) => a.left == null && !a.totEigenBeurt);
     begrens(w, c);
+    if (!levend(w)) { w.nu.leven = WAKKER_LEVEN; wakker.push(w.naam); }
   }
   s.grond = [];
   s.ronde = 1;
   s.log = [];
   log(s, { t: "start" });
+  for (const naam of wakker) log(s, { t: "wakker", wie: naam });
   startRonde(s, c);
   return OK;
 }

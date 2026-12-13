@@ -3,7 +3,7 @@ import {
   type Content, type GameState, type Wezen,
   beurtKlaar, biedTalenten, doeActie, doeAf, draag, drinkGordel, geef, geefXp, kiesTalent, monsterBeurt,
   nieuwSpel, plaatsMonster, sorteer, stat, standaardContent, verplaats, voegEffectToe, haalEffectWeg,
-  legIn, waarde, zin, zoek, vrijeVakken, past, kiesDoelwit, doelwitKansen,
+  legIn, waarde, zin, zoek, vrijeVakken, past, kiesDoelwit, doelwitKansen, verloren, eindeGevecht,
 } from "../src/index.ts";
 
 const c: Content = standaardContent;
@@ -373,5 +373,25 @@ describe("gevecht: besluiten van 13 december", () => {
     const voor = s.log.length;
     expect(monsterBeurt(s, c, trol.id).ok).toBe(true);
     expect(s.log.slice(voor).some((e) => e.t === "raak" || e.t === "mis" || e.t === "ontwijkt")).toBe(true);
+  });
+
+  it("alle helden verslagen: het gevecht stopt (geen eindeloze monsterbeurten); einde gevecht maakt ze wakker", () => {
+    const s = spel();
+    plaatsMonster(s, c, "trol");
+    plaatsMonster(s, c, "trol");
+    for (const w of s.wezens) if (w.kant === "goed") w.nu.leven = 0;
+    const trol = wie(s, "Trol 1");
+    beurtVan(s, trol);
+    monsterBeurt(s, c, trol.id);
+    expect(verloren(s)).toBe(true);
+    expect(s.beurt).toBeNull();
+    expect(s.log[s.log.length - 1]!.t).toBe("verloren");
+    const lengte = s.log.length;
+    beurtKlaar(s, c);
+    expect(s.beurt).toBeNull();
+    expect(s.log.length).toBe(lengte); // geen nieuwe rondes of "kan niemand raken"
+    eindeGevecht(s, c);
+    expect(s.wezens.every((w) => w.kant === "goed" && w.nu.leven === 1)).toBe(true);
+    expect(s.beurt).not.toBeNull();
   });
 });
