@@ -1,0 +1,599 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8">
+<title>Heldenbord — schermen in Nevel</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0c;font-family:'Alegreya Sans',Arial,sans-serif}
+p{margin:0}
+.blok{width:1280px;margin:0 0 24px}
+.vel{position:relative;width:1280px;height:800px;overflow:hidden;color:#ebe6dc;
+  background:linear-gradient(180deg,#151516 0%,#0f0f10 55%,#0a0a0b 100%)}
+.uitleg{height:80px;padding:12px 28px;font-size:17px;color:#cbbfa8;background:#17150f;line-height:1.35;border-top:1px solid #3b3326}
+.uitleg b{color:#e3c07a}
+.uitleg .titel{font-family:Cinzel,serif;color:#ebe6dc;font-size:19px;margin-right:10px}
+.disp{font-family:Cinzel,serif}
+.abs{position:absolute}
+.zacht{color:#4e3a24}
+.dim{position:absolute;inset:0;background:rgba(4,4,5,.74)}
+
+/* perkament: alles wat je aanraakt */
+.pk{position:absolute;isolation:isolate;color:#24170c}
+.pk::before{content:'';position:absolute;inset:-3px;z-index:-1;border-radius:4px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='p' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='4' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.24 0 0 0 0 0.12 0 0 0 1.3 -0.45'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>") 0 0/300px 300px, url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='p' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='4' seed='5' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 0 0.12 0 0 0 0.9 -0.35'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>") 0 0/300px 300px, radial-gradient(ellipse 120% 100% at 40% 35%, #d2bb8c 0%, #c4ab7c 45%, #a88d5c 100%);
+  box-shadow:inset 0 0 14px 2px rgba(70,35,10,.75),inset 0 0 40px rgba(90,55,20,.35);
+  filter:url(#rafel) drop-shadow(0 10px 14px rgba(0,0,0,.7))}
+.pk::after{content:'';position:absolute;inset:6px;z-index:-1;border:2px solid var(--rand,rgba(60,35,15,.5));border-radius:2px;filter:url(#rafel);opacity:.85}
+.pk.r2::before{filter:url(#rafel2) drop-shadow(0 10px 14px rgba(0,0,0,.7))}
+.pk.r2::after{filter:url(#rafel2)}
+.pk.glad::before{filter:drop-shadow(0 6px 10px rgba(0,0,0,.6));border-radius:8px;box-shadow:inset 0 0 10px rgba(70,35,10,.6)}
+.pk.glad::after{display:none}
+.pk.rond::before{border-radius:50%}
+.rood{--rand:#9a2e1c}.blauw{--rand:#24406b}.goud{--rand:#8a5a12}
+.pk.goud::after{border-width:3px}
+.pk.gloei::before{filter:url(#rafel) drop-shadow(0 0 12px rgba(255,200,90,.85)) drop-shadow(0 10px 14px rgba(0,0,0,.7))}
+.pk.glad.gloei::before{filter:drop-shadow(0 0 10px rgba(255,200,90,.85)) drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.pk.vaag{opacity:.55}
+.leeg{position:absolute;border:2px dashed rgba(200,185,160,.45);border-radius:8px;color:#b8b1a5;display:flex;align-items:center;justify-content:center;text-align:center}
+.pk .leegvak{border:2px dashed rgba(60,35,15,.35);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#6b5640;font-size:16px}
+
+/* knoppen die geen kaart zijn */
+.goudknop{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:40px;
+  background:radial-gradient(ellipse at 50% 30%,#e8c67c 0%,#cfa95e 55%,#9c7632 100%);color:#1a1208;
+  font-family:Cinzel,serif;font-weight:700;box-shadow:0 0 0 2px #6b4c18,0 10px 22px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,240,200,.5)}
+.lijnknop{position:absolute;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid #8a8073;border-radius:28px;color:#ebe6dc;font-size:18px;background:rgba(10,10,11,.55)}
+
+/* spelscherm */
+.verteller{position:absolute;left:32px;top:28px;width:290px;font-size:20px;font-style:italic;color:#b8b1a5;line-height:1.35}
+.mk{width:180px;height:262px;padding:12px 12px;text-align:center}
+.mk .beeld{height:146px;border-radius:3px;background:rgba(70,40,15,.22);box-shadow:inset 0 0 12px rgba(50,25,5,.5);display:flex;align-items:center;justify-content:center;font-size:76px}
+.mk .naam{font-family:Cinzel,serif;font-size:23px;margin-top:6px}
+.harten{font-size:17px;color:#8a2a1a;letter-spacing:1px;white-space:nowrap}
+.harten b{color:#24170c;margin-left:4px}
+.harten .weg{opacity:.28}
+.med{display:inline-block;padding:1px 8px;border-radius:14px;border:1.5px solid #24406b;color:#24406b;font-size:15px;margin:3px 2px 0;background:rgba(255,255,255,.12)}
+.med.r{border-color:#9a2e1c;color:#7a2414}
+.intentie{position:absolute;top:-17px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#8a2a1a;color:#fbeee2;font-size:17px;font-weight:700;padding:4px 12px;border-radius:16px;box-shadow:0 4px 10px rgba(0,0,0,.5);z-index:3}
+.midden{position:absolute;left:24px;top:352px;width:1000px;height:64px;display:flex;align-items:center;gap:24px;padding:0 20px;border-top:1px solid #6d655a;border-bottom:1px solid #6d655a}
+.ronde{font-family:Cinzel,serif;font-size:24px}
+.goudtal{font-size:20px;color:#cfa95e;font-weight:700}
+.volg{display:flex;gap:8px;align-items:center}
+.volg i{font-style:normal;width:46px;height:46px;border-radius:50%;border:1.5px solid #6d655a;display:flex;align-items:center;justify-content:center;font-size:24px;background:#1a1a1b}
+.volg i.nu{border:3px solid #cfa95e;width:54px;height:54px;font-size:28px;box-shadow:0 0 12px rgba(207,169,94,.5)}
+.volg i.m{border-color:#9a2e1c}
+.volg i.uit{opacity:.35}
+.held{position:absolute;left:32px;top:446px;width:230px}
+.portret{width:200px;height:250px;border-radius:100px 100px 14px 14px;border:3px solid #cfa95e;background:radial-gradient(ellipse at 50% 40%,#3a3326 0%,#1d1b17 80%);display:flex;align-items:center;justify-content:center;font-size:110px;box-shadow:0 0 24px rgba(207,169,94,.4)}
+.hnaam{font-family:Cinzel,serif;font-size:26px;margin-top:8px}
+.hnaam small{font-family:'Alegreya Sans';font-size:16px;color:#b8b1a5}
+.held .harten b{color:#ebe6dc}
+.held .harten{color:#d0574a}
+.held .med{background:none;border-color:#7aa8dc;color:#9cc0ea}
+.held .med.r{border-color:#e07a6c;color:#f0a093}
+.kp{width:92px;height:104px;padding:8px 4px;text-align:center;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;line-height:1.2}
+.kp .gez{font-size:40px;line-height:1.1}
+.ak{width:142px;height:200px;padding:16px 10px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.ak .ico{font-size:44px;line-height:1.2;margin:8px 0 6px}
+.ak .anaam{font-family:Cinzel,serif;font-size:20px}
+.ak .atekst{font-size:17px;color:#4e3a24;margin-top:6px;line-height:1.25}
+.zk{width:190px;height:60px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;font-size:19px}
+.zk b{color:#5c2a10}
+.ik{width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:26px}
+
+/* boek (heldenboek, winkel) */
+.leer{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#3a2418 0%,#1e130d 75%)}
+.blad{left:34px;top:26px;width:1090px;height:632px;padding:34px 44px}
+.snede{position:absolute;left:1124px;top:30px;width:58px;height:624px;background:repeating-linear-gradient(90deg,#cdb483 0 3px,#a8915f 3px 4px);border-radius:0 6px 6px 0;box-shadow:inset -4px 0 8px rgba(60,35,10,.5)}
+.tab{position:absolute;left:1130px;width:62px;height:70px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.tab.open{left:1100px;width:92px}
+.onderbalk{position:absolute;left:14px;right:14px;top:686px;height:100px;border:1px solid #5a4632;border-radius:12px;background:linear-gradient(180deg,#24190f,#1a120b);padding:14px 26px}
+.onderbalk .t{font-family:Cinzel,serif;font-size:28px;color:#f0c676}
+.onderbalk .r{font-size:19px;color:#e9dcc4;margin-top:4px}
+.onderbalk .hint{position:absolute;right:26px;top:58px;font-size:19px;font-style:italic;color:#b5a88f}
+.kop{font-family:Cinzel,serif;font-size:30px}
+.sub{font-size:17px;color:#4e3a24}
+.inkt{height:14px;border-radius:7px;border:1.5px solid #4e3a24;overflow:hidden;background:rgba(60,35,15,.12)}
+.inkt i{display:block;height:100%;background:linear-gradient(90deg,#6b4416,#8a5a12)}
+
+.banner{position:absolute;left:0;right:0;height:120px;display:flex;align-items:center;justify-content:center;gap:24px;font-family:Cinzel,serif;font-size:44px}
+.stempel{position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#b8402c 0%,#8a2a1a 60%,#5e1a0f 100%);color:#f5d9c8;display:flex;align-items:center;justify-content:center;font-family:Cinzel,serif;font-size:22px;font-weight:700;transform:rotate(-14deg);box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 0 0 6px rgba(0,0,0,.15)}
+.zwevend{position:absolute;font-family:Cinzel,serif;font-weight:700;font-size:46px;color:#ff8a70;text-shadow:0 2px 0 #3a0c05,0 0 14px rgba(255,90,60,.6)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:20px;font-size:18px;border:1.5px solid #6d655a;color:#d8d0c2;margin-right:8px}
+.chip.aan{border-color:#cfa95e;color:#f0c676;background:rgba(207,169,94,.12)}
+.pm{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-family:Cinzel,serif}
+.pm span{width:52px;height:52px;border-radius:50%;border:2px solid #4e3a24;display:inline-flex;align-items:center;justify-content:center;font-family:'Alegreya Sans';font-size:30px;color:#4e3a24}
+
+.mist{position:absolute;left:0;top:0;width:2560px;height:1600px;pointer-events:none;background-repeat:repeat;background-size:1280px 800px}
+.mist.m1{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='800'><filter id='m' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.0022 0.0042' numOctaves='5' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.49 0 0 0 0.55 -0.231'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");animation:drijf1 260s linear infinite, golf1 47s ease-in-out infinite alternate}
+.mist.m2{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='800'><filter id='m' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.006 0.011' numOctaves='5' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.42 0 0 0 0 0.45 0 0 0 0.32 -0.134'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");animation:drijf2 170s linear infinite, golf2 31s ease-in-out infinite alternate;mix-blend-mode:screen}
+.mistrand{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 70% at 50% 45%, transparent 30%, rgba(0,0,0,.72) 100%)}
+@keyframes drijf1{from{translate:0 0}to{translate:-1280px 0}}
+@keyframes drijf2{from{translate:-1280px -800px}to{translate:0 -800px}}
+@keyframes golf1{from{transform:translateY(-40px) scale(1)}to{transform:translateY(30px) scale(1.06)}}
+@keyframes golf2{from{transform:translateY(25px)}to{transform:translateY(-35px)}}
+@media (prefers-reduced-motion: reduce){.mist{animation:none}}
+</style></head><body>
+<svg width='0' height='0' style='position:absolute'><filter id='rafel' x='-5%' y='-5%' width='110%' height='110%'><feTurbulence type='fractalNoise' baseFrequency='0.045' numOctaves='3' seed='4'/><feDisplacementMap in='SourceGraphic' scale='7' xChannelSelector='R' yChannelSelector='G'/></filter><filter id='rafel2' x='-5%' y='-5%' width='110%' height='110%'><feTurbulence type='fractalNoise' baseFrequency='0.05' numOctaves='3' seed='9'/><feDisplacementMap in='SourceGraphic' scale='8' xChannelSelector='G' yChannelSelector='R'/></filter></svg>
+<div class="blok"><div class="vel"><div class="mist m1"></div><div class="mist m2"></div><div class="mistrand"></div>
+<p class="abs disp" style="left:0px;top:70px;width:1280px;text-align:center;font-size:72px;color:#e3c07a;letter-spacing:6px;text-shadow:0 0 30px rgba(207,169,94,.35)">HELDENBORD</p>
+<p class="abs" style="left:0px;top:160px;width:1280px;text-align:center;font-size:22px;font-style:italic;color:#b8b1a5">Waar waren we gebleven?</p>
+<div class="pk goud gloei" style="left:170px;top:250px;width:420px;height:300px;padding:28px 30px">
+  <p class="kop">Het IJsbos</p><p class="sub" style="margin-top:4px">ronde 3 · gisteren</p>
+  <p style="font-size:46px;margin-top:22px">🧙 🦉 🛡️</p><p style="font-size:19px;margin-top:6px">Tovenaar, Uil en Strijder · niveau 2</p>
+  <p style="font-size:19px;margin-top:22px;color:#5c2a10">● 20 goud · 2 monsters op tafel</p></div>
+<div class="pk r2" style="left:640px;top:250px;width:300px;height:300px;padding:28px 26px">
+  <p class="kop" style="font-size:26px">De Trollenbrug</p><p class="sub" style="margin-top:4px">klaar · vorige week</p>
+  <p style="font-size:40px;margin-top:26px">🧙 🛡️</p><p style="font-size:19px;margin-top:22px">Doel bereikt ✓</p></div>
+<div class="leeg" style="left:990px;top:250px;width:140px;height:300px;flex-direction:column;font-size:18px;color:#d8d0c2"><span style="font-size:56px;color:#cfa95e">+</span>Nieuw<br>avontuur</div>
+<p class="abs" style="left:0px;top:610px;width:1280px;text-align:center;font-size:19px;color:#8f877a;font-style:italic">tik een avontuur om verder te spelen</p></div><div class="uitleg"><span class="titel">Start</span>Tik een avontuur om <b>verder te spelen</b>; je komt precies terug waar je was. Geen instellingen vooraf: helden, regels en tempo pas je tijdens het spel aan. <b>+ Nieuw avontuur</b> vraagt alleen een naam en wie er meedoet.</div></div>
+<div class="blok"><div class="vel">
+<div class="mist m1"></div><div class="mist m2"></div><div class="mistrand"></div>
+<p class="verteller">“De trol snuift en stampt op je af…”</p>
+<div class="pk glad rond ik" style="left:1110px;top:20px;" title="Logboek">📜</div>
+<div class="pk glad rond ik" style="left:1188px;top:20px;" title="Spelleider">🎲</div>
+<div class="pk mk rood " style="left:360px;top:46px;"><span class="intentie">⚔ 3 · naast</span><div class="beeld">🧌</div><p class="naam">Trol 1</p><p class="harten">♥♥♥♥♥♥♥♥<span class="weg"></span> <b>8</b></p><p><span class="med">❄ 1</span></p></div><div class="pk mk rood  r2" style="left:576px;top:46px;"><span class="intentie">🏹 1 · 4 vakjes</span><div class="beeld">🧙‍♀️</div><p class="naam">IJsheks</p><p class="harten">♥♥♥♥♥<span class="weg"></span> <b>5</b></p><p></p></div>
+<div class="leeg" style="left:792px;top:46px;width:130px;height:262px;flex-direction:column;font-size:16px"><span style="font-size:52px;color:#cfa95e">+</span>📷 · kiezen</div>
+<div class="midden"><span class="ronde">Ronde 3</span><span class="goudtal">● 20 goud</span><span class="volg"><i class="nu">🧙</i><i class="">🦉</i><i class="">🛡️</i><i class=" m">🧌</i><i class=" m">🧙‍♀️</i></span></div>
+<div class="goudknop" style="left:1040px;top:344px;width:216px;height:80px;font-size:25px">Beurt klaar</div>
+<div class="held"><div class="portret">🧙</div><p class="hnaam">Tovenaar <small>niveau 2</small></p>
+  <p class="harten">♥♥♥♥<span class="weg">♥</span> <b>4/5</b> <span class="med r">🔥 2</span><span class="med">+1 ⚔</span></p></div>
+<div class="pk glad kp" style="left:252px;top:470px;"><span class="gez">🦉</span>Uil <b>2/2</b></div>
+<div class="pk glad kp" style="left:252px;top:590px;"><span class="gez">🛡️</span>Strijder <b>7/7</b></div>
+<div class="pk ak " style="left:390px;top:514px;transform:rotate(-7deg)"><span class="ico">⚔️</span><p class="anaam">Aanvallen</p><p class="atekst">1 schade, naast je</p></div><div class="pk ak blauw r2" style="left:546px;top:500px;transform:rotate(-2deg)"><span class="ico">🔥</span><p class="anaam">Vuur</p><p class="atekst">2 schade, 4 vakjes</p></div><div class="pk ak blauw" style="left:702px;top:500px;transform:rotate(3deg)"><span class="ico">❄️</span><p class="anaam">IJs</p><p class="atekst">bevriest 2 rondes</p></div><div class="pk ak blauw r2" style="left:858px;top:514px;transform:rotate(8deg)"><span class="ico">🌿</span><p class="anaam">Genees</p><p class="atekst">+2 hartjes</p></div>
+<div class="pk glad zk" style="left:1050px;top:470px;">🎒 Rugzak <b>5/8</b></div>
+<div class="pk glad zk" style="left:1050px;top:542px;">📖 Grimoire <b></b></div>
+<div class="pk glad zk" style="left:1050px;top:614px;">⭐ Groei <b>14/20</b></div>
+</div><div class="uitleg"><span class="titel">Spelscherm</span><b>Tik een kaart</b> uit je hand, dan <b>tik het doelwit</b>. Twee keer tikken op een monster opent zijn kaart om aan te passen. De ronde knop <b>Beurt klaar</b> geeft de beurt door. Rechtsboven: 📜 logboek en 🎲 spelleider. De + achter de monsters zet een monster bij (foto of kiezen).</div></div>
+<div class="blok"><div class="vel">
+<div class="mist m1"></div><div class="mist m2"></div><div class="mistrand"></div>
+<p class="verteller">“De trol snuift en stampt op je af…”</p>
+<div class="pk glad rond ik" style="left:1110px;top:20px;" title="Logboek">📜</div>
+<div class="pk glad rond ik" style="left:1188px;top:20px;" title="Spelleider">🎲</div>
+<div class="pk mk rood goud gloei" style="left:360px;top:46px;"><span class="intentie">⚔ 3 · naast</span><div class="beeld">🧌</div><p class="naam">Trol 1</p><p class="harten">♥♥♥♥♥♥♥♥<span class="weg"></span> <b>8</b></p><p></p></div><div class="pk mk rood  r2" style="left:576px;top:46px;"><span class="intentie">🏹 1 · 4 vakjes</span><div class="beeld">🧙‍♀️</div><p class="naam">IJsheks</p><p class="harten">♥♥♥♥♥<span class="weg"></span> <b>5</b></p><p></p></div>
+<div class="leeg" style="left:792px;top:46px;width:130px;height:262px;flex-direction:column;font-size:16px"><span style="font-size:52px;color:#cfa95e">+</span>📷 · kiezen</div>
+<div class="midden"><span class="ronde">Ronde 3</span><span class="goudtal">● 20 goud</span><span class="volg"><i class="nu">🧙</i><i class="">🦉</i><i class="">🛡️</i><i class=" m">🧌</i><i class=" m">🧙‍♀️</i></span></div>
+<div class="goudknop" style="left:1040px;top:344px;width:216px;height:80px;font-size:25px">Beurt klaar</div>
+<div class="held"><div class="portret">🧙</div><p class="hnaam">Tovenaar <small>niveau 2</small></p>
+  <p class="harten">♥♥♥♥<span class="weg">♥</span> <b>4/5</b> <span class="med r">🔥 2</span><span class="med">+1 ⚔</span></p></div>
+<div class="pk glad kp" style="left:252px;top:470px;"><span class="gez">🦉</span>Uil <b>2/2</b></div>
+<div class="pk glad kp" style="left:252px;top:590px;"><span class="gez">🛡️</span>Strijder <b>7/7</b></div>
+<div class="pk ak " style="left:390px;top:514px;transform:rotate(-7deg)"><span class="ico">⚔️</span><p class="anaam">Aanvallen</p><p class="atekst">1 schade, naast je</p></div><div class="pk ak blauw r2" style="left:546px;top:500px;transform:rotate(-2deg)"><span class="ico">🔥</span><p class="anaam">Vuur</p><p class="atekst">2 schade, 4 vakjes</p></div><div class="pk ak goud gloei" style="left:702px;top:474px;transform:rotate(3deg)"><span class="ico">❄️</span><p class="anaam">IJs</p><p class="atekst">bevriest 2 rondes</p></div><div class="pk ak blauw r2" style="left:858px;top:514px;transform:rotate(8deg)"><span class="ico">🌿</span><p class="anaam">Genees</p><p class="atekst">+2 hartjes</p></div>
+<div class="pk glad zk" style="left:1050px;top:470px;">🎒 Rugzak <b>5/8</b></div>
+<div class="pk glad zk" style="left:1050px;top:542px;">📖 Grimoire <b></b></div>
+<div class="pk glad zk" style="left:1050px;top:614px;">⭐ Groei <b>14/20</b></div>
+
+<svg class="abs" style="left:0;top:0" width="1280" height="800"><defs><marker id="pijl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#f0c676"/></marker></defs>
+<path d="M 770 470 C 760 400, 520 380, 455 318" fill="none" stroke="#f0c676" stroke-width="5" stroke-dasharray="14 10" marker-end="url(#pijl)" style="filter:drop-shadow(0 0 6px rgba(240,198,118,.8))"/></svg>
+<div class="pk glad" style="left:560px;top:214px;width:250px;height:96px;padding:12px 18px;text-align:center"><p style="font-size:19px">binnen <b>4 vakjes</b>?</p>
+<p style="font-size:30px;margin-top:4px"><span style="color:#2f6a2a">✓</span> &nbsp;&nbsp; <span style="color:#8a2a1a">✗</span></p></div></div><div class="uitleg"><span class="titel">Actie: doelwit</span>IJs is gekozen (gloeit) en een gouden lijn wijst naar het doelwit. Bij een spreuk met bereik vraagt de app één keer: <b>staat hij binnen 4 vakjes?</b> De spelers kijken op tafel; ✓ gaat door naar de worp, ✗ breekt af. Tik ergens anders om terug te gaan.</div></div>
+<div class="blok"><div class="vel">
+<div class="mist m1"></div><div class="mist m2"></div><div class="mistrand"></div>
+<p class="verteller">“De trol snuift en stampt op je af…”</p>
+<div class="pk glad rond ik" style="left:1110px;top:20px;" title="Logboek">📜</div>
+<div class="pk glad rond ik" style="left:1188px;top:20px;" title="Spelleider">🎲</div>
+<div class="pk mk rood goud gloei" style="left:360px;top:46px;"><span class="intentie">⚔ 3 · naast</span><div class="beeld">🧌</div><p class="naam">Trol 1</p><p class="harten">♥♥♥♥♥♥<span class="weg">♥♥</span> <b>6</b></p><p><span class="med">❄ 2</span></p></div><div class="pk mk rood  r2" style="left:576px;top:46px;"><span class="intentie">🏹 1 · 4 vakjes</span><div class="beeld">🧙‍♀️</div><p class="naam">IJsheks</p><p class="harten">♥♥♥♥♥<span class="weg"></span> <b>5</b></p><p></p></div>
+<div class="leeg" style="left:792px;top:46px;width:130px;height:262px;flex-direction:column;font-size:16px"><span style="font-size:52px;color:#cfa95e">+</span>📷 · kiezen</div>
+<div class="midden"><span class="ronde">Ronde 3</span><span class="goudtal">● 20 goud</span><span class="volg"><i class="nu">🧙</i><i class="">🦉</i><i class="">🛡️</i><i class=" m">🧌</i><i class=" m">🧙‍♀️</i></span></div>
+<div class="goudknop" style="left:1040px;top:344px;width:216px;height:80px;font-size:25px">Beurt klaar</div>
+<div class="held"><div class="portret">🧙</div><p class="hnaam">Tovenaar <small>niveau 2</small></p>
+  <p class="harten">♥♥♥♥<span class="weg">♥</span> <b>4/5</b> <span class="med r">🔥 2</span><span class="med">+1 ⚔</span></p></div>
+<div class="pk glad kp" style="left:252px;top:470px;"><span class="gez">🦉</span>Uil <b>2/2</b></div>
+<div class="pk glad kp" style="left:252px;top:590px;"><span class="gez">🛡️</span>Strijder <b>7/7</b></div>
+<div class="pk ak " style="left:390px;top:514px;transform:rotate(-7deg)"><span class="ico">⚔️</span><p class="anaam">Aanvallen</p><p class="atekst">1 schade, naast je</p></div><div class="pk ak blauw r2" style="left:546px;top:500px;transform:rotate(-2deg)"><span class="ico">🔥</span><p class="anaam">Vuur</p><p class="atekst">2 schade, 4 vakjes</p></div><div class="pk ak goud gloei" style="left:702px;top:474px;transform:rotate(3deg)"><span class="ico">❄️</span><p class="anaam">IJs</p><p class="atekst">bevriest 2 rondes</p></div><div class="pk ak blauw r2" style="left:858px;top:514px;transform:rotate(8deg)"><span class="ico">🌿</span><p class="anaam">Genees</p><p class="atekst">+2 hartjes</p></div>
+<div class="pk glad zk" style="left:1050px;top:470px;">🎒 Rugzak <b>5/8</b></div>
+<div class="pk glad zk" style="left:1050px;top:542px;">📖 Grimoire <b></b></div>
+<div class="pk glad zk" style="left:1050px;top:614px;">⭐ Groei <b>14/20</b></div>
+<div class="zwevend" style="left:470px;top:120px;">−2 ♥</div>
+<div class="pk goud" style="left:800px;top:120px;width:380px;height:190px;padding:16px 20px;display:flex;gap:14px;align-items:center"><svg width="150" height="150" viewBox="-50 -50 100 100"><polygon points="0,-46 40,-23 40,23 0,46 -40,23 -40,-23" fill="#c4ab7c" stroke="#24170c" stroke-width="2.5"/>
+<polygon points="0,-24 21,13 -21,13" fill="none" stroke="#24170c" stroke-width="2"/><path d="M0,-46 L0,-24 M40,-23 L21,13 M40,23 L21,13 M0,46 L21,13 M0,46 L-21,13 M-40,23 L-21,13 M-40,-23 L-21,13 M-40,-23 L0,-24 M40,-23 L0,-24" stroke="#24170c" stroke-width="1.4" opacity=".7"/>
+<text x="0" y="8" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="22" fill="#24170c">17</text></svg>
+<div><p class="kop" style="color:#2f6a2a">Raak!</p><p style="font-size:19px">17 + 2 kracht = 19</p><p class="sub">nodig: 13</p><p style="font-size:18px;margin-top:6px">2 schade · bevroren 2 rondes</p></div></div></div><div class="uitleg"><span class="titel">Actie: worp</span><b>Tik de dobbelsteen</b> en de app gooit, of <b>houd hem vast</b> en kies het getal dat je zelf met een echte d20 gooide. Raak of mis staat er in gewone woorden; schade en effect vliegen meteen naar de kaart. Na twee tellen verdwijnt de worp vanzelf.</div></div>
+<div class="blok"><div class="vel">
+<div class="mist m1"></div><div class="mist m2"></div><div class="mistrand"></div>
+<p class="verteller">“De trol snuift en stampt op je af…”</p>
+<div class="pk glad rond ik" style="left:1110px;top:20px;" title="Logboek">📜</div>
+<div class="pk glad rond ik" style="left:1188px;top:20px;" title="Spelleider">🎲</div>
+<div class="pk mk rood " style="left:360px;top:46px;"><span class="intentie">⚔ 3 · naast</span><div class="beeld">🧌</div><p class="naam">Trol 1</p><p class="harten">♥♥♥♥♥♥♥♥<span class="weg"></span> <b>8</b></p><p><span class="med">❄ 1</span></p></div><div class="pk mk rood  r2" style="left:576px;top:46px;"><span class="intentie">🏹 1 · 4 vakjes</span><div class="beeld">🧙‍♀️</div><p class="naam">IJsheks</p><p class="harten">♥♥♥♥♥<span class="weg"></span> <b>5</b></p><p></p></div>
+<div class="leeg" style="left:792px;top:46px;width:130px;height:262px;flex-direction:column;font-size:16px"><span style="font-size:52px;color:#cfa95e">+</span>📷 · kiezen</div>
+<div class="midden"><span class="ronde">Ronde 3</span><span class="goudtal">● 20 goud</span><span class="volg"><i class="">🧙</i><i class="nu">🦉</i><i class="">🛡️</i><i class=" m">🧌</i><i class=" m">🧙‍♀️</i></span></div>
+<div class="goudknop" style="left:1040px;top:344px;width:216px;height:80px;font-size:25px">Beurt klaar</div>
+<div class="held"><div class="portret">🧙</div><p class="hnaam">Tovenaar <small>niveau 2</small></p>
+  <p class="harten">♥♥♥♥<span class="weg">♥</span> <b>4/5</b> <span class="med r">🔥 2</span><span class="med">+1 ⚔</span></p></div>
+<div class="pk glad kp" style="left:252px;top:470px;"><span class="gez">🦉</span>Uil <b>2/2</b></div>
+<div class="pk glad kp" style="left:252px;top:590px;"><span class="gez">🛡️</span>Strijder <b>7/7</b></div>
+<div class="pk ak " style="left:390px;top:514px;transform:rotate(-7deg)"><span class="ico">⚔️</span><p class="anaam">Aanvallen</p><p class="atekst">1 schade, naast je</p></div><div class="pk ak blauw r2" style="left:546px;top:500px;transform:rotate(-2deg)"><span class="ico">🔥</span><p class="anaam">Vuur</p><p class="atekst">2 schade, 4 vakjes</p></div><div class="pk ak blauw" style="left:702px;top:500px;transform:rotate(3deg)"><span class="ico">❄️</span><p class="anaam">IJs</p><p class="atekst">bevriest 2 rondes</p></div><div class="pk ak blauw r2" style="left:858px;top:514px;transform:rotate(8deg)"><span class="ico">🌿</span><p class="anaam">Genees</p><p class="atekst">+2 hartjes</p></div>
+<div class="pk glad zk" style="left:1050px;top:470px;">🎒 Rugzak <b>5/8</b></div>
+<div class="pk glad zk" style="left:1050px;top:542px;">📖 Grimoire <b></b></div>
+<div class="pk glad zk" style="left:1050px;top:614px;">⭐ Groei <b>14/20</b></div>
+<div class="dim" style="background:rgba(4,4,5,.55)"></div>
+<div class="banner" style="top:340px;background:linear-gradient(90deg,transparent,rgba(30,22,8,.95) 20%,rgba(30,22,8,.95) 80%,transparent);border-top:2px solid #cfa95e;border-bottom:2px solid #cfa95e;color:#f0c676">
+<span style="font-size:70px">🦉</span> Uil is aan de beurt</div></div><div class="uitleg"><span class="titel">Beurtwissel</span>Bij elke nieuwe beurt schuift kort een band over het scherm: <b>goud</b> voor een held, <b>rood</b> voor de monsters. Hij verdwijnt vanzelf na anderhalve seconde, of eerder met een tik. Draaien de spelers de tablet om, dan draait de band mee.</div></div>
+<div class="blok"><div class="vel">
+<div class="mist m1"></div><div class="mist m2"></div><div class="mistrand"></div>
+<p class="verteller">“De trol snuift en stampt op je af…”</p>
+<div class="pk glad rond ik" style="left:1110px;top:20px;" title="Logboek">📜</div>
+<div class="pk glad rond ik" style="left:1188px;top:20px;" title="Spelleider">🎲</div>
+<div class="pk mk rood " style="left:360px;top:46px;"><span class="intentie">⚔ 3 · naast</span><div class="beeld">🧌</div><p class="naam">Trol 1</p><p class="harten">♥♥♥♥♥♥♥♥<span class="weg"></span> <b>8</b></p><p><span class="med">❄ 1</span></p></div><div class="pk mk rood  r2" style="left:576px;top:46px;"><span class="intentie">🏹 1 · 4 vakjes</span><div class="beeld">🧙‍♀️</div><p class="naam">IJsheks</p><p class="harten">♥♥♥♥♥<span class="weg"></span> <b>5</b></p><p></p></div>
+<div class="leeg" style="left:792px;top:46px;width:130px;height:262px;flex-direction:column;font-size:16px"><span style="font-size:52px;color:#cfa95e">+</span>📷 · kiezen</div>
+<div class="midden"><span class="ronde">Ronde 3</span><span class="goudtal">● 20 goud</span><span class="volg"><i class="">🧙</i><i class="">🦉</i><i class="">🛡️</i><i class="nu m">🧌</i><i class=" m">🧙‍♀️</i></span></div>
+<div class="goudknop" style="left:1040px;top:344px;width:216px;height:80px;font-size:25px">Beurt klaar</div>
+<div class="held"><div class="portret">🧙</div><p class="hnaam">Tovenaar <small>niveau 2</small></p>
+  <p class="harten">♥♥♥♥<span class="weg">♥</span> <b>4/5</b> <span class="med r">🔥 2</span><span class="med">+1 ⚔</span></p></div>
+<div class="pk glad kp" style="left:252px;top:470px;"><span class="gez">🦉</span>Uil <b>2/2</b></div>
+<div class="pk glad kp" style="left:252px;top:590px;"><span class="gez">🛡️</span>Strijder <b>7/7</b></div>
+
+<div class="pk glad zk" style="left:1050px;top:470px;">🎒 Rugzak <b>5/8</b></div>
+<div class="pk glad zk" style="left:1050px;top:542px;">📖 Grimoire <b></b></div>
+<div class="pk glad zk" style="left:1050px;top:614px;">⭐ Groei <b>14/20</b></div>
+<div class="dim"></div>
+<div class="banner" style="top:0;height:84px;background:linear-gradient(90deg,transparent,rgba(70,14,8,.95) 20%,rgba(70,14,8,.95) 80%,transparent);border-bottom:2px solid #b0402f;color:#f5c9bd;font-size:34px">Beurt van de monsters</div>
+<div class="pk rood r2" style="left:330px;top:120px;width:620px;height:320px;padding:24px 30px;display:flex;gap:26px">
+  <div style="width:170px;height:220px;background:rgba(70,40,15,.22);box-shadow:inset 0 0 12px rgba(50,25,5,.5);display:flex;align-items:center;justify-content:center;font-size:110px">🧌</div>
+  <div style="flex:1"><p class="kop">Trol 1</p><p class="harten">♥♥♥♥♥♥<span class="weg">♥♥</span> <b>6</b></p>
+  <p style="font-size:21px;margin-top:14px;line-height:1.35">Loopt <b>4 vakjes</b> naar de dichtstbijzijnde held en slaat met zijn knots.</p>
+  <p style="font-size:21px;margin-top:10px;color:#7a2414"><b>⚔ 3 schade</b> · naast hem</p></div></div>
+<p class="abs disp" style="left:0px;top:478px;width:1280px;text-align:center;font-size:24px;color:#f0c676">Wie kan hij raken?</p>
+<div class="pk glad kp" style="left:420px;top:522px;width:120px;height:120px;"><span class="gez" style="font-size:46px">🧙</span>Tovenaar</div><div class="pk glad kp" style="left:560px;top:522px;width:120px;height:120px;"><span class="gez" style="font-size:46px">🦉</span>Uil</div><div class="pk glad kp" style="left:700px;top:522px;width:120px;height:120px;"><span class="gez" style="font-size:46px">🛡️</span>Strijder</div>
+<div class="lijnknop" style="left:560px;top:676px;width:160px;height:56px;">Niemand</div></div><div class="uitleg"><span class="titel">Monsterbeurt</span>De app vertelt wat het monster doet, in één kaart. De spelers verschuiven de figuur op tafel en <b>tikken wie hij kan raken</b>, of <b>Niemand</b>. Daarna gooit de app voor het monster en toont raak of mis, net als bij een held.</div></div>
+<div class="blok"><div class="vel">
+<div class="mist m1"></div><div class="mist m2"></div><div class="mistrand"></div>
+<p class="verteller">“De trol snuift en stampt op je af…”</p>
+<div class="pk glad rond ik" style="left:1110px;top:20px;" title="Logboek">📜</div>
+<div class="pk glad rond ik" style="left:1188px;top:20px;" title="Spelleider">🎲</div>
+<div class="pk mk rood vaag" style="left:360px;top:46px;"><div class="beeld">🧌</div><p class="naam">Trol 1</p><p class="harten"><span class="weg">♥♥♥♥♥♥♥♥</span> <b>0</b></p><p></p></div><div class="pk mk rood  r2" style="left:576px;top:46px;"><span class="intentie">🏹 1 · 4 vakjes</span><div class="beeld">🧙‍♀️</div><p class="naam">IJsheks</p><p class="harten">♥♥♥♥♥<span class="weg"></span> <b>5</b></p><p></p></div>
+<div class="leeg" style="left:792px;top:46px;width:130px;height:262px;flex-direction:column;font-size:16px"><span style="font-size:52px;color:#cfa95e">+</span>📷 · kiezen</div>
+<div class="midden"><span class="ronde">Ronde 3</span><span class="goudtal">● 20 goud</span><span class="volg"><i class="nu">🧙</i><i class="">🦉</i><i class="">🛡️</i><i class=" m">🧌</i><i class=" m">🧙‍♀️</i></span></div>
+<div class="goudknop" style="left:1040px;top:344px;width:216px;height:80px;font-size:25px">Beurt klaar</div>
+<div class="held"><div class="portret">🧙</div><p class="hnaam">Tovenaar <small>niveau 2</small></p>
+  <p class="harten">♥♥♥♥<span class="weg">♥</span> <b>4/5</b> <span class="med r">🔥 2</span><span class="med">+1 ⚔</span></p></div>
+<div class="pk glad kp" style="left:252px;top:470px;"><span class="gez">🦉</span>Uil <b>2/2</b></div>
+<div class="pk glad kp" style="left:252px;top:590px;"><span class="gez">🛡️</span>Strijder <b>7/7</b></div>
+<div class="pk ak " style="left:390px;top:514px;transform:rotate(-7deg)"><span class="ico">⚔️</span><p class="anaam">Aanvallen</p><p class="atekst">1 schade, naast je</p></div><div class="pk ak blauw r2" style="left:546px;top:500px;transform:rotate(-2deg)"><span class="ico">🔥</span><p class="anaam">Vuur</p><p class="atekst">2 schade, 4 vakjes</p></div><div class="pk ak blauw" style="left:702px;top:500px;transform:rotate(3deg)"><span class="ico">❄️</span><p class="anaam">IJs</p><p class="atekst">bevriest 2 rondes</p></div><div class="pk ak blauw r2" style="left:858px;top:514px;transform:rotate(8deg)"><span class="ico">🌿</span><p class="anaam">Genees</p><p class="atekst">+2 hartjes</p></div>
+<div class="pk glad zk" style="left:1050px;top:470px;">🎒 Rugzak <b>5/8</b></div>
+<div class="pk glad zk" style="left:1050px;top:542px;">📖 Grimoire <b></b></div>
+<div class="pk glad zk" style="left:1050px;top:614px;">⭐ Groei <b>14/20</b></div>
+<div class="stempel" style="left:375px;top:110px;">Verslagen</div>
+<div class="pk goud r2" style="left:470px;top:190px;width:400px;height:250px;padding:22px 28px">
+<p class="kop" style="font-size:26px">Buit</p>
+<p style="font-size:21px;margin-top:12px">● <b>+12 goud</b> voor de groep</p>
+<p style="font-size:21px;margin-top:8px">🧪 Helende drank → <b>Uil</b> <span class="sub">(rugzak het leegst)</span></p>
+<p style="font-size:21px;margin-top:8px">⭐ <b>+6 XP</b> → Tovenaar <span class="sub">(laatste klap)</span></p></div></div><div class="uitleg"><span class="titel">Buit</span>Een verslagen monster krijgt een rood zegel. Wat hij achterlaat verschijnt even op een perkamentje: goud naar de groep, een voorwerp naar de held met de leegste rugzak, XP naar wie de laatste klap gaf. <b>Sleep</b> het voorwerp naar een andere held als jullie dat anders willen. Een tik ruimt het op.</div></div>
+<div class="blok"><div class="vel">
+<div class="mist m1"></div><div class="mist m2"></div><div class="mistrand"></div>
+<p class="verteller">“De trol snuift en stampt op je af…”</p>
+<div class="pk glad rond ik" style="left:1110px;top:20px;" title="Logboek">📜</div>
+<div class="pk glad rond ik" style="left:1188px;top:20px;" title="Spelleider">🎲</div>
+<div class="pk mk rood " style="left:360px;top:46px;"><span class="intentie">⚔ 3 · naast</span><div class="beeld">🧌</div><p class="naam">Trol 1</p><p class="harten">♥♥♥♥♥♥♥♥<span class="weg"></span> <b>8</b></p><p><span class="med">❄ 1</span></p></div><div class="pk mk rood  r2" style="left:576px;top:46px;"><span class="intentie">🏹 1 · 4 vakjes</span><div class="beeld">🧙‍♀️</div><p class="naam">IJsheks</p><p class="harten">♥♥♥♥♥<span class="weg"></span> <b>5</b></p><p></p></div>
+<div class="leeg" style="left:792px;top:46px;width:130px;height:262px;flex-direction:column;font-size:16px"><span style="font-size:52px;color:#cfa95e">+</span>📷 · kiezen</div>
+<div class="midden"><span class="ronde">Ronde 3</span><span class="goudtal">● 20 goud</span><span class="volg"><i class="nu">🧙</i><i class="">🦉</i><i class="">🛡️</i><i class=" m">🧌</i><i class=" m">🧙‍♀️</i></span></div>
+<div class="goudknop" style="left:1040px;top:344px;width:216px;height:80px;font-size:25px">Beurt klaar</div>
+<div class="held"><div class="portret">🧙</div><p class="hnaam">Tovenaar <small>niveau 2</small></p>
+  <p class="harten">♥♥♥♥<span class="weg">♥</span> <b>4/5</b> <span class="med r">🔥 2</span><span class="med">+1 ⚔</span></p></div>
+<div class="pk glad kp" style="left:252px;top:470px;"><span class="gez">🦉</span>Uil <b>2/2</b></div>
+<div class="pk glad kp" style="left:252px;top:590px;"><span class="gez">🛡️</span>Strijder <b>7/7</b></div>
+
+<div class="pk glad zk" style="left:1050px;top:470px;">🎒 Rugzak <b>5/8</b></div>
+<div class="pk glad zk" style="left:1050px;top:542px;">📖 Grimoire <b></b></div>
+<div class="pk glad zk" style="left:1050px;top:614px;">⭐ Groei <b>14/20</b></div>
+<div class="dim"></div>
+<p class="abs disp" style="left:0px;top:90px;width:1280px;text-align:center;font-size:50px;color:#f0c676;text-shadow:0 0 30px rgba(240,198,118,.5)">Tovenaar is nu niveau 3!</p>
+<p class="abs" style="left:0px;top:166px;width:1280px;text-align:center;font-size:24px;color:#e9dcc4">+1 max hartje · kies een talent</p>
+<div class="pk ak " style="left:296px;top:320px;width:220px;height:300px;transform:rotate(-5deg);padding:24px 16px"><span class="ico" style="font-size:64px">🔥</span><p class="anaam" style="font-size:26px">Heet vuur</p><p class="atekst" style="font-size:19px">Vuur doet 1 schade meer</p></div>
+<div class="pk ak goud gloei" style="left:530px;top:290px;width:220px;height:300px;transform:rotate(0deg);padding:24px 16px"><span class="ico" style="font-size:64px">❄️</span><p class="anaam" style="font-size:26px">Diepvries</p><p class="atekst" style="font-size:19px">IJs bevriest 1 ronde langer</p></div>
+<div class="pk ak " style="left:764px;top:320px;width:220px;height:300px;transform:rotate(5deg);padding:24px 16px"><span class="ico" style="font-size:64px">🛡️</span><p class="anaam" style="font-size:26px">Taai</p><p class="atekst" style="font-size:19px">+1 verdediging</p></div>
+<p class="abs" style="left:0px;top:680px;width:1280px;text-align:center;font-size:20px;color:#b8b1a5;font-style:italic">later kiezen</p></div><div class="uitleg"><span class="titel">Nieuw niveau</span>Een held die een niveau stijgt krijgt meteen +1 max hartje en <b>kiest 1 van 3 talentkaarten</b>: tikken kiest, twee keer tikken neemt hem. <b>Later kiezen</b> mag altijd; de kaarten wachten dan onder Groei.</div></div>
+<div class="blok"><div class="vel"><div class="leer"></div>
+<div class="snede"></div><div class="pk glad tab open gloei" style="top:54px">🎒</div><div class="pk glad tab" style="top:136px">⭐</div><div class="pk glad tab" style="top:218px">🛡️</div>
+<div class="pk blad"><p class="kop">Tovenaar</p><p class="sub">● 20 goud van de groep</p>
+<div style="position:absolute;left:44px;top:100px;width:440px;height:360px">
+  <div style="position:absolute;left:150px;top:60px;font-size:130px;opacity:.3">🧙</div>
+  <div style="position:absolute;left:0px;top:0px;width:190px;height:86px;"><p class="sub" style="font-size:16px">wapen</p><div class="pk glad" style="left:0px;top:22px;width:190px;height:64px;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:18px"><span style="font-size:30px">🪄</span>Toverstaf</div></div><div style="position:absolute;left:250px;top:0px;width:190px;height:86px;"><p class="sub" style="font-size:16px">andere hand</p><div class="leegvak" style="position:absolute;left:0px;top:22px;width:190px;height:64px;">leeg</div></div>
+  <div style="position:absolute;left:0px;top:230px;width:190px;height:86px;"><p class="sub" style="font-size:16px">lichaam</p><div class="pk glad" style="left:0px;top:22px;width:190px;height:64px;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:18px"><span style="font-size:30px">🧥</span>Sterrenmantel</div></div><div style="position:absolute;left:250px;top:230px;width:190px;height:86px;"><p class="sub" style="font-size:16px">sieraad</p><div class="pk glad" style="left:0px;top:22px;width:190px;height:64px;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:18px"><span style="font-size:30px">💍</span>Ring van vuur</div></div></div>
+<p class="abs sub" style="left:560px;top:84px;font-size:18px">Rugzak 5 van 8</p><div class="pk glad gloei" style="left:560px;top:120px;width:104px;height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:16px;line-height:1.2"><span style="font-size:46px">🧪</span>Helende drank ×2</div><div class="pk glad" style="left:678px;top:120px;width:104px;height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:16px;line-height:1.2"><span style="font-size:46px">🍞</span>Brood</div><div class="pk glad" style="left:796px;top:120px;width:104px;height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:16px;line-height:1.2"><span style="font-size:46px">🗝️</span>Oude sleutel</div><div class="pk glad" style="left:914px;top:120px;width:104px;height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:16px;line-height:1.2"><span style="font-size:46px">🏺</span>Vuurpot</div><div class="leegvak" style="position:absolute;left:560px;top:270px;width:104px;height:132px;"></div><div class="leegvak" style="position:absolute;left:678px;top:270px;width:104px;height:132px;"></div><div class="leegvak" style="position:absolute;left:796px;top:270px;width:104px;height:132px;"></div><div class="leegvak" style="position:absolute;left:914px;top:270px;width:104px;height:132px;"></div>
+<p class="abs sub" style="left:44px;top:500px;font-size:16px">geven aan</p>
+<div class="pk glad rond ik" style="left:44px;top:526px;">🦉</div><div class="pk glad rond ik" style="left:116px;top:526px;">🛡️</div></div>
+<div class="onderbalk"><p class="t">Helende drank</p><p class="r">+3 hartjes. Drinken mag altijd, ook buiten je beurt.</p><p class="hint">tik twee keer om te drinken</p></div></div><div class="uitleg"><span class="titel">Heldenboek: rugzak</span>Het heldenboek werkt als de grimoire: tabs aan de snede (🎒 rugzak, ⭐ groei, 🛡️ waarden). <b>Tik</b> een voorwerp om te lezen wat het doet, <b>twee keer tikken</b> gebruikt of draagt het. <b>Slepen</b> naar een held links onderin geeft het weg; naar een plek links draagt het.</div></div>
+<div class="blok"><div class="vel"><div class="leer"></div>
+<div class="snede"></div><div class="pk glad tab" style="top:54px">🎒</div><div class="pk glad tab open gloei" style="top:136px">⭐</div><div class="pk glad tab" style="top:218px">🛡️</div>
+<div class="pk blad"><p class="kop">Tovenaar · niveau 2</p>
+<p style="font-size:20px;margin-top:24px">⭐ 14 van 20 XP</p><div class="inkt" style="width:520px;margin-top:8px"><i style="width:70%"></i></div>
+<p class="sub" style="margin-top:6px">nog 6 XP tot niveau 3</p>
+<p style="font-size:20px;margin-top:22px">🪄 Toverstaf: 7 van 10 treffers tot meesterschap</p><div class="inkt" style="width:520px;margin-top:8px"><i style="width:70%"></i></div>
+<p class="abs sub" style="left:44px;top:262px;font-size:18px">talenten</p>
+<div class="pk ak " style="left:44px;top:290px;width:170px;height:220px;padding:18px 12px"><span class="ico">🔥</span><p class="anaam">Heet vuur</p><p class="atekst">Vuur doet 1 schade meer</p></div><div class="pk ak r2" style="left:234px;top:290px;width:170px;height:220px;padding:18px 12px"><span class="ico">🎲</span><p class="anaam">Twee kansen</p><p class="atekst">gooi twee keer, de beste telt</p></div>
+<div class="leeg" style="left:424px;top:290px;width:170px;height:220px;border-color:rgba(60,35,15,.35);color:#6b5640;font-size:17px">volgend talent<br>op niveau 3</div>
+<div style="position:absolute;left:660px;top:100px;width:360px">
+<p class="sub" style="font-size:18px">verdiend</p>
+<p style="font-size:19px;margin-top:8px;line-height:1.6">🧌 Trol verslagen · 6 XP<br>💡 Goed idee! (de brug) · 3 XP<br>🏁 Doel bereikt · 5 XP</p></div></div>
+<div class="onderbalk"><p class="t">Groei</p><p class="r">Bij een nieuw niveau: +1 max hartje en een talent naar keuze.</p><p class="hint">tik een talent om te lezen wat het doet</p></div></div><div class="uitleg"><span class="titel">Heldenboek: groei</span>Hoe ver de held is, in inkt: XP tot het volgende niveau, zijn talenten en zijn meesterschap per wapen. Talenten die nog gekozen kunnen worden, liggen hier klaar. <b>Goed idee!</b> en <b>Doel bereikt</b> geeft de spelleider, niet de held zelf.</div></div>
+<div class="blok"><div class="vel"><div class="leer"></div>
+<div class="snede"></div><div class="pk glad tab" style="top:54px">🎒</div><div class="pk glad tab" style="top:136px">⭐</div><div class="pk glad tab open gloei" style="top:218px">🛡️</div>
+<div class="pk blad"><p class="kop">Tovenaar · waarden</p>
+<div style="position:absolute;left:44px;top:100px;width:600px;display:flex;align-items:center;gap:14px"><span style="font-size:32px;width:44px">♥</span><span style="font-size:22px;width:170px">Hartjes</span><span class="disp" style="font-size:30px;width:90px">4/5</span><span class="sub" style="font-size:17px;margin-left:12px">basis 4 · niveau 2: +1</span></div>
+<div style="position:absolute;left:44px;top:170px;width:600px;display:flex;align-items:center;gap:14px"><span style="font-size:32px;width:44px">⚔️</span><span style="font-size:22px;width:170px">Kracht</span><span class="pm"><span>−</span>2<span>+</span></span><span class="sub" style="font-size:17px;margin-left:12px">basis 1 · toverstaf: +1</span></div>
+<div style="position:absolute;left:44px;top:240px;width:600px;display:flex;align-items:center;gap:14px"><span style="font-size:32px;width:44px">🛡️</span><span style="font-size:22px;width:170px">Verdediging</span><span class="disp" style="font-size:30px;width:90px">1</span><span class="sub" style="font-size:17px;margin-left:12px">basis 1</span></div>
+<div style="position:absolute;left:44px;top:310px;width:600px;display:flex;align-items:center;gap:14px"><span style="font-size:32px;width:44px">👣</span><span style="font-size:22px;width:170px">Snelheid</span><span class="disp" style="font-size:30px;width:90px">4</span><span class="sub" style="font-size:17px;margin-left:12px">vakjes per beurt</span></div>
+<p class="abs sub" style="left:700px;top:84px;font-size:18px">effecten</p>
+<div class="pk glad" style="left:700px;top:116px;width:320px;height:64px;display:flex;align-items:center;gap:12px;padding:0 16px;font-size:19px"><span style="font-size:28px">🔥</span>Brandt · <b>2 rondes</b></div>
+<div class="pk glad" style="left:700px;top:196px;width:320px;height:64px;display:flex;align-items:center;gap:12px;padding:0 16px;font-size:19px"><span style="font-size:28px">⚔️</span>Moed +1 · <b>1 ronde</b></div>
+<div class="leegvak" style="position:absolute;left:700px;top:276px;width:320px;height:64px;">+ effect</div></div>
+<div class="onderbalk"><p class="t">Kracht 2</p><p class="r">Telt op bij je d20 als je aanvalt.</p><p class="hint">− en + om aan te passen</p></div></div><div class="uitleg"><span class="titel">Heldenboek: waarden</span>Elke waarde laat zien <b>waar hij vandaan komt</b> (basis, niveau, voorwerp, effect). Alles is aan te passen: twee keer tikken op een waarde geeft − en +; zo blijft de app volgen wat er aan tafel bedacht wordt. Effecten tellen hun rondes zelf af.</div></div>
+<div class="blok"><div class="vel"><svg width="1280" height="800" viewBox="0 0 1280 800" aria-label="Grimoire: een perkamentbladzijde met een magische cirkel en getekende sigils voor de vuurspreuken">
+    <defs>
+      <filter id="perk" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="4" seed="7" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 .55  0 0 0 0 .40  0 0 0 0 .22  0 0 0 .55 0" result="vlek"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="k"/>
+        <feColorMatrix in="k" type="matrix" values="0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .18 0" result="korrel"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="vlek"/><feMergeNode in="korrel"/></feMerge>
+      </filter>
+      <radialGradient id="papier" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#efe0b8"/><stop offset=".7" stop-color="#dcc28c"/><stop offset="1" stop-color="#a98450"/></radialGradient>
+      <filter id="gloed" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="inkt"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+      <radialGradient id="was" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c8443a"/><stop offset="1" stop-color="#6e1a14"/></radialGradient>
+      <path id="ring" d="M 580 92 a 226 226 0 1 1 -0.1 0"/>
+      <!-- tekens: eigen sigils, middelpunt 0,0 -->
+      <g id="t-vlam"><path d="M0,-34 C14,-16 22,-4 16,14 C12,26 -12,26 -16,14 C-20,0 -8,-6 -4,-18 C-2,-8 4,-4 6,-10 C8,-18 4,-26 0,-34 Z"/><path d="M-2,16 C-6,8 -2,2 2,-2 C4,6 6,10 2,16"/></g>
+      <g id="t-bal"><circle r="13"/><path d="M0,-19 L0,-33 M0,19 L0,33 M-19,0 L-33,0 M19,0 L33,0 M13,-13 L23,-23 M-13,13 L-23,23 M13,13 L23,23 M-13,-13 L-23,-23"/><circle r="4"/></g>
+      <g id="t-schild"><path d="M-22,-26 L22,-26 L22,0 C22,18 0,30 0,30 C0,30 -22,18 -22,0 Z"/><path d="M0,-16 C7,-8 10,0 7,8 C5,14 -5,14 -7,8 C-9,2 -3,-2 -2,-8 Z"/></g>
+      <g id="t-fakkel"><path d="M-8,-4 L8,-4 L3,6 L2,34 L-2,34 L-3,6 Z"/><path d="M0,-34 C9,-24 12,-16 9,-9 C7,-4 -7,-4 -9,-9 C-11,-16 -4,-20 -2,-27 Z"/></g>
+      <g id="t-lava"><path d="M-26,10 L0,-30 L26,10 Z M-9,-8 L9,-8"/><path d="M-34,22 q8.5,-9 17,0 t17,0 t17,0 t17,0"/></g>
+      <g id="t-regen"><path d="M-24,-24 L-14,-2 M-4,-30 L6,-8 M16,-24 L26,-2 M-18,6 L-8,28 M4,2 L14,24"/><circle cx="0" cy="0" r="3"/></g>
+    </defs>
+
+    <!-- leren band en bladzijde -->
+    <rect x="14" y="10" width="1252" height="664" rx="14" fill="#2c1a10" stroke="#5c3a20" stroke-width="3"/>
+    <rect x="34" y="26" width="1090" height="632" rx="6" fill="url(#papier)" filter="url(#perk)"/>
+    <!-- de snede: de stapel bladzijden aan de rechterkant, waar de tabs aan vastzitten -->
+    <rect x="1124" y="26" width="58" height="632" fill="#cdb483"/>
+    <g stroke="#8f7448" stroke-width="1.2" opacity=".75">
+      <path d="M1130,26 V658 M1136,26 V658 M1141,26 V658 M1147,26 V658 M1152,26 V658 M1158,26 V658 M1163,26 V658 M1169,26 V658 M1175,26 V658"/>
+    </g>
+    <rect x="1124" y="26" width="58" height="632" fill="none" stroke="#5c3a20" stroke-width="2"/>
+
+    <!-- magische cirkel in het midden -->
+    <g fill="none" stroke="#4a2c18" filter="url(#inkt)">
+      <circle cx="580" cy="318" r="244" stroke-width="2.5"/>
+      <circle cx="580" cy="318" r="206" stroke-width="1.5"/>
+      <circle cx="580" cy="318" r="98" stroke-width="2"/>
+      <path d="M580,112 L758,421 L402,421 Z" stroke-width="1.8" opacity=".8"/>
+      <path d="M402,421 L580,318 L758,421 M580,112 L580,220" stroke-width="1" opacity=".4"/>
+    </g>
+    <text font-family="Segoe UI Historic, Segoe UI Symbol, serif" font-size="22" fill="#5a3420" letter-spacing="9" opacity=".85"><textPath href="#ring">ᚠᚢᚦᚨᚱᚲ · ᛖᛗᛚᛜᛞᛟ · ᚹᚺᚾᛁᛃᛇ · ᛈᛉᛊᛏᛒ · ᚠᚱᛁᚦ · ᛞᚨᚷ · ᛟᚦᚨᛚ · ᛊᛟᚹᛁᛚ</textPath></text>
+
+    <!-- embleem van de school, gloeiend -->
+    <g transform="translate(580 318) scale(2.3)" fill="#f2a23a" stroke="#8a2a1a" stroke-width="1.6" filter="url(#gloed)"><use href="#t-vlam"/></g>
+
+    <!-- sigils rond de cirkel; de gekozen gloeit -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <!-- Vuur (gekozen) -->
+      <g transform="translate(268 150)">
+        <circle r="70" fill="#f6c25a" opacity=".35" filter="url(#gloed)"/>
+        <g fill="none" stroke="#9a2b18" stroke-width="3" filter="url(#inkt)"><circle r="58"/><circle r="50" stroke-width="1.2" stroke-dasharray="3 5"/><use href="#t-vlam"/></g>
+        <text y="88" text-anchor="middle" font-family="Segoe UI Historic, serif" font-size="17" fill="#9a2b18" letter-spacing="4">ᚠᛖᚢᚱ</text>
+        <text y="110" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#5a1e12">Vuur</text>
+      </g>
+      <!-- Vuurbal -->
+      <g transform="translate(892 150)">
+        <g fill="none" stroke="#3b2414" stroke-width="2.6" filter="url(#inkt)"><circle r="58"/><circle r="50" stroke-width="1.2" stroke-dasharray="3 5"/><use href="#t-bal"/></g>
+        <text y="88" text-anchor="middle" font-family="Segoe UI Historic, serif" font-size="17" fill="#5a3420" letter-spacing="4">ᛒᚨᛚ</text>
+        <text y="110" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#3b2414">Vuurbal</text>
+      </g>
+      <!-- Vuurschild -->
+      <g transform="translate(176 400)">
+        <g fill="none" stroke="#3b2414" stroke-width="2.6" filter="url(#inkt)"><circle r="58"/><circle r="50" stroke-width="1.2" stroke-dasharray="3 5"/><use href="#t-schild"/></g>
+        <text y="88" text-anchor="middle" font-family="Segoe UI Historic, serif" font-size="17" fill="#5a3420" letter-spacing="4">ᛊᚲᛁᛚᛞ</text>
+        <text y="110" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#3b2414">Vuurschild</text>
+      </g>
+      <!-- Fakkel -->
+      <g transform="translate(984 400)">
+        <g fill="none" stroke="#3b2414" stroke-width="2.6" filter="url(#inkt)"><circle r="58"/><circle r="50" stroke-width="1.2" stroke-dasharray="3 5"/><use href="#t-fakkel"/></g>
+        <text y="88" text-anchor="middle" font-family="Segoe UI Historic, serif" font-size="17" fill="#5a3420" letter-spacing="4">ᚠᚨᚲᛖᛚ</text>
+        <text y="110" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#3b2414">Fakkel</text>
+      </g>
+      <!-- Lavagrond -->
+      <g transform="translate(372 560)">
+        <g fill="none" stroke="#3b2414" stroke-width="2.6" filter="url(#inkt)"><circle r="52"/><circle r="44" stroke-width="1.2" stroke-dasharray="3 5"/><use href="#t-lava"/></g>
+        <text y="76" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#3b2414">Lavagrond</text>
+      </g>
+      <!-- Vuurregen: nog niet geleerd, vage inkt -->
+      <g transform="translate(788 560)" opacity=".28">
+        <g fill="none" stroke="#3b2414" stroke-width="2.4" filter="url(#inkt)"><circle r="52"/><circle r="44" stroke-width="1.2" stroke-dasharray="3 5"/><use href="#t-regen"/></g>
+        <text y="76" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#3b2414">niveau 5</text>
+      </g>
+    </g>
+
+    <!-- losse runenregels in de marge, zoals aantekeningen -->
+    <g font-family="Segoe UI Historic, serif" font-size="16" fill="#5a3420" opacity=".55" letter-spacing="3">
+      <text x="70" y="62">ᛗᚨᚷᛁ ᚠᛖᚢᚱ ᛞᚨᛉ</text><text x="70" y="84">ᛟᚦᚨᛚ ᛊᛁᚷᛁᛚ</text>
+      <text x="930" y="620">ᚹᚱᛁᚦ ᛁᚾ ᚨᛊᚲ</text><text x="960" y="642">ᛚᛟᚷᚨ</text>
+      <text x="70" y="640">ᚺᛖᛚᛞ ᛒᛟᚲ</text>
+    </g>
+    <!-- inktvlek -->
+    <circle cx="1040" cy="70" r="14" fill="#3b2414" opacity=".28" filter="url(#inkt)"/><circle cx="1058" cy="84" r="5" fill="#3b2414" opacity=".25"/>
+
+    <!-- tabs aan de snede, zoals in MM7: één per school die de held kent; de open school steekt het verst uit en sluit aan op de bladzijde -->
+    <defs>
+      <g id="t-ijs"><path d="M0,-26 V26 M-22,-13 L22,13 M-22,13 L22,-13 M-6,-20 L0,-14 L6,-20 M-6,20 L0,14 L6,20"/></g>
+      <g id="t-lucht"><path d="M-20,-4 C-20,-18 4,-22 12,-10 C18,0 6,10 -2,6 C-8,3 -6,-6 0,-6 M-24,12 C-8,8 8,16 24,10 M-20,22 C-6,18 6,24 18,20"/></g>
+      <g id="t-aarde"><path d="M0,24 V-4 M0,6 C-14,0 -18,-14 -14,-24 C-4,-20 2,-10 0,6 M0,0 C12,-6 18,-18 14,-26 C4,-22 0,-12 0,0"/></g>
+      <g id="t-veer"><path d="M-14,24 L14,-24 M14,-24 C2,-22 -8,-8 -10,10 M14,-24 C16,-10 6,6 -10,10"/></g>
+    </defs>
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <!-- Vuur: open -->
+      <rect x="1096" y="54" width="92" height="78" rx="6" fill="#ecdcae" stroke="#9a2b18" stroke-width="3"/>
+      <rect x="1096" y="58" width="10" height="70" fill="#ecdcae"/>
+      <g transform="translate(1148 93) scale(.95)" fill="#f2a23a" stroke="#9a2b18" stroke-width="2.4" filter="url(#gloed)"><use href="#t-vlam"/></g>
+      <!-- IJs -->
+      <rect x="1130" y="146" width="62" height="70" rx="6" fill="#d9c597" stroke="#5c3a20" stroke-width="2"/>
+      <g transform="translate(1161 181) scale(.85)" fill="none" stroke="#2e4f78" stroke-width="2.6"><use href="#t-ijs"/></g>
+      <!-- Lucht -->
+      <rect x="1130" y="228" width="62" height="70" rx="6" fill="#d9c597" stroke="#5c3a20" stroke-width="2"/>
+      <g transform="translate(1161 263) scale(.85)" fill="none" stroke="#3f6a6e" stroke-width="2.6"><use href="#t-lucht"/></g>
+      <!-- Aarde -->
+      <rect x="1130" y="310" width="62" height="70" rx="6" fill="#d9c597" stroke="#5c3a20" stroke-width="2"/>
+      <g transform="translate(1161 345) scale(.85)" fill="none" stroke="#4f5c26" stroke-width="2.6"><use href="#t-aarde"/></g>
+      <!-- Zelf gemaakt -->
+      <rect x="1130" y="392" width="62" height="70" rx="6" fill="#d9c597" stroke="#5c3a20" stroke-width="2"/>
+      <g transform="translate(1161 427) scale(.85)" fill="none" stroke="#3b2414" stroke-width="2.6"><use href="#t-veer"/></g>
+    </g>
+    <text x="1226" y="490" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#b5a88f"><tspan x="1228">alleen</tspan><tspan x="1228" dy="16">scholen</tspan><tspan x="1228" dy="16">die je</tspan><tspan x="1228" dy="16">kent</tspan></text>
+
+    <!-- onderbalk: wat de gekozen spreuk doet, en de knoppen -->
+    <rect x="14" y="686" width="1252" height="104" rx="12" fill="#2c1a10" stroke="#5c3a20" stroke-width="2"/>
+    <text x="44" y="730" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#f2c27a">Vuur</text>
+    <text x="44" y="766" font-family="Georgia, serif" font-size="20" fill="#e9dfcc">2 schade aan één vijand tot 4 vakjes · ontdooit · rune Heet vuur: +1</text>
+    <text x="1250" y="752" text-anchor="end" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#b5a88f">tik twee keer om te spreken</text>
+  </svg></div><div class="uitleg"><span class="titel">Grimoire</span>Zoals besloten: één bladzijde per school, spreuken als sigils rond de cirkel, tabs aan de snede alleen voor scholen die de held kent. <b>Tik</b> kiest, <b>twee keer tikken</b> spreekt (het boek sluit, daarna tik je het doelwit). Een tik naast het boek sluit het.</div></div>
+<div class="blok"><div class="vel">
+<div class="mist m1"></div><div class="mist m2"></div><div class="mistrand"></div>
+<p class="verteller">“De trol snuift en stampt op je af…”</p>
+<div class="pk glad rond ik" style="left:1110px;top:20px;" title="Logboek">📜</div>
+<div class="pk glad rond ik" style="left:1188px;top:20px;" title="Spelleider">🎲</div>
+
+<div class="leeg" style="left:792px;top:46px;width:130px;height:262px;flex-direction:column;font-size:16px"><span style="font-size:52px;color:#cfa95e">+</span>📷 · kiezen</div>
+<div class="midden"><span class="ronde">Ronde 3</span><span class="goudtal">● 20 goud</span><span class="volg"><i class="nu">🧙</i><i class="">🦉</i><i class="">🛡️</i><i class=" m">🧌</i><i class=" m">🧙‍♀️</i></span></div>
+<div class="goudknop" style="left:1040px;top:344px;width:216px;height:80px;font-size:25px">Beurt klaar</div>
+<div class="held"><div class="portret">🧙</div><p class="hnaam">Tovenaar <small>niveau 2</small></p>
+  <p class="harten">♥♥♥♥<span class="weg">♥</span> <b>4/5</b> <span class="med r">🔥 2</span><span class="med">+1 ⚔</span></p></div>
+<div class="pk glad kp" style="left:252px;top:470px;"><span class="gez">🦉</span>Uil <b>2/2</b></div>
+<div class="pk glad kp" style="left:252px;top:590px;"><span class="gez">🛡️</span>Strijder <b>7/7</b></div>
+<div class="pk ak " style="left:390px;top:514px;transform:rotate(-7deg)"><span class="ico">⚔️</span><p class="anaam">Aanvallen</p><p class="atekst">1 schade, naast je</p></div><div class="pk ak blauw r2" style="left:546px;top:500px;transform:rotate(-2deg)"><span class="ico">🔥</span><p class="anaam">Vuur</p><p class="atekst">2 schade, 4 vakjes</p></div><div class="pk ak blauw" style="left:702px;top:500px;transform:rotate(3deg)"><span class="ico">❄️</span><p class="anaam">IJs</p><p class="atekst">bevriest 2 rondes</p></div><div class="pk ak blauw r2" style="left:858px;top:514px;transform:rotate(8deg)"><span class="ico">🌿</span><p class="anaam">Genees</p><p class="atekst">+2 hartjes</p></div>
+<div class="pk glad zk" style="left:1050px;top:470px;">🎒 Rugzak <b>5/8</b></div>
+<div class="pk glad zk" style="left:1050px;top:542px;">📖 Grimoire <b></b></div>
+<div class="pk glad zk" style="left:1050px;top:614px;">⭐ Groei <b>14/20</b></div>
+<div class="dim" style="height:420px;bottom:auto;background:rgba(4,4,5,.85)"></div>
+<p class="abs" style="left:40px;top:24px"><span class="chip aan">Alle</span><span class="chip">Zelf gemaakt</span><span class="chip">Bos</span><span class="chip">Grot</span><span class="chip">IJs</span></p>
+<div class="pk r2" style="left:60px;top:110px;width:150px;height:216px;padding:10px;text-align:center;opacity:.7"><div style="height:120px;display:flex;align-items:center;justify-content:center;font-size:64px">🐺</div><p class="disp" style="font-size:20px">Wolf</p></div><div class="pk " style="left:230px;top:110px;width:150px;height:216px;padding:10px;text-align:center;opacity:.7"><div style="height:120px;display:flex;align-items:center;justify-content:center;font-size:64px">💀</div><p class="disp" style="font-size:20px">Skelet</p></div>
+<div class="pk rood goud gloei" style="left:420px;top:70px;width:300px;height:290px;padding:14px 18px;display:flex;gap:14px">
+  <div style="width:110px;display:flex;align-items:center;justify-content:center;font-size:80px">🧌</div>
+  <div style="flex:1"><p class="disp" style="font-size:26px">Trol</p><p class="harten">♥♥♥♥♥♥♥♥<span class="weg"></span> <b>8</b></p>
+  <p style="font-size:17px;margin-top:6px;line-height:1.45">👣 3 vakjes<br>⚔️ knots · 3 · naast<br>🔥 zwak voor vuur<br>⭐ 6 XP</p>
+  <p class="sub" style="font-size:16px;font-style:italic;margin-top:6px">Groot, traag, stampt alles plat.</p></div></div>
+<p class="abs pm" style="left:494px;top:370px;color:#ebe6dc"><span style="border-color:#cfa95e;color:#f0c676">−</span>2<span style="border-color:#cfa95e;color:#f0c676">+</span></p>
+<div class="pk r2" style="left:760px;top:110px;width:150px;height:216px;padding:10px;text-align:center;opacity:.7"><div style="height:120px;display:flex;align-items:center;justify-content:center;font-size:64px">🧙‍♀️</div><p class="disp" style="font-size:20px">IJsheks</p></div><div class="pk " style="left:930px;top:110px;width:150px;height:216px;padding:10px;text-align:center;opacity:.7"><div style="height:120px;display:flex;align-items:center;justify-content:center;font-size:64px">🕷️</div><p class="disp" style="font-size:20px">Spin</p></div>
+<div class="leeg" style="left:1100px;top:110px;width:140px;height:100px;font-size:18px;color:#d8d0c2">📷 Foto</div>
+<div class="leeg" style="left:1100px;top:226px;width:140px;height:100px;font-size:18px;color:#d8d0c2">+ Zelf<br>maken</div></div><div class="uitleg"><span class="titel">Monster kiezen</span>De + achter de monsters opent de carrousel over de monsterhelft. <b>Veeg</b> door alle soorten, de tabjes filteren. <b>Tik</b> kiest, − en + zet het aantal, <b>twee keer tikken</b> zet ze op tafel. Ze doen meteen mee, achteraan deze ronde. Achteraan staan <b>📷 Foto</b> en <b>+ Zelf maken</b>.</div></div>
+<div class="blok"><div class="vel">
+<div class="mist m1"></div><div class="mist m2"></div><div class="mistrand"></div>
+<p class="verteller">“De trol snuift en stampt op je af…”</p>
+<div class="pk glad rond ik" style="left:1110px;top:20px;" title="Logboek">📜</div>
+<div class="pk glad rond ik" style="left:1188px;top:20px;" title="Spelleider">🎲</div>
+<div class="pk mk rood " style="left:360px;top:46px;"><span class="intentie">⚔ 3 · naast</span><div class="beeld">🧌</div><p class="naam">Trol 1</p><p class="harten">♥♥♥♥♥♥♥♥<span class="weg"></span> <b>8</b></p><p><span class="med">❄ 1</span></p></div><div class="pk mk rood  r2" style="left:576px;top:46px;"><span class="intentie">🏹 1 · 4 vakjes</span><div class="beeld">🧙‍♀️</div><p class="naam">IJsheks</p><p class="harten">♥♥♥♥♥<span class="weg"></span> <b>5</b></p><p></p></div>
+<div class="leeg" style="left:792px;top:46px;width:130px;height:262px;flex-direction:column;font-size:16px"><span style="font-size:52px;color:#cfa95e">+</span>📷 · kiezen</div>
+<div class="midden"><span class="ronde">Ronde 3</span><span class="goudtal">● 20 goud</span><span class="volg"><i class="nu">🧙</i><i class="">🦉</i><i class="">🛡️</i><i class=" m">🧌</i><i class=" m">🧙‍♀️</i></span></div>
+<div class="goudknop" style="left:1040px;top:344px;width:216px;height:80px;font-size:25px">Beurt klaar</div>
+<div class="held"><div class="portret">🧙</div><p class="hnaam">Tovenaar <small>niveau 2</small></p>
+  <p class="harten">♥♥♥♥<span class="weg">♥</span> <b>4/5</b> <span class="med r">🔥 2</span><span class="med">+1 ⚔</span></p></div>
+<div class="pk glad kp" style="left:252px;top:470px;"><span class="gez">🦉</span>Uil <b>2/2</b></div>
+<div class="pk glad kp" style="left:252px;top:590px;"><span class="gez">🛡️</span>Strijder <b>7/7</b></div>
+
+<div class="pk glad zk" style="left:1050px;top:470px;">🎒 Rugzak <b>5/8</b></div>
+<div class="pk glad zk" style="left:1050px;top:542px;">📖 Grimoire <b></b></div>
+<div class="pk glad zk" style="left:1050px;top:614px;">⭐ Groei <b>14/20</b></div>
+<div class="dim"></div>
+<div class="pk r2" style="left:170px;top:50px;width:940px;height:610px;padding:30px 40px">
+  <div style="position:absolute;left:40px;top:40px;width:240px;height:300px;border:2px dashed rgba(60,35,15,.45);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:90px">🐸<p style="font-size:17px;color:#4e3a24">tik: foto of plaatje</p></div>
+  <p style="position:absolute;left:330px;top:36px;font-size:17px;color:#4e3a24">naam</p>
+  <p class="disp" style="position:absolute;left:330px;top:58px;width:520px;font-size:38px;border-bottom:2px solid #4e3a24;padding-bottom:4px">Moerasbeest<span style="opacity:.5">|</span></p>
+  <div style="position:absolute;left:330px;top:140px;display:flex;align-items:center;gap:20px"><span style="font-size:21px;width:120px">♥ Hartjes</span><span class="pm"><span>−</span>6<span>+</span></span></div><div style="position:absolute;left:330px;top:210px;display:flex;align-items:center;gap:20px"><span style="font-size:21px;width:120px">⚔️ Schade</span><span class="pm"><span>−</span>2<span>+</span></span></div><div style="position:absolute;left:330px;top:280px;display:flex;align-items:center;gap:20px"><span style="font-size:21px;width:120px">👣 Snelheid</span><span class="pm"><span>−</span>3<span>+</span></span></div>
+  <div style="position:absolute;left:330px;top:360px;display:flex;align-items:center;gap:10px"><span style="font-size:21px;width:130px">Aanval</span><span style="padding:8px 16px;border-radius:20px;border:2px solid #8a5a12;font-size:19px;background:rgba(207,169,94,.3);font-weight:700">naast</span><span style="padding:8px 16px;border-radius:20px;border:2px solid rgba(60,35,15,.4);font-size:19px;">ver weg</span></div>
+  <div style="position:absolute;left:330px;top:430px;display:flex;align-items:center;gap:10px"><span style="font-size:21px;width:130px">Zwak voor</span><span style="padding:8px 16px;border-radius:20px;border:2px solid #8a5a12;font-size:19px;background:rgba(207,169,94,.3);font-weight:700">🔥</span><span style="padding:8px 16px;border-radius:20px;border:2px solid rgba(60,35,15,.4);font-size:19px;">❄️</span><span style="padding:8px 16px;border-radius:20px;border:2px solid rgba(60,35,15,.4);font-size:19px;">⚡</span><span style="padding:8px 16px;border-radius:20px;border:2px solid rgba(60,35,15,.4);font-size:19px;">niets</span></div>
+  <p style="position:absolute;left:40px;top:520px;font-size:20px"><span style="display:inline-block;width:26px;height:26px;border:2px solid #4e3a24;border-radius:4px;vertical-align:middle;text-align:center;line-height:22px">✓</span> &nbsp;ook bewaren bij Zelf gemaakt</p>
+</div>
+<div class="goudknop" style="left:880px;top:560px;width:200px;height:72px;font-size:24px">Op tafel</div></div><div class="uitleg"><span class="titel">Monster zelf maken</span>Alleen <b>de naam</b> is nodig; de rest heeft al een gewone waarde. Grote − en + voor de getallen, tikken voor de keuzes. <b>Op tafel</b> zet hem meteen in het spel; het vinkje bewaart hem ook bij Zelf gemaakt.</div></div>
+<div class="blok"><div class="vel"><div class="abs" style="left:0px;top:0px;width:820px;height:800px;background:radial-gradient(ellipse at 45% 55%,#5a5040 0%,#2b2620 50%,#121110 100%)"></div>
+<div class="abs" style="left:250px;top:170px;font-size:250px;filter:saturate(.7) drop-shadow(0 20px 20px rgba(0,0,0,.6))">🧌</div>
+<svg class="abs" style="left:0;top:0" width="820" height="800"><path d="M230,150 L230,110 L270,110" fill="none" stroke="#f0c676" stroke-width="5"/><path d="M590,150 L590,110 L550,110" fill="none" stroke="#f0c676" stroke-width="5"/><path d="M230,650 L230,690 L270,690" fill="none" stroke="#f0c676" stroke-width="5"/><path d="M590,650 L590,690 L550,690" fill="none" stroke="#f0c676" stroke-width="5"/></svg>
+<p class="abs" style="left:0px;top:40px;width:820px;text-align:center;font-size:20px;color:#e9dcc4">zet de figuur in het kader</p>
+<div class="abs" style="left:690px;top:360px;width:96px;height:96px;border-radius:50%;border:5px solid #ebe6dc;box-shadow:inset 0 0 0 6px #121110;background:#ebe6dc"></div>
+<div class="abs" style="left:820px;top:0px;width:460px;height:800px;background:#101011"></div>
+<div class="pk rood goud" style="left:900px;top:60px;width:300px;height:400px;padding:14px;text-align:center">
+  <div style="height:250px;background:radial-gradient(ellipse at 50% 55%,#5a5040,#2b2620);display:flex;align-items:center;justify-content:center;font-size:150px">🧌</div>
+  <p class="disp" style="font-size:26px;margin-top:10px">Monster 3</p><p class="harten">♥♥♥♥♥♥<span class="weg"></span> <b>6</b></p></div>
+<p class="abs disp" style="left:860px;top:500px;font-size:22px;color:#f0c676">Lijkt op…</p>
+<p class="abs" style="left:860px;top:540px;width:400px;line-height:2.6"><span class="chip">zwak</span><span class="chip aan">gewoon</span><span class="chip">sterk</span><br><span class="chip">🧌 Trol</span><span class="chip">🐺 Wolf</span><span class="chip">…</span></p>
+<div class="goudknop" style="left:960px;top:690px;width:200px;height:70px;font-size:24px">Op tafel</div></div><div class="uitleg"><span class="titel">Foto als monster</span>📷 opent meteen de camera met een kader in de vorm van een kaart. Na de foto: <b>Lijkt op…</b> kiest de waarden (een bestaande soort, of zwak / gewoon / sterk; niets kiezen is gewoon). <b>Op tafel</b>: drie tikken van figuur tot monster. De foto blijft op de tablet.</div></div>
+<div class="blok"><div class="vel">
+<div class="mist m1"></div><div class="mist m2"></div><div class="mistrand"></div>
+<p class="verteller">“De trol snuift en stampt op je af…”</p>
+<div class="pk glad rond ik" style="left:1110px;top:20px;" title="Logboek">📜</div>
+<div class="pk glad rond ik" style="left:1188px;top:20px;" title="Spelleider">🎲</div>
+<div class="pk mk rood " style="left:360px;top:46px;"><span class="intentie">⚔ 3 · naast</span><div class="beeld">🧌</div><p class="naam">Trol 1</p><p class="harten">♥♥♥♥♥♥♥♥<span class="weg"></span> <b>8</b></p><p><span class="med">❄ 1</span></p></div><div class="pk mk rood  r2" style="left:576px;top:46px;"><span class="intentie">🏹 1 · 4 vakjes</span><div class="beeld">🧙‍♀️</div><p class="naam">IJsheks</p><p class="harten">♥♥♥♥♥<span class="weg"></span> <b>5</b></p><p></p></div>
+<div class="leeg" style="left:792px;top:46px;width:130px;height:262px;flex-direction:column;font-size:16px"><span style="font-size:52px;color:#cfa95e">+</span>📷 · kiezen</div>
+<div class="midden"><span class="ronde">Ronde 3</span><span class="goudtal">● 20 goud</span><span class="volg"><i class="nu">🧙</i><i class="">🦉</i><i class="">🛡️</i><i class=" m">🧌</i><i class=" m">🧙‍♀️</i></span></div>
+<div class="goudknop" style="left:1040px;top:344px;width:216px;height:80px;font-size:25px">Beurt klaar</div>
+<div class="held"><div class="portret">🧙</div><p class="hnaam">Tovenaar <small>niveau 2</small></p>
+  <p class="harten">♥♥♥♥<span class="weg">♥</span> <b>4/5</b> <span class="med r">🔥 2</span><span class="med">+1 ⚔</span></p></div>
+<div class="pk glad kp" style="left:252px;top:470px;"><span class="gez">🦉</span>Uil <b>2/2</b></div>
+<div class="pk glad kp" style="left:252px;top:590px;"><span class="gez">🛡️</span>Strijder <b>7/7</b></div>
+
+<div class="pk glad zk" style="left:1050px;top:470px;">🎒 Rugzak <b>5/8</b></div>
+<div class="pk glad zk" style="left:1050px;top:542px;">📖 Grimoire <b></b></div>
+<div class="pk glad zk" style="left:1050px;top:614px;">⭐ Groei <b>14/20</b></div>
+<div class="dim"></div>
+<div class="pk rood r2" style="left:240px;top:50px;width:800px;height:600px;padding:30px 36px">
+  <div style="position:absolute;left:36px;top:36px;width:240px;height:300px;background:rgba(70,40,15,.22);box-shadow:inset 0 0 12px rgba(50,25,5,.5);display:flex;align-items:center;justify-content:center;font-size:150px">🧌</div>
+  <div style="position:absolute;left:310px;top:30px"><p class="kop" style="font-size:36px">Trol 1</p><p class="sub">Trol · niveau 2</p></div>
+  <div style="position:absolute;left:310px;top:120px;display:flex;align-items:center;gap:20px"><span style="font-size:22px;width:160px;color:#8a2a1a">♥ Hartjes</span><span class="pm"><span>−</span>6 / 8<span>+</span></span></div>
+  <div style="position:absolute;left:310px;top:190px;display:flex;align-items:center;gap:20px"><span style="font-size:22px;width:160px">⚔️ Kracht</span><span class="pm"><span>−</span>3<span>+</span></span></div>
+  <div style="position:absolute;left:310px;top:260px;display:flex;align-items:center;gap:20px"><span style="font-size:22px;width:160px;white-space:nowrap">🛡️ Verdediging</span><span class="pm"><span>−</span>2<span>+</span></span></div>
+  <p style="position:absolute;left:36px;top:370px;font-size:18px;color:#4e3a24">effecten</p>
+  <p style="position:absolute;left:36px;top:398px"><span class="med" style="font-size:19px;padding:6px 14px">❄ bevroren · 2 rondes &nbsp;×</span> <span class="med" style="font-size:19px;padding:6px 14px;border-style:dashed;color:#4e3a24;border-color:#4e3a24">+ effect</span></p>
+  <p style="position:absolute;left:36px;top:470px;font-size:18px;color:#4e3a24">kleurteken</p>
+  <p style="position:absolute;left:36px;top:498px;display:flex;gap:14px"><span style="width:44px;height:44px;border-radius:50%;background:transparent;border:3px solid rgba(0,0,0,.2)"></span><span style="width:44px;height:44px;border-radius:50%;background:#b0402f;border:3px solid #24170c"></span><span style="width:44px;height:44px;border-radius:50%;background:#2e5c96;border:3px solid rgba(0,0,0,.2)"></span><span style="width:44px;height:44px;border-radius:50%;background:#3c7a34;border:3px solid rgba(0,0,0,.2)"></span><span style="width:44px;height:44px;border-radius:50%;background:#cfa95e;border:3px solid rgba(0,0,0,.2)"></span></p>
+  <p style="position:absolute;right:40px;bottom:36px;font-size:20px;color:#7a2414;text-decoration:underline">van tafel halen</p>
+</div></div><div class="uitleg"><span class="titel">Monster aanpassen</span>Twee keer tikken op een monster opent zijn kaart. Hier pas je alles aan wat er aan tafel gebeurt: hartjes, waarden, effecten (× haalt weg), een kleurteken dat ook op de figuur kan. <b>Van tafel halen</b> telt niet als verslagen (geen buit, geen XP).</div></div>
+<div class="blok"><div class="vel">
+<div class="mist m1"></div><div class="mist m2"></div><div class="mistrand"></div>
+<p class="verteller">“De trol snuift en stampt op je af…”</p>
+<div class="pk glad rond ik" style="left:1110px;top:20px;" title="Logboek">📜</div>
+<div class="pk glad rond ik" style="left:1188px;top:20px;" title="Spelleider">🎲</div>
+<div class="pk mk rood " style="left:360px;top:46px;"><span class="intentie">⚔ 3 · naast</span><div class="beeld">🧌</div><p class="naam">Trol 1</p><p class="harten">♥♥♥♥♥♥♥♥<span class="weg"></span> <b>8</b></p><p><span class="med">❄ 1</span></p></div><div class="pk mk rood  r2" style="left:576px;top:46px;"><span class="intentie">🏹 1 · 4 vakjes</span><div class="beeld">🧙‍♀️</div><p class="naam">IJsheks</p><p class="harten">♥♥♥♥♥<span class="weg"></span> <b>5</b></p><p></p></div>
+<div class="leeg" style="left:792px;top:46px;width:130px;height:262px;flex-direction:column;font-size:16px"><span style="font-size:52px;color:#cfa95e">+</span>📷 · kiezen</div>
+<div class="midden"><span class="ronde">Ronde 3</span><span class="goudtal">● 20 goud</span><span class="volg"><i class="nu">🧙</i><i class="">🦉</i><i class="">🛡️</i><i class=" m">🧌</i><i class=" m">🧙‍♀️</i></span></div>
+<div class="goudknop" style="left:1040px;top:344px;width:216px;height:80px;font-size:25px">Beurt klaar</div>
+<div class="held"><div class="portret">🧙</div><p class="hnaam">Tovenaar <small>niveau 2</small></p>
+  <p class="harten">♥♥♥♥<span class="weg">♥</span> <b>4/5</b> <span class="med r">🔥 2</span><span class="med">+1 ⚔</span></p></div>
+<div class="pk glad kp" style="left:252px;top:470px;"><span class="gez">🦉</span>Uil <b>2/2</b></div>
+<div class="pk glad kp" style="left:252px;top:590px;"><span class="gez">🛡️</span>Strijder <b>7/7</b></div>
+<div class="pk ak " style="left:390px;top:514px;transform:rotate(-7deg)"><span class="ico">⚔️</span><p class="anaam">Aanvallen</p><p class="atekst">1 schade, naast je</p></div><div class="pk ak blauw r2" style="left:546px;top:500px;transform:rotate(-2deg)"><span class="ico">🔥</span><p class="anaam">Vuur</p><p class="atekst">2 schade, 4 vakjes</p></div><div class="pk ak blauw" style="left:702px;top:500px;transform:rotate(3deg)"><span class="ico">❄️</span><p class="anaam">IJs</p><p class="atekst">bevriest 2 rondes</p></div><div class="pk ak blauw r2" style="left:858px;top:514px;transform:rotate(8deg)"><span class="ico">🌿</span><p class="anaam">Genees</p><p class="atekst">+2 hartjes</p></div>
+<div class="pk glad zk" style="left:1050px;top:470px;">🎒 Rugzak <b>5/8</b></div>
+<div class="pk glad zk" style="left:1050px;top:542px;">📖 Grimoire <b></b></div>
+<div class="pk glad zk" style="left:1050px;top:614px;">⭐ Groei <b>14/20</b></div>
+<div class="dim" style="background:rgba(4,4,5,.6)"></div>
+<div class="abs" style="left:820px;top:0px;width:460px;height:800px;background:linear-gradient(90deg,rgba(10,10,11,.6),#101011 20%);border-left:1px solid #3b3326"></div>
+<p class="abs disp" style="left:850px;top:30px;font-size:30px;color:#f0c676">Spelleider</p>
+<div class="pk glad gloei" style="left:850px;top:90px;width:390px;height:78px;display:flex;align-items:center;gap:16px;padding:0 20px"><span style="font-size:36px">💡</span><div><p class="disp" style="font-size:22px">Goed idee!</p><p class="sub" style="font-size:16px">+3 XP · tik daarna een held</p></div></div>
+<p class="abs" style="left:870px;top:178px;display:flex;gap:12px"><span class="pk glad rond ik" style="position:relative">🧙</span><span class="pk glad rond ik" style="position:relative">🦉</span><span class="pk glad rond ik" style="position:relative">🛡️</span></p>
+<div class="pk glad " style="left:850px;top:250px;width:390px;height:78px;display:flex;align-items:center;gap:16px;padding:0 20px"><span style="font-size:36px">🏁</span><div><p class="disp" style="font-size:22px">Doel bereikt</p><p class="sub" style="font-size:16px">+5 XP voor iedereen</p></div></div>
+<div class="pk glad " style="left:850px;top:340px;width:390px;height:78px;display:flex;align-items:center;gap:16px;padding:0 20px"><span style="font-size:36px">🎁</span><div><p class="disp" style="font-size:22px">Buit geven</p><p class="sub" style="font-size:16px">goud of een voorwerp</p></div></div>
+<div class="pk glad " style="left:850px;top:430px;width:390px;height:78px;display:flex;align-items:center;gap:16px;padding:0 20px"><span style="font-size:36px">🏪</span><div><p class="disp" style="font-size:22px">Winkel</p><p class="sub" style="font-size:16px">kopen en verkopen</p></div></div>
+<div class="pk glad " style="left:850px;top:520px;width:390px;height:78px;display:flex;align-items:center;gap:16px;padding:0 20px"><span style="font-size:36px">↶</span><div><p class="disp" style="font-size:22px">Terug</p><p class="sub" style="font-size:16px">laatste stap ongedaan</p></div></div>
+<div class="lijnknop" style="left:850px;top:640px;width:120px;height:56px;">⚙️ Spel</div></div><div class="uitleg"><span class="titel">Spelleider</span>🎲 schuift het spelleiderblad open. Grote knoppen voor wat de spelleider tijdens het spel doet. <b>Goed idee!</b> en <b>Buit</b> vragen daarna één tik op een held. <b>Terug</b> draait de laatste stap terug. Spelinstellingen (leveltempo, opslaan, regels) zitten achter ⚙️, niet in de weg.</div></div>
+<div class="blok"><div class="vel">
+<div class="mist m1"></div><div class="mist m2"></div><div class="mistrand"></div>
+<p class="verteller">“De trol snuift en stampt op je af…”</p>
+<div class="pk glad rond ik" style="left:1110px;top:20px;" title="Logboek">📜</div>
+<div class="pk glad rond ik" style="left:1188px;top:20px;" title="Spelleider">🎲</div>
+<div class="pk mk rood " style="left:360px;top:46px;"><span class="intentie">⚔ 3 · naast</span><div class="beeld">🧌</div><p class="naam">Trol 1</p><p class="harten">♥♥♥♥♥♥♥♥<span class="weg"></span> <b>8</b></p><p><span class="med">❄ 1</span></p></div><div class="pk mk rood  r2" style="left:576px;top:46px;"><span class="intentie">🏹 1 · 4 vakjes</span><div class="beeld">🧙‍♀️</div><p class="naam">IJsheks</p><p class="harten">♥♥♥♥♥<span class="weg"></span> <b>5</b></p><p></p></div>
+<div class="leeg" style="left:792px;top:46px;width:130px;height:262px;flex-direction:column;font-size:16px"><span style="font-size:52px;color:#cfa95e">+</span>📷 · kiezen</div>
+<div class="midden"><span class="ronde">Ronde 3</span><span class="goudtal">● 20 goud</span><span class="volg"><i class="nu">🧙</i><i class="">🦉</i><i class="">🛡️</i><i class=" m">🧌</i><i class=" m">🧙‍♀️</i></span></div>
+<div class="goudknop" style="left:1040px;top:344px;width:216px;height:80px;font-size:25px">Beurt klaar</div>
+<div class="held"><div class="portret">🧙</div><p class="hnaam">Tovenaar <small>niveau 2</small></p>
+  <p class="harten">♥♥♥♥<span class="weg">♥</span> <b>4/5</b> <span class="med r">🔥 2</span><span class="med">+1 ⚔</span></p></div>
+<div class="pk glad kp" style="left:252px;top:470px;"><span class="gez">🦉</span>Uil <b>2/2</b></div>
+<div class="pk glad kp" style="left:252px;top:590px;"><span class="gez">🛡️</span>Strijder <b>7/7</b></div>
+<div class="pk ak " style="left:390px;top:514px;transform:rotate(-7deg)"><span class="ico">⚔️</span><p class="anaam">Aanvallen</p><p class="atekst">1 schade, naast je</p></div><div class="pk ak blauw r2" style="left:546px;top:500px;transform:rotate(-2deg)"><span class="ico">🔥</span><p class="anaam">Vuur</p><p class="atekst">2 schade, 4 vakjes</p></div><div class="pk ak blauw" style="left:702px;top:500px;transform:rotate(3deg)"><span class="ico">❄️</span><p class="anaam">IJs</p><p class="atekst">bevriest 2 rondes</p></div><div class="pk ak blauw r2" style="left:858px;top:514px;transform:rotate(8deg)"><span class="ico">🌿</span><p class="anaam">Genees</p><p class="atekst">+2 hartjes</p></div>
+<div class="pk glad zk" style="left:1050px;top:470px;">🎒 Rugzak <b>5/8</b></div>
+<div class="pk glad zk" style="left:1050px;top:542px;">📖 Grimoire <b></b></div>
+<div class="pk glad zk" style="left:1050px;top:614px;">⭐ Groei <b>14/20</b></div>
+<div class="dim" style="background:rgba(4,4,5,.6)"></div>
+<div class="pk r2" style="left:40px;top:30px;width:520px;height:740px;padding:28px 36px"><p class="kop">Logboek</p><p class="sub">Het IJsbos</p><p class="disp" style="position:absolute;left:36px;top:110px;font-size:20px;color:#5c2a10">Ronde 3</p><p style="position:absolute;left:36px;top:150px;width:440px;font-size:19px;line-height:1.3"><span style="font-size:24px;margin-right:8px">🧙</span>Tovenaar: <b>IJs</b> op Trol 1, raak (17+2). 2 schade, bevroren 2 rondes.</p><p style="position:absolute;left:36px;top:212px;width:440px;font-size:19px;line-height:1.3"><span style="font-size:24px;margin-right:8px">🧙‍♀️</span>IJsheks: ijspijl op Strijder, mis (6+1).</p><p style="position:absolute;left:36px;top:274px;width:440px;font-size:19px;line-height:1.3"><span style="font-size:24px;margin-right:8px">🛡️</span>Strijder drinkt een helende drank: +3 hartjes.</p><p class="disp" style="position:absolute;left:36px;top:336px;font-size:20px;color:#5c2a10">Ronde 2</p><p style="position:absolute;left:36px;top:376px;width:440px;font-size:19px;line-height:1.3"><span style="font-size:24px;margin-right:8px">💡</span><b>Goed idee!</b> Uil laat de brug instorten: +3 XP.</p><p style="position:absolute;left:36px;top:438px;width:440px;font-size:19px;line-height:1.3"><span style="font-size:24px;margin-right:8px">🧌</span>Trol 1 komt erbij (foto, lijkt op Trol).</p><p style="position:absolute;left:36px;top:500px;width:440px;font-size:19px;line-height:1.3"><span style="font-size:24px;margin-right:8px">🦉</span>Uil: <b>Vuur</b> op IJsheks, raak. 2 schade.</p></div></div><div class="uitleg"><span class="titel">Logboek</span>📜 opent het verhaal van het avontuur, nieuwste bovenaan, in gewone zinnen. Handig voor ‘wat gebeurde er net?’ en voor ruzie over wie de trol versloeg. Later te exporteren als verhaaltje. Tik naast het logboek om het te sluiten.</div></div>
+<div class="blok"><div class="vel"><div class="leer"></div>
+<div class="snede"></div><div class="pk glad tab open gloei" style="top:54px">🏪</div><div class="pk glad tab" style="top:136px">🎒</div>
+<div class="pk blad"><p class="kop">De Gekke Ketel <span class="sub" style="font-family:'Alegreya Sans'">· winkel</span></p>
+<p class="abs" style="right:44px;top:40px;font-size:24px;font-weight:700;color:#5c2a10">● 20 goud</p>
+<div class="pk glad " style="left:44px;top:110px;width:176px;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><span style="font-size:58px">🧪</span><p class="disp" style="font-size:19px;margin-top:4px">Helende drank</p><p style="font-size:18px;color:#5c2a10;font-weight:700">● 5</p></div><div class="pk glad gloei" style="left:240px;top:110px;width:176px;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><span style="font-size:58px">🗡️</span><p class="disp" style="font-size:19px;margin-top:4px">Zwaard</p><p style="font-size:18px;color:#5c2a10;font-weight:700">● 15</p></div><div class="pk glad " style="left:436px;top:110px;width:176px;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><span style="font-size:58px">🛡️</span><p class="disp" style="font-size:19px;margin-top:4px">Schild</p><p style="font-size:18px;color:#5c2a10;font-weight:700">● 12</p></div><div class="pk glad " style="left:632px;top:110px;width:176px;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><span style="font-size:58px">🏺</span><p class="disp" style="font-size:19px;margin-top:4px">Vuurpot</p><p style="font-size:18px;color:#5c2a10;font-weight:700">● 6</p></div><div class="pk glad " style="left:828px;top:110px;width:176px;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><span style="font-size:58px">🍞</span><p class="disp" style="font-size:19px;margin-top:4px">Brood</p><p style="font-size:18px;color:#5c2a10;font-weight:700">● 1</p></div><div class="pk glad " style="left:44px;top:320px;width:176px;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><span style="font-size:58px">🏹</span><p class="disp" style="font-size:19px;margin-top:4px">Boog</p><p style="font-size:18px;color:#5c2a10;font-weight:700">● 14</p></div><div class="pk glad " style="left:240px;top:320px;width:176px;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><span style="font-size:58px">💍</span><p class="disp" style="font-size:19px;margin-top:4px">Ijsring</p><p style="font-size:18px;color:#5c2a10;font-weight:700">● 20</p></div><div class="pk glad " style="left:436px;top:320px;width:176px;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><span style="font-size:58px">🕯️</span><p class="disp" style="font-size:19px;margin-top:4px">Kaars</p><p style="font-size:18px;color:#5c2a10;font-weight:700">● 2</p></div>
+<div class="leegvak" style="position:absolute;left:828px;top:320px;width:176px;height:190px;flex-direction:column">toonbank<br><span style="font-size:15px">sleep hier om te verkopen</span></div>
+<p class="abs sub" style="left:44px;top:548px;font-size:17px">kopen voor</p>
+<div class="pk glad rond ik gloei" style="left:44px;top:572px;width:48px;height:48px;font-size:22px">🧙</div><div class="pk glad rond ik" style="left:104px;top:572px;width:48px;height:48px;font-size:22px">🦉</div><div class="pk glad rond ik" style="left:164px;top:572px;width:48px;height:48px;font-size:22px">🛡️</div></div>
+<div class="onderbalk"><p class="t">Zwaard · 15 goud</p><p class="r">+1 kracht zolang je het draagt. Wapen.</p><p class="hint">tik twee keer om te kopen</p></div></div><div class="uitleg"><span class="titel">Winkel</span>De winkel is een bladzijde zoals het heldenboek. Goud is van de groep. <b>Tik</b> leest wat een voorwerp doet, <b>twee keer tikken</b> koopt het voor de held die aan de beurt is (kies een ander portret om voor hem te kopen). Verkopen: sleep uit de rugzak naar de toonbank, voor de halve prijs.</div></div>
+</body></html>

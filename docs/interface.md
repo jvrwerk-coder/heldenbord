@@ -52,6 +52,21 @@ Gekozen uit vijf voorstellen in [`prototype/stijl.html`](../prototype/stijl.html
 - **Kleuren met één betekenis:** goud = aan de beurt en goud, rood = monster en leven, blauw = magie.
 - **Letters:** Cinzel voor namen en koppen, Alegreya Sans voor alle tekst, nooit onder 16 px.
 
+## Uitgewerkt in de mockup (voorstel, nog te bevestigen)
+
+Alle schermen staan in de stijl Nevel in [`prototype/schermen.html`](../prototype/schermen.html) (gemaakt met `bouw-schermen.py`), elk met een regel uitleg over de bediening. Nieuw ten opzichte van de besluiten hierboven:
+
+- **Start:** de opgeslagen avonturen als perkamentkaarten; tik = verder spelen. Geen instellingen vooraf.
+- **Actie:** gouden lijn van kaart naar doelwit, één vraag "binnen 4 vakjes?" (✓ / ✗). **Worp:** tik de d20 en de app gooit, of houd hem vast en kies wat je zelf gooide. Raak of mis in gewone woorden, schade vliegt naar de kaart.
+- **Monsterbeurt:** rode band, één monsterkaart met wat hij doet, dan "Wie kan hij raken?" met de helden en "Niemand".
+- **Buit:** rood zegel "Verslagen" op de kaart, een perkamentje met goud, voorwerp en XP; slepen geeft het voorwerp aan een ander.
+- **Nieuw niveau:** drie talentkaarten in een waaier; tik kiest, dubbeltik neemt, "later kiezen" mag.
+- **Heldenboek:** werkt als de grimoire, met tabs aan de snede: 🎒 rugzak (vier draagplekken en acht vakken), ⭐ groei (XP, meesterschap, talenten, waar de XP vandaan kwam), 🛡️ waarden (elke waarde met zijn bron, twee keer tikken geeft − en +).
+- **Monster aanpassen:** dubbeltik op een monster; hartjes, waarden, effecten, kleurteken, "van tafel halen".
+- **Spelleider (🎲):** blad van rechts met Goed idee!, Doel bereikt, Buit geven, Winkel, Terug (laatste stap ongedaan) en ⚙️ Spel.
+- **Logboek (📜):** het verhaal van het avontuur in zinnen, nieuwste bovenaan.
+- **Winkel:** een bladzijde zoals het heldenboek; dubbeltik koopt voor de held die aan de beurt is, verkopen door naar de toonbank te slepen.
+
 ## Geschetst, maar nog niet expliciet gekozen
 
 - **Beurtwissel als moment:** een banner schuift over het gedimde scherm, in goud bij helden en in rood bij monsters. Bij een monster blijft hij staan als monsterkaart met "Wie kan hij raken?". Hij draait mee met Draai.
