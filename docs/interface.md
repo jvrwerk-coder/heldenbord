@@ -46,7 +46,8 @@ Opgebouwd zoals het boek in Might and Magic VII, maar met eigen tekens.
 
 Gekozen uit vijf voorstellen in [`prototype/stijl.html`](../prototype/stijl.html) (Lantaarnlicht, Speltafel, Grimoire-licht, en de kruisingen Lantaarntafel en Speelmat). Nevel is Speelmat op een bijna zwarte mistwolk:
 
-- Alles wat je aanraakt is een **lichte kaart** (gebroken wit) op een **donkere ondergrond**: contrast kaart tegen ondergrond ruim 13 : 1.
+- Alles wat je aanraakt is een **kaart van oud perkament** zoals in de MM7-grimoire: vlekken, verbrande randen, gerafelde kanten, en een rand in inkt (rood = monster, blauw = magie, goud = gekozen). Tekst op perkament 8 : 1.
+- De ondergrond is een **bijna zwarte mistwolk**.
 - De **mist drijft en golft traag** in de release, en staat stil bij "minder beweging".
 - **Kleuren met één betekenis:** goud = aan de beurt en goud, rood = monster en leven, blauw = magie.
 - **Letters:** Cinzel voor namen en koppen, Alegreya Sans voor alle tekst, nooit onder 16 px.

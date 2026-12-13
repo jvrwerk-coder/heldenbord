@@ -83,9 +83,33 @@ p{margin:0}
 @keyframes golf2{from{transform:translateY(25px)}to{transform:translateY(-35px)}}
 @media (prefers-reduced-motion: reduce){.mist{animation:none}}
 
-.t-nevel{--achter:#121213;--vlak:#efeae0;--lijn:#8a8073;--tekst:#ebe6dc;--zacht:#b8b1a5;
-  --accent:#cfa95e;--monster:#a3372b;--mrand:#b0402f;--magie:#2e5c96;--hart:#a3372b;
-  --k-achter:#efeae0;--k-tekst:#26231f;--k-zacht:#625a4e;
+.perkament .kaart:not(.plus){position:relative;isolation:isolate;background:transparent;box-shadow:none;border-radius:3px}
+.perkament .kaart:not(.plus)::before{content:'';position:absolute;inset:-3px;z-index:-1;border-radius:4px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='p' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='4' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.24 0 0 0 0 0.12 0 0 0 1.3 -0.45'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>") 0 0/300px 300px,
+             url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='p' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='4' seed='5' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 0 0.12 0 0 0 0.9 -0.35'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>") 0 0/300px 300px,
+             radial-gradient(ellipse 120% 100% at 40% 35%, #d2bb8c 0%, #c4ab7c 45%, #a88d5c 100%);
+  box-shadow:inset 0 0 14px 2px rgba(70,35,10,.75), inset 0 0 40px rgba(90,55,20,.35);
+  filter:url(#rafel) drop-shadow(0 10px 14px rgba(0,0,0,.7))}
+.perkament .kaart:not(.plus){border-color:transparent!important}
+.perkament .kaart:not(.plus)::after{content:'';position:absolute;inset:6px;z-index:-1;border:2px solid var(--rand,rgba(60,35,15,.55));border-radius:2px;filter:url(#rafel);opacity:.85}
+.perkament .kaart.monster{--rand:var(--mrand)}
+.perkament .kaart.actie.magisch{--rand:var(--magie)}
+.perkament .kaart.actie.gekozen{--rand:#8a5a12}
+.perkament .kaart.actie.gekozen::after{border-width:3px}
+.perkament .kaart.actie.gekozen::before{filter:url(#rafel) drop-shadow(0 0 10px rgba(255,200,90,.75)) drop-shadow(0 10px 14px rgba(0,0,0,.7))}
+.perkament .kaart.actie:nth-child(2)::before{filter:url(#rafel2) drop-shadow(0 10px 14px rgba(0,0,0,.7))}
+.perkament .kaart.actie:nth-child(4)::before{filter:url(#rafel2) drop-shadow(0 10px 14px rgba(0,0,0,.7))}
+.perkament .beeld{background:rgba(70,40,15,.22);box-shadow:inset 0 0 12px rgba(50,25,5,.5)}
+.perkament .rondje,.perkament .klein-p{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='p' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='4' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.24 0 0 0 0 0.12 0 0 0 1.3 -0.45'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>") 0 0/300px 300px, #bfa676;color:var(--k-tekst);box-shadow:inset 0 0 10px rgba(70,35,10,.6), 0 6px 14px rgba(0,0,0,.6);border-color:#5a4026}
+.perkament .klein-p b,.perkament .zij b{color:#5c2a10}
+.perkament .klein-p{color:var(--k-zacht)}
+.perkament .med{border-color:var(--magie)}
+.perkament .intentie{z-index:2}
+.perkament .anaam{font-size:20px}
+
+.t-nevel{--achter:#121213;--vlak:#c4ab7c;--lijn:#8a8073;--tekst:#ebe6dc;--zacht:#b8b1a5;
+  --accent:#cfa95e;--monster:#8a2a1a;--mrand:#9a2e1c;--magie:#24406b;--hart:#8a2a1a;
+  --k-achter:#c4ab7c;--k-tekst:#24170c;--k-zacht:#4e3a24;
   --straal:12px;--schaduw:0 14px 28px rgba(0,0,0,.6), 0 2px 0 rgba(0,0,0,.25);--lw:1.5px;--disp:'Cinzel';background:linear-gradient(180deg, #151516 0%, #0f0f10 55%, #0a0a0b 100%);}
 .t-lantaarntafel{--achter:#24211e;--vlak:#efe9dc;--lijn:#8c7b63;--tekst:#ece4d4;--zacht:#b8ad9b;
   --accent:#c9a35f;--monster:#a3372b;--mrand:#b0402f;--magie:#2e5c96;--hart:#a3372b;
@@ -107,8 +131,9 @@ p{margin:0}
   --accent:#7a5216;--monster:#9a2b18;--mrand:#9a2b18;--magie:#2e4f78;--hart:#9a2b18;
   --k-achter:#f3ead2;--k-tekst:#2e2116;--k-zacht:#6b5640;
   --straal:8px;--schaduw:0 6px 14px rgba(80,50,20,.25);--lw:1.8px;--disp:'IM Fell English SC';background:radial-gradient(ellipse 110% 90% at 50% 40%, #f1e6c8 0%, #e2d1a8 70%, #c9ad7a 100%);}</style></head><body>
+<svg width='0' height='0' style='position:absolute'><filter id='rafel' x='-5%' y='-5%' width='110%' height='110%'><feTurbulence type='fractalNoise' baseFrequency='0.045' numOctaves='3' seed='4'/><feDisplacementMap in='SourceGraphic' scale='7' xChannelSelector='R' yChannelSelector='G'/></filter><filter id='rafel2' x='-5%' y='-5%' width='110%' height='110%'><feTurbulence type='fractalNoise' baseFrequency='0.05' numOctaves='3' seed='9'/><feDisplacementMap in='SourceGraphic' scale='8' xChannelSelector='G' yChannelSelector='R'/></filter></svg>
 
-<div class="vel t-nevel kaartknoppen"><div class="mist m1"></div><div class="mist m2"></div><div class="mistrand"></div>
+<div class="vel t-nevel kaartknoppen perkament"><div class="mist m1"></div><div class="mist m2"></div><div class="mistrand"></div>
   <!-- bovenhelft: monsters -->
   <p class="verteller">“De trol snuift en stampt op je af…”</p>
   <div class="hoek"><span class="rondje">Logboek</span><span class="rondje">Spelleider</span></div>
@@ -301,10 +326,10 @@ p{margin:0}
   <p class="label">Grimoire-licht</p>
 </div>
 <div class="vel spec"><h1>Drie stijlen naast elkaar</h1><div class="kol"><div class="blok"><h2 style="font-family:'Cinzel',serif">Nevel</h2>
-<p class="idee">Speelmat met een donkere mistwolk als ondergrond: trage grijze nevel, donkerder naar de randen, zodat het midden van de tafel licht vangt. Lichte kaarten liggen er scherp bovenop.</p><div class="vlakjes"><div class="vlakje"><i style="background:#121213"></i>achter<br>#121213</div><div class="vlakje"><i style="background:#efeae0"></i>kaart<br>#efeae0</div><div class="vlakje"><i style="background:#26231f"></i>tekst kaart<br>#26231f</div><div class="vlakje"><i style="background:#8a8073"></i>lijn<br>#8a8073</div><div class="vlakje"><i style="background:#cfa95e"></i>accent<br>#cfa95e</div><div class="vlakje"><i style="background:#b0402f"></i>monster<br>#b0402f</div><div class="vlakje"><i style="background:#2e5c96"></i>magie<br>#2e5c96</div></div>
-<p style="font-size:14px;color:#cdbfa6"><b>Lichtheid:</b> Gemengd: bijna zwarte nevel (L* 5 tot 12), lichte kaarten (L* 92). De mist drijft traag en golft.</p>
+<p class="idee">Donkere mistwolk als ondergrond, trage nevel, donkerder naar de randen. De kaarten zijn oud, beschadigd perkament zoals in de MM7-grimoire: vlekken, verbrande randen, gerafelde kanten.</p><div class="vlakjes"><div class="vlakje"><i style="background:#121213"></i>achter<br>#121213</div><div class="vlakje"><i style="background:#c4ab7c"></i>kaart<br>#c4ab7c</div><div class="vlakje"><i style="background:#24170c"></i>tekst kaart<br>#24170c</div><div class="vlakje"><i style="background:#8a8073"></i>lijn<br>#8a8073</div><div class="vlakje"><i style="background:#cfa95e"></i>accent<br>#cfa95e</div><div class="vlakje"><i style="background:#9a2e1c"></i>monster<br>#9a2e1c</div><div class="vlakje"><i style="background:#24406b"></i>magie<br>#24406b</div></div>
+<p style="font-size:14px;color:#cdbfa6"><b>Lichtheid:</b> Gemengd: bijna zwarte nevel (L* 5 tot 12), perkamenten kaarten (L* 71). De mist drijft traag en golft.</p>
 <p style="font-size:14px;color:#cdbfa6;margin-top:6px"><b>Letters:</b> Cinzel voor namen en koppen, Alegreya Sans voor alle tekst.</p>
-<div class="proef" style="background:#efeae0;color:#26231f"><span style="font-family:'Cinzel',serif;font-size:26px">Trol · Vuur</span><br><span style="font-size:17px">Alegreya Sans: 2 schade aan één vijand, 4 vakjes ver.</span></div><table><tr><td>tekst op kaart</td><td class="ok">13.0 : 1</td><td class="ok">leesbaar</td></tr><tr><td>zachte tekst op kaart</td><td class="ok">5.7 : 1</td><td class="ok">leesbaar</td></tr><tr><td>tekst op ondergrond</td><td class="ok">15.1 : 1</td><td class="ok">leesbaar</td></tr><tr><td>accent op ondergrond</td><td class="ok">8.5 : 1</td><td class="ok">leesbaar</td></tr><tr><td>magie op kaart</td><td class="ok">5.7 : 1</td><td class="ok">leesbaar</td></tr><tr><td>monsterrand op kaart</td><td class="ok">4.8 : 1</td><td class="ok">leesbaar</td></tr></table></div><div class="blok"><h2 style="font-family:'Cinzel',serif">Lantaarntafel</h2>
+<div class="proef" style="background:#c4ab7c;color:#24170c"><span style="font-family:'Cinzel',serif;font-size:26px">Trol · Vuur</span><br><span style="font-size:17px">Alegreya Sans: 2 schade aan één vijand, 4 vakjes ver.</span></div><table><tr><td>tekst op kaart</td><td class="ok">7.9 : 1</td><td class="ok">leesbaar</td></tr><tr><td>zachte tekst op kaart</td><td class="ok">4.8 : 1</td><td class="ok">leesbaar</td></tr><tr><td>tekst op ondergrond</td><td class="ok">15.1 : 1</td><td class="ok">leesbaar</td></tr><tr><td>accent op ondergrond</td><td class="ok">8.5 : 1</td><td class="ok">leesbaar</td></tr><tr><td>magie op kaart</td><td class="ok">4.7 : 1</td><td class="ok">leesbaar</td></tr><tr><td>monsterrand op kaart</td><td class="matig">3.4 : 1</td><td class="matig">alleen groot of rand</td></tr></table></div><div class="blok"><h2 style="font-family:'Cinzel',serif">Lantaarntafel</h2>
 <p class="idee">Kruising: de rustige, warme grijze ondergrond van Lantaarnlicht, met de lichte kaarten van Speltafel. Geen hout; het materiaal zit alleen in de kaarten. Kaarten bot-wit in plaats van geel perkament.</p><div class="vlakjes"><div class="vlakje"><i style="background:#24211e"></i>achter<br>#24211e</div><div class="vlakje"><i style="background:#efe9dc"></i>kaart<br>#efe9dc</div><div class="vlakje"><i style="background:#29231d"></i>tekst kaart<br>#29231d</div><div class="vlakje"><i style="background:#8c7b63"></i>lijn<br>#8c7b63</div><div class="vlakje"><i style="background:#c9a35f"></i>accent<br>#c9a35f</div><div class="vlakje"><i style="background:#b0402f"></i>monster<br>#b0402f</div><div class="vlakje"><i style="background:#2e5c96"></i>magie<br>#2e5c96</div></div>
 <p style="font-size:14px;color:#cdbfa6"><b>Lichtheid:</b> Gemengd: warm grijze ondergrond (L* 13), lichte kaarten (L* 92). Zelfde sprong als Speltafel, minder bruin.</p>
 <p style="font-size:14px;color:#cdbfa6;margin-top:6px"><b>Letters:</b> Cinzel voor namen en koppen, Alegreya Sans voor alle tekst.</p>

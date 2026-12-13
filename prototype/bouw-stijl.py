@@ -36,16 +36,60 @@ MIST_CSS = f"""
 """
 MIST = "linear-gradient(180deg, #151516 0%, #0f0f10 55%, #0a0a0b 100%)"
 
+
+# Oud perkament voor kaarten: vlekkerige vezel (ruis), donkere vlekken, verbrande randen (inset-schaduw),
+# en gerafelde kanten (feDisplacementMap). Het perkament zit in een ::before achter de inhoud, zodat
+# alleen de kaart rafelt en de tekst scherp blijft.
+def _perk(freq, seed, kleur, alpha, sub):
+    svg = (f"<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'>"
+           f"<filter id='p' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='{freq}' numOctaves='4' seed='{seed}' stitchTiles='stitch'/>"
+           f"<feColorMatrix values='0 0 0 0 {kleur[0]} 0 0 0 0 {kleur[1]} 0 0 0 0 {kleur[2]} 0 0 0 {alpha} -{sub}'/></filter>"
+           f"<rect width='100%' height='100%' filter='url(%23p)'/></svg>")
+    return "url(\"data:image/svg+xml;utf8," + svg + "\")"
+
+
+PERK_CSS = f"""
+.perkament .kaart:not(.plus){{position:relative;isolation:isolate;background:transparent;box-shadow:none;border-radius:3px}}
+.perkament .kaart:not(.plus)::before{{content:'';position:absolute;inset:-3px;z-index:-1;border-radius:4px;
+  background:{_perk("0.035", 11, (0.36, 0.24, 0.12), 1.3, 0.45)} 0 0/300px 300px,
+             {_perk("0.6", 5, (0.30, 0.22, 0.12), 0.9, 0.35)} 0 0/300px 300px,
+             radial-gradient(ellipse 120% 100% at 40% 35%, #d2bb8c 0%, #c4ab7c 45%, #a88d5c 100%);
+  box-shadow:inset 0 0 14px 2px rgba(70,35,10,.75), inset 0 0 40px rgba(90,55,20,.35);
+  filter:url(#rafel) drop-shadow(0 10px 14px rgba(0,0,0,.7))}}
+.perkament .kaart:not(.plus){{border-color:transparent!important}}
+.perkament .kaart:not(.plus)::after{{content:'';position:absolute;inset:6px;z-index:-1;border:2px solid var(--rand,rgba(60,35,15,.55));border-radius:2px;filter:url(#rafel);opacity:.85}}
+.perkament .kaart.monster{{--rand:var(--mrand)}}
+.perkament .kaart.actie.magisch{{--rand:var(--magie)}}
+.perkament .kaart.actie.gekozen{{--rand:#8a5a12}}
+.perkament .kaart.actie.gekozen::after{{border-width:3px}}
+.perkament .kaart.actie.gekozen::before{{filter:url(#rafel) drop-shadow(0 0 10px rgba(255,200,90,.75)) drop-shadow(0 10px 14px rgba(0,0,0,.7))}}
+.perkament .kaart.actie:nth-child(2)::before{{filter:url(#rafel2) drop-shadow(0 10px 14px rgba(0,0,0,.7))}}
+.perkament .kaart.actie:nth-child(4)::before{{filter:url(#rafel2) drop-shadow(0 10px 14px rgba(0,0,0,.7))}}
+.perkament .beeld{{background:rgba(70,40,15,.22);box-shadow:inset 0 0 12px rgba(50,25,5,.5)}}
+.perkament .rondje,.perkament .klein-p{{background:{_perk("0.035", 11, (0.36, 0.24, 0.12), 1.3, 0.45)} 0 0/300px 300px, #bfa676;color:var(--k-tekst);box-shadow:inset 0 0 10px rgba(70,35,10,.6), 0 6px 14px rgba(0,0,0,.6);border-color:#5a4026}}
+.perkament .klein-p b,.perkament .zij b{{color:#5c2a10}}
+.perkament .klein-p{{color:var(--k-zacht)}}
+.perkament .med{{border-color:var(--magie)}}
+.perkament .intentie{{z-index:2}}
+.perkament .anaam{{font-size:20px}}
+"""
+RAFEL_SVG = ("<svg width='0' height='0' style='position:absolute'>"
+             "<filter id='rafel' x='-5%' y='-5%' width='110%' height='110%'><feTurbulence type='fractalNoise' baseFrequency='0.045' numOctaves='3' seed='4'/>"
+             "<feDisplacementMap in='SourceGraphic' scale='7' xChannelSelector='R' yChannelSelector='G'/></filter>"
+             "<filter id='rafel2' x='-5%' y='-5%' width='110%' height='110%'><feTurbulence type='fractalNoise' baseFrequency='0.05' numOctaves='3' seed='9'/>"
+             "<feDisplacementMap in='SourceGraphic' scale='8' xChannelSelector='G' yChannelSelector='R'/></filter></svg>")
+
 STIJLEN = [
     dict(
         id="nevel", naam="Nevel",
-        idee="Speelmat met een donkere mistwolk als ondergrond: trage grijze nevel, donkerder naar de randen, zodat het midden van de tafel licht vangt. Lichte kaarten liggen er scherp bovenop.",
-        licht="Gemengd: bijna zwarte nevel (L* 5 tot 12), lichte kaarten (L* 92). De mist drijft traag en golft.",
+        idee="Donkere mistwolk als ondergrond, trage nevel, donkerder naar de randen. De kaarten zijn oud, beschadigd perkament zoals in de MM7-grimoire: vlekken, verbrande randen, gerafelde kanten.",
+        licht="Gemengd: bijna zwarte nevel (L* 5 tot 12), perkamenten kaarten (L* 71). De mist drijft traag en golft.",
         display="Cinzel",
         bg=MIST,
-        rol=dict(achter="#121213", vlak="#efeae0", lijn="#8a8073", tekst="#ebe6dc", zacht="#b8b1a5",
-                 accent="#cfa95e", monster="#a3372b", monsterrand="#b0402f", magie="#2e5c96", hart="#a3372b"),
-        kaart_achter="#efeae0", kaart_tekst="#26231f", kaart_zacht="#625a4e",
+        rol=dict(achter="#121213", vlak="#c4ab7c", lijn="#8a8073", tekst="#ebe6dc", zacht="#b8b1a5",
+                 accent="#cfa95e", monster="#8a2a1a", monsterrand="#9a2e1c", magie="#24406b", hart="#8a2a1a"),
+        kaart_achter="#c4ab7c", kaart_tekst="#24170c", kaart_zacht="#4e3a24",
+        perkament=True,
         straal=12, schaduw="0 14px 28px rgba(0,0,0,.6), 0 2px 0 rgba(0,0,0,.25)", lijndikte=1.5,
         kaartknoppen=True,
     ),
@@ -140,7 +184,7 @@ def scherm(s):
   --k-achter:{s['kaart_achter']};--k-tekst:{s['kaart_tekst']};--k-zacht:{s['kaart_zacht']};
   --straal:{s['straal']}px;--schaduw:{s['schaduw']};--lw:{s['lijndikte']}px;--disp:'{s['display']}';background:{s['bg']};}}"""
     html = f"""
-<div class="vel t-{s['id']}{' kaartknoppen' if s.get('kaartknoppen') else ''}">{'<div class="mist m1"></div><div class="mist m2"></div><div class="mistrand"></div>' if s['id']=='nevel' else ''}
+<div class="vel t-{s['id']}{' kaartknoppen' if s.get('kaartknoppen') else ''}{' perkament' if s.get('perkament') else ''}">{'<div class="mist m1"></div><div class="mist m2"></div><div class="mistrand"></div>' if s['id']=='nevel' else ''}
   <!-- bovenhelft: monsters -->
   <p class="verteller">“De trol snuift en stampt op je af…”</p>
   <div class="hoek"><span class="rondje">Logboek</span><span class="rondje">Spelleider</span></div>
@@ -291,7 +335,8 @@ def main():
     pagina = f"""<!doctype html><html lang="nl"><head><meta charset="utf-8">
 <title>Heldenbord — stijlvoorstellen</title>
 <link rel="stylesheet" href="{FONTS}">
-<style>{BASIS.replace('%(tl)s', TEKSTLETTER)}{MIST_CSS}{''.join(css)}</style></head><body>
+<style>{BASIS.replace('%(tl)s', TEKSTLETTER)}{MIST_CSS}{PERK_CSS}{''.join(css)}</style></head><body>
+{RAFEL_SVG}
 {''.join(html)}
 {specvel()}
 </body></html>"""
