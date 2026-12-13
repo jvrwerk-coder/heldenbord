@@ -146,6 +146,8 @@ Alles hieronder moet zonder code toe te voegen zijn, en valideerbaar (schema + d
 - **Monsters**: basiswaarden, wapen, XP, buit, gedrag.
 - **Helden en klassen.**
 
+- **Beelden** (veld `beeld` bij alles hierboven): een gedeeld basisbeeld plus een variant (tint, maat, spiegel, teken), nooit een eigen plaatje per ding. Een echt plaatje is een bestand in `packages/app/src/beeld/img/<soort>/<naam>.webp` en vervangt de tekening overal; geen code nodig. Vraag pas een nieuw basisbeeld als een bestaand beeld met variant echt niet past. Zie `docs/graphics.md` §3 en het overzicht `#beelden` in de app.
+
 Bouw voor de zoon een **invulscherm** voor monsters, voorwerpen en talentkaarten, met dezelfde velden als een kaartje op papier: naam, plaatje kiezen, hartjes, wat doet hij, zwakke plek.
 
 ## 7. Architectuur (voorstel, bespreek dit eerst)

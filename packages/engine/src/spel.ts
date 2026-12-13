@@ -81,7 +81,7 @@ function maakWezen(s: GameState, c: Content, soort: string, extra: Partial<Wezen
     naam: d.naam,
     kant: d.kant,
     klasse: d.klasse,
-    sil: d.sil,
+    beeld: d.beeld,
     basis: { ...d.basis },
     nu: { leven: 0, mana: 0 },
     fx: [],

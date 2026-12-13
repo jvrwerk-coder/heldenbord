@@ -8,7 +8,8 @@ import {
   beurtKlaar, doeActie, drinkGordel, gebruik, intentie, isHard, isHeld, kanActie, levend, monsterBeurt,
   telSoort, waarde, wapen, wapenSchade, zin, zoek,
 } from "@heldenbord/engine";
-import { Balk, Ding, Icoon, Sil, VBalk, initialen, oud, st } from "./beelden.tsx";
+import { Balk, VBalk, initialen, oud, st } from "./beelden.tsx";
+import { Beeld, wapenBeeld } from "./beeld/index.ts";
 import { content as c, sessie } from "./sessie.ts";
 import { Carrousel, Groei, Logboek, Rugzak, Spelleider } from "./panelen.tsx";
 
@@ -77,6 +78,7 @@ function Medaillons({ w, licht = false }: { w: Wezen; licht?: boolean }) {
     <p class="meds">
       {zichtbaar.map((a) => (
         <span class={`med ${isSlecht(a.fx) ? "r" : ""} ${licht ? "licht" : ""}`}>
+          {c.effecten[a.fx]!.beeld && <Beeld r={c.effecten[a.fx]!.beeld} w={15} op="donker" dik={2.8} />}
           {c.effecten[a.fx]!.naam}{a.left != null ? ` ${a.left}` : ""}
         </span>
       ))}
@@ -171,9 +173,9 @@ export function App() {
         return (
           <div key={m.id} class={`pk mk rood k-monster ${oud(m.naam)} ${s.beurt === m.id ? "gloei" : ""} ${kiesbaar(m) ? "kiesbaar" : ""} ${dood ? "vaag" : ""}`}
             onClick={(e) => { e.stopPropagation(); if (!opDoel(m) && dood) return; }}>
-            {!dood && <span class="intentie"><Icoon naam={intentie(c, m) === "aanval" ? "zwaard" : c.acties[intentie(c, m)]!.ic} kleur="#fbeee2" maat={18} dik={2.6} /> {intentieTekst(s, m)}</span>}
+            {!dood && <span class="intentie"><Beeld r={intentie(c, m) === "aanval" ? wapenBeeld(m) : c.acties[intentie(c, m)]!.beeld} op="donker" kleur="#fbeee2" w={18} dik={2.6} /> {intentieTekst(s, m)}</span>}
             <div class="beeld" style={{ background: "radial-gradient(ellipse at 50% 30%,#5a2a1e,#1a100c)", overflow: "hidden" }}>
-              <Sil naam={m.sil} w={150} h={146} />
+              <Beeld r={m.beeld} standaard="wezen/trol" w={150} h={146} />
             </div>
             <p class="naam">{m.naam}</p>
             <div class="rij"><Balk nu={m.nu.leven} max={max} verlies={verlies(m, "leven")} w={118} /><span class="getal">{m.nu.leven}/{max}</span></div>
@@ -218,7 +220,7 @@ export function App() {
     <>
       <div class={`portret2 ${kiesbaar(held) ? "kiesbaar" : ""} ${levend(held) ? "" : "vaag"}`} style={st(32, 446, 190, 250)}
         onClick={tik(`p${held.id}`, () => { opDoel(held); }, () => { setPaneelHeld(held.id); setPaneel("rugzak"); })}>
-        <Sil naam={held.sil} w={190} h={250} gloed="rgba(240,198,118,.35)" />
+        <Beeld r={held.beeld} standaard="wezen/trol" w={190} h={250} gloed="rgba(240,198,118,.35)" />
         {!levend(held) && <span class="stempel klein">Verslagen</span>}
         <Zwevend naam={held.naam} />
       </div>
@@ -231,7 +233,7 @@ export function App() {
       {vrienden.slice(0, 3).map((v, i) => (
         <div key={v.id} class={`lijst kp vriend ${kiesbaar(v) ? "kiesbaar" : ""} ${levend(v) ? "" : "vaag"}`} style={st(290, 446 + i * 112, 96, 102)}
           onClick={tik(`v${v.id}`, () => { opDoel(v); }, () => { setPaneelHeld(v.id); setPaneel("rugzak"); })}>
-          <Sil naam={v.sil} w={92} h={66} gloed="rgba(240,198,118,.2)" />
+          <Beeld r={v.beeld} standaard="wezen/trol" w={92} h={66} gloed="rgba(240,198,118,.2)" />
           <p class="letter" style={{ fontSize: "14px" }}>{v.naam}</p>
           <div style={{ width: "80px" }}><Balk nu={v.nu.leven} max={waarde(v, "leven", c)} verlies={verlies(v, "leven")} /></div>
           {v.fx.some((a) => isSlecht(a.fx)) && <span class="mini-med">{c.effecten[v.fx.find((a) => isSlecht(a.fx))!.fx]!.naam}</span>}
@@ -258,7 +260,7 @@ export function App() {
             style={{ ...st(412 + i * stap, 470 + Math.abs(rot) * 2.4), transform: `rotate(${rot}deg)` }}
             onClick={tik(`a${id}`, () => { setGekozen(id); setDoelModus(null); }, () => speel(id))}>
             {d.kost ? <span class="kosten">{d.kost}</span> : null}
-            <span class="ico" style={{ margin: "14px 0 6px" }}><Icoon naam={id === "aanval" ? (wp.bereik ? "boog" : "zwaard") : d.ic} kleur={d.spreuk ? "#24406b" : "#24170c"} maat={52} /></span>
+            <span class="ico" style={{ margin: "14px 0 6px" }}><Beeld r={id === "aanval" ? wapenBeeld(held) : d.beeld} kleur={d.spreuk ? "#24406b" : "#24170c"} w={52} /></span>
             <p class="anaam">{id === "aanval" ? d.naam : d.naam}</p>
             <p class="atekst">{tekst}</p>
           </div>
@@ -271,7 +273,7 @@ export function App() {
         return (
           <div key={i} class={`vak ${soort && n ? "" : "leeg"}`} style={st(420 + i * 76, 712)}
             onClick={tik(`g${held.id}${i}`, () => { if (d) meld({ tekst: `${d.naam}: ${d.tekst}. Tik twee keer om te drinken.`, ic: "blad", soort: "gewoon" }); }, () => { if (soort) doe((s, c) => drinkGordel(s, c, held.id, i)); })}>
-            {d ? <><Ding fles={d.fles} ic={d.ic} maat={52} /><span class="tel">{n}</span></> : <span class="letter" style={{ fontSize: "22px", opacity: 0.6 }}>+</span>}
+            {d ? <><Beeld r={d.beeld} w={52} op="donker" /><span class="tel">{n}</span></> : <span class="letter" style={{ fontSize: "22px", opacity: 0.6 }}>+</span>}
           </div>
         );
       })}
@@ -282,14 +284,14 @@ export function App() {
   const doelen = s.wezens.filter((w) => w.kant === "goed" && levend(w));
   const monsterPaneel = monsterNu && (
     <div class="lijst rood monsterbeurt" style={st(32, 446, 980, 330)} onClick={(e) => e.stopPropagation()}>
-      <div class="mb-beeld"><Sil naam={monsterNu.sil} w={180} h={210} /></div>
+      <div class="mb-beeld"><Beeld r={monsterNu.beeld} standaard="wezen/trol" w={180} h={210} /></div>
       <p class="disp mb-kop">{monsterNu.naam} is aan de beurt</p>
       <p class="mb-tekst">{monsterZin(s, monsterNu)}</p>
       <p class="disp mb-vraag">Wie kan hij raken?</p>
       <div class="mb-knoppen">
         {doelen.map((h) => (
           <div key={h.id} class="lijnknop rel" onClick={() => doe((s, c) => monsterBeurt(s, c, monsterNu.id, h.id))}>
-            <Sil naam={h.sil} w={40} h={44} gloed="rgba(0,0,0,0)" vul="#d8cfbf" />{h.naam}
+            <Beeld r={h.beeld} standaard="wezen/trol" w={40} h={44} gloed="rgba(0,0,0,0)" vul="#d8cfbf" />{h.naam}
           </div>
         ))}
         <div class="lijnknop rel niemand" onClick={() => doe((s, c) => monsterBeurt(s, c, monsterNu.id, null))}>Niemand</div>
@@ -302,7 +304,7 @@ export function App() {
       {([["rugzak", "Rugzak", `${40 - vrijeVakkenVan(held)}/40`], ["groei", "Groei", held.niveau ? `${held.xp}/${Math.round(10 * held.niveau * s.tempo)}` : ""]] as const).map(([p, n, w], i) => (
         <div key={p} class={`lijst zk knop ${p === "groei" && (held.open ?? 0) > 0 ? "goud gloei" : ""}`} style={st(1050, 470 + i * 72)}
           onClick={(e) => { e.stopPropagation(); setPaneelHeld(held.id); setPaneel(p); }}>
-          <span class="rij"><Icoon naam={p} kleur="#e3c07a" maat={30} />{n}</span><b>{w}</b>
+          <span class="rij"><Beeld r={`icoon/${p}`} kleur="#e3c07a" w={30} op="donker" />{n}</span><b>{w}</b>
         </div>
       ))}
     </>
@@ -314,14 +316,14 @@ export function App() {
       <div class="vel vel-volw spel" onClick={annuleer}>
         <div class="mist m1" /><div class="mist m2" /><div class="mistrand" />
         <p class="verteller">{doelModus ? "Tik het doelwit…" : laatste ? zin(laatste) : ""}</p>
-        <div class="lijst rond ik knop" style={st(1110, 20)} onClick={(e) => { e.stopPropagation(); setPaneel("logboek"); }}><Icoon naam="rol" kleur="#e3c07a" maat={30} /></div>
-        <div class="lijst rond ik knop" style={st(1188, 20)} onClick={(e) => { e.stopPropagation(); setPaneel("spelleider"); }}><Icoon naam="d20" kleur="#e3c07a" maat={30} /></div>
+        <div class="lijst rond ik knop" style={st(1110, 20)} onClick={(e) => { e.stopPropagation(); setPaneel("logboek"); }}><Beeld r="icoon/rol" kleur="#e3c07a" w={30} op="donker" /></div>
+        <div class="lijst rond ik knop" style={st(1188, 20)} onClick={(e) => { e.stopPropagation(); setPaneel("spelleider"); }}><Beeld r="icoon/d20" kleur="#e3c07a" w={30} op="donker" /></div>
         {monsterRij}
         {middenlijn}
         {monsterPaneel ?? <>{heldPaneel}{hand}{zijknoppen}</>}
         <div class="meldingen">
           {meldingen.map((m) => (
-            <div key={m.id} class={`lijst melding ${m.soort}`}><Icoon naam={m.ic} kleur={m.soort === "fout" ? "#f0a093" : "#f0c676"} maat={28} /><span>{m.tekst}</span></div>
+            <div key={m.id} class={`lijst melding ${m.soort}`}><Beeld r={`icoon/${m.ic}`} op="donker" kleur={m.soort === "fout" ? "#f0a093" : "#f0c676"} w={28} /><span>{m.tekst}</span></div>
           ))}
         </div>
         {paneel && (

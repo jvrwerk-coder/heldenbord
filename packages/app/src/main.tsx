@@ -9,6 +9,15 @@ import "./stijl/mist.css";
 import "./app.css";
 import rafel from "./stijl/rafel.svg.txt?raw";
 import { App } from "./App.tsx";
+import { alleSleutels, plaatjeUrl } from "./beeld/index.ts";
+import { Beeldenoverzicht } from "./beeld/Overzicht.tsx";
+
+// sfeerbeelden (perkament, tafel …): een bestand in src/beeld/img/sfeer/ vervangt de getekende versie overal
+for (const k of alleSleutels().filter((k) => k.startsWith("sfeer/"))) {
+  const naam = k.slice(6);
+  document.documentElement.style.setProperty(`--sfeer-${naam}`, `url("${plaatjeUrl(k)}")`);
+  document.body.classList.add(`sfeer-${naam}`);
+}
 
 // de rafelfilters voor het perkament (één keer, voor alle kaarten)
 document.body.insertAdjacentHTML("afterbegin", rafel);
@@ -21,4 +30,7 @@ function schaal() {
 window.addEventListener("resize", schaal);
 schaal();
 
-render(<App />, document.getElementById("app")!);
+// #beelden: welke beelden er zijn, wie ze gebruikt en wat het meeste oplevert om te maken
+const Scherm = () => (location.hash === "#beelden" ? <Beeldenoverzicht /> : <App />);
+window.addEventListener("hashchange", () => render(<Scherm />, document.getElementById("app")!));
+render(<Scherm />, document.getElementById("app")!);

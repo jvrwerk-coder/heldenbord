@@ -93,3 +93,29 @@ body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color
 .logboek { position: absolute; left: 36px; right: 36px; top: 84px; bottom: 30px; overflow-y: auto; font-size: 18px; line-height: 1.5; color: #e9dcc4; }
 .logboek .kopregel { font-family: Cinzel, serif; color: #f0c676; margin-top: 10px; }
 .mini-med { position: absolute; top: 4px; left: 50%; transform: translateX(-50%); font-size: 13px; padding: 0 6px; border-radius: 10px; border: 1px solid #e07a6c; color: #f0a093; background: rgba(20,10,8,.85); white-space: nowrap; }
+
+/* beeldlaag (src/beeld): één omhulsel voor tekening of plaatje */
+.bld { position: relative; display: inline-flex; align-items: flex-end; justify-content: center; flex: none; }
+.bld > svg { display: block; }
+.bld-img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.bld-fles { display: inline-flex; width: 100%; height: 100%; }
+.bld-teken { position: absolute; right: -6%; top: -6%; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: radial-gradient(circle, #2a2118 60%, #14100d); border: 1px solid #cfa95e; }
+.med .bld { vertical-align: -2px; margin-right: 4px; }
+/* sfeerbeelden: staat er src/beeld/img/sfeer/<naam>.webp, dan zet main.tsx de klasse sfeer-<naam> op body */
+body.sfeer-perkament .pk::before { background: var(--vlek, linear-gradient(transparent, transparent)), var(--sfeer-perkament) center / cover; }
+body.sfeer-tafel .vel.spel { background: var(--sfeer-tafel) center / cover; }
+
+/* beeldenoverzicht (#beelden) */
+.overzicht { position: fixed; inset: 0; overflow-y: auto; padding: 30px 40px; background: #0f0e0d; color: #e9dcc4; font-size: 17px; user-select: text; }
+.overzicht h1 { font-size: 34px; color: #f0c676; }
+.overzicht h2 { font-size: 22px; color: #f0c676; margin: 26px 0 10px; }
+.overzicht .u { color: #b8b1a5; }
+.overzicht .goed { color: #a6d37a; }
+.overzicht code { color: #f0c676; }
+.ov-tinten { display: flex; flex-wrap: wrap; gap: 14px; }
+.ov-tint { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 90px; padding: 8px; border: 1px solid #3a3027; }
+.ov-rij { display: flex; gap: 20px; padding: 10px 0; border-bottom: 1px solid #2a231c; }
+.ov-basis { display: flex; gap: 12px; align-items: center; width: 260px; flex: none; }
+.ov-gebruik { display: flex; flex-wrap: wrap; gap: 10px; }
+.ov-ding { display: flex; flex-direction: column; align-items: center; width: 92px; font-size: 14px; text-align: center; }
+.ov-ding .u { font-size: 12px; }

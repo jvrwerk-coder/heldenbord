@@ -1,6 +1,6 @@
 # Eigen AI-graphics in Heldenbord
 
-Voorstel, 13 december 2026. Nog niets van gebouwd.
+Voorstel, 13 december 2026. De beeldlaag (§3) is gebouwd; de beelden zelf nog niet.
 
 ## 1. Wat er al is
 
@@ -23,13 +23,38 @@ Op volgorde van wat het meeste oplevert aan tafel:
 4. **Toestanden** (nog 6 erbij): vliegend, weerstand, kikker, versneld, sterker, gezegend.
 5. **Sfeer:** één achtergrondtextuur (perkament of steen) en eventueel één rustige kaderrand. Spaarzaam, want "minder druk".
 
-## 3. Hoe het in de app komt
+## 3. Hoe het in de app komt: de beeldlaag (gebouwd 13 december 2026)
 
-- **Een beeld is een veld in de content, niet in de code.** Elk monster, voorwerp, actie en talent krijgt een optioneel veld `beeld`, bijvoorbeeld `"beeld": "monsters/trol.webp"`. Zonder beeld valt de app terug op het huidige SVG-icoontje. Zo werkt alles meteen, en komen er beelden bij wanneer ze klaar zijn.
-- **De engine merkt er niets van:** beelden zijn alleen interface.
-- **Mappen:** `app/public/beeld/{helden,monsters,voorwerpen,acties,toestanden,sfeer}/<id>.webp`.
-- **Formaat:** WebP, portretten 512 px en iconen 256 px. Geschat ~20 kB per stuk, ~60 beelden ≈ 1,5 MB. Dat werkt prima offline op de tablet.
-- **Invulscherm voor je zoon (fase 4):** daar komt een knop "Plaatje kiezen". Hij kiest uit de bestaande beelden, of maakt een **foto van zijn eigen tekening**. Een eigen getekend monster op het bord is waarschijnlijk het leukste van alles.
+**Eén beeld, veel dingen.** Content verwijst niet naar een eigen plaatje, maar naar een **gedeeld basisbeeld plus een variant**:
+
+```json
+"beeld": "icoon/zwaard"
+"beeld": { "van": "wezen/trol", "tint": "gif", "maat": 0.74 }
+"beeld": { "van": "icoon/vlam", "tint": "vuur", "teken": "icoon/groei" }
+```
+
+| Variant | Wat het doet |
+| --- | --- |
+| `tint` | kleurvariant uit `app/src/beeld/tinten.ts` (vuur, ijs, gif, woud, steen, ijzer, goud, lucht, schaduw, bloed). Werkt op lijn-iconen (inktkleur), silhouetten (gloed en rand) én echte plaatjes (CSS-filter). |
+| `maat` | groter of kleiner (goblin 0,74, bergreus 1,12) |
+| `spiegel` | links ↔ rechts (de jager is de gespiegelde strijder) |
+| `teken` | klein beeld erbovenop (een upgrade-talent krijgt een pijltje) |
+
+Zo dragen nu **28 basisbeelden 71 dingen** (helden, monsters, voorwerpen, acties, talenten, toestanden). Een talent dat een actie geeft, krijgt vanzelf het beeld van die actie.
+
+**Beter maken zonder code.** Per sleutel zoekt de app op volgorde:
+1. een echt plaatje `app/src/beeld/img/<soort>/<naam>.webp` (of `.png`),
+2. de getekende SVG die er nu is,
+3. een terugval per soort (nooit een gat).
+
+Eén bestand neerzetten verbetert dus alles wat op dat basisbeeld leunt, mét de varianten: `wezen/trol.webp` maakt in één keer Trol, Goblin (klein, groen) en Bergreus (groot, grijs) mooi. Sfeer werkt net zo: `sfeer/perkament.webp` wordt de textuur van alle kaarten, `sfeer/tafel.webp` de achtergrond.
+
+**Wat eerst maken?** Open de app met `#beelden` achter de URL. Dat overzicht zet de basisbeelden op volgorde van gebruik en laat zien welke al een echt plaatje hebben. Bovenaan staat wat de meeste impact heeft.
+
+**In de code.** Alleen `<Beeld r={…} w={…} />` (`app/src/beeld/Beeld.tsx`) tekent beelden; de rest van de app weet niet of iets een tekening of een plaatje is. De engine kent alleen het veld `beeld` (type `BeeldRef`) en kijkt er nooit naar.
+
+- **Formaat:** WebP, portretten 512 px en iconen 256 px, transparant. Een portret staat met de voeten onderaan (het wordt onderaan uitgelijnd en vanaf daar geschaald).
+- **Invulscherm voor je zoon (fase 4):** "Plaatje kiezen" kiest een basisbeeld plus tint en maat, of een foto van een eigen tekening (dan een eigen sleutel).
 
 ## 4. Werkwijze per beeld (Gemini, gratis)
 

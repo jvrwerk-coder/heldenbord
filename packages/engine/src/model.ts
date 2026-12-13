@@ -32,6 +32,8 @@ export type StackRule = "ververs" | "stapel" | "negeer";
 export type Duur = number | "eigenBeurt";
 export interface EffectDef {
   naam: string;
+  /** medaillon; zonder beeld toont de app de naam */
+  beeld?: BeeldRef;
   duur?: Duur;
   stapel?: StackRule;
   mods?: Mod[];
@@ -75,8 +77,7 @@ export type Doel = "vijand" | "vriend" | "ieder" | "zelf" | "geen";
 
 export interface ActieDef {
   naam: string;
-  /** lijn-icoon (zie app/src/stijl/beelden.json) */
-  ic?: string;
+  beeld?: BeeldRef;
   /** spreuken kosten mana */
   spreuk?: boolean;
   /** manakosten; te weinig mana = kan niet */
@@ -88,6 +89,26 @@ export interface ActieDef {
   /** in vakjes, alleen getoond als afstanden aan staan */
   bereik?: number;
   tekst: string;
+}
+
+// ---------- beelden ----------
+/**
+ * Verwijzing naar een gedeeld beeld plus een variant. Alleen de interface kijkt ernaar; de regels niet.
+ * Kort: "wezen/trol". Met variant: { van: "wezen/trol", tint: "gif", maat: 0.8 }.
+ * Zo delen veel dingen één beeld (zie docs/graphics.md, "Beeldlaag").
+ */
+export type BeeldRef = string | BeeldVariant;
+export interface BeeldVariant {
+  /** het basisbeeld, "soort/naam": wezen/…, icoon/…, fles/… */
+  van: string;
+  /** kleurvariant uit de tintenlijst van de app, bv. "gif", "ijs", "vuur", "steen" */
+  tint?: string;
+  /** groter of kleiner dan het basisbeeld, 1 = gelijk */
+  maat?: number;
+  /** spiegelen (links ↔ rechts) */
+  spiegel?: boolean;
+  /** klein teken erbovenop, ook een beeld ("icoon/kroon") */
+  teken?: string;
 }
 
 // ---------- voorwerpen ----------
@@ -104,9 +125,7 @@ export interface Wapen {
 }
 export interface VoorwerpDef {
   naam: string;
-  ic?: string;
-  /** drankfles: "leven1" … "mana3" */
-  fles?: string;
+  beeld?: BeeldRef;
   /** vorm in het rugzakraster [breedte, hoogte]; standaard 1 × 1 */
   vorm?: [number, number];
   /** draagbaar op deze plek */
@@ -130,7 +149,7 @@ export type Eis = { heeftActie: string } | { heeftFamiliar: true };
 export type Gift = { effect: string } | { actie: string } | { upgrade: string } | { familiarEffect: string };
 export interface TalentDef {
   naam: string;
-  ic?: string;
+  beeld?: BeeldRef;
   /** "alle" of een klasse zoals "magie" of "strijd" */
   klasse: string;
   max: number;
@@ -151,8 +170,7 @@ export interface WezenDef {
   naam: string;
   kant: Kant;
   klasse?: string;
-  /** silhouet (zie app/src/stijl/beelden.json) */
-  sil?: string;
+  beeld?: BeeldRef;
   basis: Stats;
   wapen?: Wapen;
   acties?: string[];
@@ -179,7 +197,7 @@ export interface Wezen {
   naam: string;
   kant: Kant;
   klasse?: string;
-  sil?: string;
+  beeld?: BeeldRef;
   /** familiar: id van de held die hij volgt */
   baas?: string;
   basis: Stats;

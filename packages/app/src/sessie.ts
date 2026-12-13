@@ -18,10 +18,20 @@ function startStand(): GameState {
   return s;
 }
 
+/** oudere opslag (vóór de beeldlaag) had geen beeld per wezen: neem het van de soort */
+function vulBeelden(s: GameState): GameState {
+  for (const w of s.wezens) w.beeld ??= content.wezens[w.soort]?.beeld;
+  return s;
+}
+
 function laad(): Bewaard {
   try {
     const ruw = localStorage.getItem(SLEUTEL);
-    if (ruw) return JSON.parse(ruw) as Bewaard;
+    if (ruw) {
+      const b = JSON.parse(ruw) as Bewaard;
+      vulBeelden(b.stand);
+      return b;
+    }
   } catch {
     /* kapotte opslag: gewoon opnieuw beginnen */
   }
@@ -83,7 +93,7 @@ export class Sessie {
     const vorige = this.terugLijst.pop();
     if (!vorige) return;
     this.vorige = null;
-    this.stand = JSON.parse(vorige) as GameState;
+    this.stand = vulBeelden(JSON.parse(vorige) as GameState);
     this.bewaar();
     this.meld();
   }

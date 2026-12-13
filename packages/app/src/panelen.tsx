@@ -5,7 +5,8 @@ import {
   RASTER, STAT_KEYS, NAAM, biedTalenten, doeAf, doelBereikt, draag, eindeGevecht, fmt, gebruik, geef, goedIdee,
   isHeld, kiesTalent, levend, nodigXp, plaatsMonster, raapOp, stat, verplaats, vorm, zetGordel, zin, zoek,
 } from "@heldenbord/engine";
-import { Balk, Ding, Icoon, Sil, oud, st } from "./beelden.tsx";
+import { Balk, oud, st } from "./beelden.tsx";
+import { Beeld, isFles } from "./beeld/index.ts";
 import { content as c, sessie } from "./sessie.ts";
 import { doe, meld, tik } from "./App.tsx";
 
@@ -108,7 +109,7 @@ export function Rugzak({ heldId, sluit, gooi }: { heldId: string; sluit: () => v
       <p class="disp pkop">{w.naam}</p>
       <p class="psub">● {s.goud} goud van de groep</p>
       {/* poppetje met draagplekken */}
-      <div class="abs" style={st(140, 250, 170, 210)}><Sil naam={w.sil} w={170} h={210} gloed="rgba(240,198,118,.18)" /></div>
+      <div class="abs" style={st(140, 250, 170, 210)}><Beeld r={w.beeld} standaard="wezen/trol" w={170} h={210} gloed="rgba(240,198,118,.18)" /></div>
       {(Object.keys(SLOTPLEK) as Slot[]).map((slot) => {
         const [x, y, label] = SLOTPLEK[slot];
         const item = w.slots[slot];
@@ -119,7 +120,7 @@ export function Rugzak({ heldId, sluit, gooi }: { heldId: string; sluit: () => v
             <div class="vak groot" data-drop={`slot:${slot}`} style={st(x, y)}
               onPointerDown={(e) => item && begin(e, { van: "slot", slot, item, gx: 0, gy: 0 })}
               onClick={tik(`slot${slot}`, () => setGekozen(item ?? null), () => item && doe((s, c) => doeAf(s, c, w.id, slot)))}>
-              {d && <Ding ic={d.ic} fles={d.fles} maat={56} />}
+              {d && <Beeld r={d.beeld} w={56} op="donker" />}
             </div>
           </div>
         );
@@ -133,7 +134,7 @@ export function Rugzak({ heldId, sluit, gooi }: { heldId: string; sluit: () => v
           <div key={i} class={`vak ${d && n ? "" : "leeg"}`} data-drop={`gordel:${i}`} style={st(56 + i * 76, 580)}
             onPointerDown={(e) => soort && begin(e, { van: "gordel", vak: i, item: soort, gx: 0, gy: 0 })}
             onClick={tik(`gv${i}`, () => setGekozen(soort), () => { const st0 = w.rugzak.find((x) => x.item === soort); if (st0) gebruikStuk(st0); })}>
-            {d ? <><Ding fles={d.fles} ic={d.ic} maat={50} /><span class="tel">{n}</span></> : <span class="letter" style={{ fontSize: "22px", opacity: 0.6 }}>+</span>}
+            {d ? <><Beeld r={d.beeld} w={50} op="donker" /><span class="tel">{n}</span></> : <span class="letter" style={{ fontSize: "22px", opacity: 0.6 }}>+</span>}
           </div>
         );
       })}
@@ -152,7 +153,7 @@ export function Rugzak({ heldId, sluit, gooi }: { heldId: string; sluit: () => v
               begin(e, { van: "rugzak", stuk, item: stuk.item, gx: Math.floor((p.x - 14 - X0) / CEL) - stuk.x, gy: Math.floor((p.y - 14 - Y0) / CEL) - stuk.y });
             }}
             onClick={tik(`st${stuk.id}`, () => setGekozen(stuk.item), () => gebruikStuk(stuk))}>
-            <span style={stuk.gedraaid && !d.fles ? { transform: "rotate(90deg)" } : undefined}><Ding ic={d.ic} fles={d.fles} maat={Math.min(b, h) * CEL - 14} /></span>
+            <span style={stuk.gedraaid && !isFles(d.beeld) ? { transform: "rotate(90deg)" } : undefined}><Beeld r={d.beeld} w={Math.min(b, h) * CEL - 14} op="donker" /></span>
           </div>
         );
       })}
@@ -160,7 +161,7 @@ export function Rugzak({ heldId, sluit, gooi }: { heldId: string; sluit: () => v
       <p class="abs letter" style={st(X0, 534)}>geven aan · of tik om zijn rugzak te zien</p>
       {vrienden.map((v, i) => (
         <div key={v.id} class="lijst rond ik geef knop" data-drop={`held:${v.id}`} style={st(X0 + i * 112, 560, 80, 80)} onClick={() => { setWie(v.id); setGekozen(null); }}>
-          <Sil naam={v.sil} w={60} h={60} gloed="rgba(0,0,0,0)" vul="#3a3027" />
+          <Beeld r={v.beeld} standaard="wezen/trol" w={60} h={60} gloed="rgba(0,0,0,0)" vul="#3a3027" />
           <span class="geefnaam">{v.naam}</span>
         </div>
       ))}
@@ -173,7 +174,7 @@ export function Rugzak({ heldId, sluit, gooi }: { heldId: string; sluit: () => v
         const d = c.voorwerpen[sleep.item]!;
         return (
           <div class="stuk zweeft" style={st(sleep.x - 14 - (sleep.gx + 0.5) * CEL, sleep.y - 14 - (sleep.gy + 0.5) * CEL, b * CEL - 6, h * CEL - 6)}>
-            <Ding ic={d.ic} fles={d.fles} maat={Math.min(b, h) * CEL - 14} />
+            <Beeld r={d.beeld} w={Math.min(b, h) * CEL - 14} op="donker" />
           </div>
         );
       })()}
@@ -199,7 +200,7 @@ export function Carrousel({ sluit }: { sluit: () => void }) {
             <div key={id} class={`pk mk rood k-monster ${oud(m.naam)} ${gekozen === id ? "gloei" : ""}`}
               onClick={tik(`c${id}`, () => setGekozen(id), () => { setGekozen(id); doe((s, c) => plaatsMonster(s, c, id)); })}>
               {n > 0 && <span class="intentie">{n} op tafel</span>}
-              <div class="beeld" style={{ background: "radial-gradient(ellipse at 50% 30%,#5a2a1e,#1a100c)", overflow: "hidden" }}><Sil naam={m.sil} w={150} h={146} /></div>
+              <div class="beeld" style={{ background: "radial-gradient(ellipse at 50% 30%,#5a2a1e,#1a100c)", overflow: "hidden" }}><Beeld r={m.beeld} standaard="wezen/trol" w={150} h={146} /></div>
               <p class="naam">{m.naam}</p>
               <div class="rij"><Balk nu={m.basis.leven} max={m.basis.leven} w={118} /><span class="getal">{m.basis.leven}</span></div>
             </div>
@@ -269,7 +270,7 @@ export function Groei({ heldId, sluit }: { heldId: string; sluit: () => void }) 
             return (
               <div key={id} class={`pk ak k-talent goud ${oud(t.naam)} ${gekozen === id ? "gloei" : ""} talentkaart`} style={st(36 + i * 190, 196)}
                 onClick={tik(`t${id}`, () => setGekozen(id), () => { doe((s, c) => kiesTalent(s, c, w.id, id)); setGekozen(null); })}>
-                <span class="ico" style={{ margin: "14px 0 6px" }}><Icoon naam={t.ic} kleur="#8a5a12" maat={52} /></span>
+                <span class="ico" style={{ margin: "14px 0 6px" }}><Beeld r={t.beeld} kleur="#8a5a12" w={52} /></span>
                 <p class="anaam">{t.naam}</p><p class="atekst">{t.tekst}</p>
               </div>
             );
