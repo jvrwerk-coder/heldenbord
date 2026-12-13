@@ -5,7 +5,7 @@ Stand: 13 december 2026. Alles hieronder is ontwerp; gebouwd is er nog niets. De
 ## Principes
 
 1. **Flexibel boven streng.** De app mag het creatieve tafelspel nooit verstoren. Niets is verplicht in te vullen, er zijn geen poorten of maxima, en alles is tijdens het spel aan te passen.
-2. **Zo min mogelijk interface.** Een gebaar gaat voor een knop: tikken kiest, twee keer tikken doet het. Actiekaarten in de hand sleep je naar het doelwit.
+2. **Zo min mogelijk interface.** Een gebaar gaat voor een knop. Geen dubbeltikken, behalve in het grimoire. Eén tik doet het voor de hand liggende; actiekaarten in de hand sleep je naar het doelwit; in panelen kiest een tik en doet een knop in de onderbalk het.
 3. Uit het onderzoek: laat zien wat er gaat gebeuren (intentie van monsters), toestand hoort bij het figuur, kindmaat (niets onder 16 px, tikvlakken van 64 px), en leesbaar van de overkant.
 
 ## Het spelscherm: de kaartentafel
@@ -61,12 +61,12 @@ Alle schermen staan in de stijl Nevel in [`prototype/schermen.html`](../prototyp
 - **Actie:** gouden lijn van kaart naar doelwit, één vraag "binnen 4 vakjes?" (✓ / ✗). **Worp:** tik de d20 en de app gooit, of houd hem vast en kies wat je zelf gooide. Raak of mis in gewone woorden, schade vliegt naar de kaart.
 - **Monsterbeurt:** rode band, één monsterkaart met wat hij doet; hij kiest zelf zijn doelwit (woede + toeval) en speelt vanzelf. Na Terug wacht hij op "Verder".
 - **Buit:** rood zegel "Verslagen" op de kaart, een perkamentje met goud, voorwerp en XP; slepen geeft het voorwerp aan een ander.
-- **Nieuw niveau:** drie talentkaarten in een waaier; tik kiest, dubbeltik neemt, "later kiezen" mag.
+- **Nieuw niveau:** drie talentkaarten in een waaier; tik kiest, de knop "Kies …" in de onderbalk neemt hem, later kiezen mag.
 - **Heldenboek:** een omlijsting met tabs rechts, voorwerpen en talenten als kaarten erin: 🎒 rugzak (vier draagplekken en acht vakken), ⭐ groei (XP, meesterschap, talenten, waar de XP vandaan kwam), 🛡️ waarden (elke waarde met zijn bron, twee keer tikken geeft − en +).
-- **Monster aanpassen:** dubbeltik op een monster; hartjes, waarden, effecten, kleurteken, "van tafel halen".
+- **Monster aanpassen:** een knop op de monsterkaart (nog te ontwerpen; geen dubbeltik); hartjes, waarden, effecten, kleurteken, "van tafel halen".
 - **Spelleider (🎲):** blad van rechts met Goed idee!, Doel bereikt, Buit geven, Winkel, Terug (laatste stap ongedaan) en ⚙️ Spel.
 - **Logboek (📜):** het verhaal van het avontuur in zinnen, nieuwste bovenaan.
-- **Winkel:** een bladzijde zoals het heldenboek; dubbeltik koopt voor de held die aan de beurt is, verkopen door naar de toonbank te slepen.
+- **Winkel:** een bladzijde zoals het heldenboek; tik kiest, de knop "Kopen" in de onderbalk koopt voor de held die aan de beurt is, verkopen door naar de toonbank te slepen.
 
 ## Volwassener HUD (besloten 13 december 2026)
 
@@ -75,7 +75,7 @@ Staat in [`prototype/voorstel-hud.html`](../prototype/voorstel-hud.html) (gemaak
 - **Leven en mana als balken** in plaats van hartjes. Bij de held staan ze rechtop naast het portret (zoals MM7), op kaarten liggend. Traploos zoals in Morrowind, het getal erbij, en net verloren leven blijft even licht staan.
 - **Lijn-iconen in inkt en silhouetten** in plaats van emoji, met rechtere hoeken.
 - **Manakosten** op elke spreukkaart.
-- **Gordel:** vier snelvakken per held, alleen voor dranken. Twee keer tikken drinkt; vullen door een drank uit de rugzak te slepen.
+- **Gordel:** vier snelvakken per held, alleen voor dranken. Eén tik drinkt (Terug als het per ongeluk was); vullen door een drank uit de rugzak te slepen.
 - **Dranken** in drie maten (klein, gewoon, groot) voor leven en voor mana. Dat zijn zes dranken uit drie flesvormen en twee kleuren.
 - **Rugzak zoals MM7:** een raster van 40 vakken (8 × 5); voorwerpen hebben een vorm en wat past, mag mee. (Het Morrowind-raster viel af.)
 - **Regels zijn backend.** Getallen in de schetsen zijn vulling. Leven en mana kunnen later met formules uit ras, uithoudingsvermogen, kracht, intelligentie en niveau komen; dat bedenken we als de regels aan de beurt zijn.

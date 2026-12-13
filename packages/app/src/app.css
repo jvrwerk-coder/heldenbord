@@ -134,3 +134,9 @@ img { -webkit-user-drag: none; }
 .pk.ak.sleepkaart { width: 120px; height: 150px; pointer-events: none; z-index: 45; transform: rotate(-4deg) scale(1.05); opacity: .95; }
 .pk.ak.sleepkaart .anaam { font-size: 16px; }
 .mb-vraag.wacht { color: #b8b1a5; font-style: italic; animation: kiesbaar 0.9s ease-in-out infinite alternate; }
+
+/* knoppen in de onderbalk van een paneel (in plaats van dubbeltikken) */
+.onderknoppen { position: absolute; right: 24px; top: 14px; display: flex; gap: 12px; }
+.onderknoppen .lijnknop { height: 52px; padding: 0 24px; font-size: 19px; }
+.vak.gekozen { border-color: #cfa95e; box-shadow: 0 0 12px rgba(207, 169, 94, .5); }
+.paneel .abs > .lijnknop.rel { height: 48px; padding: 0 60px; }

@@ -296,7 +296,7 @@ Uitrusting werkt zoals in §5.10: vier plekken die een blijvend effect geven met
   - Het getal in het gordelvak is het aantal van die soort in de rugzak.
   - Is het op, dan blijft het vak vaag staan.
 - Alleen items met tag `drank` mogen erin. De regelset kan die tag-lijst uitbreiden.
-- "Twee keer tikken drinkt" wordt de opdracht `Gebruik { held, item }`. Het telt niet als actie.
+- "Tik op de gordel drinkt" wordt de opdracht `Gebruik { held, item }`. Het telt niet als actie.
 
 ---
 

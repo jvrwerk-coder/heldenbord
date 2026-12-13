@@ -1,6 +1,6 @@
 /**
  * Het spelscherm: de kaartentafel (CLAUDE.md §2). Monsters boven, middenlijn, held met hand en gordel onder.
- * Gebaren: één keer tikken kiest, twee keer tikken doet het. Worpen zie je nooit.
+ * Gebaren: één tik doet het voor de hand liggende, kaarten sleep je naar het doelwit. Geen dubbeltik (alleen straks in het grimoire). Worpen zie je nooit.
  */
 import { useEffect, useRef, useState } from "preact/hooks";
 import {
@@ -12,22 +12,6 @@ import { Balk, VBalk, initialen, opVel, oud, st } from "./beelden.tsx";
 import { Beeld, wapenBeeld } from "./beeld/index.ts";
 import { content as c, sessie } from "./sessie.ts";
 import { Carrousel, Groei, Logboek, Rugzak, Spelleider } from "./panelen.tsx";
-
-// ---------------------------------------------------------------- tikken en twee keer tikken
-let laatsteTik = { sleutel: "", t: 0 };
-export function tik(sleutel: string, enkel: () => void, dubbel: () => void) {
-  return (e: Event) => {
-    e.stopPropagation();
-    const nu = performance.now();
-    if (laatsteTik.sleutel === sleutel && nu - laatsteTik.t < 380) {
-      laatsteTik = { sleutel: "", t: 0 };
-      dubbel();
-    } else {
-      laatsteTik = { sleutel, t: nu };
-      enkel();
-    }
-  };
-}
 
 // ---------------------------------------------------------------- meldingen
 export interface Melding { id: number; tekst: string; ic: string; soort: "goed" | "slecht" | "fout" | "gewoon" }
@@ -276,7 +260,7 @@ export function App() {
   const heldPaneel = (
     <>
       <div class={`portret2 ${kiesbaar(held) ? "kiesbaar" : ""} ${levend(held) ? "" : "vaag"}`} style={st(32, 446, 190, 250)} data-doel={held.id}
-        onClick={tik(`p${held.id}`, () => { opDoel(held); }, () => { setPaneelHeld(held.id); setPaneel("rugzak"); })}>
+        onClick={(e) => { e.stopPropagation(); if (!opDoel(held)) { setPaneelHeld(held.id); setPaneel("rugzak"); } }}>
         <Beeld r={held.beeld} standaard="wezen/trol" w={190} h={250} gloed="rgba(240,198,118,.35)" />
         {!levend(held) && <span class="stempel klein">Verslagen</span>}
         <Zwevend naam={held.naam} />
@@ -289,7 +273,7 @@ export function App() {
       <div class="abs held-meds" style={st(32, 748, 360)}><Medaillons w={held} licht /></div>
       {vrienden.slice(0, 3).map((v, i) => (
         <div key={v.id} class={`lijst kp vriend ${kiesbaar(v) ? "kiesbaar" : ""} ${levend(v) ? "" : "vaag"}`} style={st(290, 446 + i * 112, 96, 102)} data-doel={v.id}
-          onClick={tik(`v${v.id}`, () => { opDoel(v); }, () => { setPaneelHeld(v.id); setPaneel("rugzak"); })}>
+          onClick={(e) => { e.stopPropagation(); if (!opDoel(v)) { setPaneelHeld(v.id); setPaneel("rugzak"); } }}>
           <Beeld r={v.beeld} standaard="wezen/trol" w={92} h={66} gloed="rgba(240,198,118,.2)" />
           <p class="letter" style={{ fontSize: "14px" }}>{v.naam}</p>
           <div style={{ width: "80px" }}><Balk nu={v.nu.leven} max={waarde(v, "leven", c)} verlies={verlies(v, "leven")} /></div>
@@ -330,7 +314,7 @@ export function App() {
         const d = soort ? c.voorwerpen[soort] : undefined;
         return (
           <div key={i} class={`vak ${soort && n ? "" : "leeg"}`} style={st(420 + i * 76, 712)}
-            onClick={tik(`g${held.id}${i}`, () => { if (d) meld({ tekst: `${d.naam}: ${d.tekst}. Tik twee keer om te drinken.`, ic: "blad", soort: "gewoon" }); }, () => { if (soort) doe((s, c) => drinkGordel(s, c, held.id, i)); })}>
+            onClick={(e) => { e.stopPropagation(); if (soort && n) doe((s, c) => drinkGordel(s, c, held.id, i)); else meld({ tekst: "Sleep in de rugzak een drank naar dit vak.", ic: "rugzak", soort: "gewoon" }); }}>
             {d ? <><Beeld r={d.beeld} w={52} op="donker" /><span class="tel">{n}</span></> : <span class="letter" style={{ fontSize: "22px", opacity: 0.6 }}>+</span>}
           </div>
         );

@@ -8,7 +8,7 @@ import {
 import { Balk, opVel, oud, st } from "./beelden.tsx";
 import { Beeld, isFles } from "./beeld/index.ts";
 import { content as c, sessie } from "./sessie.ts";
-import { doe, meld, tik } from "./App.tsx";
+import { doe, meld } from "./App.tsx";
 
 function Sluit({ sluit }: { sluit: () => void }) {
   return <div class="lijst rond ik knop sluit" onClick={sluit}><span style={{ fontSize: "26px", color: "#e3c07a" }}>×</span></div>;
@@ -21,11 +21,16 @@ const SLOTPLEK: Record<Slot, [number, number, string]> = {
   wapen: [56, 180, "wapen"], hand: [326, 180, "andere hand"], lichaam: [56, 340, "lichaam"], sieraad: [326, 340, "sieraad"],
 };
 
+/** wat er in de rugzak gekozen is: een stuk in het raster, een draagplek of een gordelvak */
+type Keuze = { stuk: string } | { slot: Slot } | { vak: number };
+/** knop in de onderbalk: één tik doet het (geen dubbeltik) */
+type Knop = { tekst: string; doe: () => void };
+
 type Sleep = { van: "rugzak" | "slot" | "gordel"; stuk?: Stuk; slot?: Slot; vak?: number; item: string; gx: number; gy: number; x: number; y: number; bezig: boolean; sx: number; sy: number };
 
 export function Rugzak({ heldId, sluit, gooi }: { heldId: string; sluit: () => void; gooi: (stuk: string) => void }) {
   const [wieId, setWie] = useState(heldId);
-  const [gekozen, setGekozen] = useState<string | null>(null);
+  const [keuze, setKeuze] = useState<Keuze | null>(null);
   const [sleep, setSleep] = useState<Sleep | null>(null);
   const sleepRef = useRef<Sleep | null>(null);
   sleepRef.current = sleep;
@@ -89,14 +94,33 @@ export function Rugzak({ heldId, sluit, gooi }: { heldId: string; sluit: () => v
     }
   }
 
-  function gebruikStuk(stuk: Stuk) {
+  /** wat je met een stuk kunt doen: drinken, gooien of dragen */
+  function knoppenVoor(stuk: Stuk): Knop[] {
     const d = c.voorwerpen[stuk.item]!;
-    if (d.gebruik?.doel === "zelf") doe((s, c) => gebruik(s, c, w.id, stuk.id));
-    else if (d.gebruik) { if (s.beurt !== w.id) meld({ tekst: `${w.naam} is niet aan de beurt.`, ic: "d20", soort: "fout" }); else gooi(stuk.id); }
-    else if (d.slot) doe((s, c) => draag(s, c, w.id, stuk.id));
+    const k: Knop[] = [];
+    if (d.gebruik?.doel === "zelf") k.push({ tekst: d.drank ? "Drinken" : "Gebruiken", doe: () => doe((s, c) => gebruik(s, c, w.id, stuk.id)) });
+    else if (d.gebruik) k.push({ tekst: "Gooien", doe: () => { if (s.beurt !== w.id) meld({ tekst: `${w.naam} is niet aan de beurt.`, ic: "d20", soort: "fout" }); else gooi(stuk.id); } });
+    if (d.slot) k.push({ tekst: "Dragen", doe: () => doe((s, c) => draag(s, c, w.id, stuk.id)) });
+    return k;
   }
 
-  const info = gekozen ? c.voorwerpen[gekozen] : undefined;
+  let gekozenItem: string | undefined;
+  let knoppen: Knop[] = [];
+  if (keuze && "stuk" in keuze) {
+    const stuk = w.rugzak.find((x) => x.id === keuze.stuk);
+    if (stuk) { gekozenItem = stuk.item; knoppen = knoppenVoor(stuk); }
+  } else if (keuze && "slot" in keuze) {
+    gekozenItem = w.slots[keuze.slot];
+    const slot = keuze.slot;
+    if (gekozenItem) knoppen = [{ tekst: "Afdoen", doe: () => doe((s, c) => doeAf(s, c, w.id, slot)) }];
+  } else if (keuze && "vak" in keuze) {
+    gekozenItem = w.gordel[keuze.vak] ?? undefined;
+    const vak = keuze.vak;
+    const stuk = gekozenItem ? w.rugzak.find((x) => x.item === gekozenItem) : undefined;
+    if (stuk) knoppen = knoppenVoor(stuk);
+    if (gekozenItem) knoppen.push({ tekst: "Uit de gordel", doe: () => { doe((s, c) => zetGordel(s, c, w.id, vak, null)); setKeuze(null); } });
+  }
+  const info = gekozenItem ? c.voorwerpen[gekozenItem] : undefined;
   return (
     <div class="lijst paneel rugzak" style={st(14, 14, 1252, 772)} onPointerDown={(e) => e.stopPropagation()}>
       <Sluit sluit={sluit} />
@@ -111,9 +135,9 @@ export function Rugzak({ heldId, sluit, gooi }: { heldId: string; sluit: () => v
         return (
           <div key={slot}>
             <p class="abs letter" style={st(x, y - 24)}>{label}</p>
-            <div class="vak groot" data-drop={`slot:${slot}`} style={st(x, y)}
+            <div class={`vak groot ${keuze && "slot" in keuze && keuze.slot === slot ? "gekozen" : ""}`} data-drop={`slot:${slot}`} style={st(x, y)}
               onPointerDown={(e) => item && begin(e, { van: "slot", slot, item, gx: 0, gy: 0 })}
-              onClick={tik(`slot${slot}`, () => setGekozen(item ?? null), () => item && doe((s, c) => doeAf(s, c, w.id, slot)))}>
+              onClick={() => setKeuze(item ? { slot } : null)}>
               {d && <Beeld r={d.beeld} w={56} op="donker" />}
             </div>
           </div>
@@ -125,9 +149,9 @@ export function Rugzak({ heldId, sluit, gooi }: { heldId: string; sluit: () => v
         const d = soort ? c.voorwerpen[soort] : undefined;
         const n = soort ? w.rugzak.filter((x) => x.item === soort).length : 0;
         return (
-          <div key={i} class={`vak ${d && n ? "" : "leeg"}`} data-drop={`gordel:${i}`} style={st(56 + i * 76, 580)}
+          <div key={i} class={`vak ${d && n ? "" : "leeg"} ${keuze && "vak" in keuze && keuze.vak === i ? "gekozen" : ""}`} data-drop={`gordel:${i}`} style={st(56 + i * 76, 580)}
             onPointerDown={(e) => soort && begin(e, { van: "gordel", vak: i, item: soort, gx: 0, gy: 0 })}
-            onClick={tik(`gv${i}`, () => setGekozen(soort), () => { const st0 = w.rugzak.find((x) => x.item === soort); if (st0) gebruikStuk(st0); })}>
+            onClick={() => setKeuze(soort ? { vak: i } : null)}>
             {d ? <><Beeld r={d.beeld} w={50} op="donker" /><span class="tel">{n}</span></> : <span class="letter" style={{ fontSize: "22px", opacity: 0.6 }}>+</span>}
           </div>
         );
@@ -140,13 +164,13 @@ export function Rugzak({ heldId, sluit, gooi }: { heldId: string; sluit: () => v
         const d = c.voorwerpen[stuk.item]!;
         const sleept = sleep?.bezig && sleep.stuk?.id === stuk.id;
         return (
-          <div key={stuk.id} class={`stuk ${gekozen === stuk.item ? "gekozen" : ""} ${sleept ? "weg" : ""}`}
+          <div key={stuk.id} class={`stuk ${keuze && "stuk" in keuze && keuze.stuk === stuk.id ? "gekozen" : ""} ${sleept ? "weg" : ""}`}
             style={st(X0 + stuk.x * CEL + 3, Y0 + stuk.y * CEL + 3, b * CEL - 6, h * CEL - 6)}
             onPointerDown={(e) => {
               const p = opVel(e.clientX, e.clientY);
               begin(e, { van: "rugzak", stuk, item: stuk.item, gx: Math.floor((p.x - 14 - X0) / CEL) - stuk.x, gy: Math.floor((p.y - 14 - Y0) / CEL) - stuk.y });
             }}
-            onClick={tik(`st${stuk.id}`, () => setGekozen(stuk.item), () => gebruikStuk(stuk))}>
+            onClick={() => setKeuze({ stuk: stuk.id })}>
             <span style={stuk.gedraaid && !isFles(d.beeld) ? { transform: "rotate(90deg)" } : undefined}><Beeld r={d.beeld} w={Math.min(b, h) * CEL - 14} op="donker" /></span>
           </div>
         );
@@ -154,14 +178,15 @@ export function Rugzak({ heldId, sluit, gooi }: { heldId: string; sluit: () => v
       {/* geven: sleep naar een held */}
       <p class="abs letter" style={st(X0, 534)}>geven aan · of tik om zijn rugzak te zien</p>
       {vrienden.map((v, i) => (
-        <div key={v.id} class="lijst rond ik geef knop" data-drop={`held:${v.id}`} style={st(X0 + i * 112, 560, 80, 80)} onClick={() => { setWie(v.id); setGekozen(null); }}>
+        <div key={v.id} class="lijst rond ik geef knop" data-drop={`held:${v.id}`} style={st(X0 + i * 112, 560, 80, 80)} onClick={() => { setWie(v.id); setKeuze(null); }}>
           <Beeld r={v.beeld} standaard="wezen/trol" w={60} h={60} gloed="rgba(0,0,0,0)" vul="#3a3027" />
           <span class="geefnaam">{v.naam}</span>
         </div>
       ))}
       <div class="onderbalk">
         {info ? <><p class="t">{info.naam}</p><p class="r">{info.tekst}</p></> : <><p class="t">{w.naam}</p><p class="r">Tik een voorwerp om te zien wat het doet.</p></>}
-        <p class="hint">sleep om te verplaatsen, te dragen of te geven · tik twee keer om te gebruiken</p>
+        <OnderKnoppen knoppen={knoppen} />
+        <p class="hint">sleep om te verplaatsen, te dragen of te geven</p>
       </div>
       {sleep?.bezig && (() => {
         const [b, h] = vorm(c, sleep.item, sleep.stuk?.gedraaid);
@@ -176,6 +201,16 @@ export function Rugzak({ heldId, sluit, gooi }: { heldId: string; sluit: () => v
   );
 }
 
+/** knoppen rechts in de onderbalk: wat je met het gekozen ding doet */
+function OnderKnoppen({ knoppen }: { knoppen: Knop[] }) {
+  if (!knoppen.length) return null;
+  return (
+    <div class="onderknoppen">
+      {knoppen.map((k) => <div key={k.tekst} class="lijnknop rel" onClick={(e) => { e.stopPropagation(); k.doe(); }}>{k.tekst}</div>)}
+    </div>
+  );
+}
+
 // ================================================================ monster kiezen (carrousel)
 export function Carrousel({ sluit }: { sluit: () => void }) {
   const soorten = Object.entries(c.wezens).filter(([, d]) => d.kant === "kwaad");
@@ -186,13 +221,13 @@ export function Carrousel({ sluit }: { sluit: () => void }) {
     <div class="lijst paneel" style={st(14, 14, 1252, 772)}>
       <Sluit sluit={sluit} />
       <p class="disp pkop">Monster op tafel</p>
-      <p class="psub">tik om te bekijken · tik twee keer om op tafel te zetten (het doet meteen mee)</p>
+      <p class="psub">tik een monster om het op tafel te zetten · het doet meteen mee (Terug haalt het weg)</p>
       <div class="carrousel">
         {soorten.map(([id, m]) => {
           const n = s.wezens.filter((w) => w.soort === id && levend(w)).length;
           return (
             <div key={id} class={`pk mk rood k-monster ${oud(m.naam)} ${gekozen === id ? "gloei" : ""}`}
-              onClick={tik(`c${id}`, () => setGekozen(id), () => { setGekozen(id); doe((s, c) => plaatsMonster(s, c, id)); })}>
+              onClick={() => { setGekozen(id); doe((s, c) => plaatsMonster(s, c, id)); }}>
               {n > 0 && <span class="intentie">{n} op tafel</span>}
               <div class="beeld" style={{ background: "radial-gradient(ellipse at 50% 30%,#5a2a1e,#1a100c)", overflow: "hidden" }}><Beeld r={m.beeld} standaard="wezen/trol" w={150} h={146} /></div>
               <p class="naam">{m.naam}</p>
@@ -212,6 +247,11 @@ export function Carrousel({ sluit }: { sluit: () => void }) {
 // ================================================================ spelleider
 export function Spelleider({ sluit }: { sluit: () => void }) {
   const [idee, setIdee] = useState(false);
+  const [zeker, setZeker] = useState<null | "einde" | "nieuw">(null);
+  /** een vraag "Zeker?" met Ja en Nee, in plaats van twee keer tikken */
+  const bevestig = (wat: "einde" | "nieuw", label: string, ja: () => void) => zeker === wat
+    ? <span class="rij"><span class="letter">Zeker?</span><span class="chip aan knop" onClick={() => { setZeker(null); ja(); }}>Ja</span><span class="chip knop" onClick={() => setZeker(null)}>Nee</span></span>
+    : <div class="lijnknop rel" onClick={() => setZeker(wat)}>{label}</div>;
   const s = sessie.stand;
   const helden = s.wezens.filter(isHeld);
   const rij = (y: number, naam: string, uitleg: string, ctl: preact.ComponentChildren) => (
@@ -233,8 +273,8 @@ export function Spelleider({ sluit }: { sluit: () => void }) {
       {rij(484, "Op de grond", s.grond.length ? s.grond.map((i) => c.voorwerpen[i]?.naam).join(", ") : "niets: alle buit paste",
         s.grond.length ? <span class="rij">{helden.map((h) => <span key={h.id} class="chip knop" onClick={() => doe((s, c) => raapOp(s, c, h.id, 0))}>{h.naam}</span>)}</span> : <span />)}
       {rij(564, "Einde gevecht", "monsters van tafel; helden houden leven, mana, buit en XP",
-        <div class="lijnknop rel" onClick={tik("einde", () => meld({ tekst: "Tik twee keer om het gevecht af te sluiten.", ic: "d20", soort: "gewoon" }), () => { doe((s, c) => eindeGevecht(s, c)); sluit(); })}>Einde gevecht</div>)}
-      <div class="lijnknop" style={st(36, 652, 280, 48)} onClick={tik("nieuw", () => meld({ tekst: "Tik twee keer voor een helemaal nieuw spel.", ic: "d20", soort: "gewoon" }), () => { sessie.nieuwSpel(); sluit(); })}>Nieuw spel</div>
+        bevestig("einde", "Einde gevecht", () => { doe((s, c) => eindeGevecht(s, c)); sluit(); }))}
+      <div class="abs" style={st(36, 652)}>{bevestig("nieuw", "Nieuw spel", () => { sessie.nieuwSpel(); sluit(); })}</div>
     </div>
   );
 }
@@ -263,7 +303,7 @@ export function Groei({ heldId, sluit }: { heldId: string; sluit: () => void }) 
             const t = c.talenten[id]!;
             return (
               <div key={id} class={`pk ak k-talent goud ${oud(t.naam)} ${gekozen === id ? "gloei" : ""} talentkaart`} style={st(36 + i * 190, 196)}
-                onClick={tik(`t${id}`, () => setGekozen(id), () => { doe((s, c) => kiesTalent(s, c, w.id, id)); setGekozen(null); })}>
+                onClick={() => setGekozen(id)}>
                 <span class="ico" style={{ margin: "14px 0 6px" }}><Beeld r={t.beeld} kleur="#8a5a12" w={52} /></span>
                 <p class="anaam">{t.naam}</p><p class="atekst">{t.tekst}</p>
               </div>
@@ -284,7 +324,8 @@ export function Groei({ heldId, sluit }: { heldId: string; sluit: () => void }) 
       <div class="onderbalk">
         <p class="t">{gekozen ? c.talenten[gekozen]?.naam : "Groei"}</p>
         <p class="r">{gekozen ? c.talenten[gekozen]?.tekst : "XP krijg je voor monsters, goede ideeën en bereikte doelen."}</p>
-        <p class="hint">tik twee keer op een talentkaart om hem te kiezen</p>
+        {gekozen && w.aanbod?.includes(gekozen) && <OnderKnoppen knoppen={[{ tekst: `Kies ${c.talenten[gekozen]!.naam}`, doe: () => { doe((s, c) => kiesTalent(s, c, w.id, gekozen)); setGekozen(null); } }]} />}
+        <p class="hint">tik een talentkaart om te zien wat hij doet</p>
       </div>
     </div>
   );
