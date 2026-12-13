@@ -1,0 +1,196 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8">
+<title>Heldenbord — stijlvoorstellen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+SC:wght@500;700&family=IM+Fell+English+SC&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111;font-family:'Alegreya Sans',Arial,sans-serif}
+.vel{position:relative;width:1280px;height:800px;overflow:hidden;margin-bottom:24px;color:var(--tekst)}
+p{margin:0}
+.label{position:absolute;right:16px;bottom:8px;font-family:var(--disp),serif;font-size:18px;color:var(--zacht);opacity:.8}
+.verteller{position:absolute;left:32px;top:28px;width:300px;font-size:20px;font-style:italic;color:var(--zacht);line-height:1.35}
+.hoek{position:absolute;right:24px;top:20px;display:flex;gap:10px}
+.rondje{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:64px;height:56px;padding:0 16px;border:var(--lw) solid var(--lijn);border-radius:28px;font-size:18px;color:var(--tekst);background:color-mix(in srgb,var(--achter) 70%,transparent)}
+.rondje.klein{height:48px}
+.rondje.groot{width:190px;height:60px;border-radius:14px;justify-content:space-between;font-size:19px}
+.kaart{border-radius:var(--straal);box-shadow:var(--schaduw);background:var(--k-achter);color:var(--k-tekst)}
+.monsters{position:absolute;left:360px;top:46px;display:flex;gap:36px;align-items:flex-start}
+.kaart.monster{position:relative;width:180px;height:262px;border:calc(var(--lw) + 1px) solid var(--mrand);padding:10px;text-align:center}
+.beeld{height:150px;border-radius:calc(var(--straal) - 3px);background:color-mix(in srgb,var(--mrand) 18%,var(--k-achter));display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--k-zacht)}
+.naam{font-family:var(--disp),serif;font-size:24px;margin-top:8px}
+.harten{font-size:17px;color:var(--hart);letter-spacing:1px}
+.harten b{color:var(--k-tekst);font-weight:700;margin-left:4px}
+.harten .leeg{opacity:.3}
+.meds{margin-top:4px;min-height:28px}
+.med{display:inline-block;padding:2px 8px;border-radius:14px;border:var(--lw) solid var(--magie);color:var(--magie);font-size:15px;margin-left:4px;letter-spacing:0}
+.intentie{position:absolute;top:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--mrand);color:#fff4ec;font-size:17px;font-weight:700;padding:5px 12px;border-radius:16px;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.kaart.plus{width:130px;height:262px;border:2px dashed var(--lijn);background:transparent;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--accent)}
+.kaart.plus span{font-size:56px;line-height:1}
+.kaart.plus small{font-size:16px;color:var(--zacht);margin-top:8px}
+.midden{position:absolute;left:24px;top:352px;width:1000px;height:64px;display:flex;align-items:center;gap:26px;padding:0 20px;border-top:var(--lw) solid var(--lijn);border-bottom:var(--lw) solid var(--lijn)}
+.ronde{font-family:var(--disp),serif;font-size:24px}
+.goud{font-size:20px;color:var(--accent);font-weight:700}
+.volg{display:flex;gap:8px}
+.volg i{font-style:normal;width:52px;height:44px;border-radius:8px;border:var(--lw) solid var(--lijn);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--zacht)}
+.volg i.nu{border:2.5px solid var(--accent);color:var(--tekst);font-weight:700;width:60px;height:50px}
+.volg i.m{border-color:var(--mrand)}
+.klaar{position:absolute;left:1040px;top:344px;width:216px;height:80px;border-radius:40px;background:var(--accent);color:var(--achter);display:flex;align-items:center;justify-content:center;font-family:var(--disp),serif;font-size:26px;font-weight:700;box-shadow:var(--schaduw)}
+.held{position:absolute;left:32px;top:448px;width:230px}
+.portret{width:200px;height:250px;border-radius:100px 100px 14px 14px;border:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--achter));display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--zacht);box-shadow:0 0 22px color-mix(in srgb,var(--accent) 45%,transparent)}
+.hnaam{font-family:var(--disp),serif;font-size:26px;margin-top:8px}
+.hnaam small{font-family:'Alegreya Sans',sans-serif;font-size:16px;color:var(--zacht)}
+.held .harten b{color:var(--tekst)}
+.anderen{position:absolute;left:250px;top:470px;display:flex;flex-direction:column;gap:12px}
+.klein-p{width:92px;height:104px;border-radius:10px;border:var(--lw) solid var(--lijn);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:8px;font-size:16px;color:var(--zacht);text-align:center;line-height:1.25}
+.klein-p b{color:var(--tekst)}
+.hand{position:absolute;left:390px;top:500px;display:flex;gap:14px}
+.kaart.actie{width:142px;height:200px;border:var(--lw) solid var(--lijn);padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.kaart.actie.magisch{border-color:var(--magie)}
+.kaart.actie.gekozen{border:3px solid var(--accent);box-shadow:var(--schaduw),0 0 26px color-mix(in srgb,var(--accent) 55%,transparent)}
+.ico{font-size:44px;line-height:1.2;margin:10px 0 8px}
+.anaam{font-family:var(--disp),serif;font-size:22px}
+.atekst{font-size:17px;color:var(--k-zacht);margin-top:6px;line-height:1.25}
+.zij{position:absolute;left:1050px;top:470px;display:flex;flex-direction:column;gap:12px}
+.zij b{color:var(--accent)}
+/* speltafel: alles wat je aanraakt is een kaart */
+.t-tafel .rondje,.t-tafel .klein-p{background:var(--k-achter);color:var(--k-tekst);border-color:var(--lijn);box-shadow:0 6px 14px rgba(0,0,0,.45)}
+.t-tafel .klein-p b,.t-tafel .zij b{color:#7a5216}
+.t-tafel .klein-p{color:var(--k-zacht)}
+/* specvel */
+.spec{background:#1b1714;color:#ece2cf;padding:28px 32px;height:auto;min-height:800px}
+.spec h1{font-family:Cinzel,serif;font-weight:500;font-size:30px;margin:0 0 18px}
+.kol{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.blok{border:1px solid #5c4a36;border-radius:12px;padding:16px}
+.blok h2{font-size:24px;margin:0 0 6px}
+.blok p.idee{font-size:15px;color:#cdbfa6;line-height:1.35;min-height:84px}
+.vlakjes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.vlakje{width:76px;font-size:11px;color:#cdbfa6;text-align:center}
+.vlakje i{display:block;height:34px;border-radius:6px;border:1px solid rgba(255,255,255,.15);margin-bottom:3px}
+.blok table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.blok td{padding:3px 4px;border-bottom:1px solid #3a2f25}
+.ok{color:#9fd49a}.matig{color:#e6c26a}.nee{color:#f08a7e}
+.proef{margin-top:10px;padding:12px;border-radius:8px}
+
+.t-lantaarn{--achter:#24201c;--vlak:#332d27;--lijn:#8a7458;--tekst:#ece2cf;--zacht:#b9ab92;
+  --accent:#c9a35f;--monster:#e07a6c;--mrand:#d8604f;--magie:#7aa8dc;--hart:#e07a6c;
+  --k-achter:#332d27;--k-tekst:#ece2cf;--k-zacht:#b9ab92;
+  --straal:10px;--schaduw:0 10px 24px rgba(0,0,0,.45);--lw:1.5px;--disp:'Cinzel';background:radial-gradient(ellipse 120% 90% at 50% 0%, #2f2924 0%, #1f1b18 70%);}
+.t-tafel{--achter:#2a1c12;--vlak:#efe3c6;--lijn:#6b4a2c;--tekst:#efe3c6;--zacht:#cdb894;
+  --accent:#d9a84e;--monster:#a3372b;--mrand:#a3372b;--magie:#2e5c96;--hart:#a3372b;
+  --k-achter:#efe3c6;--k-tekst:#2b2016;--k-zacht:#6b5640;
+  --straal:12px;--schaduw:0 12px 22px rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.25);--lw:1.5px;--disp:'Alegreya SC';background:repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 2px, transparent 2px 23px), repeating-linear-gradient(90deg, rgba(255,220,170,.04) 0 1px, transparent 1px 57px), linear-gradient(180deg, #33231a 0%, #24180f 100%);}
+.t-grimoire{--achter:#e9dcbc;--vlak:#f3ead2;--lijn:#7a5c3a;--tekst:#2e2116;--zacht:#6b5640;
+  --accent:#7a5216;--monster:#9a2b18;--mrand:#9a2b18;--magie:#2e4f78;--hart:#9a2b18;
+  --k-achter:#f3ead2;--k-tekst:#2e2116;--k-zacht:#6b5640;
+  --straal:8px;--schaduw:0 6px 14px rgba(80,50,20,.25);--lw:1.8px;--disp:'IM Fell English SC';background:radial-gradient(ellipse 110% 90% at 50% 40%, #f1e6c8 0%, #e2d1a8 70%, #c9ad7a 100%);}</style></head><body>
+
+<div class="vel t-lantaarn">
+  <!-- bovenhelft: monsters -->
+  <p class="verteller">“De trol snuift en stampt op je af…”</p>
+  <div class="hoek"><span class="rondje">Logboek</span><span class="rondje">Spelleider</span></div>
+  <div class="monsters">
+    <div class="kaart monster"><span class="intentie">⚔ 3 · naast</span><div class="beeld">Trol</div><p class="naam">Trol 1</p><p class="harten">♥♥♥♥♥♥♥♥ <b>8</b></p><p class="meds"><span class="med">❄ 1</span></p></div>
+    <div class="kaart monster"><span class="intentie">🏹 1 · 4 vakjes</span><div class="beeld">IJsheks</div><p class="naam">IJsheks</p><p class="harten">♥♥♥♥♥ <b>5</b></p><p class="meds"></p></div>
+    <div class="kaart plus"><span>+</span><small>Foto · Kiezen</small></div>
+  </div>
+  <!-- middenlijn -->
+  <div class="midden">
+    <span class="ronde">Ronde 3</span><span class="goud">● 20 goud</span>
+    <span class="volg"><i class="nu">Tov</i><i>Uil</i><i>Str</i><i class="m">Trol</i><i class="m">Heks</i></span>
+    <span class="rondje klein">Draai</span>
+  </div>
+  <div class="klaar">Beurt klaar</div>
+  <!-- onderhelft: helden -->
+  <div class="held">
+    <div class="portret">Tovenaar</div>
+    <p class="hnaam">Tovenaar <small>niveau 2</small></p>
+    <p class="harten">♥♥♥♥<span class="leeg">♥</span> <b>4/5</b> <span class="med">🔥 2</span><span class="med">+1</span></p>
+  </div>
+  <div class="anderen"><div class="klein-p">Uil<br><b>2/2</b></div><div class="klein-p">Strijder<br><b>7/7</b></div></div>
+  <div class="hand">
+    <div class="kaart actie" style="transform:rotate(-7deg) translateY(14px)"><span class="ico">⚔</span><p class="anaam">Aanvallen</p><p class="atekst">1 schade, naast je</p></div>
+    <div class="kaart actie magisch" style="transform:rotate(-2deg)"><span class="ico">🔥</span><p class="anaam">Vuur</p><p class="atekst">2 schade, 4 vakjes</p></div>
+    <div class="kaart actie magisch gekozen" style="transform:rotate(3deg) translateY(-22px)"><span class="ico">❄</span><p class="anaam">IJs</p><p class="atekst">bevriest 2 rondes</p></div>
+    <div class="kaart actie magisch" style="transform:rotate(8deg) translateY(14px)"><span class="ico">✚</span><p class="anaam">Genees</p><p class="atekst">+2 hartjes</p></div>
+  </div>
+  <div class="zij"><span class="rondje groot">Rugzak <b>5/8</b></span><span class="rondje groot">Grimoire</span><span class="rondje groot">Groei</span></div>
+  <p class="label">Lantaarnlicht</p>
+</div>
+<div class="vel t-tafel">
+  <!-- bovenhelft: monsters -->
+  <p class="verteller">“De trol snuift en stampt op je af…”</p>
+  <div class="hoek"><span class="rondje">Logboek</span><span class="rondje">Spelleider</span></div>
+  <div class="monsters">
+    <div class="kaart monster"><span class="intentie">⚔ 3 · naast</span><div class="beeld">Trol</div><p class="naam">Trol 1</p><p class="harten">♥♥♥♥♥♥♥♥ <b>8</b></p><p class="meds"><span class="med">❄ 1</span></p></div>
+    <div class="kaart monster"><span class="intentie">🏹 1 · 4 vakjes</span><div class="beeld">IJsheks</div><p class="naam">IJsheks</p><p class="harten">♥♥♥♥♥ <b>5</b></p><p class="meds"></p></div>
+    <div class="kaart plus"><span>+</span><small>Foto · Kiezen</small></div>
+  </div>
+  <!-- middenlijn -->
+  <div class="midden">
+    <span class="ronde">Ronde 3</span><span class="goud">● 20 goud</span>
+    <span class="volg"><i class="nu">Tov</i><i>Uil</i><i>Str</i><i class="m">Trol</i><i class="m">Heks</i></span>
+    <span class="rondje klein">Draai</span>
+  </div>
+  <div class="klaar">Beurt klaar</div>
+  <!-- onderhelft: helden -->
+  <div class="held">
+    <div class="portret">Tovenaar</div>
+    <p class="hnaam">Tovenaar <small>niveau 2</small></p>
+    <p class="harten">♥♥♥♥<span class="leeg">♥</span> <b>4/5</b> <span class="med">🔥 2</span><span class="med">+1</span></p>
+  </div>
+  <div class="anderen"><div class="klein-p">Uil<br><b>2/2</b></div><div class="klein-p">Strijder<br><b>7/7</b></div></div>
+  <div class="hand">
+    <div class="kaart actie" style="transform:rotate(-7deg) translateY(14px)"><span class="ico">⚔</span><p class="anaam">Aanvallen</p><p class="atekst">1 schade, naast je</p></div>
+    <div class="kaart actie magisch" style="transform:rotate(-2deg)"><span class="ico">🔥</span><p class="anaam">Vuur</p><p class="atekst">2 schade, 4 vakjes</p></div>
+    <div class="kaart actie magisch gekozen" style="transform:rotate(3deg) translateY(-22px)"><span class="ico">❄</span><p class="anaam">IJs</p><p class="atekst">bevriest 2 rondes</p></div>
+    <div class="kaart actie magisch" style="transform:rotate(8deg) translateY(14px)"><span class="ico">✚</span><p class="anaam">Genees</p><p class="atekst">+2 hartjes</p></div>
+  </div>
+  <div class="zij"><span class="rondje groot">Rugzak <b>5/8</b></span><span class="rondje groot">Grimoire</span><span class="rondje groot">Groei</span></div>
+  <p class="label">Speltafel</p>
+</div>
+<div class="vel t-grimoire">
+  <!-- bovenhelft: monsters -->
+  <p class="verteller">“De trol snuift en stampt op je af…”</p>
+  <div class="hoek"><span class="rondje">Logboek</span><span class="rondje">Spelleider</span></div>
+  <div class="monsters">
+    <div class="kaart monster"><span class="intentie">⚔ 3 · naast</span><div class="beeld">Trol</div><p class="naam">Trol 1</p><p class="harten">♥♥♥♥♥♥♥♥ <b>8</b></p><p class="meds"><span class="med">❄ 1</span></p></div>
+    <div class="kaart monster"><span class="intentie">🏹 1 · 4 vakjes</span><div class="beeld">IJsheks</div><p class="naam">IJsheks</p><p class="harten">♥♥♥♥♥ <b>5</b></p><p class="meds"></p></div>
+    <div class="kaart plus"><span>+</span><small>Foto · Kiezen</small></div>
+  </div>
+  <!-- middenlijn -->
+  <div class="midden">
+    <span class="ronde">Ronde 3</span><span class="goud">● 20 goud</span>
+    <span class="volg"><i class="nu">Tov</i><i>Uil</i><i>Str</i><i class="m">Trol</i><i class="m">Heks</i></span>
+    <span class="rondje klein">Draai</span>
+  </div>
+  <div class="klaar">Beurt klaar</div>
+  <!-- onderhelft: helden -->
+  <div class="held">
+    <div class="portret">Tovenaar</div>
+    <p class="hnaam">Tovenaar <small>niveau 2</small></p>
+    <p class="harten">♥♥♥♥<span class="leeg">♥</span> <b>4/5</b> <span class="med">🔥 2</span><span class="med">+1</span></p>
+  </div>
+  <div class="anderen"><div class="klein-p">Uil<br><b>2/2</b></div><div class="klein-p">Strijder<br><b>7/7</b></div></div>
+  <div class="hand">
+    <div class="kaart actie" style="transform:rotate(-7deg) translateY(14px)"><span class="ico">⚔</span><p class="anaam">Aanvallen</p><p class="atekst">1 schade, naast je</p></div>
+    <div class="kaart actie magisch" style="transform:rotate(-2deg)"><span class="ico">🔥</span><p class="anaam">Vuur</p><p class="atekst">2 schade, 4 vakjes</p></div>
+    <div class="kaart actie magisch gekozen" style="transform:rotate(3deg) translateY(-22px)"><span class="ico">❄</span><p class="anaam">IJs</p><p class="atekst">bevriest 2 rondes</p></div>
+    <div class="kaart actie magisch" style="transform:rotate(8deg) translateY(14px)"><span class="ico">✚</span><p class="anaam">Genees</p><p class="atekst">+2 hartjes</p></div>
+  </div>
+  <div class="zij"><span class="rondje groot">Rugzak <b>5/8</b></span><span class="rondje groot">Grimoire</span><span class="rondje groot">Groei</span></div>
+  <p class="label">Grimoire-licht</p>
+</div>
+<div class="vel spec"><h1>Drie stijlen naast elkaar</h1><div class="kol"><div class="blok"><h2 style="font-family:'Cinzel',serif">Lantaarnlicht</h2>
+<p class="idee">De huidige richting, naar MM7 en Morrowind: warm donkergrijs, dunne lichtbruine lijnen, perkamentkleurige tekst, veel lucht. Rood alleen voor monsters en de beurt.</p><div class="vlakjes"><div class="vlakje"><i style="background:#24201c"></i>achter<br>#24201c</div><div class="vlakje"><i style="background:#332d27"></i>kaart<br>#332d27</div><div class="vlakje"><i style="background:#ece2cf"></i>tekst kaart<br>#ece2cf</div><div class="vlakje"><i style="background:#8a7458"></i>lijn<br>#8a7458</div><div class="vlakje"><i style="background:#c9a35f"></i>accent<br>#c9a35f</div><div class="vlakje"><i style="background:#d8604f"></i>monster<br>#d8604f</div><div class="vlakje"><i style="background:#7aa8dc"></i>magie<br>#7aa8dc</div></div>
+<p style="font-size:14px;color:#cdbfa6"><b>Lichtheid:</b> Donker (L* 14). Rustig in een schemerige kamer; spiegelt wel meer onder een lamp.</p>
+<p style="font-size:14px;color:#cdbfa6;margin-top:6px"><b>Letters:</b> Cinzel voor namen en koppen, Alegreya Sans voor alle tekst.</p>
+<div class="proef" style="background:#332d27;color:#ece2cf"><span style="font-family:'Cinzel',serif;font-size:26px">Trol · Vuur</span><br><span style="font-size:17px">Alegreya Sans: 2 schade aan één vijand, 4 vakjes ver.</span></div><table><tr><td>tekst op kaart</td><td class="ok">10.6 : 1</td><td class="ok">leesbaar</td></tr><tr><td>zachte tekst op kaart</td><td class="ok">6.0 : 1</td><td class="ok">leesbaar</td></tr><tr><td>tekst op ondergrond</td><td class="ok">12.6 : 1</td><td class="ok">leesbaar</td></tr><tr><td>accent op ondergrond</td><td class="ok">6.8 : 1</td><td class="ok">leesbaar</td></tr><tr><td>magie op kaart</td><td class="ok">5.5 : 1</td><td class="ok">leesbaar</td></tr><tr><td>monsterrand op kaart</td><td class="matig">3.7 : 1</td><td class="matig">alleen groot of rand</td></tr></table></div><div class="blok"><h2 style="font-family:'Alegreya SC',serif">Speltafel</h2>
+<p class="idee">Het materiaal van de tafel zelf: donker notenhout als ondergrond, en alles wat je aanraakt is een lichte kaart van perkament, zoals echte speelkaarten en tegels.</p><div class="vlakjes"><div class="vlakje"><i style="background:#2a1c12"></i>achter<br>#2a1c12</div><div class="vlakje"><i style="background:#efe3c6"></i>kaart<br>#efe3c6</div><div class="vlakje"><i style="background:#2b2016"></i>tekst kaart<br>#2b2016</div><div class="vlakje"><i style="background:#6b4a2c"></i>lijn<br>#6b4a2c</div><div class="vlakje"><i style="background:#d9a84e"></i>accent<br>#d9a84e</div><div class="vlakje"><i style="background:#a3372b"></i>monster<br>#a3372b</div><div class="vlakje"><i style="background:#2e5c96"></i>magie<br>#2e5c96</div></div>
+<p style="font-size:14px;color:#cdbfa6"><b>Lichtheid:</b> Gemengd: donkere tafel (L* 12), lichte kaarten (L* 90). Hoogste contrast op de kaarten; de kaarten springen eruit.</p>
+<p style="font-size:14px;color:#cdbfa6;margin-top:6px"><b>Letters:</b> Alegreya SC voor namen en koppen, Alegreya Sans voor alle tekst.</p>
+<div class="proef" style="background:#efe3c6;color:#2b2016"><span style="font-family:'Alegreya SC',serif;font-size:26px">Trol · Vuur</span><br><span style="font-size:17px">Alegreya Sans: 2 schade aan één vijand, 4 vakjes ver.</span></div><table><tr><td>tekst op kaart</td><td class="ok">12.5 : 1</td><td class="ok">leesbaar</td></tr><tr><td>zachte tekst op kaart</td><td class="ok">5.4 : 1</td><td class="ok">leesbaar</td></tr><tr><td>tekst op ondergrond</td><td class="ok">12.9 : 1</td><td class="ok">leesbaar</td></tr><tr><td>accent op ondergrond</td><td class="ok">7.6 : 1</td><td class="ok">leesbaar</td></tr><tr><td>magie op kaart</td><td class="ok">5.3 : 1</td><td class="ok">leesbaar</td></tr><tr><td>monsterrand op kaart</td><td class="ok">5.2 : 1</td><td class="ok">leesbaar</td></tr></table></div><div class="blok"><h2 style="font-family:'IM Fell English SC',serif">Grimoire-licht</h2>
+<p class="idee">Het hele scherm als bladzijde uit de grimoire: perkament met inkt, lakrood voor monsters en inktblauw voor magie. Eén taal met het spreukenboek.</p><div class="vlakjes"><div class="vlakje"><i style="background:#e9dcbc"></i>achter<br>#e9dcbc</div><div class="vlakje"><i style="background:#f3ead2"></i>kaart<br>#f3ead2</div><div class="vlakje"><i style="background:#2e2116"></i>tekst kaart<br>#2e2116</div><div class="vlakje"><i style="background:#7a5c3a"></i>lijn<br>#7a5c3a</div><div class="vlakje"><i style="background:#7a5216"></i>accent<br>#7a5216</div><div class="vlakje"><i style="background:#9a2b18"></i>monster<br>#9a2b18</div><div class="vlakje"><i style="background:#2e4f78"></i>magie<br>#2e4f78</div></div>
+<p style="font-size:14px;color:#cdbfa6"><b>Lichtheid:</b> Licht (L* 88). Prettig in een verlichte kamer en goed leesbaar van opzij; minder spiegeling dan donker.</p>
+<p style="font-size:14px;color:#cdbfa6;margin-top:6px"><b>Letters:</b> IM Fell English SC voor namen en koppen, Alegreya Sans voor alle tekst.</p>
+<div class="proef" style="background:#f3ead2;color:#2e2116"><span style="font-family:'IM Fell English SC',serif;font-size:26px">Trol · Vuur</span><br><span style="font-size:17px">Alegreya Sans: 2 schade aan één vijand, 4 vakjes ver.</span></div><table><tr><td>tekst op kaart</td><td class="ok">13.0 : 1</td><td class="ok">leesbaar</td></tr><tr><td>zachte tekst op kaart</td><td class="ok">5.8 : 1</td><td class="ok">leesbaar</td></tr><tr><td>tekst op ondergrond</td><td class="ok">11.5 : 1</td><td class="ok">leesbaar</td></tr><tr><td>accent op ondergrond</td><td class="ok">5.1 : 1</td><td class="ok">leesbaar</td></tr><tr><td>magie op kaart</td><td class="ok">7.0 : 1</td><td class="ok">leesbaar</td></tr><tr><td>monsterrand op kaart</td><td class="ok">6.4 : 1</td><td class="ok">leesbaar</td></tr></table></div></div>
+<p style="margin-top:16px;font-size:15px;color:#cdbfa6;line-height:1.4">Vast in alle drie (de basislaag): de tekstletter Alegreya Sans, tekst nooit onder 16 px, rood = monster en leven, blauw = magie, de accentkleur = wie aan de beurt is en goud. Contrast volgens WCAG: 4,5 : 1 voor gewone tekst, 3 : 1 voor grote tekst en randen.</p></div>
+</body></html>
