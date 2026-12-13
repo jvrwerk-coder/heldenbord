@@ -7,3 +7,4 @@ export * from "./inschatting.ts";
 export { zin } from "./tekst-nl.ts";
 export { gooi, rnd } from "./rng.ts";
 export { standaardContent } from "./content.ts";
+export * from "./bestiary.ts";
