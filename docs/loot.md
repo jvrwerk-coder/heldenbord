@@ -95,7 +95,7 @@ The fixed reward (XP, gold, items) stays; lists come on top.
 
 ### 6.3 When lists are drawn, and other sources
 
-- **End of the fight.** A defeated monster gives its XP at once, but its loot goes into the loot pot (`GameState.buitPot`, one `BuitBron` per monster). `eindeGevecht` empties the pot: `verdeelBuit` calls `geefBuit` per source, which draws the lists at the group level, adds the gold and hands out the items (emptiest rucksack first, otherwise on the ground in the camp). The camp shows the result. A lost fight still pays out what was already defeated.
+- **End of the fight.** A defeated monster gives its XP at once, but its loot goes into the loot pot (`GameState.buitPot`, one `BuitBron` per monster). `eindeGevecht` empties the pot: `verdeelBuit` calls `geefBuit` per source, which draws the lists at the group level and adds the gold. The items lie ready (`s.grond`) and the **loot screen** opens in the camp: pick a hero, tap an item, it goes into that rucksack (`raapOp`). "Alles verdelen" (`verdeelGrond`) gives the rest to whoever has most room; what is left stays ready in the camp. A lost fight still pays out what was already defeated.
 - **One entry point for every source.** `geefBuit(s, c, {van, goud?, voorwerpen?, lijsten?})` works in and out of a fight, so the same lists serve:
   - **rewards** (a quest, the game master's gift): a `BuitBron` with fixed gold and some list calls;
   - **chests**: `l_kist_klein`, `l_kist_groot`;

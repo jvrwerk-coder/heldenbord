@@ -284,7 +284,7 @@ function verslagen(s: GameState, c: Content, t: Wezen, bron?: Wezen): void {
 
 /**
  * Buit geven uit een bron: vaste goud en voorwerpen plus de leveled lists, op het groepsniveau.
- * Goud naar de groep, voorwerpen naar de held met de meeste ruimte; past het nergens, dan op de grond.
+ * Goud naar de groep; de voorwerpen liggen klaar (s.grond) en de spelers tikken aan wie wat krijgt (het buitscherm).
  * Gebruikt bij het einde van een gevecht; ook bruikbaar voor een beloning of een kist (docs/loot.md §6.3).
  */
 export function geefBuit(s: GameState, c: Content, bron: BuitBron): void {
@@ -299,16 +299,20 @@ export function geefBuit(s: GameState, c: Content, bron: BuitBron): void {
   if (!goud && !voorwerpen.length) return;
   s.goud += goud;
   log(s, { t: "buit", van: bron.van, goud, voorwerpen: voorwerpen.map((v) => c.voorwerpen[v]?.naam ?? v) });
-  // voorwerpen naar de held met de meeste ruimte; past het bij niemand, dan blijft het liggen
-  for (const item of voorwerpen) {
-    const kandidaten = helden(s).sort((x, y) => vrijeVakken(y, c) - vrijeVakken(x, c));
-    const aan = kandidaten.find((h) => legIn(s, h, c, item));
-    if (aan) log(s, { t: "geeft", wie: bron.van, aan: aan.naam, voorwerp: c.voorwerpen[item]?.naam ?? item });
-    else {
-      s.grond.push(item);
-      log(s, { t: "opGrond", voorwerp: c.voorwerpen[item]?.naam ?? item });
-    }
+  s.grond.push(...voorwerpen);
+}
+
+/** de buit die nog klaarligt verdelen: elk voorwerp naar de held met de meeste ruimte; wat nergens past, blijft liggen */
+export function verdeelGrond(s: GameState, c: Content): Uitkomst {
+  if (!s.grond.length) return nee("Er ligt niets.");
+  const blijft: string[] = [];
+  for (const item of s.grond) {
+    const aan = helden(s).sort((x, y) => vrijeVakken(y, c) - vrijeVakken(x, c)).find((h) => legIn(s, h, c, item));
+    if (aan) log(s, { t: "geeft", wie: "De buit", aan: aan.naam, voorwerp: c.voorwerpen[item]?.naam ?? item });
+    else blijft.push(item);
   }
+  s.grond = blijft;
+  return OK;
 }
 
 /** alle buit uit de pot trekken en verdelen (bij het einde van het gevecht) */
@@ -677,14 +681,14 @@ export function geef(s: GameState, c: Content, van: string, stukId: string, aan:
   return OK;
 }
 
-/** een voorwerp van de grond (buit die nergens paste) oprapen */
+/** een voorwerp uit de buit (s.grond) in de rugzak van een held */
 export function raapOp(s: GameState, c: Content, wie: string, index: number): Uitkomst {
   const w = zoek(s, wie);
   const item = s.grond[index];
   if (!w || !item) return nee("Daar ligt niets.");
   if (!legIn(s, w, c, item)) return nee(`Past niet in de rugzak van ${w.naam}.`);
   s.grond.splice(index, 1);
-  log(s, { t: "geeft", wie: "De grond", aan: w.naam, voorwerp: c.voorwerpen[item]?.naam ?? item });
+  log(s, { t: "geeft", wie: "De buit", aan: w.naam, voorwerp: c.voorwerpen[item]?.naam ?? item });
   return OK;
 }
 

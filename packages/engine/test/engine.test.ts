@@ -3,7 +3,7 @@ import {
   type Content, type GameState, type Wezen,
   beurtKlaar, biedTalenten, doeActie, doeAf, draag, drinkGordel, geef, geefXp, kiesTalent, monsterBeurt,
   nieuwSpel, plaatsMonster, sorteer, stat, standaardContent, verplaats, voegEffectToe, haalEffectWeg,
-  legIn, waarde, zin, zoek, vrijeVakken, past, kiesDoelwit, doelwitKansen, verloren, eindeGevecht, gewonnen, rust, beginGevecht,
+  legIn, waarde, zin, zoek, vrijeVakken, past, kiesDoelwit, doelwitKansen, verloren, eindeGevecht, gewonnen, rust, beginGevecht, geefBuit, verdeelGrond, raapOp,
 } from "../src/index.ts";
 
 const c: Content = standaardContent;
@@ -305,7 +305,7 @@ describe("gevecht: besluiten van 13 december", () => {
     expect(s.log.some((e) => e.t === "raak" || e.t === "mis")).toBe(true);
   });
 
-  it("een verslagen monster geeft meteen XP; goud en buit pas bij het einde van het gevecht; wat nergens past blijft liggen", () => {
+  it("een verslagen monster geeft meteen XP; goud en buit pas bij het einde van het gevecht; de buit ligt klaar", () => {
     const s = spel();
     for (const h of s.wezens) while (legIn(s, h, c, "edelsteen"));
     plaatsMonster(s, c, "trol");
@@ -443,5 +443,22 @@ describe("gevecht: besluiten van 13 december", () => {
     plaatsMonster(s, c, "trol");
     eindeGevecht(s, c);
     expect(beginGevecht(s, c).ok).toBe(false);
+  });
+});
+
+describe("buitscherm", () => {
+  it("buit ligt klaar; aantikken legt hem in de rugzak van wie je kiest; verdelen deelt de rest uit", () => {
+    const s = nieuwSpel(c, [{ soort: "strijder" }, { soort: "jager" }], 5);
+    eindeGevecht(s, c);
+    geefBuit(s, c, { van: "Kist", goud: 4, voorwerpen: ["leven2", "edelsteen", "zwaard"] });
+    expect(s.goud).toBe(4);
+    expect(s.grond).toEqual(["leven2", "edelsteen", "zwaard"]);
+    const jager = s.wezens.find((w) => w.soort === "jager")!;
+    const voor = jager.rugzak.length;
+    expect(raapOp(s, c, jager.id, 1).ok).toBe(true);
+    expect(jager.rugzak.length).toBe(voor + 1);
+    expect(s.grond).toEqual(["leven2", "zwaard"]);
+    expect(verdeelGrond(s, c).ok).toBe(true);
+    expect(s.grond).toEqual([]);
   });
 });

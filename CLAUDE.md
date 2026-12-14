@@ -116,7 +116,7 @@ Per beurt: lopen tot je snelheid (aan tafel) + **één actie, vast** (een tweede
 - **Rugzak:** het MM7-raster van 40 vakken (8 × 5); voorwerpen hebben een vorm. Past het niet, dan **weigert** de rugzak met een melding.
 - **Voorwerpen:** draagbaar (`slot`), verbruikbaar (`use`, op jezelf) of te gooien (`aim`, op een doelwit).
 - **Goud** is van de hele groep. Kopen voor de prijs, verkopen voor de halve prijs.
-- **Buit** van een verslagen monster: XP meteen; goud en voorwerpen gaan in de buitpot en worden pas bij het **einde van het gevecht** uit de lijsten getrokken (14 december 2026). Goud naar de groep, voorwerpen naar de held met de leegste rugzak; wat nergens past, ligt in het kamp op de grond.
+- **Buit** van een verslagen monster: XP meteen; goud en voorwerpen gaan in de buitpot en worden pas bij het **einde van het gevecht** uit de lijsten getrokken (14 december 2026). Goud naar de groep; de voorwerpen liggen klaar in het **buitscherm** (opent vanzelf in het kamp): kies een held, tik een voorwerp aan en het gaat in zijn rugzak. "Alles verdelen" geeft de rest aan wie de meeste ruimte heeft; wat je laat liggen, blijft in het kamp klaarliggen.
 - Geven mag altijd. (Open keuze, zie §9.)
 
 ### 5.11 Monsterbeurt zonder kaart

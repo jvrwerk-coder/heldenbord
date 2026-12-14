@@ -3,13 +3,13 @@
  * en het volgende gevecht klaarzetten (monsters komen boven op tafel, maar vallen pas aan na "Gevecht beginnen").
  * Ook de overwinning leidt hierheen. Niets is verplicht: je kunt meteen weer een gevecht beginnen.
  */
-import { type Wezen, eindeGevecht, isHeld, raapOp, rust, waarde } from "@heldenbord/engine";
+import { type Wezen, eindeGevecht, rust, waarde } from "@heldenbord/engine";
 import { Balk, st } from "./beelden.tsx";
 import { Beeld } from "./beeld/index.ts";
 import { content as c, sessie } from "./sessie.ts";
 import { doe } from "./App.tsx";
 
-type Open = (heldId: string, paneel: "rugzak" | "groei") => void;
+type Open = (heldId: string, paneel: "rugzak" | "groei" | "buit") => void;
 
 const UITSLAG = { gewonnen: "Het vorige gevecht is gewonnen", verslagen: "De helden zijn net weer wakker", gestopt: "Het vorige gevecht is gestopt" } as const;
 
@@ -28,17 +28,10 @@ export function Kamp({ open }: { open: Open }) {
         {groep.map((w) => <Lid key={w.id} w={w} open={open} />)}
       </div>
       {s.grond.length > 0 && (
-        <div class="kamp-grond">
-          <span class="letter">op de grond</span>
-          {s.grond.map((item, i) => (
-            <span key={`${item}${i}`} class="chip knop" onClick={() => doe((s, c) => {
-              // naar de held met de meeste ruimte die het kan dragen
-              for (const h of s.wezens.filter(isHeld)) if (raapOp(s, c, h.id, i).ok) return { ok: true };
-              return { ok: false, reden: `${c.voorwerpen[item]?.naam ?? item} past bij niemand.` };
-            })}>
-              <Beeld r={c.voorwerpen[item]?.beeld} w={22} op="donker" /> {c.voorwerpen[item]?.naam ?? item}
-            </span>
-          ))}
+        <div class="kamp-grond knop" onClick={() => open(groep[0]?.id ?? "", "buit")}>
+          <span class="letter">buit ligt klaar</span>
+          {s.grond.slice(0, 8).map((item, i) => <Beeld key={`${item}${i}`} r={c.voorwerpen[item]?.beeld} w={28} op="donker" />)}
+          <span class="chip">{s.grond.length > 8 ? `+${s.grond.length - 8} · ` : ""}bekijken</span>
         </div>
       )}
       <div class={`goudknop rust ${vol ? "uit" : ""}`} onClick={() => doe((s, c) => rust(s, c))}>
@@ -71,7 +64,7 @@ export function Gewonnen() {
   return (
     <div class="lijst kamp gewonnen" style={st(32, 446, 980, 330)} onClick={(e) => e.stopPropagation()}>
       <p class="disp kamp-kop">Gewonnen!</p>
-      <p class="mb-tekst">Alle monsters zijn verslagen. In het kamp wordt de buit getrokken en verdeeld; wat nergens past, ligt op de grond.</p>
+      <p class="mb-tekst">Alle monsters zijn verslagen. In het kamp ligt de buit klaar: tik aan wat je wilt hebben.</p>
       <div class="mb-knoppen">
         <div class="goudknop rel" onClick={() => doe((s, c) => eindeGevecht(s, c))}>Naar het kamp</div>
         <div class={`lijnknop rel ${sessie.kanTerug ? "" : "uit"}`} onClick={() => { if (sessie.kanTerug) sessie.terug(); }}>Terug</div>

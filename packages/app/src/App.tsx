@@ -14,6 +14,7 @@ import { content as c, sessie } from "./sessie.ts";
 import { Carrousel, Groei, Logboek, Rugzak, Spelleider } from "./panelen.tsx";
 import { ZwaarteLabel, useInschatting } from "./zwaarte.tsx";
 import { Gewonnen, Kamp } from "./kamp.tsx";
+import { Buitscherm } from "./buitscherm.tsx";
 
 // ---------------------------------------------------------------- meldingen
 export interface Melding { id: number; tekst: string; ic: string; soort: "goed" | "slecht" | "fout" | "gewoon" }
@@ -98,7 +99,7 @@ type Sleep = { actie: string; x: number; y: number; sx: number; sy: number; bezi
 const MONSTER_WACHT = 1300;
 let netGesleept = 0;
 type Kies = { actie?: string; stuk?: string } | null;
-type Paneel = null | "rugzak" | "carrousel" | "spelleider" | "groei" | "logboek";
+type Paneel = null | "rugzak" | "carrousel" | "spelleider" | "groei" | "logboek" | "buit";
 
 export function App() {
   const [, ververs] = useState(0);
@@ -125,6 +126,14 @@ export function App() {
       sessie.doe((s) => { s.fase = "tussen"; s.beurt = null; s.volgorde = []; return { ok: true }; });
     }
   }, []);
+
+  // einde gevecht met buit: meteen het buitscherm
+  const fase = sessie.stand.fase ?? "gevecht";
+  const vorigeFase = useRef(fase);
+  useEffect(() => {
+    if (vorigeFase.current !== "tussen" && fase === "tussen" && sessie.stand.grond.length) setPaneel("buit");
+    vorigeFase.current = fase;
+  }, [fase]);
 
   // monsters spelen vanzelf: de engine kiest het doelwit (woede + toeval). Na Terug wacht hij op een tik.
   const beurtId = sessie.stand.beurt;
@@ -409,6 +418,7 @@ export function App() {
               {paneel === "spelleider" && <Spelleider sluit={() => setPaneel(null)} />}
               {paneel === "groei" && <Groei heldId={paneelHeld ?? held.id} sluit={() => setPaneel(null)} />}
               {paneel === "logboek" && <Logboek sluit={() => setPaneel(null)} />}
+              {paneel === "buit" && <Buitscherm sluit={() => setPaneel(null)} />}
             </div>
           </div>
         )}

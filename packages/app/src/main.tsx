@@ -8,6 +8,7 @@ import "./stijl/nevel.css";
 import "./stijl/mist.css";
 import "./app.css";
 import "./kamp.css";
+import "./buitscherm.css";
 import rafel from "./stijl/rafel.svg.txt?raw";
 import { App } from "./App.tsx";
 import { alleSleutels, plaatjeUrl } from "./beeld/index.ts";
