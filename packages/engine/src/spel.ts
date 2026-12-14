@@ -5,7 +5,7 @@
  * een volle rugzak weigert. Worpen zijn onzichtbaar: het log noemt alleen de uitkomst.
  */
 import type {
-  ActieDef, Terugblik, Content, Doel, GameState, Hulpbron, LogInput, Slot, Stap, Wezen,
+  ActieDef, BuitBron, Terugblik, Content, Doel, GameState, Hulpbron, LogInput, Slot, Stap, Wezen,
 } from "./model.ts";
 import { gooi, rnd, schud } from "./rng.ts";
 import { trekAanroep } from "./buitlijsten.ts";
@@ -277,27 +277,44 @@ function verslagen(s: GameState, c: Content, t: Wezen, bron?: Wezen): void {
   // XP naar wie de laatste klap gaf; bij een familiar naar zijn baas
   const krijger = bron?.baas ? zoek(s, bron.baas) : bron;
   if (krijger && isHeld(krijger)) geefXp(s, c, krijger, b.xp, `${t.naam} verslagen`);
-  // vaste buit plus leveled lists op het groepsniveau (docs/loot.md §6)
-  let goud = b.goud;
-  const voorwerpen = [...b.voorwerpen];
+  // de buit gaat in de pot; getrokken en verdeeld wordt pas aan het einde van het gevecht
+  (s.buitPot ??= []).push({ van: t.naam, goud: b.goud, voorwerpen: [...b.voorwerpen], lijsten: b.lijsten });
+}
+
+/**
+ * Buit geven uit een bron: vaste goud en voorwerpen plus de leveled lists, op het groepsniveau.
+ * Goud naar de groep, voorwerpen naar de held met de meeste ruimte; past het nergens, dan op de grond.
+ * Gebruikt bij het einde van een gevecht; ook bruikbaar voor een beloning of een kist (docs/loot.md §6.4).
+ */
+export function geefBuit(s: GameState, c: Content, bron: BuitBron): void {
+  let goud = bron.goud ?? 0;
+  const voorwerpen = [...(bron.voorwerpen ?? [])];
   const niveau = groepsniveau(s);
-  for (const a of b.lijsten ?? []) {
+  for (const a of bron.lijsten ?? []) {
     const tr = trekAanroep(() => rnd(s), c, a, niveau);
     goud += tr.goud;
     voorwerpen.push(...tr.items);
   }
+  if (!goud && !voorwerpen.length) return;
   s.goud += goud;
-  log(s, { t: "buit", van: t.naam, goud, voorwerpen: voorwerpen.map((v) => c.voorwerpen[v]?.naam ?? v) });
+  log(s, { t: "buit", van: bron.van, goud, voorwerpen: voorwerpen.map((v) => c.voorwerpen[v]?.naam ?? v) });
   // voorwerpen naar de held met de meeste ruimte; past het bij niemand, dan blijft het liggen
   for (const item of voorwerpen) {
     const kandidaten = helden(s).sort((x, y) => vrijeVakken(y, c) - vrijeVakken(x, c));
     const aan = kandidaten.find((h) => legIn(s, h, c, item));
-    if (aan) log(s, { t: "geeft", wie: t.naam, aan: aan.naam, voorwerp: c.voorwerpen[item]?.naam ?? item });
+    if (aan) log(s, { t: "geeft", wie: bron.van, aan: aan.naam, voorwerp: c.voorwerpen[item]?.naam ?? item });
     else {
       s.grond.push(item);
       log(s, { t: "opGrond", voorwerp: c.voorwerpen[item]?.naam ?? item });
     }
   }
+}
+
+/** alle buit uit de pot trekken en verdelen (bij het einde van het gevecht) */
+export function verdeelBuit(s: GameState, c: Content): void {
+  const pot = s.buitPot ?? [];
+  s.buitPot = [];
+  for (const bron of pot) geefBuit(s, c, bron);
 }
 
 // ---------------------------------------------------------------- aanval
@@ -733,6 +750,7 @@ export const WAKKER_LEVEN = 1;
 
 export function eindeGevecht(s: GameState, c: Content): Uitkomst {
   if (s.fase === "tussen") return nee("Er is geen gevecht bezig.");
+  verdeelBuit(s, c);
   s.vorig = terugblik(s);
   s.wezens = s.wezens.filter((w) => w.kant === "goed");
   const wakker: string[] = [];

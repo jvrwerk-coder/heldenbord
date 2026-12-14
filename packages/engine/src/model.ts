@@ -298,6 +298,16 @@ export interface GameState {
   fase?: "gevecht" | "tussen";
   /** hoe het vorige gevecht afliep, voor het venster tussen de gevechten */
   vorig?: Terugblik | null;
+  /** buit van verslagen monsters; wordt pas bij het einde van het gevecht getrokken en verdeeld (docs/loot.md §6) */
+  buitPot?: BuitBron[];
+}
+
+/** iets wat buit geeft: een verslagen monster, later ook een beloning of een kist (docs/loot.md §6.4) */
+export interface BuitBron {
+  van: string;
+  goud?: number;
+  voorwerpen?: string[];
+  lijsten?: LijstAanroep[];
 }
 
 export interface Terugblik {

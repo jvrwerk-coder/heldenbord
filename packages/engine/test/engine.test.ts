@@ -305,7 +305,7 @@ describe("gevecht: besluiten van 13 december", () => {
     expect(s.log.some((e) => e.t === "raak" || e.t === "mis")).toBe(true);
   });
 
-  it("een verslagen monster geeft XP, goud en buit; buit die nergens past blijft liggen", () => {
+  it("een verslagen monster geeft meteen XP; goud en buit pas bij het einde van het gevecht; wat nergens past blijft liggen", () => {
     const s = spel();
     for (const h of s.wezens) while (legIn(s, h, c, "edelsteen"));
     plaatsMonster(s, c, "trol");
@@ -317,8 +317,14 @@ describe("gevecht: besluiten van 13 december", () => {
     doeActie(s, c, st.id, "aanval", trol.id);
     expect(trol.nu.leven).toBe(0);
     expect(st.xp).toBe(6);
-    expect(s.goud).toBe(5);
-    expect(s.grond).toEqual(["leven2"]);
+    expect(s.goud).toBe(0);
+    expect(s.grond).toEqual([]);
+    expect(s.buitPot).toHaveLength(1);
+    eindeGevecht(s, c);
+    expect(s.goud).toBeGreaterThanOrEqual(5);
+    expect(s.grond).toContain("leven2");
+    expect(s.buitPot).toEqual([]);
+    expect(s.vorig?.voorwerpen).toContain("Helende drank");
   });
 
   it("dezelfde seed geeft hetzelfde gevecht (voor Terug)", () => {

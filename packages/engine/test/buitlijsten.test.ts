@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { controleerLijsten, trekLijst, trekAanroep, lijstenVoorSoort, boekVoorwerp, itemNiveau } from "../src/buitlijsten.ts";
 import { standaardContent } from "../src/content.ts";
 import type { Content, Lijst } from "../src/model.ts";
-import { biedTalenten, doeActie, beurtKlaar, leesBoek, nieuwSpel, plaatsMonster } from "../src/spel.ts";
+import { biedTalenten, doeActie, eindeGevecht, geefBuit, leesBoek, nieuwSpel, plaatsMonster } from "../src/spel.ts";
 import { legIn } from "../src/rugzak.ts";
 
 const c = standaardContent;
@@ -90,9 +90,11 @@ describe("buit in het spel", () => {
       st.basis.kracht = 30;
       s.beurt = st.id; s.gedaan = false;
       doeActie(s, c, st.id, "aanval", reus.id);
-      const buit = s.log.find((e) => e.t === "buit");
-      expect(buit).toBeTruthy();
-      if (buit && buit.t === "buit" && (buit.voorwerpen.length > 2 || buit.goud > 12)) meer++;
+      expect(s.log.some((e) => e.t === "buit")).toBe(false); // nog niet: pas bij het einde
+      eindeGevecht(s, c);
+      const v = s.vorig!;
+      expect(v.goud).toBeGreaterThan(0);
+      if (v.voorwerpen.length > 2 || v.goud > 12) meer++;
     }
     expect(meer).toBeGreaterThan(5);
   });
@@ -105,10 +107,21 @@ describe("buit in het spel", () => {
       const st = s.wezens[0]!;
       g.nu.leven = 1; st.basis.kracht = 30; s.beurt = st.id; s.gedaan = false;
       doeActie(s, c, st.id, "aanval", g.id);
-      beurtKlaar(s, c);
-      return JSON.stringify(s.log.find((e) => e.t === "buit"));
+      eindeGevecht(s, c);
+      return JSON.stringify(s.vorig);
     };
     expect(speel()).toBe(speel());
+  });
+});
+
+describe("buit uit andere bronnen (beloning, kist)", () => {
+  it("geefBuit trekt de lijsten ook buiten een gevecht en geeft goud aan de groep", () => {
+    const s = nieuwSpel(c, [{ soort: "strijder" }], 3);
+    eindeGevecht(s, c);
+    const voor = s.goud;
+    geefBuit(s, c, { van: "De burgemeester", goud: 20, lijsten: [{ lijst: "l_kist_groot" }] });
+    expect(s.goud).toBeGreaterThanOrEqual(voor + 20);
+    expect(s.log.at(-1)?.t === "buit" || s.log.some((e) => e.t === "buit")).toBe(true);
   });
 });
 

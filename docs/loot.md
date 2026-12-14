@@ -76,6 +76,14 @@ A `gewicht` on a line repeats it (Morrowind does that by listing an item twice).
 
 **Creatures** carry list lines in their reward (`beloning.lijsten`): `{ "lijst": "l_buit_magier", "aantal": 1, "soort": "troll" }`. `soort` is the bestiary species, for parts. The fixed reward (XP, gold, items) stays; lists come on top. For a bestiary species `creatureLists(species)` picks the generic lists that fit what it is (tool-user → warrior or caster lists, hoarder → treasure, beast → parts).
 
+### 6.4 When lists are drawn, and other sources
+
+- **End of the fight.** A defeated monster gives its XP at once, but its loot goes into the loot pot (`GameState.buitPot`, one `BuitBron` per monster). `eindeGevecht` empties the pot: `verdeelBuit` calls `geefBuit` per source, which draws the lists at the group level, adds the gold and hands out the items (emptiest rucksack first, otherwise on the ground in the camp). The camp shows the result. A lost fight still pays out what was already defeated.
+- **One entry point for every source.** `geefBuit(s, c, {van, goud?, voorwerpen?, lijsten?})` works in and out of a fight, so the same lists serve:
+  - **rewards** (a quest, the game master's gift): a `BuitBron` with fixed gold and some list calls;
+  - **chests**: `l_kist_klein`, `l_kist_groot`;
+  - **merchants** (later): the stock is a draw, not a gift. Use the pure `trekAanroep(r, c, call, level)` with `elk` lists (for instance `l_winkel_smid`, `l_winkel_alchemist`), drawn again per visit; the shop screen then sells from that stock. Not built yet.
+
 ## 7. Spellbooks (decided 14 December 2026)
 
 As in Might and Magic VII: a spellbook teaches one spell. Reading it:

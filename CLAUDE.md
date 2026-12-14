@@ -23,7 +23,7 @@ Een **companion-app voor tafelrollenspel**, voor een gezin dat samen speelt (twe
 
 **Lootbibliotheek** (14 december 2026, `docs/loot.md`): alles wat geen wapen of pantser is (drankjes, rollen, bommen, eten, edelstenen, snuisterijen, handelswaar, kruiden, materialen uit de armory, monsteronderdelen, essences, sleutels, curiositeiten), als basis × graad, plus buittabellen. Elke bestiariumsoort krijgt vanzelf een tabel uit wat hij is (kenmerken → onderdelen, domein → essence, gereedschapgebruikers → goud en uitrusting, verzamelaars → edelstenen); een handgemaakte tabel kan die vervangen of uitbreiden. De gewone kleine helende drank is dezelfde als nu.
 
-**Buit via leveled lists** (besloten 14 december 2026, `docs/loot.md` §6): zoals Morrowind. Een lijst heeft regels met een niveau; kans op niets, "alle niveaus" (anders alleen het hoogste niveau tot het groepsniveau), "elk" bij aantallen, geneste lijsten. Het **groepsniveau** speelt de rol van het spelersniveau. Lijsten wijzen alleen naar voorwerpen die echt in de content staan (bij het laden opgebouwd: hele lootbibliotheek, spreukenboeken, vaste pools uit de armory), dus opslagen blijven geldig. Een verslagen monster geeft zijn vaste beloning **plus** wat zijn lijsten geven (`beloning.lijsten`). Lijsten staan in `packages/engine/content/buitlijsten.json`.
+**Buit via leveled lists** (besloten 14 december 2026, `docs/loot.md` §6): zoals Morrowind. Een lijst heeft regels met een niveau; kans op niets, "alle niveaus" (anders alleen het hoogste niveau tot het groepsniveau), "elk" bij aantallen, geneste lijsten. Het **groepsniveau** speelt de rol van het spelersniveau. Lijsten wijzen alleen naar voorwerpen die echt in de content staan (bij het laden opgebouwd: hele lootbibliotheek, spreukenboeken, vaste pools uit de armory), dus opslagen blijven geldig. Een verslagen monster geeft zijn vaste beloning **plus** wat zijn lijsten geven (`beloning.lijsten`), getrokken bij het einde van het gevecht. Dezelfde lijsten zijn bedoeld voor later: koopman (voorraad), beloningen, kisten (`geefBuit` met een buitbron). Lijsten staan in `packages/engine/content/buitlijsten.json`.
 
 **Spreukenboeken** (besloten 14 december 2026, `docs/loot.md` §7): zoals MM7. Een held met klasse magie en het niveau van het boek leest het in de rugzak (knop **Lezen**), leert de spreuk, het boek is op; kost geen actie. Al bekend, te laag niveau of geen magie: het boek blijft. Een talent dat alleen een al bekende spreuk geeft, wordt niet meer aangeboden.
 
@@ -116,7 +116,7 @@ Per beurt: lopen tot je snelheid (aan tafel) + **één actie, vast** (een tweede
 - **Rugzak:** het MM7-raster van 40 vakken (8 × 5); voorwerpen hebben een vorm. Past het niet, dan **weigert** de rugzak met een melding.
 - **Voorwerpen:** draagbaar (`slot`), verbruikbaar (`use`, op jezelf) of te gooien (`aim`, op een doelwit).
 - **Goud** is van de hele groep. Kopen voor de prijs, verkopen voor de halve prijs.
-- **Buit** van een verslagen monster: goud naar de groep, voorwerpen naar de held met de leegste rugzak.
+- **Buit** van een verslagen monster: XP meteen; goud en voorwerpen gaan in de buitpot en worden pas bij het **einde van het gevecht** uit de lijsten getrokken (14 december 2026). Goud naar de groep, voorwerpen naar de held met de leegste rugzak; wat nergens past, ligt in het kamp op de grond.
 - Geven mag altijd. (Open keuze, zie §9.)
 
 ### 5.11 Monsterbeurt zonder kaart

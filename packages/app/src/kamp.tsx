@@ -22,7 +22,7 @@ export function Kamp({ open }: { open: Open }) {
     <div class="lijst kamp" style={st(32, 446, 980, 330)} onClick={(e) => e.stopPropagation()}>
       <p class="disp kamp-kop">Tussen de gevechten</p>
       <p class="kamp-sub">
-        {v ? `${UITSLAG[v.uitslag]}${v.xp ? ` · +${v.xp} XP` : ""}${v.goud ? ` · +${v.goud} goud` : ""}${v.voorwerpen.length ? ` · buit: ${v.voorwerpen.join(", ")}` : ""}.` : "Rust uit, kijk in de rugzakken en zet het volgende gevecht klaar."}
+        {v ? `${UITSLAG[v.uitslag]}${v.xp ? ` · +${v.xp} XP` : ""}${v.goud ? ` · +${v.goud} goud` : ""}${v.voorwerpen.length ? ` · buit: ${opsomming(v.voorwerpen)}` : ""}.` : "Rust uit, kijk in de rugzakken en zet het volgende gevecht klaar."}
       </p>
       <div class="kamp-groep">
         {groep.map((w) => <Lid key={w.id} w={w} open={open} />)}
@@ -49,6 +49,9 @@ export function Kamp({ open }: { open: Open }) {
   );
 }
 
+/** hooguit vijf namen, de rest geteld */
+const opsomming = (namen: string[]) => namen.length <= 5 ? namen.join(", ") : `${namen.slice(0, 5).join(", ")} en ${namen.length - 5} meer`;
+
 function Lid({ w, open }: { w: Wezen; open: Open }) {
   const max = waarde(w, "leven", c), mmax = waarde(w, "mana", c);
   const talent = (w.open ?? 0) > 0;
@@ -68,7 +71,7 @@ export function Gewonnen() {
   return (
     <div class="lijst kamp gewonnen" style={st(32, 446, 980, 330)} onClick={(e) => e.stopPropagation()}>
       <p class="disp kamp-kop">Gewonnen!</p>
-      <p class="mb-tekst">Alle monsters zijn verslagen. De buit is verdeeld; wat nergens paste, ligt op de grond.</p>
+      <p class="mb-tekst">Alle monsters zijn verslagen. In het kamp wordt de buit getrokken en verdeeld; wat nergens past, ligt op de grond.</p>
       <div class="mb-knoppen">
         <div class="goudknop rel" onClick={() => doe((s, c) => eindeGevecht(s, c))}>Naar het kamp</div>
         <div class={`lijnknop rel ${sessie.kanTerug ? "" : "uit"}`} onClick={() => { if (sessie.kanTerug) sessie.terug(); }}>Terug</div>
