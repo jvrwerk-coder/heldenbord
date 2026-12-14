@@ -192,3 +192,50 @@ p{margin:0}
 .schakel.aan{background:rgba(207,169,94,.35);border-color:#cfa95e}.schakel.aan::after{left:33px;background:#d4ae6a}
 .instel{position:absolute;left:36px;right:36px;display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(138,116,88,.35)}
 .instel .n{font-size:21px}.instel .u{font-size:15px;color:#a59884;margin-top:2px}
+
+/* ---- vel 17: knoppen, vakken, lijnen en labels in hetzelfde brons (img/rand, 15 december 2026) ----
+   Uitgerekt met border-image (9-slice): hoeken scherp, kale middenstukken rekken op. Goud en rood zijn vooraf
+   getinte beelden (een filter zou de tekst mee kleuren). '.vel' ervoor, zodat dit wint van app.css. */
+
+/* hoofdknop (Beurt klaar, Rusten, Op tafel …): gouden plaat met punten; schaalt gelijkmatig met de hoogte (--h).
+   De punten steken buiten het vak (outset), het donkere vlak valt precies binnen de rail. */
+.vel .goudknop{--h:80px;--u:calc(var(--h) / 102);border-radius:0;border-style:solid;border-color:transparent;
+  border-width:calc(13 * var(--u)) calc(28 * var(--u));
+  border-image:url(../beeld/img/rand/hoofdknop-goud.webp) 13 54 / calc(13 * var(--u)) calc(54 * var(--u)) / 0 calc(26 * var(--u)) stretch;
+  background:radial-gradient(ellipse at 50% 30%,#634a20,#2a1d0c 80%) center / calc(100% + 4 * var(--u)) calc(100% - 20 * var(--u)) no-repeat border-box;
+  color:#f3dc9e;text-shadow:0 1px 2px #000;box-shadow:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.55))}
+.vel .goudknop.rust{--h:70px}.vel .goudknop.rel{--h:64px}.vel .goudknop.buit-knop{--h:56px}
+
+/* gewone knoppen en zijknoppen: knopplaat met kleine hoeken; goud als hij gekozen is of gloeit */
+.vel .lijnknop,.vel .lijst.zk{border-radius:0;border-style:solid;border-color:transparent;border-width:3px;
+  border-image:url(../beeld/img/rand/knop-plaat.webp) 26 / 7.8px stretch}
+.vel .lijst.zk{box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.vel .lijst.zk.goud,.vel .lijst.zk.gloei,.vel .lijnknop.aan{border-image-source:url(../beeld/img/rand/knop-plaat-goud.webp)}
+
+/* vakken (rugzak, gordel, uitrusting) */
+.vel .vak{border-style:solid;border-color:transparent;border-width:3.6px;border-image:url(../beeld/img/rand/vak.webp) 21 / 6.3px stretch}
+.vel .vak.gekozen{border-image-source:url(../beeld/img/rand/vak-goud.webp)}
+
+/* beurtvolgorde: munten; goud = aan de beurt, rood = monster */
+.vel .volg i{border:none;background:url(../beeld/img/rand/munt.webp) center / 100% 100% no-repeat,radial-gradient(circle closest-side,#1a1714 86%,transparent 90%)}
+.vel .volg i.nu{border:none;box-shadow:0 0 12px rgba(207,169,94,.45);background-image:url(../beeld/img/rand/munt-goud.webp),radial-gradient(circle closest-side,#2a2010 86%,transparent 90%)}
+.vel .volg i.m{background-image:url(../beeld/img/rand/munt-rood.webp),radial-gradient(circle closest-side,#1e1110 86%,transparent 90%)}
+
+/* labels: zwaarte en het intentiebordje boven een monster in een cartouche */
+.vel .zwaarte{border-radius:0;border-style:solid;border-color:transparent;border-width:3px 7px;
+  border-image:url(../beeld/img/rand/cartouche.webp) 32 34 / 9.6px 10.2px stretch}
+.vel .intentie{border-radius:0;border:3px solid transparent;border-width:3px 8px;box-shadow:none;background:#4e1710 padding-box;
+  border-image:url(../beeld/img/rand/cartouche-rood.webp) 32 34 / 9.6px 10.2px stretch;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+
+/* middenlijn: twee bronzen rails met een speerpunt aan elk eind (rail en lijn-eind van vel 16) */
+.vel .midden{border-top-color:transparent;border-bottom-color:transparent}
+.vel .midden::before,.vel .midden::after{content:'';position:absolute;left:0;right:0;height:12px;pointer-events:none;
+  background:url(../beeld/img/rand/lijn-eind-links.webp) left center / auto 11px no-repeat,url(../beeld/img/rand/lijn-eind.webp) right center / auto 11px no-repeat,
+  url(../beeld/img/rand/rail-boven.webp) center / calc(100% - 80px) 6.8px no-repeat}
+.vel .midden::before{top:-6.5px}.vel .midden::after{bottom:-6.5px}
+
+/* lege plekken: vier hoekbeugels in plaats van een stippellijn */
+.vel .leeg,.vel .lijst .leegvak{border-color:transparent;border-style:solid;
+  background:url(../beeld/img/rand/leeg-hoek.webp) 0 0 / 22px auto no-repeat,url(../beeld/img/rand/leeg-hoek-rb.webp) 100% 0 / 22px auto no-repeat,
+  url(../beeld/img/rand/leeg-hoek-lo.webp) 0 100% / 22px auto no-repeat,url(../beeld/img/rand/leeg-hoek-ro.webp) 100% 100% / 22px auto no-repeat}
+.vel .lijst .leegvak{background-size:15px auto,15px auto,15px auto,15px auto}

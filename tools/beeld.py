@@ -187,13 +187,37 @@ def strak(rgba: np.ndarray) -> Image.Image:
 
 def rails(doel: Path, spec: dict) -> None:
     """Rechte stukken rail, geknipt uit de hoeken zelf: de CSS-rand wordt zo hetzelfde metaal als het ornament.
-    spec: naam -> [bronbeeld, x0, y0, x1, y1] of [bronbeeld, "spiegel"]. De rail houdt dezelfde afstand tot de beeldrand als in de hoek,
+    spec: naam -> [bronbeeld, x0, y0, x1, y1], [bronbeeld, "spiegel" | "spiegel-x" | "spiegel-xy"] of [bronbeeld, "goud" | "rood"]. De rail houdt dezelfde afstand tot de beeldrand als in de hoek,
     zodat hij in de app op dezelfde schaal precies op de rail van de hoek aansluit."""
     for naam, (bron, *vak) in spec.items():
         im = Image.open(doel / f"{bron}.webp").convert("RGBA")
-        # ["bron", "spiegel"]: boven-onder gespiegeld (alleen voor kleine stukken: daar valt het omgekeerde licht niet op)
-        im = im.transpose(Image.FLIP_TOP_BOTTOM) if vak == ["spiegel"] else im.crop(tuple(vak))
+        if vak == ["spiegel"]:  # boven-onder (alleen voor kleine stukken: daar valt het omgekeerde licht niet op)
+            im = im.transpose(Image.FLIP_TOP_BOTTOM)
+        elif vak == ["spiegel-x"]:  # links-rechts
+            im = im.transpose(Image.FLIP_LEFT_RIGHT)
+        elif vak == ["spiegel-xy"]:
+            im = im.transpose(Image.ROTATE_180)
+        elif len(vak) == 1 and vak[0] in TINTEN:  # vooraf getint: een CSS-filter zou ook de tekst in een knop kleuren
+            im = tint(im, TINTEN[vak[0]])
+        else:
+            im = im.crop(tuple(vak))
         im.save(doel / f"{naam}.webp", "WEBP", lossless=True)
+
+
+# brons → goud of rood: helderheid van het brons, op een kleurverloop van donker via midden naar licht
+TINTEN = {
+    "goud": [(34, 23, 8), (176, 130, 52), (252, 226, 156)],
+    "rood": [(26, 6, 4), (146, 38, 25), (236, 140, 108)],
+}
+
+
+def tint(im: Image.Image, stops: list) -> Image.Image:
+    a = np.asarray(im, dtype=np.float32)
+    l = np.clip((a[..., :3] @ np.array([0.299, 0.587, 0.114])) / 255 * 1.7, 0, 1)
+    s0, s1, s2 = (np.array(c, dtype=np.float32) for c in stops)
+    t = l[..., None]
+    rgb = np.where(t < 0.5, s0 + (s1 - s0) * (t / 0.5), s1 + (s2 - s1) * ((t - 0.5) / 0.5))
+    return Image.fromarray(np.dstack([rgb, a[..., 3]]).round().astype(np.uint8), "RGBA")
 
 
 def controlevel(beelden: list[tuple[str, Image.Image]], n: int) -> Image.Image:

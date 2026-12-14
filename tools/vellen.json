@@ -626,5 +626,28 @@
       "ridder-groei",
       "bard-groei"
     ]
+  },
+  "vel17": {
+    "n": 3,
+    "map": "rand",
+    "strak": true,
+    "namen": [
+      "portret-boog", "portret-klein", "balk-koker",
+      "knop-plaat", "hoofdknop", "vak",
+      "munt", "cartouche", "leeg-hoek"
+    ],
+    "rails": {
+      "hoofdknop-goud": ["hoofdknop", "goud"],
+      "knop-plaat-goud": ["knop-plaat", "goud"],
+      "vak-goud": ["vak", "goud"],
+      "portret-boog-goud": ["portret-boog", "goud"],
+      "munt-goud": ["munt", "goud"],
+      "munt-rood": ["munt", "rood"],
+      "cartouche-rood": ["cartouche", "rood"],
+      "leeg-hoek-rb": ["leeg-hoek", "spiegel-x"],
+      "leeg-hoek-lo": ["leeg-hoek", "spiegel"],
+      "leeg-hoek-ro": ["leeg-hoek", "spiegel-xy"],
+      "lijn-eind-links": ["lijn-eind", "spiegel-x"]
+    }
   }
 }

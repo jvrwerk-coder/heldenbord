@@ -451,7 +451,8 @@ Ruwe vellen staan in `art/ruw/` (niet in git); `python tools/beeld.py` knipt ze,
 | 14 | zwaard, schild, boog, staf in 4 graden (`-gewoon`, `-fijn`, `-magisch`, `-duister`) | gekoppeld aan zeldzaamheid (fijn = ongewoon, magisch = zeldzaam, duister = legendarisch) |
 | 15 | 9 treffer-effecten over een portret (`icoon/treffer-*`, zwart + wit = exacte doorzichtigheid) | gekoppeld: bij elke klap licht het effect kort op over het portret, gekozen uit de reden (vuur, ijs, gif, bliksem, wind, pijl, steen, magie; anders snee) |
 | 16 | 9 ornamenten voor de omlijsting (`rand/hoek-groot-boven` … `band-eind`, zwart + wit, strak bijgesneden) | gekoppeld in `stijl/nevel.css`: hoeken op elke `.lijst` (groot op panelen, kamp en monsterbeurt; klein op de rest), ring om de ronde icoonknoppen, tint brons/goud/rood. Kroon, edelsteen, lijn-eind en band-eind nog niet in gebruik |
-| 17, 18 | de rest van de interface in brons: portretlijsten, balken, knoppen, vakken, munt, cartouche, tabs, schakelaar, bordje, zegel | **ontbreekt** (zwart én wit) |
+| 17 | gevechtsscherm in brons (`rand/portret-boog` … `leeg-hoek`, zwart + wit, plus getinte en gespiegelde varianten via `"rails"`) | gekoppeld in `stijl/nevel.css` (9-slice met `border-image`): hoofdknop op elke `.goudknop`, knopplaat op `.lijnknop` en `.lijst.zk`, vak, munten in de beurtvolgorde, cartouche om zwaarte en intentie, middenlijn met rail en speerpunten, hoekbeugels om lege plekken. **Nog niet:** portret-boog, portret-klein en balk-koker (de nieuwe groepsbalk is nog in aanbouw). Let op: de knopen in portret-klein en leeg-hoek lijken op een triquetra |
+| 18 | panelen en bediening: tabs, liggende balk, schakelaar, ronde knop, hangbordje, zegel | **ontbreekt** (zwart én wit) |
 | sfeer | perkament en mistachtergrond | gekoppeld (automatisch) |
 
 ## Volgorde van maken
