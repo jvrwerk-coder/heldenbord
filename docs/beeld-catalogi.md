@@ -312,6 +312,36 @@ Themes, row by row: fire, ice, lightning, wind / healing, blessing, protection, 
 
 Voor sigils is het "zwarte" vel niet nodig: zwarte inkt op wit is met één drempel al transparant te maken.
 
+## Vel 13 — Omlijsting: ornamenten van metaal (`rand/`, 3×3)
+
+**Achtergrond: ZWART.** In de app staat dit op: de donkere omlijsting van panelen, knoppen, titels en banden. Een eventueel randje valt daar weg tegen het donker. **Vraag hier wél ook de witte versie** (werkwijze stap 4): de diepe groeven in donker metaal zijn bijna zwart en zouden anders als gaten wegvallen.
+
+Negen stukken die samen alle omlijstingen aankleden. De rechte randen blijven de dunne CSS-lijn; alleen hoeken, kronen en zettingen zijn beeld. Elk stuk wordt in de app gespiegeld (alleen links ↔ rechts), geschaald en getint (gewoon, goud = gekozen of aan de beurt, rood = monster). Daarom:
+
+- **Licht recht van boven.** Dan klopt het licht na links-rechts spiegelen nog. Boven-onder spiegelen kan niet (reliëf lijkt dan ingedrukt), dus onder krijgt een eigen stuk.
+- **Donker, neutraal brons.** Goud is in Nevel een betekenis; de app maakt het goud met een tint, alleen waar het hoort.
+- **Rails die recht ophouden.** Elk stuk loopt uit in een dunne rechte rail met een vlakke snede, zodat de CSS-lijn er naadloos op aansluit.
+- **Geen slagschaduw.** Die zet de app eronder met `drop-shadow`, zodat hij altijd dezelfde kant op valt.
+
+| | 1 | 2 | 3 |
+| --- | --- | --- | --- |
+| **A** | hoek-groot-boven (linksboven) | hoek-groot-onder (linksonder) | kroon-boven |
+| **B** | kroon-onder | medaillon-ring | edelsteen |
+| **C** | hoek-klein (linksboven) | lijn-eind (rechts) | band-eind (rechts) |
+
+```text
+A sprite sheet: a square image (1:1) divided into an even 3×3 grid of equal square cells, with generous empty black margin around each object so no object touches a cell edge or another object. One object per cell, all at the same scale and centred, ordered row by row, left to right. No grid lines, no borders, no text, no numbers, no labels.
+Hand-painted ornamental metalwork pieces for a dark fantasy game interface, in the style of late-1990s classic computer RPG interfaces: separate building blocks, never an assembled frame. Material: aged, dark, slightly blackened bronze with deep engraved lines, raised embossed relief, gothic scrollwork and pointed leaf shapes, finely worn edges. Keep the colour neutral and desaturated, medium-dark brown-bronze with only subtle warm highlights, no bright gold, no chrome, no silver: the pieces will be recoloured later. Front-facing orthographic view, flat like a relief, no perspective.
+Lighting: soft light coming from DIRECTLY ABOVE (not from the left or right), identical for every piece, so each piece looks correct when mirrored left to right.
+Every rail is a thin straight bar of the same thickness in every piece, and wherever a piece must connect to a border line, that rail ends in a clean flat straight cut.
+Plain flat pure black background (#000000). Light every object with a soft warm rim light along its edges, so that dark parts stay clearly separated from the black background. Nothing may spill onto the background: no cast shadows, no haze, no glow beyond the object itself. No religious symbols: no crosses, no fleur-de-lis, no pentagrams, no stars of David. No skulls, no wings, no faces.
+Row 1: a large ornate TOP-LEFT frame corner: an L-shape with a richly carved corner piece, one thin rail running to the right along the top and one thin rail running down along the left, both ending in flat cuts, the open inner side towards the bottom right; a large ornate BOTTOM-LEFT frame corner in the same design: one thin rail running to the right along the bottom and one running up along the left, both ending in flat cuts, the open inner side towards the top right; a TOP-CENTRE crest ornament, perfectly symmetrical left to right, a pointed gothic crest rising upwards from a thin horizontal rail that runs out to both sides and ends in flat cuts, flat underside.
+Row 2: a BOTTOM-CENTRE ornament, perfectly symmetrical left to right, smaller and simpler than the crest, hanging downwards from a thin horizontal rail that runs out to both sides and ends in flat cuts, flat top side; an empty round medallion ring of carved bronze, moderately thick, the centre completely empty and pure black; a single round faceted deep red gemstone held in a small bronze claw setting.
+Row 3: a SMALL, SIMPLE TOP-LEFT frame corner with few bold details that stay readable at tiny size, one short rail to the right and one short rail downwards, both ending in flat cuts; a horizontal LINE ENDING: a thin rail entering from the left with a flat cut on its left end, finishing on the right in a pointed leaf-shaped spear tip; the RIGHT END of a horizontal metal banner plate: a short straight band of flat bronze plate, open on the left side with a flat vertical cut, finishing on the right in a notched swallow-tail point.
+```
+
+Opslaan als `art/ruw/vel13_zwart.png` en `art/ruw/vel13_wit.png`. De omlijsting in de app gebruikt nog geen beelden: dat moet nog gekoppeld worden (spiegelen, tint, `drop-shadow`).
+
 ## Sfeer (één beeld, geen raster)
 
 **`sfeer/perkament.webp`** — kaarttextuur
@@ -342,6 +372,7 @@ Ruwe vellen staan in `art/ruw/` (niet in git). Alle vellen hebben een schoon ras
 | 7 familiars | `vel07_zwart.jpeg` | klaar |
 | 8 – 11b monsters | `vel08` t/m `vel11b_zwart.jpeg` | klaar: alle 38 wezens uit het bestiarium plus 7 extra beesten |
 | 12 sigils | — | **ontbreekt** |
+| 13 omlijsting | — | **ontbreekt** (zwart én wit) |
 | sfeer perkament, tafel | — | **ontbreekt** |
 
 ## Volgorde van maken
