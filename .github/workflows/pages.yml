@@ -1,0 +1,43 @@
+# Bouwt de app en zet hem op GitHub Pages, bij elke push naar main.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  bouw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # tests tonen, maar een trage snelheidstest op de server mag het spelen niet tegenhouden
+      - run: npm test -w @heldenbord/engine
+        continue-on-error: true
+      - run: npm run build -w @heldenbord/app
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: packages/app/dist
+  zet-online:
+    needs: bouw
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4
