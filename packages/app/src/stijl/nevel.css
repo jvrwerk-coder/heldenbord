@@ -99,13 +99,24 @@ p{margin:0}
 .pm span{width:52px;height:52px;border-radius:50%;border:2px solid #4e3a24;display:inline-flex;align-items:center;justify-content:center;font-family:'Alegreya Sans';font-size:30px;color:#4e3a24}
 
 /* omlijsting: alles wat geen kaart is (panelen, menu's, knoppen, het heldenboek) */
-.lijst{position:absolute;color:#ebe6dc;background:linear-gradient(180deg,rgba(30,27,24,.95),rgba(15,14,13,.95));border:1.5px solid #8a7458;border-radius:6px;
+.lijst{position:absolute;color:#ebe6dc;background:linear-gradient(180deg,rgba(30,27,24,.95),rgba(15,14,13,.95));border:var(--rd) solid #54412f;border-radius:6px;
   box-shadow:0 12px 30px rgba(0,0,0,.65),inset 0 0 0 4px rgba(10,10,11,.85),inset 0 0 0 5px rgba(207,169,94,.3)}
-.lijst::after{content:'';position:absolute;inset:-6px;pointer-events:none;background:
-  radial-gradient(circle,#e3c07a 0 2.5px,#6b4c18 3.5px,transparent 4.5px) 0 0/12px 12px no-repeat,
-  radial-gradient(circle,#e3c07a 0 2.5px,#6b4c18 3.5px,transparent 4.5px) 100% 0/12px 12px no-repeat,
-  radial-gradient(circle,#e3c07a 0 2.5px,#6b4c18 3.5px,transparent 4.5px) 0 100%/12px 12px no-repeat,
-  radial-gradient(circle,#e3c07a 0 2.5px,#6b4c18 3.5px,transparent 4.5px) 100% 100%/12px 12px no-repeat}
+/* Hoeken van gegoten brons (vel 16, img/rand). ::before draagt de linkerhoeken, ::after dezelfde gespiegeld:
+   het licht valt van boven, dus alleen links-rechts spiegelen. De rechte rand is de CSS-lijn (--rd dik);
+   de rail van een hoek valt er precies op (--rs = hoe ver het ornament buiten de lijn steekt).
+   Tint via --tint: brons gewoon, goud = gekozen of aan de beurt, rood = monster. */
+.lijst{--rd:2.5px;--hk:26px;--rs:1.3px;--hb:url(../beeld/img/rand/hoek-klein.webp);--ho:url(../beeld/img/rand/hoek-groot-onder.webp)}
+.lijst.paneel,.lijst.kamp,.lijst.monsterbeurt{--rd:4px;--hk:76px;--rs:3.8px;--hb:url(../beeld/img/rand/hoek-groot-boven.webp)}
+.lijst::before,.lijst::after{content:'';position:absolute;inset:calc(0px - var(--rd) - var(--rs));pointer-events:none;z-index:1;
+  background:var(--hb) 0 0/var(--hk) var(--hk) no-repeat,var(--ho) 0 100%/var(--hk) var(--hk) no-repeat;
+  filter:var(--tint,) drop-shadow(0 2px 2px rgba(0,0,0,.8))}
+.lijst::after{transform:scaleX(-1)}
+.lijst.goud,.lijst.gloei{--tint:sepia(.55) saturate(2.4) brightness(1.5)}
+.lijst.rood{--tint:sepia(1) saturate(4.5) hue-rotate(-48deg) brightness(.78)}
+/* ronde icoonknop: de medaillonring van brons in plaats van een lijn */
+.lijst.rond.ik{border-color:transparent}
+.lijst.rond.ik::before{display:none}
+.lijst.rond.ik::after{display:block;inset:-11px;transform:none;background:url(../beeld/img/rand/medaillon-ring.webp) center/contain no-repeat}
 
 /* ---- slijtage: zes sjablonen, vast per kaart gekozen (hash van de naam), zodat geen twee kaarten gelijk ogen ---- */
 .pk.r3::before{filter:url(#rafel3) drop-shadow(0 10px 14px rgba(0,0,0,.7))}
@@ -125,10 +136,10 @@ p{margin:0}
   radial-gradient(circle,#8a5a12 0 3px,transparent 4px) 0 0/14px 14px no-repeat,radial-gradient(circle,#8a5a12 0 3px,transparent 4px) 100% 0/14px 14px no-repeat,
   radial-gradient(circle,#8a5a12 0 3px,transparent 4px) 0 100%/14px 14px no-repeat,radial-gradient(circle,#8a5a12 0 3px,transparent 4px) 100% 100%/14px 14px no-repeat}
 .k-voorwerp::after{border-width:1.5px!important;outline:1px solid rgba(60,35,15,.35);outline-offset:-6px}
-.lijst.rond{border-radius:50%}.lijst.rond::after{display:none}
-.lijst.kp::after,.lijst.zk::after,.lijst.tab::after{display:none}
-.lijst.goud,.lijst.gloei{border-color:#cfa95e;box-shadow:0 12px 30px rgba(0,0,0,.65),0 0 16px rgba(207,169,94,.35),inset 0 0 0 4px rgba(10,10,11,.85),inset 0 0 0 5px rgba(207,169,94,.45)}
-.lijst.rood{border-color:#b0402f;box-shadow:0 12px 30px rgba(0,0,0,.65),inset 0 0 0 4px rgba(10,10,11,.85),inset 0 0 0 5px rgba(176,64,47,.4)}
+.lijst.rond{border-radius:50%}.lijst.rond::before,.lijst.rond::after{display:none}
+.lijst.kp::before,.lijst.zk::before,.lijst.tab::before,.lijst.kp::after,.lijst.zk::after,.lijst.tab::after{display:none}
+.lijst.goud,.lijst.gloei{border-color:#b08a45;box-shadow:0 12px 30px rgba(0,0,0,.65),0 0 16px rgba(207,169,94,.35),inset 0 0 0 4px rgba(10,10,11,.85),inset 0 0 0 5px rgba(207,169,94,.45)}
+.lijst.rood{border-color:#8e3424;box-shadow:0 12px 30px rgba(0,0,0,.65),inset 0 0 0 4px rgba(10,10,11,.85),inset 0 0 0 5px rgba(176,64,47,.4)}
 .lijst .sub,.lijst .zacht{color:#b8b1a5}
 .lijst b{color:#f0c676}
 .lijst .harten{color:#e07a6c}.lijst .harten b{color:#ebe6dc}
