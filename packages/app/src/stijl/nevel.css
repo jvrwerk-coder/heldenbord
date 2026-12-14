@@ -8,6 +8,8 @@ p{margin:0}
 .blok{width:1280px;margin:0 0 24px}
 .vel{position:relative;width:1280px;height:800px;overflow:hidden;color:#d9ccb2;
   background:linear-gradient(180deg,#151516 0%,#0f0f10 55%,#0a0a0b 100%)}
+/* de mist drijft en golft; op een geschaald scherm valt zijn rand soms op een halve pixel en knippert dan: rondom 2 px wegknippen */
+.vel{clip-path:inset(2px)}
 .uitleg{height:80px;padding:12px 28px;font-size:17px;color:#cbbfa8;background:#17150f;line-height:1.35;border-top:1px solid #3b3326}
 .uitleg b{color:#c8a362}
 .uitleg .titel{font-family:Kopcijfers,'IM Fell English SC',serif;color:#d9ccb2;font-size:19px;margin-right:10px}
