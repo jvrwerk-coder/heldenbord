@@ -322,6 +322,25 @@ A seamless tileable texture of old damaged parchment, colour around #c4ab7c, sof
 A very dark, almost black background (#0d0b0a) with soft drifting dark grey-blue mist clouds, subtle and calm, low contrast, no objects, no light sources, no text. Wide 16:10 image for a tablet.
 ```
 
+## Stand (14 december 2026)
+
+Ruwe vellen staan in `art/ruw/` (niet in git). Alle vellen hebben een schoon raster: geen beeld loopt over een rasterlijn, geen watermerk.
+
+| Vel | Bestand | Stand |
+| --- | --- | --- |
+| 1 basisiconen | `vel01_zwart.jpeg` | klaar (`vel01_wit_ouder.jpeg` is een eerdere witte versie, ander beeld, niet te koppelen) |
+| 2 uitrusting | `vel02_zwart.jpeg` | klaar |
+| 2b materialen | — | **ontbreekt** |
+| 3 acties en spreuken | `vel03_wit.jpeg` | klaar; *zegen* en *beschermen* zijn heel licht en kunnen bij het uitknippen van wit te vaag worden |
+| 4 toestanden | — | **ontbreekt** |
+| 5 drankjes | `vel05_zwart.jpeg` | klaar |
+| 6 helden | `vel06_zwart.jpeg` | klaar |
+| 6b volken | `vel06b_zwart.jpeg` | klaar; de centaur (rechtsonder) is alleen een man zonder hemd, geen paardenlijf te zien |
+| 7 familiars | `vel07_zwart.jpeg` | klaar |
+| 8 – 11b monsters | `vel08` t/m `vel11b_zwart.jpeg` | klaar: alle 38 wezens uit het bestiarium plus 7 extra beesten |
+| 12 sigils | — | **ontbreekt** |
+| sfeer perkament, tafel | — | **ontbreekt** |
+
 ## Volgorde van maken
 
 1. Vel 1 (16 basisiconen) — vervangt de meeste tekeningen in één keer. Vel 2b pas als de buit om zulke materialen vraagt.
