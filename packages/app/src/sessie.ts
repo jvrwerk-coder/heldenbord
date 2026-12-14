@@ -20,9 +20,13 @@ function startStand(): GameState {
   return s;
 }
 
-/** oudere opslag (vóór de beeldlaag) had geen beeld per wezen: neem het van de soort */
+/**
+ * Beelden volgen altijd de content: een bewaard spel neemt bij het laden het beeld van de soort over.
+ * Zo krijgt ook een lopend spel nieuwe plaatjes, en oudere opslag (vóór de beeldlaag) krijgt er een.
+ * Een soort die de content niet (meer) kent, houdt zijn eigen beeld.
+ */
 function vulBeelden(s: GameState): GameState {
-  for (const w of s.wezens) w.beeld ??= content.wezens[w.soort]?.beeld;
+  for (const w of s.wezens) w.beeld = content.wezens[w.soort]?.beeld ?? w.beeld;
   return s;
 }
 

@@ -68,7 +68,7 @@
    1,
    1
   ],
-  "icon": "fles/leven",
+  "icon": "fles/kracht",
   "graded": "potion",
   "use": {
    "type": "buff",
@@ -85,7 +85,6 @@
   "tags": [
    "buff"
   ],
-  "tint": "vuur",
   "belt": true
  },
  "potion-swiftness": {
@@ -99,7 +98,7 @@
    1,
    1
   ],
-  "icon": "fles/mana",
+  "icon": "fles/snelheid",
   "graded": "potion",
   "use": {
    "type": "buff",
@@ -116,7 +115,6 @@
   "tags": [
    "buff"
   ],
-  "tint": "lucht",
   "belt": true
  },
  "potion-toughness": {
@@ -230,7 +228,7 @@
    1,
    1
   ],
-  "icon": "fles/leven",
+  "icon": "fles/gif",
   "nlHet": true,
   "use": {
    "type": "cure",
@@ -239,7 +237,6 @@
   "tags": [
    "cure"
   ],
-  "tint": "gif",
   "belt": true
  },
  "scroll-fire": {
@@ -456,7 +453,7 @@
    1,
    1
   ],
-  "icon": "icoon/boog",
+  "icon": "icoon/pijlkoker",
   "use": {
    "type": "poison",
    "ranged": true
@@ -477,7 +474,7 @@
    1,
    1
   ],
-  "icon": "icoon/edelsteen",
+  "icon": "fles/mana",
   "use": {
    "type": "special",
    "what": "smoke"
@@ -924,10 +921,11 @@
    1,
    1
   ],
-  "icon": "icoon/ring",
+  "icon": "icoon/buidel",
   "tags": [
    "trinket"
-  ]
+  ],
+  "tint": "goud"
  },
  "crystal-bell": {
   "name": "Crystal Bell",
@@ -957,11 +955,12 @@
    1,
    1
   ],
-  "icon": "icoon/ring",
+  "icon": "icoon/amulet",
   "nlHet": true,
   "tags": [
    "trinket"
-  ]
+  ],
+  "tint": "goud"
  },
  "embroidered-banner": {
   "name": "Embroidered Banner",
@@ -1008,7 +1007,7 @@
    1,
    1
   ],
-  "icon": "icoon/rugzak",
+  "icon": "icoon/buidel",
   "nlHet": true,
   "tags": [
    "trade"
@@ -1077,7 +1076,7 @@
    1,
    1
   ],
-  "icon": "icoon/rugzak",
+  "icon": "icoon/buidel",
   "nlHet": true,
   "tags": [
    "trade"

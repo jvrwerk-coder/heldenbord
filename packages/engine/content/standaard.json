@@ -152,25 +152,20 @@
   "veer": {
    "naam": "Vliegend",
    "beeld": {
-    "van": "icoon/groei",
-    "tint": "lucht"
+    "van": "icoon/wind"
    },
    "toestand": "vliegend"
   },
   "vliegend": {
    "naam": "Vliegend",
    "beeld": {
-    "van": "icoon/groei",
-    "tint": "lucht"
+    "van": "icoon/wind"
    },
    "toestand": "vliegend"
   },
   "kreet": {
    "naam": "Strijdkreet",
-   "beeld": {
-    "van": "icoon/groei",
-    "tint": "vuur"
-   },
+   "beeld": "icoon/strijdkreet",
    "duur": 2,
    "mods": [
     {
@@ -183,7 +178,7 @@
   "snel": {
    "naam": "Versneld",
    "beeld": {
-    "van": "icoon/groei",
+    "van": "icoon/laarzen",
     "tint": "lucht"
    },
    "duur": 2,
@@ -204,10 +199,7 @@
   },
   "ijs": {
    "naam": "Bevroren",
-   "beeld": {
-    "van": "icoon/ijs",
-    "tint": "ijs"
-   },
+   "beeld": "icoon/ijs",
    "duur": 2,
    "toestand": "bevroren",
    "hard": true
@@ -233,20 +225,14 @@
   },
   "gif": {
    "naam": "Vergiftigd",
-   "beeld": {
-    "van": "icoon/blad",
-    "tint": "gif"
-   },
+   "beeld": "icoon/gif",
    "duur": 3,
    "toestand": "vergiftigd",
    "tick": 1
   },
   "kikker": {
    "naam": "Kikker",
-   "beeld": {
-    "van": "icoon/rol",
-    "tint": "woud"
-   },
+   "beeld": "icoon/kikker",
    "duur": 3,
    "toestand": "kikker",
    "mods": [
@@ -273,10 +259,7 @@
   },
   "zegen": {
    "naam": "Zegen",
-   "beeld": {
-    "van": "icoon/ring",
-    "tint": "goud"
-   },
+   "beeld": "icoon/zegen",
    "duur": 3,
    "mods": [
     {
@@ -288,10 +271,7 @@
   },
   "bescherm": {
    "naam": "Beschermd",
-   "beeld": {
-    "van": "icoon/schild",
-    "tint": "goud"
-   },
+   "beeld": "icoon/beschermen",
    "duur": 1,
    "mods": [
     {
@@ -324,8 +304,8 @@
   "dolk": {
    "naam": "Dolk",
    "beeld": {
-    "van": "icoon/zwaard",
-    "maat": 0.72
+    "van": "icoon/dolk",
+    "maat": 0.85
    },
    "vorm": [
     1,
@@ -339,11 +319,7 @@
   },
   "bijl": {
    "naam": "Strijdbijl",
-   "beeld": {
-    "van": "icoon/zwaard",
-    "tint": "ijzer",
-    "maat": 1.1
-   },
+   "beeld": "icoon/bijl",
    "vorm": [
     2,
     3
@@ -394,10 +370,7 @@
   },
   "malie": {
    "naam": "Maliënkolder",
-   "beeld": {
-    "van": "icoon/mantel",
-    "tint": "ijzer"
-   },
+   "beeld": "icoon/malien",
    "vorm": [
     2,
     3
@@ -410,9 +383,8 @@
   "helm": {
    "naam": "IJzeren helm",
    "beeld": {
-    "van": "icoon/schild",
-    "tint": "ijzer",
-    "maat": 0.8
+    "van": "icoon/helm",
+    "tint": "ijzer"
    },
    "vorm": [
     2,
@@ -426,9 +398,7 @@
   "laarzen": {
    "naam": "Leren laarzen",
    "beeld": {
-    "van": "icoon/mantel",
-    "tint": "woud",
-    "maat": 0.7
+    "van": "icoon/laarzen"
    },
    "vorm": [
     2,
@@ -574,10 +544,7 @@
   },
   "ijsbom": {
    "naam": "IJsbom",
-   "beeld": {
-    "van": "icoon/edelsteen",
-    "tint": "ijs"
-   },
+   "beeld": "icoon/edelsteen",
    "prijs": 10,
    "tekst": "bevriest een doelwit",
    "gebruik": {
@@ -666,7 +633,7 @@
  "acties": {
   "aanval": {
    "naam": "Aanvallen",
-   "beeld": "icoon/zwaard",
+   "beeld": "icoon/aanval",
    "doel": "vijand",
    "stappen": [
     {
@@ -677,10 +644,7 @@
   },
   "vuur": {
    "naam": "Vuur",
-   "beeld": {
-    "van": "icoon/vlam",
-    "tint": "vuur"
-   },
+   "beeld": "icoon/vuurbal",
    "spreuk": true,
    "kost": 1,
    "doel": "ieder",
@@ -704,10 +668,7 @@
   },
   "ijs": {
    "naam": "IJs",
-   "beeld": {
-    "van": "icoon/ijs",
-    "tint": "ijs"
-   },
+   "beeld": "icoon/ijspijl",
    "spreuk": true,
    "kost": 2,
    "doel": "ieder",
@@ -727,10 +688,7 @@
   },
   "genees": {
    "naam": "Genees",
-   "beeld": {
-    "van": "icoon/blad",
-    "tint": "woud"
-   },
+   "beeld": "icoon/genees",
    "spreuk": true,
    "kost": 2,
    "doel": "vriend",
@@ -746,7 +704,7 @@
   },
   "kikker": {
    "naam": "Kikker",
-   "beeld": "icoon/rol",
+   "beeld": "icoon/kikker",
    "spreuk": true,
    "kost": 3,
    "doel": "ieder",
@@ -762,7 +720,7 @@
   },
   "zegen": {
    "naam": "Zegen",
-   "beeld": "icoon/ring",
+   "beeld": "icoon/zegen",
    "spreuk": true,
    "kost": 2,
    "doel": "vriend",
@@ -777,10 +735,7 @@
   },
   "snel": {
    "naam": "Versnellen",
-   "beeld": {
-    "van": "icoon/groei",
-    "tint": "lucht"
-   },
+   "beeld": "icoon/wind",
    "spreuk": true,
    "kost": 2,
    "doel": "vriend",
@@ -795,7 +750,7 @@
   },
   "tele": {
    "naam": "Teleporteren",
-   "beeld": "icoon/boek",
+   "beeld": "icoon/teleport",
    "spreuk": true,
    "kost": 1,
    "doel": "geen",
@@ -809,7 +764,7 @@
   },
   "slag": {
    "naam": "Schildslag",
-   "beeld": "icoon/schild",
+   "beeld": "icoon/schildslag",
    "doel": "vijand",
    "stappen": [
     {
@@ -825,10 +780,7 @@
   },
   "kreet": {
    "naam": "Strijdkreet",
-   "beeld": {
-    "van": "icoon/groei",
-    "tint": "vuur"
-   },
+   "beeld": "icoon/strijdkreet",
    "doel": "geen",
    "stappen": [
     {
@@ -841,10 +793,7 @@
   },
   "bescherm": {
    "naam": "Beschermen",
-   "beeld": {
-    "van": "icoon/schild",
-    "tint": "goud"
-   },
+   "beeld": "icoon/beschermen",
    "doel": "vriend",
    "stappen": [
     {
@@ -894,7 +843,7 @@
   },
   "snelvoet": {
    "naam": "Snelvoetig",
-   "beeld": "icoon/groei",
+   "beeld": "icoon/laarzen",
    "klasse": "alle",
    "max": 1,
    "tekst": "+1 vakje lopen",
@@ -906,7 +855,7 @@
   },
   "vlug": {
    "naam": "Vlugge hand",
-   "beeld": "icoon/zwaard",
+   "beeld": "icoon/dolk",
    "klasse": "alle",
    "max": 2,
    "tekst": "+1 aanvalssnelheid: eerder aan de beurt",
@@ -930,7 +879,7 @@
   },
   "kikker": {
    "naam": "Kikkerspreuk",
-   "beeld": "icoon/rol",
+   "beeld": "icoon/kikker",
    "klasse": "magie",
    "max": 1,
    "tekst": "Nieuwe spreuk: maak iemand 3 rondes kikker",
@@ -942,7 +891,7 @@
   },
   "zegen": {
    "naam": "Zegening",
-   "beeld": "icoon/ring",
+   "beeld": "icoon/zegen",
    "klasse": "magie",
    "max": 1,
    "tekst": "Nieuwe spreuk: 30% minder schade voor een vriend",
@@ -954,10 +903,7 @@
   },
   "genees": {
    "naam": "Genezer",
-   "beeld": {
-    "van": "icoon/blad",
-    "tint": "woud"
-   },
+   "beeld": "icoon/genees",
    "klasse": "magie",
    "max": 1,
    "tekst": "Nieuwe spreuk: +3 leven voor een vriend",
@@ -969,10 +915,7 @@
   },
   "snel": {
    "naam": "Haast",
-   "beeld": {
-    "van": "icoon/groei",
-    "tint": "lucht"
-   },
+   "beeld": "icoon/wind",
    "klasse": "magie",
    "max": 1,
    "tekst": "Nieuwe spreuk: een vriend dubbel zo snel",
@@ -984,7 +927,7 @@
   },
   "tele": {
    "naam": "Teleportatie",
-   "beeld": "icoon/boek",
+   "beeld": "icoon/teleport",
    "klasse": "magie",
    "max": 1,
    "tekst": "Nieuwe spreuk: spring tot 4 vakjes, door muren",
@@ -997,8 +940,7 @@
   "heetvuur": {
    "naam": "Heet vuur",
    "beeld": {
-    "van": "icoon/vlam",
-    "tint": "vuur",
+    "van": "icoon/vuurbal",
     "teken": "icoon/groei"
    },
    "klasse": "magie",
@@ -1018,8 +960,7 @@
   "diepvries": {
    "naam": "Diepvries",
    "beeld": {
-    "van": "icoon/ijs",
-    "tint": "ijs",
+    "van": "icoon/ijspijl",
     "teken": "icoon/groei"
    },
    "klasse": "magie",
@@ -1058,7 +999,7 @@
   },
   "slag": {
    "naam": "Schildslag",
-   "beeld": "icoon/schild",
+   "beeld": "icoon/schildslag",
    "klasse": "strijd",
    "max": 1,
    "tekst": "Nieuwe actie: 1 schade en verdoven",
@@ -1070,10 +1011,7 @@
   },
   "kreet": {
    "naam": "Strijdkreet",
-   "beeld": {
-    "van": "icoon/groei",
-    "tint": "vuur"
-   },
+   "beeld": "icoon/strijdkreet",
    "klasse": "strijd",
    "max": 1,
    "tekst": "Nieuwe actie: +2 kracht voor 2 rondes",
@@ -1085,10 +1023,7 @@
   },
   "bescherm": {
    "naam": "Beschermer",
-   "beeld": {
-    "van": "icoon/schild",
-    "tint": "goud"
-   },
+   "beeld": "icoon/beschermen",
    "klasse": "strijd",
    "max": 1,
    "tekst": "Nieuwe actie: een vriend krijgt 50% minder schade",
@@ -1212,11 +1147,7 @@
   },
   "jager": {
    "naam": "Jager",
-   "beeld": {
-    "van": "wezen/strijder",
-    "spiegel": true,
-    "tint": "woud"
-   },
+   "beeld": "wezen/jager",
    "kant": "goed",
    "klasse": "strijd",
    "basis": {
@@ -1280,10 +1211,7 @@
   },
   "ijsheks": {
    "naam": "IJsheks",
-   "beeld": {
-    "van": "wezen/heks",
-    "tint": "ijs"
-   },
+   "beeld": "wezen/heks",
    "kant": "kwaad",
    "basis": {
     "leven": 5,
@@ -1313,8 +1241,7 @@
   "goblin": {
    "naam": "Goblin",
    "beeld": {
-    "van": "wezen/trol",
-    "tint": "gif",
+    "van": "wezen/goblin",
     "maat": 0.74
    },
    "kant": "kwaad",
@@ -1347,8 +1274,7 @@
   "reus": {
    "naam": "Bergreus",
    "beeld": {
-    "van": "wezen/trol",
-    "tint": "steen",
+    "van": "wezen/giant",
     "maat": 1.12
    },
    "kant": "kwaad",

@@ -23,8 +23,8 @@
    1,
    2
   ],
-  "icon": "zwaard",
-  "iconScale": 0.72
+  "icon": "dolk",
+  "iconScale": 0.85
  },
  "shortsword": {
   "name": "Shortsword",
@@ -230,7 +230,7 @@
    1,
    2
   ],
-  "icon": "zwaard",
+  "icon": "bijl",
   "iconScale": 0.8
  },
  "battleaxe": {
@@ -256,8 +256,7 @@
    2,
    3
   ],
-  "icon": "zwaard",
-  "iconScale": 1.1
+  "icon": "bijl"
  },
  "greataxe": {
   "name": "Greataxe",
@@ -282,8 +281,8 @@
    2,
    4
   ],
-  "icon": "zwaard",
-  "iconScale": 1.2
+  "icon": "bijl",
+  "iconScale": 1.15
  },
  "club": {
   "name": "Club",
@@ -305,8 +304,8 @@
    1,
    2
   ],
-  "icon": "staf",
-  "iconScale": 0.7
+  "icon": "knots",
+  "iconScale": 0.85
  },
  "mace": {
   "name": "Mace",
@@ -331,8 +330,7 @@
    1,
    3
   ],
-  "icon": "staf",
-  "iconScale": 0.85
+  "icon": "knots"
  },
  "flail": {
   "name": "Flail",
@@ -357,8 +355,7 @@
    1,
    3
   ],
-  "icon": "staf",
-  "iconScale": 0.85
+  "icon": "knots"
  },
  "warhammer": {
   "name": "Warhammer",
@@ -383,8 +380,7 @@
    2,
    3
   ],
-  "icon": "staf",
-  "iconScale": 1.1
+  "icon": "hamer"
  },
  "maul": {
   "name": "Maul",
@@ -409,8 +405,8 @@
    2,
    4
   ],
-  "icon": "staf",
-  "iconScale": 1.2
+  "icon": "hamer",
+  "iconScale": 1.15
  },
  "quarterstaff": {
   "name": "Quarterstaff",
@@ -461,7 +457,7 @@
    1,
    4
   ],
-  "icon": "staf"
+  "icon": "speer"
  },
  "pike": {
   "name": "Pike",
@@ -486,8 +482,8 @@
    1,
    5
   ],
-  "icon": "staf",
-  "iconScale": 1.2
+  "icon": "speer",
+  "iconScale": 1.15
  },
  "glaive": {
   "name": "Glaive",
@@ -512,7 +508,7 @@
    1,
    4
   ],
-  "icon": "staf"
+  "icon": "speer"
  },
  "halberd": {
   "name": "Halberd",
@@ -537,7 +533,7 @@
    2,
    4
   ],
-  "icon": "staf",
+  "icon": "speer",
   "iconScale": 1.1
  },
  "trident": {
@@ -565,7 +561,7 @@
    1,
    4
   ],
-  "icon": "staf"
+  "icon": "speer"
  },
  "shortbow": {
   "name": "Shortbow",
@@ -638,7 +634,7 @@
    2,
    3
   ],
-  "icon": "boog",
+  "icon": "kruisboog",
   "range": 50
  },
  "sling": {
@@ -688,9 +684,9 @@
    1,
    1
   ],
-  "icon": "zwaard",
+  "icon": "dolk",
   "range": 15,
-  "iconScale": 0.55
+  "iconScale": 0.7
  },
  "javelin": {
   "name": "Javelin",
@@ -715,9 +711,9 @@
    1,
    3
   ],
-  "icon": "staf",
+  "icon": "speer",
   "range": 25,
-  "iconScale": 0.9
+  "iconScale": 0.85
  },
  "throwing-axe": {
   "name": "Throwing Axe",
@@ -742,7 +738,7 @@
    1,
    2
   ],
-  "icon": "zwaard",
+  "icon": "bijl",
   "range": 15,
   "iconScale": 0.7
  },
@@ -768,8 +764,7 @@
    1,
    2
   ],
-  "icon": "staf",
-  "iconScale": 0.6
+  "icon": "toverstok"
  },
  "rod": {
   "name": "Rod",
@@ -792,8 +787,8 @@
    1,
    2
   ],
-  "icon": "staf",
-  "iconScale": 0.75
+  "icon": "toverstok",
+  "iconScale": 0.9
  },
  "orb": {
   "name": "Orb",
@@ -1001,8 +996,8 @@
    2,
    2
   ],
-  "icon": "schild",
-  "iconScale": 0.7
+  "icon": "helm",
+  "iconScale": 0.8
  },
  "helmet": {
   "name": "Helmet",
@@ -1022,8 +1017,7 @@
    2,
    2
   ],
-  "icon": "schild",
-  "iconScale": 0.8
+  "icon": "helm"
  },
  "greathelm": {
   "name": "Greathelm",
@@ -1042,8 +1036,8 @@
    2,
    2
   ],
-  "icon": "schild",
-  "iconScale": 0.9
+  "icon": "helm",
+  "iconScale": 1.1
  },
  "circlet": {
   "name": "Circlet",
@@ -1140,8 +1134,8 @@
    2,
    3
   ],
-  "icon": "mantel",
-  "iconScale": 1.05
+  "icon": "harnas",
+  "iconScale": 0.95
  },
  "chainmail": {
   "name": "Chainmail",
@@ -1159,8 +1153,7 @@
    2,
    3
   ],
-  "icon": "mantel",
-  "iconScale": 1.1
+  "icon": "malien"
  },
  "breastplate": {
   "name": "Breastplate",
@@ -1179,8 +1172,7 @@
    2,
    3
   ],
-  "icon": "schild",
-  "iconScale": 1.1
+  "icon": "harnas"
  },
  "full-plate": {
   "name": "Full Plate",
@@ -1199,8 +1191,8 @@
    2,
    4
   ],
-  "icon": "schild",
-  "iconScale": 1.2
+  "icon": "harnas",
+  "iconScale": 1.15
  },
  "gloves": {
   "name": "Gloves",
@@ -1219,8 +1211,8 @@
    2,
    1
   ],
-  "icon": "mantel",
-  "iconScale": 0.6
+  "icon": "handschoen",
+  "iconScale": 0.85
  },
  "bracers": {
   "name": "Bracers",
@@ -1240,8 +1232,8 @@
    2,
    1
   ],
-  "icon": "schild",
-  "iconScale": 0.6
+  "icon": "handschoen",
+  "iconScale": 0.8
  },
  "gauntlets": {
   "name": "Gauntlets",
@@ -1261,8 +1253,7 @@
    2,
    2
   ],
-  "icon": "schild",
-  "iconScale": 0.65
+  "icon": "handschoen"
  },
  "leggings": {
   "name": "Leggings",
@@ -1301,8 +1292,8 @@
    2,
    2
   ],
-  "icon": "schild",
-  "iconScale": 0.75
+  "icon": "laarzen",
+  "iconScale": 0.9
  },
  "shoes": {
   "name": "Shoes",
@@ -1321,8 +1312,8 @@
    2,
    1
   ],
-  "icon": "mantel",
-  "iconScale": 0.6
+  "icon": "laarzen",
+  "iconScale": 0.8
  },
  "boots": {
   "name": "Boots",
@@ -1341,8 +1332,7 @@
    2,
    2
   ],
-  "icon": "mantel",
-  "iconScale": 0.7
+  "icon": "laarzen"
  },
  "sabatons": {
   "name": "Sabatons",
@@ -1361,8 +1351,7 @@
    2,
    2
   ],
-  "icon": "schild",
-  "iconScale": 0.7
+  "icon": "laarzen"
  },
  "buckler": {
   "name": "Buckler",
@@ -1524,7 +1513,7 @@
    1,
    1
   ],
-  "icon": "edelsteen"
+  "icon": "amulet"
  },
  "hide": {
   "name": "Hide",

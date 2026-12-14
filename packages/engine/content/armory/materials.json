@@ -19,8 +19,7 @@
   "affinity": 1.0,
   "tier": 1,
   "armourClass": "light",
-  "frequency": 25,
-  "tint": "woud"
+  "frequency": 25
  },
  "wood": {
   "name": "Wood",
@@ -31,8 +30,7 @@
   "affinity": 1.1,
   "tier": 1,
   "armourClass": "light",
-  "frequency": 25,
-  "tint": "woud"
+  "frequency": 25
  },
  "bronze": {
   "name": "Bronze",
