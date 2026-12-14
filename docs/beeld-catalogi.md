@@ -55,8 +55,9 @@ Dit vel heeft de meeste impact: deze 16 dragen samen bijna alle voorwerpen, tale
 ```text
 A sprite sheet: a square image (1:1) divided into an even 4×4 grid of equal square cells, with generous empty white margin around each object so no object touches a cell edge or another object. One object per cell, all at the same scale and centred, ordered row by row, left to right. No grid lines, no borders, no text, no numbers, no labels.
 Hand-painted fantasy RPG item icons in the style of late-1990s classic computer RPGs: warm muted colours, soft painterly shading, clear readable silhouette, friendly rather than scary (for a family game with an 8-year-old), plain flat white background.
-Row 1: a plain steel longsword with leather grip; a round wooden shield with iron rim; a wooden longbow with string; a gnarled wizard's staff with a glowing crystal on top.
-Row 2: a simple gold ring with a small gem; a large faceted gemstone (neutral white-blue so it can be recoloured); a folded hooded travelling cloak; a small gold crown.
+All items are plain and unenchanted: no glow, no magic effects, no coloured gems, very little ornament. Simple neutral materials only: bare grey steel, plain brown wood and leather, undyed cloth. They will be recoloured later, so keep colours neutral.
+Row 1: a plain steel longsword with leather grip; a round wooden shield with iron rim; a wooden longbow with string; a gnarled wooden staff with a clear, unlit crystal on top.
+Row 2: a simple silver-grey ring with a small clear colourless stone; a large faceted gemstone (neutral white-blue so it can be recoloured); a folded hooded travelling cloak; a small plain silver-grey crown.
 Row 3: a rolled parchment scroll with wax seal; a closed leather-bound book with brass corners; an old iron key; a leather adventurer's backpack.
 Row 4: a round loaf of bread; a single green leaf; a single flickering flame (no fuel, just the fire); a cluster of ice crystals.
 ```
@@ -75,10 +76,36 @@ Nieuwe basisbeelden, om meer buit en armory-spullen een eigen silhouet te geven.
 ```text
 A sprite sheet: a square image (1:1) divided into an even 4×4 grid of equal square cells, with generous empty white margin around each object so no object touches a cell edge or another object. One object per cell, all at the same scale and centred, ordered row by row, left to right. No grid lines, no borders, no text, no numbers, no labels.
 Hand-painted fantasy RPG item icons in the style of late-1990s classic computer RPGs: warm muted colours, soft painterly shading, clear readable silhouette, friendly rather than scary (for a family game with an 8-year-old), plain flat white background.
+All items are plain and unenchanted: no glow, no magic effects, no coloured gems, very little ornament. Simple neutral materials only: bare grey steel, plain brown wood and leather, undyed cloth. They will be recoloured later, so keep colours neutral.
 Row 1: a short dagger; a single-bladed battle axe; a heavy war hammer; a long spear.
 Row 2: a slender magic wand; a wooden crossbow; a leather quiver full of arrows; a spiked wooden club.
 Row 3: an open-faced iron helmet; a steel breastplate; a chainmail shirt; a single leather gauntlet.
 Row 4: a pair of leather boots; a pendant amulet on a chain; a leather belt with buckle; a small coin pouch tied with string.
+```
+
+### Waarom neutraal
+
+Materiaal en betovering legt de app er later overheen (een kleurfilter voor brons, zilver of goud; een gloed voor vuur, ijs of gif). Wat de generator er zelf in schildert, blijft altijd zichtbaar. Daarom zijn de voorwerpen op vel 1 en 2 kaal: grijs staal, bruin hout en leer, geen gloed, geen gekleurde stenen. De edelsteen is wit-blauw, zodat elke tint erop werkt.
+
+## Vel 2b — Materialen die een filter niet kan maken (`icoon/`, 4×4)
+
+Alleen voor voorwerpen die er echt anders uitzien dan "hetzelfde ding in een andere kleur": een andere vorm of oppervlak. Brons, zilver, goud en zwart staal hoeven hier niet: dat doet het filter.
+
+| | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| **A** | zwaard-hout | zwaard-bot | dolk-obsidiaan | zwaard-kristal |
+| **B** | staf-kristal | staf-bot | staf-tak | toverstok-hout |
+| **C** | schild-hout | schild-huid | schild-kristal | harnas-leer |
+| **D** | knots-bot | boog-hoorn | ring-hout | amulet-tand |
+
+```text
+A sprite sheet: a square image (1:1) divided into an even 4×4 grid of equal square cells, with generous empty white margin around each object so no object touches a cell edge or another object. One object per cell, all at the same scale and centred, ordered row by row, left to right. No grid lines, no borders, no text, no numbers, no labels.
+Hand-painted fantasy RPG item icons in the style of late-1990s classic computer RPGs: warm muted colours, soft painterly shading, clear readable silhouette, friendly rather than scary (for a family game with an 8-year-old), plain flat white background.
+All items are plain and unenchanted: no glow, no magic effects, little ornament. The material must be clearly visible from its shape and surface.
+Row 1: a wooden practice sword carved from one piece; a sword made of bone, pale and knobbly; a black glassy obsidian dagger with chipped edges; a sword of clear, faceted crystal (colourless, unlit).
+Row 2: a straight staff of clear crystal (colourless, unlit); a staff made of long bones bound with cord; a rough forked branch used as a staff, with a few leaves; a slender wooden wand.
+Row 3: a plain wooden plank shield; a shield of stretched animal hide on a frame; a shield of clear crystal (colourless, unlit); a brown leather armour vest.
+Row 4: a club made from a large bone; a short bow made of curved horn; a ring carved from wood; a pendant made of a single large animal tooth on a cord.
 ```
 
 ## Vel 3 — Acties en spreuken (`icoon/`, 4×4)
@@ -254,7 +281,7 @@ A very dark, almost black background (#0d0b0a) with soft drifting dark grey-blue
 
 ## Volgorde van maken
 
-1. Vel 1 (16 basisiconen) — vervangt de meeste tekeningen in één keer.
+1. Vel 1 (16 basisiconen) — vervangt de meeste tekeningen in één keer. Vel 2b pas als de buit om zulke materialen vraagt.
 2. Vel 6 en 7 (helden, familiars) — die zie je de hele avond.
 3. Vel 8 en 9 (monsters) en vel 4 (toestanden).
 4. De rest als er credits over zijn.
