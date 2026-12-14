@@ -1,66 +1,729 @@
 {
-  "living": { "name": "Living", "category": "nature", "slot": "nature", "description": "Flesh and blood: it eats, sleeps, breathes and heals.", "resist": {}, "hooks": [] },
-  "undead": { "name": "Undead", "category": "nature", "slot": "nature", "description": "Kept going by old magic instead of a heartbeat; poison and sickness have nothing to grip.", "resist": { "poison": 100, "disease": 100, "frost": 25 }, "hooks": ["state:ondood"] },
-  "construct": { "name": "Construct", "category": "nature", "slot": "nature", "description": "Built, not born: stone, metal or wood set in motion.", "resist": { "poison": 100, "disease": 100 }, "hooks": ["state:bouwsel"] },
-  "elemental": { "name": "Elemental", "category": "nature", "slot": "nature", "description": "A piece of raw nature given will and shape.", "resist": { "poison": 100, "disease": 100 }, "hooks": [] },
-  "spirit": { "name": "Spirit", "category": "nature", "slot": "nature", "description": "A being of mist and memory rather than matter.", "resist": { "poison": 100, "disease": 100 }, "hooks": [] },
-
-  "mindless": { "name": "Mindless", "category": "mind", "slot": "mind", "description": "No thoughts to trick: immune to charm, fear and sleep, but easy to lure.", "resist": {}, "hooks": ["immune:betoverd", "immune:bang"] },
-  "cunning": { "name": "Cunning", "category": "mind", "slot": "mind", "description": "Sets traps, picks the weakest target and runs when the odds turn.", "resist": {}, "hooks": ["behaviour:zwakste"] },
-  "bestial": { "name": "Bestial", "category": "mind", "slot": "mind", "description": "Acts on instinct: hunger, fear and territory.", "resist": {}, "hooks": [] },
-
-  "natural-armor": { "name": "Natural armour", "category": "body", "slot": "hide", "description": "Leathery skin or a bony crest that turns light blows.", "armor": 1, "resist": {}, "hooks": [] },
-  "thick-hide": { "name": "Thick hide", "category": "body", "slot": "hide", "description": "A hide like old bark or boiled leather.", "armor": 2, "resist": { "physical": 10 }, "hooks": [] },
-  "scales": { "name": "Scales", "category": "body", "slot": "hide", "description": "Overlapping scales, hard as shields.", "armor": 3, "resist": { "physical": 15 }, "hooks": [] },
-  "stone-skin": { "name": "Stone body", "category": "body", "slot": "hide", "description": "Made of, or covered in, solid stone.", "armor": 4, "resist": { "physical": 40, "fire": 25, "shock": -25 }, "hooks": [] },
-  "bark": { "name": "Bark", "category": "body", "slot": "hide", "description": "Living wood: tough against blades, dry against flame.", "armor": 2, "resist": { "physical": 15, "fire": -50 }, "hooks": [] },
-  "feathers": { "name": "Feathers", "category": "body", "slot": "hide", "description": "A coat of feathers: light, warm, no protection.", "armor": 0, "resist": { "frost": 10 }, "hooks": [] },
-  "fur": { "name": "Fur", "category": "body", "slot": "hide", "description": "A thick coat against the cold.", "armor": 0, "resist": { "frost": 25 }, "hooks": [] },
-
-  "wings": { "name": "Wings", "category": "body", "slot": "wings", "description": "Flies; can cross chasms and strike from above.", "resist": {}, "hooks": ["state:vliegend"] },
-  "fins": { "name": "Fins and gills", "category": "body", "slot": "locomotion", "description": "Swims fast and breathes water; slow and clumsy on land.", "resist": {}, "hooks": ["state:zwemmend"] },
-  "four-legs": { "name": "Four legs", "category": "body", "slot": "locomotion", "description": "Runs fast and hard to knock over.", "resist": {}, "hooks": [] },
-  "levitation": { "name": "Floating", "category": "body", "slot": "locomotion", "description": "Drifts above the ground without wings.", "resist": {}, "hooks": ["state:vliegend"] },
-
-  "incorporeal": { "name": "Incorporeal", "category": "body", "slot": "form", "description": "Passes through walls; ordinary weapons pass through it.", "resist": { "physical": 75, "frost": 25 }, "hooks": ["state:vliegend"] },
-  "amorphous": { "name": "Amorphous", "category": "body", "slot": "form", "description": "No fixed shape: squeezes under doors and splits when cut.", "resist": { "physical": 40, "frost": -50 }, "hooks": [] },
-  "fire-body": { "name": "Body of flame", "category": "body", "slot": "form", "description": "Made of living fire; burns what it touches, fears water and frost.", "resist": { "fire": 100, "frost": -75 }, "hooks": ["action:brandende-aanraking"] },
-
-  "fire-breath": { "name": "Fire breath", "category": "ability", "slot": "breath", "description": "Breathes a cone of fire.", "resist": { "fire": 50 }, "hooks": ["action:vuuradem"] },
-  "frost-breath": { "name": "Frost breath", "category": "ability", "slot": "breath", "description": "Breathes a freezing gale.", "resist": { "frost": 50 }, "hooks": ["action:ijsadem"] },
-  "poison-breath": { "name": "Poison breath", "category": "ability", "slot": "breath", "description": "Breathes a green, choking cloud.", "resist": { "poison": 50 }, "hooks": ["action:gifadem"] },
-
-  "petrifying-gaze": { "name": "Petrifying gaze", "category": "ability", "slot": "gaze", "description": "Whoever meets its eyes slowly turns to stone.", "resist": {}, "hooks": ["action:versteen"] },
-  "charming-gaze": { "name": "Charming gaze", "category": "ability", "slot": "gaze", "description": "Its look makes enemies hesitate or even befriend it.", "resist": {}, "hooks": ["action:betover"] },
-
-  "regeneration": { "name": "Regeneration", "category": "ability", "description": "Wounds close on their own; fire stops it for a while.", "resist": {}, "hooks": ["effect:regeneratie"] },
-  "venom": { "name": "Venom", "category": "ability", "description": "A bite or sting that poisons.", "resist": { "poison": 50 }, "hooks": ["effect:vergif"] },
-  "web": { "name": "Webs", "category": "ability", "description": "Spins sticky webs that hold prey in place.", "resist": {}, "hooks": ["action:web"] },
-  "life-drain": { "name": "Life drain", "category": "ability", "description": "Its touch steals life and heals itself.", "resist": {}, "hooks": ["action:levenszuiger"] },
-  "shapeshifter": { "name": "Shapeshifter", "category": "ability", "description": "Changes between a person and a beast.", "resist": { "disease": 100 }, "hooks": [] },
-  "innate-magic": { "name": "Innate magic", "category": "ability", "description": "Casts a few spells by nature, without study.", "resist": { "magic": 10 }, "hooks": ["action:spreuk"] },
-  "spellmaster": { "name": "Spell mastery", "category": "ability", "description": "A lifetime (or more) of study: wields many schools of magic.", "resist": { "magic": 25 }, "hooks": ["action:spreuk"] },
-  "invisibility": { "name": "Vanishing", "category": "ability", "description": "Can turn invisible for a short while.", "resist": {}, "hooks": ["state:onzichtbaar"] },
-  "magic-resistance": { "name": "Magic resistance", "category": "ability", "description": "Spells slide off it.", "resist": { "magic": 50 }, "hooks": [] },
-  "horns": { "name": "Horns", "category": "body", "slot": "head", "description": "Charges and gores with its horns.", "resist": {}, "hooks": ["action:stormloop"] },
-  "beak": { "name": "Beak", "category": "body", "slot": "head", "description": "A hooked beak that tears and crushes.", "resist": {}, "hooks": [] },
-  "single-eye": { "name": "Single eye", "category": "weakness", "slot": "eyes", "description": "One great eye: poor at judging distance, easy to blind.", "resist": {}, "hooks": ["zwak:afstand"] },
-  "claws": { "name": "Claws", "category": "body", "description": "Sharp claws on hands or paws.", "resist": {}, "hooks": [] },
-  "tail": { "name": "Tail sweep", "category": "body", "description": "A heavy tail that knocks back whoever stands behind it.", "resist": {}, "hooks": ["action:staartzwaai"] },
-  "tusks": { "name": "Tusks", "category": "body", "description": "Jutting tusks; looks fierce, bites hard.", "resist": {}, "hooks": [] },
-
-  "darkvision": { "name": "Darkvision", "category": "senses", "slot": "eyes", "description": "Sees in the dark as if it were dusk.", "resist": {}, "hooks": [] },
-  "keen-senses": { "name": "Keen senses", "category": "senses", "description": "Smells, hears or feels what others miss; hard to sneak past.", "resist": {}, "hooks": [] },
-
-  "sunlight-weakness": { "name": "Sunlight weakness", "category": "weakness", "description": "Daylight burns, weakens or even petrifies it.", "resist": {}, "hooks": ["zwak:zonlicht"] },
-  "silver-weakness": { "name": "Silver weakness", "category": "weakness", "description": "Silver wounds it as nothing else can.", "resist": {}, "hooks": ["zwak:zilver"] },
-  "water-weakness": { "name": "Water weakness", "category": "weakness", "description": "Water hurts or dissolves it.", "resist": {}, "hooks": ["zwak:water"] },
-
-  "pack-tactics": { "name": "Pack tactics", "category": "behaviour", "description": "Fights better when friends are near.", "resist": {}, "hooks": ["behaviour:groep"] },
-  "rage": { "name": "Battle rage", "category": "behaviour", "description": "Grows stronger when wounded.", "resist": {}, "hooks": ["effect:woede"] },
-  "cowardly": { "name": "Cowardly", "category": "behaviour", "excludes": ["rage", "mindless"], "description": "Flees when hurt or outnumbered.", "resist": {}, "hooks": ["behaviour:vlucht"] },
-  "hoarder": { "name": "Hoarder", "category": "behaviour", "description": "Collects treasure and guards it jealously.", "resist": {}, "hooks": ["buit:extra"] },
-  "tireless": { "name": "Tireless", "category": "behaviour", "description": "Never tires, never sleeps.", "resist": {}, "hooks": [] },
-  "nimble": { "name": "Nimble", "category": "behaviour", "description": "Small and quick: hard to pin down, slips away.", "resist": {}, "hooks": ["effect:uitwijken"] },
-  "tool-user": { "name": "Tool user", "category": "behaviour", "description": "Uses weapons, armour and tools made by hands.", "resist": {}, "hooks": [] }
+  "living": {
+    "name": "Living",
+    "category": "nature",
+    "slot": "nature",
+    "description": "Flesh and blood: it eats, sleeps, breathes and heals.",
+    "resist": {},
+    "hooks": []
+  },
+  "undead": {
+    "name": "Undead",
+    "category": "nature",
+    "slot": "nature",
+    "description": "Kept going by old magic instead of a heartbeat; poison and sickness have nothing to grip.",
+    "resist": {
+      "poison": 100,
+      "disease": 100,
+      "frost": 25
+    },
+    "hooks": [
+      "state:ondood"
+    ]
+  },
+  "construct": {
+    "name": "Construct",
+    "category": "nature",
+    "slot": "nature",
+    "description": "Built, not born: stone, metal or wood set in motion.",
+    "resist": {
+      "poison": 100,
+      "disease": 100
+    },
+    "hooks": [
+      "state:bouwsel"
+    ]
+  },
+  "elemental": {
+    "name": "Elemental",
+    "category": "nature",
+    "slot": "nature",
+    "description": "A piece of raw nature given will and shape.",
+    "resist": {
+      "poison": 100,
+      "disease": 100
+    },
+    "hooks": []
+  },
+  "spirit": {
+    "name": "Spirit",
+    "category": "nature",
+    "slot": "nature",
+    "description": "A being of mist and memory rather than matter.",
+    "resist": {
+      "poison": 100,
+      "disease": 100
+    },
+    "hooks": []
+  },
+  "mindless": {
+    "name": "Mindless",
+    "category": "mind",
+    "slot": "mind",
+    "description": "No thoughts to trick: immune to charm, fear and sleep, but easy to lure.",
+    "resist": {},
+    "hooks": [
+      "immune:betoverd",
+      "immune:bang"
+    ]
+  },
+  "cunning": {
+    "name": "Cunning",
+    "category": "mind",
+    "slot": "mind",
+    "description": "Sets traps, picks the weakest target and runs when the odds turn.",
+    "resist": {},
+    "hooks": [
+      "behaviour:zwakste"
+    ]
+  },
+  "bestial": {
+    "name": "Bestial",
+    "category": "mind",
+    "slot": "mind",
+    "description": "Acts on instinct: hunger, fear and territory.",
+    "resist": {},
+    "hooks": []
+  },
+  "natural-armor": {
+    "name": "Natural armour",
+    "category": "body",
+    "slot": "hide",
+    "description": "Leathery skin or a bony crest that turns light blows.",
+    "armor": 1,
+    "resist": {},
+    "hooks": []
+  },
+  "thick-hide": {
+    "name": "Thick hide",
+    "category": "body",
+    "slot": "hide",
+    "description": "A hide like old bark or boiled leather.",
+    "armor": 2,
+    "resist": {
+      "physical": 10
+    },
+    "hooks": []
+  },
+  "scales": {
+    "name": "Scales",
+    "category": "body",
+    "slot": "hide",
+    "description": "Overlapping scales, hard as shields.",
+    "armor": 3,
+    "resist": {
+      "physical": 15
+    },
+    "hooks": []
+  },
+  "stone-skin": {
+    "name": "Stone body",
+    "category": "body",
+    "slot": "hide",
+    "description": "Made of, or covered in, solid stone.",
+    "armor": 4,
+    "resist": {
+      "physical": 40,
+      "fire": 25,
+      "shock": -25
+    },
+    "hooks": []
+  },
+  "bark": {
+    "name": "Bark",
+    "category": "body",
+    "slot": "hide",
+    "description": "Living wood: tough against blades, dry against flame.",
+    "armor": 2,
+    "resist": {
+      "physical": 15,
+      "fire": -50
+    },
+    "hooks": []
+  },
+  "feathers": {
+    "name": "Feathers",
+    "category": "body",
+    "slot": "hide",
+    "description": "A coat of feathers: light, warm, no protection.",
+    "armor": 0,
+    "resist": {
+      "frost": 10
+    },
+    "hooks": []
+  },
+  "fur": {
+    "name": "Fur",
+    "category": "body",
+    "slot": "hide",
+    "description": "A thick coat against the cold.",
+    "armor": 0,
+    "resist": {
+      "frost": 25
+    },
+    "hooks": []
+  },
+  "wings": {
+    "name": "Wings",
+    "category": "body",
+    "slot": "wings",
+    "description": "Flies; can cross chasms and strike from above.",
+    "resist": {},
+    "hooks": [
+      "state:vliegend"
+    ]
+  },
+  "fins": {
+    "name": "Fins and gills",
+    "category": "body",
+    "slot": "locomotion",
+    "description": "Swims fast and breathes water; slow and clumsy on land.",
+    "resist": {},
+    "hooks": [
+      "state:zwemmend"
+    ]
+  },
+  "four-legs": {
+    "name": "Four legs",
+    "category": "body",
+    "slot": "locomotion",
+    "description": "Runs fast and hard to knock over.",
+    "resist": {},
+    "hooks": []
+  },
+  "levitation": {
+    "name": "Floating",
+    "category": "body",
+    "slot": "locomotion",
+    "description": "Drifts above the ground without wings.",
+    "resist": {},
+    "hooks": [
+      "state:vliegend"
+    ]
+  },
+  "incorporeal": {
+    "name": "Incorporeal",
+    "category": "body",
+    "slot": "form",
+    "description": "Passes through walls; ordinary weapons pass through it.",
+    "resist": {
+      "physical": 75,
+      "frost": 25
+    },
+    "hooks": [
+      "state:vliegend"
+    ]
+  },
+  "amorphous": {
+    "name": "Amorphous",
+    "category": "body",
+    "slot": "form",
+    "description": "No fixed shape: squeezes under doors and splits when cut.",
+    "resist": {
+      "physical": 40,
+      "frost": -50
+    },
+    "hooks": []
+  },
+  "fire-body": {
+    "name": "Body of flame",
+    "category": "body",
+    "slot": "form",
+    "description": "Made of living fire; burns what it touches, fears water and frost.",
+    "resist": {
+      "fire": 100,
+      "frost": -75
+    },
+    "hooks": [
+      "action:brandende-aanraking"
+    ]
+  },
+  "fire-breath": {
+    "name": "Fire breath",
+    "category": "ability",
+    "slot": "breath",
+    "description": "Breathes a cone of fire.",
+    "resist": {
+      "fire": 50
+    },
+    "hooks": [
+      "action:vuuradem"
+    ]
+  },
+  "frost-breath": {
+    "name": "Frost breath",
+    "category": "ability",
+    "slot": "breath",
+    "description": "Breathes a freezing gale.",
+    "resist": {
+      "frost": 50
+    },
+    "hooks": [
+      "action:ijsadem"
+    ]
+  },
+  "poison-breath": {
+    "name": "Poison breath",
+    "category": "ability",
+    "slot": "breath",
+    "description": "Breathes a green, choking cloud.",
+    "resist": {
+      "poison": 50
+    },
+    "hooks": [
+      "action:gifadem"
+    ]
+  },
+  "petrifying-gaze": {
+    "name": "Petrifying gaze",
+    "category": "ability",
+    "slot": "gaze",
+    "description": "Whoever meets its eyes slowly turns to stone.",
+    "resist": {},
+    "hooks": [
+      "action:versteen"
+    ]
+  },
+  "charming-gaze": {
+    "name": "Charming gaze",
+    "category": "ability",
+    "slot": "gaze",
+    "description": "Its look makes enemies hesitate or even befriend it.",
+    "resist": {},
+    "hooks": [
+      "action:betover"
+    ]
+  },
+  "regeneration": {
+    "name": "Regeneration",
+    "category": "ability",
+    "description": "Wounds close on their own; fire stops it for a while.",
+    "resist": {},
+    "hooks": [
+      "effect:regeneratie"
+    ]
+  },
+  "venom": {
+    "name": "Venom",
+    "category": "ability",
+    "description": "A bite or sting that poisons.",
+    "resist": {
+      "poison": 50
+    },
+    "hooks": [
+      "effect:vergif"
+    ]
+  },
+  "web": {
+    "name": "Webs",
+    "category": "ability",
+    "description": "Spins sticky webs that hold prey in place.",
+    "resist": {},
+    "hooks": [
+      "action:web"
+    ]
+  },
+  "life-drain": {
+    "name": "Life drain",
+    "category": "ability",
+    "description": "Its touch steals life and heals itself.",
+    "resist": {},
+    "hooks": [
+      "action:levenszuiger"
+    ]
+  },
+  "shapeshifter": {
+    "name": "Shapeshifter",
+    "category": "ability",
+    "description": "Changes between a person and a beast.",
+    "resist": {
+      "disease": 100
+    },
+    "hooks": []
+  },
+  "innate-magic": {
+    "name": "Innate magic",
+    "category": "ability",
+    "description": "Casts a few spells by nature, without study.",
+    "resist": {
+      "magic": 10
+    },
+    "hooks": [
+      "action:spreuk"
+    ]
+  },
+  "spellmaster": {
+    "name": "Spell mastery",
+    "category": "ability",
+    "description": "A lifetime (or more) of study: wields many schools of magic.",
+    "resist": {
+      "magic": 25
+    },
+    "hooks": [
+      "action:spreuk"
+    ]
+  },
+  "invisibility": {
+    "name": "Vanishing",
+    "category": "ability",
+    "description": "Can turn invisible for a short while.",
+    "resist": {},
+    "hooks": [
+      "state:onzichtbaar"
+    ]
+  },
+  "magic-resistance": {
+    "name": "Magic resistance",
+    "category": "ability",
+    "description": "Spells slide off it.",
+    "resist": {
+      "magic": 50
+    },
+    "hooks": []
+  },
+  "horns": {
+    "name": "Horns",
+    "category": "body",
+    "slot": "head",
+    "description": "Charges and gores with its horns.",
+    "resist": {},
+    "hooks": [
+      "action:stormloop"
+    ]
+  },
+  "beak": {
+    "name": "Beak",
+    "category": "body",
+    "slot": "head",
+    "description": "A hooked beak that tears and crushes.",
+    "resist": {},
+    "hooks": []
+  },
+  "single-eye": {
+    "name": "Single eye",
+    "category": "weakness",
+    "slot": "eyes",
+    "description": "One great eye: poor at judging distance, easy to blind.",
+    "resist": {},
+    "hooks": [
+      "zwak:afstand"
+    ]
+  },
+  "claws": {
+    "name": "Claws",
+    "category": "body",
+    "description": "Sharp claws on hands or paws.",
+    "resist": {},
+    "hooks": []
+  },
+  "tail": {
+    "name": "Tail sweep",
+    "category": "body",
+    "description": "A heavy tail that knocks back whoever stands behind it.",
+    "resist": {},
+    "hooks": [
+      "action:staartzwaai"
+    ]
+  },
+  "tusks": {
+    "name": "Tusks",
+    "category": "body",
+    "description": "Jutting tusks; looks fierce, bites hard.",
+    "resist": {},
+    "hooks": []
+  },
+  "darkvision": {
+    "name": "Darkvision",
+    "category": "senses",
+    "slot": "eyes",
+    "description": "Sees in the dark as if it were dusk.",
+    "resist": {},
+    "hooks": []
+  },
+  "keen-senses": {
+    "name": "Keen senses",
+    "category": "senses",
+    "description": "Smells, hears or feels what others miss; hard to sneak past.",
+    "resist": {},
+    "hooks": []
+  },
+  "sunlight-weakness": {
+    "name": "Sunlight weakness",
+    "category": "weakness",
+    "description": "Daylight burns, weakens or even petrifies it.",
+    "resist": {},
+    "hooks": [
+      "zwak:zonlicht"
+    ]
+  },
+  "silver-weakness": {
+    "name": "Silver weakness",
+    "category": "weakness",
+    "description": "Silver wounds it as nothing else can.",
+    "resist": {},
+    "hooks": [
+      "zwak:zilver"
+    ]
+  },
+  "water-weakness": {
+    "name": "Water weakness",
+    "category": "weakness",
+    "description": "Water hurts or dissolves it.",
+    "resist": {},
+    "hooks": [
+      "zwak:water"
+    ]
+  },
+  "pack-tactics": {
+    "name": "Pack tactics",
+    "category": "behaviour",
+    "description": "Fights better when friends are near.",
+    "resist": {},
+    "hooks": [
+      "behaviour:groep"
+    ]
+  },
+  "rage": {
+    "name": "Battle rage",
+    "category": "behaviour",
+    "description": "Grows stronger when wounded.",
+    "resist": {},
+    "hooks": [
+      "effect:woede"
+    ]
+  },
+  "cowardly": {
+    "name": "Cowardly",
+    "category": "behaviour",
+    "excludes": [
+      "rage",
+      "mindless"
+    ],
+    "description": "Flees when hurt or outnumbered.",
+    "resist": {},
+    "hooks": [
+      "behaviour:vlucht"
+    ]
+  },
+  "hoarder": {
+    "name": "Hoarder",
+    "category": "behaviour",
+    "description": "Collects treasure and guards it jealously.",
+    "resist": {},
+    "hooks": [
+      "buit:extra"
+    ]
+  },
+  "tireless": {
+    "name": "Tireless",
+    "category": "behaviour",
+    "description": "Never tires, never sleeps.",
+    "resist": {},
+    "hooks": []
+  },
+  "nimble": {
+    "name": "Nimble",
+    "category": "behaviour",
+    "description": "Small and quick: hard to pin down, slips away.",
+    "resist": {},
+    "hooks": [
+      "effect:uitwijken"
+    ]
+  },
+  "tool-user": {
+    "name": "Tool user",
+    "category": "behaviour",
+    "description": "Uses weapons, armour and tools made by hands.",
+    "resist": {},
+    "hooks": []
+  },
+  "celestial": {
+    "name": "Celestial",
+    "category": "nature",
+    "slot": "nature",
+    "description": "A being of light from a higher realm; sickness cannot touch it.",
+    "resist": {
+      "poison": 50,
+      "disease": 100,
+      "magic": 10
+    },
+    "hooks": []
+  },
+  "fiend": {
+    "name": "Fiend",
+    "category": "nature",
+    "slot": "nature",
+    "description": "A being from a burning, shadowed realm; fire and poison bite it less.",
+    "resist": {
+      "fire": 50,
+      "poison": 50,
+      "disease": 100
+    },
+    "hooks": []
+  },
+  "plating": {
+    "name": "Plating",
+    "category": "body",
+    "slot": "hide",
+    "description": "Plates of metal like a suit of armour.",
+    "resist": {
+      "physical": 25,
+      "shock": -25
+    },
+    "armor": 4,
+    "hooks": []
+  },
+  "shell": {
+    "name": "Shell",
+    "category": "body",
+    "slot": "hide",
+    "description": "A hard shell or carapace.",
+    "resist": {
+      "physical": 25
+    },
+    "armor": 3,
+    "hooks": []
+  },
+  "tentacles": {
+    "name": "Tentacles",
+    "category": "body",
+    "description": "Many long arms that grab and hold.",
+    "resist": {},
+    "hooks": [
+      "action:grijpen"
+    ]
+  },
+  "multi-headed": {
+    "name": "Many heads",
+    "category": "body",
+    "slot": "head",
+    "description": "Two or more heads: sees all around and attacks more than once.",
+    "resist": {},
+    "hooks": [
+      "effect:extra-aanval"
+    ]
+  },
+  "constrict": {
+    "name": "Constrict",
+    "category": "ability",
+    "description": "Wraps around its prey and squeezes.",
+    "resist": {},
+    "hooks": [
+      "action:wurgen"
+    ]
+  },
+  "swallow": {
+    "name": "Swallow whole",
+    "category": "ability",
+    "description": "Can swallow a smaller creature in one gulp.",
+    "resist": {},
+    "hooks": [
+      "action:inslikken"
+    ]
+  },
+  "burrowing": {
+    "name": "Burrowing",
+    "category": "ability",
+    "description": "Digs through earth and comes up where you least expect.",
+    "resist": {},
+    "hooks": [
+      "state:ingegraven"
+    ]
+  },
+  "disguise": {
+    "name": "Disguise",
+    "category": "ability",
+    "description": "Looks like something harmless until it strikes.",
+    "resist": {},
+    "hooks": [
+      "effect:verrassing"
+    ]
+  },
+  "paralysing-touch": {
+    "name": "Paralysing touch",
+    "category": "ability",
+    "description": "Its touch makes limbs go stiff for a moment.",
+    "resist": {},
+    "hooks": [
+      "effect:verdoofd"
+    ]
+  },
+  "frightful": {
+    "name": "Frightful",
+    "category": "ability",
+    "description": "A wail, roar or presence that makes the brave tremble.",
+    "resist": {},
+    "hooks": [
+      "action:bang"
+    ]
+  },
+  "illusion": {
+    "name": "Illusion",
+    "category": "ability",
+    "description": "Shows things that are not there and hides things that are.",
+    "resist": {},
+    "hooks": [
+      "action:illusie"
+    ]
+  },
+  "curse": {
+    "name": "Curse",
+    "category": "ability",
+    "description": "Lays a lingering curse on whoever wrongs it.",
+    "resist": {},
+    "hooks": [
+      "effect:vloek"
+    ]
+  },
+  "petrifying-touch": {
+    "name": "Petrifying touch",
+    "category": "ability",
+    "description": "A peck or touch that slowly turns flesh to stone.",
+    "resist": {},
+    "hooks": [
+      "effect:versteen"
+    ]
+  },
+  "spike-volley": {
+    "name": "Spike volley",
+    "category": "ability",
+    "description": "Flings spikes or quills from its tail.",
+    "resist": {},
+    "hooks": [
+      "action:stekels"
+    ]
+  },
+  "amphibious": {
+    "name": "Amphibious",
+    "category": "body",
+    "description": "At home on land and in water; breathes both.",
+    "resist": {},
+    "hooks": [
+      "state:zwemmend"
+    ]
+  },
+  "radiant-light": {
+    "name": "Radiant light",
+    "category": "ability",
+    "slot": {
+      "magic": 10
+    },
+    "description": "Shines a holy light that burns the dark.",
+    "resist": {},
+    "hooks": [
+      "action:licht"
+    ]
+  },
+  "spores": {
+    "name": "Spores",
+    "category": "ability",
+    "slot": {
+      "poison": 25
+    },
+    "description": "Releases a cloud of spores that soothes or confuses.",
+    "resist": {},
+    "hooks": [
+      "action:sporen"
+    ]
+  }
 }

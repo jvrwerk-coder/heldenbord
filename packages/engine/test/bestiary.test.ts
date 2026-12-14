@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   standardBestiary as B, validateBestiary, resistances, hybrid, toHeldenbord, healthOf, magickaOf, fatigueOf,
-  imagePrompt, ATTRIBUTES, type Species,
+  imagePrompt, findSpecies, bestiaryNamesNl, bestiaryAttacksNl, ATTRIBUTES, type Species,
 } from "../src/bestiary.ts";
 import { standaardContent } from "../src/content.ts";
 
@@ -14,7 +14,7 @@ const sp = (id: string): Species => {
 describe("Universal Bestiary", () => {
   it("de standaardcatalogus is geldig", () => {
     expect(validateBestiary(B)).toEqual([]);
-    expect(Object.keys(B.species).length).toBeGreaterThanOrEqual(38);
+    expect(Object.keys(B.species).length).toBeGreaterThanOrEqual(110);
   });
 
   it("validatie geeft Nederlandse meldingen", () => {
@@ -108,6 +108,28 @@ describe("Universal Bestiary", () => {
     const dragon = toHeldenbord(sp("dragon"), B, standaardContent);
     expect(dragon.def.aard).toContain("vliegend");
     expect(dragon.kenmerken).toContain("action:vuuradem");
+  });
+
+  it("samengevoegde wezens zijn te vinden onder hun oude naam", () => {
+    expect(findSpecies("Drow")?.[0]).toBe("elf");
+    expect(findSpecies("gnoll")?.[0]).toBe("hyenafolk");
+    expect(findSpecies("Specter")?.[0]).toBe("ghost");
+    expect(findSpecies("warg")?.[0]).toBe("wolf");
+  });
+
+  it("religieuze wezens en dieren zitten erin, met hun eigen aard", () => {
+    expect(sp("angel").traits).toContain("celestial");
+    expect(sp("demon").traits).toContain("fiend");
+    expect(resistances(sp("imp")).fire).toBe(75);
+    expect(sp("wolf").taxonomy.order).toBe("animal");
+    expect(toHeldenbord(sp("rat")).def.basis.leven).toBeGreaterThanOrEqual(1);
+  });
+
+  it("elke soort en elke aanval heeft een Nederlandse naam voor de app", () => {
+    for (const [id, s] of Object.entries(B.species)) {
+      expect(bestiaryNamesNl[id], id).toBeTruthy();
+      for (const a of s.attacks) expect(bestiaryAttacksNl[a.name], a.name).toBeTruthy();
+    }
   });
 
   it("beeldprompt bevat soort, uiterlijk en de gedeelde stijl", () => {

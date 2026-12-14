@@ -3,9 +3,11 @@
  * Elke opdracht werkt op een kopie; alleen als hij lukt, wordt hij de nieuwe stand.
  * Zo kan een geweigerde opdracht (te weinig mana, rugzak vol) nooit half iets veranderen.
  */
-import { type Content, type GameState, type Uitkomst, nieuwSpel, plaatsMonster, standaardContent } from "@heldenbord/engine";
+import { type Content, type GameState, type Uitkomst, nieuwSpel, plaatsMonster } from "@heldenbord/engine";
+import { contentMetBestiary } from "./bestiarium.ts";
 
-export const content: Content = standaardContent;
+/** standaardcontent plus alle soorten uit de Universal Bestiary (docs/bestiary.md) */
+export const content: Content = contentMetBestiary;
 const SLEUTEL = "heldenbord-v1";
 const MAX_TERUG = 60;
 

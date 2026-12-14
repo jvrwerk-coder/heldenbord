@@ -9,6 +9,7 @@ import { Balk, opVel, oud, st } from "./beelden.tsx";
 import { NAAM_ZWAARTE, ZwaarteLabel, useInschatting } from "./zwaarte.tsx";
 import { Beeld, isFles } from "./beeld/index.ts";
 import { content as c, sessie } from "./sessie.ts";
+import { GROEPEN } from "./bestiarium.ts";
 import { doe, meld } from "./App.tsx";
 
 function Sluit({ sluit }: { sluit: () => void }) {
@@ -218,8 +219,11 @@ function OnderKnoppen({ knoppen }: { knoppen: Knop[] }) {
 }
 
 // ================================================================ monster kiezen (carrousel)
+/** lange namen kleiner, nooit onder 16 px (CLAUDE.md §2); een zacht afbreekstreepje mag breken */
+const naamMaat = (naam: string) => { const n = naam.replace(/\u00ad/g, "").length; return n <= 9 ? "" : n <= 12 ? "naam-m" : "naam-s"; };
 export function Carrousel({ sluit }: { sluit: () => void }) {
-  const soorten = Object.entries(c.wezens).filter(([, d]) => d.kant === "kwaad");
+  const [groep, setGroep] = useState(GROEPEN[0]?.id ?? "");
+  const soorten = (GROEPEN.find((g) => g.id === groep)?.soorten ?? []).map((id) => [id, c.wezens[id]!] as const);
   const [gekozen, setGekozen] = useState(soorten[0]?.[0] ?? "");
   const s = sessie.stand;
   const nu = useInschatting(s);
@@ -237,7 +241,7 @@ export function Carrousel({ sluit }: { sluit: () => void }) {
     };
     setTimeout(() => volgende(0), 30);
     return () => { stop = true; };
-  }, [s.log.length]);
+  }, [s.log.length, groep]);
   const d = c.wezens[gekozen];
   const zet = () => { if (doe((s, c) => plaatsMonster(s, c, gekozen))) sluit(); };
   return (
@@ -248,6 +252,13 @@ export function Carrousel({ sluit }: { sluit: () => void }) {
       <div class="abs nu-gevecht" style={st(640, 30)}>
         <span class="letter">nu op tafel</span>{nu ? <ZwaarteLabel z={nu} /> : <span class="psub" style={{ position: "static" }}>nog geen gevecht</span>}
       </div>
+      <div class="groeptabs">
+        {GROEPEN.map((g) => (
+          <div key={g.id} class={`lijnknop rel ${g.id === groep ? "aan" : ""}`} onClick={() => { setGroep(g.id); setGekozen(g.soorten[0] ?? ""); }}>
+            {g.naam} <span class="aantal">{g.soorten.length}</span>
+          </div>
+        ))}
+      </div>
       <div class="carrousel">
         {soorten.map(([id, m]) => {
           const n = s.wezens.filter((w) => w.soort === id && levend(w)).length;
@@ -256,7 +267,7 @@ export function Carrousel({ sluit }: { sluit: () => void }) {
             <div key={id} class={`pk mk rood k-monster ${oud(m.naam)} ${gekozen === id ? "gloei" : ""}`} onClick={() => setGekozen(id)}>
               {n > 0 && <span class="intentie">{n} op tafel</span>}
               <div class="beeld" style={{ background: "radial-gradient(ellipse at 50% 30%,#5a2a1e,#1a100c)", overflow: "hidden" }}><Beeld r={m.beeld} standaard="wezen/trol" w={150} h={146} /></div>
-              <p class="naam">{m.naam}</p>
+              <p class={`naam ${naamMaat(m.naam)}`}>{m.naam}</p>
               <div class="rij"><Balk nu={m.basis.leven} max={m.basis.leven} w={118} /><span class="getal">{m.basis.leven}</span></div>
               <div class="met-erbij">{r === undefined ? <span class="psub" style={{ position: "static" }}>…</span> : r && <ZwaarteLabel z={r} klein />}</div>
             </div>

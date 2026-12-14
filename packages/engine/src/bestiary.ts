@@ -9,6 +9,8 @@
 import type { Content, WezenDef } from "./model.ts";
 import speciesData from "../content/bestiary/species.json" with { type: "json" };
 import traitsData from "../content/bestiary/traits.json" with { type: "json" };
+import namesNl from "../content/bestiary/names-nl.json" with { type: "json" };
+import attacksNl from "../content/bestiary/attacks-nl.json" with { type: "json" };
 
 // ---------- types ----------
 
@@ -67,6 +69,8 @@ export interface Species {
   mind?: (typeof MINDS)[number];
   description?: string;
   sources?: string[];
+  /** other names of creatures merged into this species (docs/bestiary.md §7) */
+  aliases?: string[];
   /** set on species made by hybrid() */
   parents?: [string, string];
 }
@@ -80,6 +84,11 @@ export const standardBestiary: Bestiary = {
   species: speciesData as unknown as Record<string, Species>,
   traits: traitsData as unknown as Record<string, Trait>,
 };
+
+/** Dutch display names for the Heldenbord interface (the catalogue itself is English) */
+export const bestiaryNamesNl = namesNl as Record<string, string>;
+/** Dutch names of attacks (weapon names on the cards) */
+export const bestiaryAttacksNl = attacksNl as Record<string, string>;
 
 // ---------- helpers ----------
 
@@ -98,6 +107,14 @@ export function validateBestiary(b: Bestiary): string[] {
     for (const [d, v] of Object.entries(t.resist ?? {})) {
       if (!DAMAGE_TYPES.includes(d as DamageType)) fouten.push(`Kenmerk "${id}": onbekende schadesoort "${d}".`);
       if (v < -100 || v > 100) fouten.push(`Kenmerk "${id}": weerstand ${d} moet tussen −100 en 100 liggen.`);
+    }
+  }
+  const namen = new Map<string, string>();
+  for (const [id, s] of Object.entries(b.species)) {
+    for (const n of [s.name, ...(s.aliases ?? [])].map((x) => x.toLowerCase())) {
+      const al = namen.get(n);
+      if (al && al !== id) fouten.push(`De naam "${n}" hoort bij zowel "${al}" als "${id}".`);
+      namen.set(n, id);
     }
   }
   for (const [id, s] of Object.entries(b.species)) {
@@ -140,6 +157,12 @@ export function validateBestiary(b: Bestiary): string[] {
 
 export function traitsOf(s: Species, b: Bestiary = standardBestiary): Trait[] {
   return s.traits.map((id) => b.traits[id]).filter((t): t is Trait => !!t);
+}
+
+/** find a species by id, name or alias (case-insensitive) */
+export function findSpecies(q: string, b: Bestiary = standardBestiary): [string, Species] | undefined {
+  const k = q.trim().toLowerCase();
+  return Object.entries(b.species).find(([id, s]) => id === k || s.name.toLowerCase() === k || (s.aliases ?? []).some((a) => a.toLowerCase() === k));
 }
 
 /** species' own values + its traits, capped at −100…+100 */

@@ -1,420 +1,6405 @@
 {
   "human": {
-    "name": "Human", "taxonomy": { "domain": "mortal", "order": "humanoid", "family": "humankind" },
-    "size": "medium", "body": "biped", "level": 1,
-    "attributes": { "str": 40, "int": 40, "wil": 40, "agi": 40, "spd": 40, "end": 40, "per": 40, "lck": 40 },
-    "health": 50, "magickaMultiplier": 1.0, "resist": {},
-    "traits": ["living", "tool-user"],
-    "attacks": [{ "name": "weapon", "damage": [3, 10], "type": "physical" }],
-    "habitat": ["everywhere"], "society": "civilised", "mind": "sentient",
+    "name": "Human",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "humanoid",
+      "family": "humankind"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 1,
+    "attributes": {
+      "str": 40,
+      "int": 40,
+      "wil": 40,
+      "agi": 40,
+      "spd": 40,
+      "end": 40,
+      "per": 40,
+      "lck": 40
+    },
+    "health": 50,
+    "magickaMultiplier": 1.0,
+    "resist": {},
+    "traits": [
+      "living",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "weapon",
+        "damage": [
+          3,
+          10
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "everywhere"
+    ],
+    "society": "civilised",
+    "mind": "sentient",
     "description": "The yardstick of the bestiary: adaptable, short-lived and found in every world. Every other species is measured against an ordinary adult human.",
-    "sources": ["Folklore", "Tolkien", "D&D", "Warhammer", "Warcraft", "The Elder Scrolls", "The Witcher", "LEGO", "Pirates of the Caribbean"]
+    "sources": [
+      "Folklore",
+      "Tolkien",
+      "D&D",
+      "Warhammer",
+      "Warcraft",
+      "The Elder Scrolls",
+      "The Witcher",
+      "LEGO",
+      "Pirates of the Caribbean"
+    ]
   },
   "elf": {
-    "name": "Elf", "taxonomy": { "domain": "mortal", "order": "humanoid", "family": "elvenkind" },
-    "size": "medium", "body": "biped", "level": 2,
-    "attributes": { "str": 35, "int": 50, "wil": 45, "agi": 55, "spd": 50, "end": 35, "per": 45, "lck": 40 },
-    "health": 45, "magickaMultiplier": 1.5, "resist": { "magic": 10 },
-    "traits": ["living", "keen-senses", "darkvision", "tool-user"],
-    "attacks": [{ "name": "bow", "damage": [4, 12], "type": "physical" }],
-    "habitat": ["forest", "hidden cities"], "society": "civilised", "mind": "brilliant",
+    "name": "Elf",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "humanoid",
+      "family": "elvenkind"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 2,
+    "attributes": {
+      "str": 35,
+      "int": 50,
+      "wil": 45,
+      "agi": 55,
+      "spd": 50,
+      "end": 35,
+      "per": 45,
+      "lck": 40
+    },
+    "health": 45,
+    "magickaMultiplier": 1.5,
+    "resist": {
+      "magic": 10
+    },
+    "traits": [
+      "living",
+      "keen-senses",
+      "darkvision",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "bow",
+        "damage": [
+          4,
+          12
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "forest",
+      "hidden cities"
+    ],
+    "society": "civilised",
+    "mind": "brilliant",
     "description": "Slender, long-lived folk with pointed ears and sharp eyes, at home in old forests. Graceful archers with a natural feel for magic.",
-    "sources": ["Norse folklore", "Tolkien", "D&D", "Warhammer", "Warcraft", "The Elder Scrolls", "The Witcher", "LEGO"]
+    "sources": [
+      "Norse folklore",
+      "Tolkien",
+      "D&D",
+      "Warhammer",
+      "Warcraft",
+      "The Elder Scrolls",
+      "The Witcher",
+      "LEGO"
+    ],
+    "aliases": [
+      "drow",
+      "dark elf",
+      "high elf",
+      "wood elf"
+    ]
   },
   "dwarf": {
-    "name": "Dwarf", "taxonomy": { "domain": "mortal", "order": "humanoid", "family": "dwarvenkind" },
-    "size": "medium", "body": "biped", "level": 2,
-    "attributes": { "str": 50, "int": 40, "wil": 50, "agi": 30, "spd": 30, "end": 60, "per": 35, "lck": 40 },
-    "health": 70, "magickaMultiplier": 0.5, "resist": { "poison": 25 },
-    "traits": ["living", "darkvision", "tool-user"],
-    "attacks": [{ "name": "axe", "damage": [5, 14], "type": "physical" }],
-    "habitat": ["mountains", "underground halls"], "society": "civilised", "mind": "sentient",
+    "name": "Dwarf",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "humanoid",
+      "family": "dwarvenkind"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 2,
+    "attributes": {
+      "str": 50,
+      "int": 40,
+      "wil": 50,
+      "agi": 30,
+      "spd": 30,
+      "end": 60,
+      "per": 35,
+      "lck": 40
+    },
+    "health": 70,
+    "magickaMultiplier": 0.5,
+    "resist": {
+      "poison": 25
+    },
+    "traits": [
+      "living",
+      "darkvision",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "axe",
+        "damage": [
+          5,
+          14
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "mountains",
+      "underground halls"
+    ],
+    "society": "civilised",
+    "mind": "sentient",
     "description": "Short, broad and bearded miners and smiths who live under the mountains. Stubborn, sturdy and hard to poison.",
-    "sources": ["Norse folklore", "Tolkien", "D&D", "Warhammer", "Warcraft", "The Witcher", "LEGO"]
+    "sources": [
+      "Norse folklore",
+      "Tolkien",
+      "D&D",
+      "Warhammer",
+      "Warcraft",
+      "The Witcher",
+      "LEGO"
+    ],
+    "aliases": [
+      "duergar",
+      "deep dwarf",
+      "grey dwarf"
+    ]
   },
   "halfling": {
-    "name": "Halfling", "taxonomy": { "domain": "mortal", "order": "humanoid", "family": "smallfolk" },
-    "size": "small", "body": "biped", "level": 1,
-    "attributes": { "str": 25, "int": 40, "wil": 40, "agi": 55, "spd": 40, "end": 40, "per": 50, "lck": 60 },
-    "health": 35, "magickaMultiplier": 0.5, "resist": {},
-    "traits": ["living", "nimble", "tool-user"],
-    "attacks": [{ "name": "sling", "damage": [2, 7], "type": "physical" }],
-    "habitat": ["hills", "farmland"], "society": "civilised", "mind": "sentient",
+    "name": "Halfling",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "humanoid",
+      "family": "smallfolk"
+    },
+    "size": "small",
+    "body": "biped",
+    "level": 1,
+    "attributes": {
+      "str": 25,
+      "int": 40,
+      "wil": 40,
+      "agi": 55,
+      "spd": 40,
+      "end": 40,
+      "per": 50,
+      "lck": 60
+    },
+    "health": 35,
+    "magickaMultiplier": 0.5,
+    "resist": {},
+    "traits": [
+      "living",
+      "nimble",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "sling",
+        "damage": [
+          2,
+          7
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "hills",
+      "farmland"
+    ],
+    "society": "civilised",
+    "mind": "sentient",
     "description": "Small, cheerful country folk who love food and comfort. Quiet on their feet and remarkably lucky.",
-    "sources": ["Tolkien", "D&D", "Warhammer"]
+    "sources": [
+      "Tolkien",
+      "D&D",
+      "Warhammer"
+    ]
   },
   "gnome": {
-    "name": "Gnome", "taxonomy": { "domain": "mortal", "order": "humanoid", "family": "smallfolk" },
-    "size": "small", "body": "biped", "level": 1,
-    "attributes": { "str": 25, "int": 60, "wil": 40, "agi": 45, "spd": 35, "end": 35, "per": 40, "lck": 50 },
-    "health": 30, "magickaMultiplier": 1.5, "resist": { "magic": 10 },
-    "traits": ["living", "darkvision", "tool-user"],
-    "attacks": [{ "name": "small blade", "damage": [2, 6], "type": "physical" }],
-    "habitat": ["hills", "burrows", "workshops"], "society": "civilised", "mind": "brilliant",
+    "name": "Gnome",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "humanoid",
+      "family": "smallfolk"
+    },
+    "size": "small",
+    "body": "biped",
+    "level": 1,
+    "attributes": {
+      "str": 25,
+      "int": 60,
+      "wil": 40,
+      "agi": 45,
+      "spd": 35,
+      "end": 35,
+      "per": 40,
+      "lck": 50
+    },
+    "health": 30,
+    "magickaMultiplier": 1.5,
+    "resist": {
+      "magic": 10
+    },
+    "traits": [
+      "living",
+      "darkvision",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "small blade",
+        "damage": [
+          2,
+          6
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "hills",
+      "burrows",
+      "workshops"
+    ],
+    "society": "civilised",
+    "mind": "brilliant",
     "description": "Tiny, curious tinkerers and illusionists with big noses and bigger ideas.",
-    "sources": ["European folklore", "D&D", "Warcraft", "The Witcher"]
+    "sources": [
+      "European folklore",
+      "D&D",
+      "Warcraft",
+      "The Witcher"
+    ],
+    "aliases": [
+      "deep gnome",
+      "svirfneblin"
+    ]
   },
   "goblin": {
-    "name": "Goblin", "taxonomy": { "domain": "mortal", "order": "humanoid", "family": "goblinkind" },
-    "size": "small", "body": "biped", "level": 2,
-    "attributes": { "str": 35, "int": 25, "wil": 20, "agi": 50, "spd": 45, "end": 35, "per": 15, "lck": 40 },
-    "health": 30, "magickaMultiplier": 0.5, "resist": { "disease": 25 },
-    "traits": ["living", "cunning", "darkvision", "nimble", "cowardly", "tool-user"],
-    "attacks": [{ "name": "crude blade", "damage": [2, 8], "type": "physical" }],
-    "habitat": ["caves", "ruins", "forest"], "society": "tribal", "mind": "sentient",
+    "name": "Goblin",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "humanoid",
+      "family": "goblinkind"
+    },
+    "size": "small",
+    "body": "biped",
+    "level": 2,
+    "attributes": {
+      "str": 35,
+      "int": 25,
+      "wil": 20,
+      "agi": 50,
+      "spd": 45,
+      "end": 35,
+      "per": 15,
+      "lck": 40
+    },
+    "health": 30,
+    "magickaMultiplier": 0.5,
+    "resist": {
+      "disease": 25
+    },
+    "traits": [
+      "living",
+      "cunning",
+      "darkvision",
+      "nimble",
+      "cowardly",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "crude blade",
+        "damage": [
+          2,
+          8
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "caves",
+      "ruins",
+      "forest"
+    ],
+    "society": "tribal",
+    "mind": "sentient",
     "description": "Small, green-skinned and sharp-toothed, goblins live in noisy gangs in caves and ruins. Sneaky and quick, they flee the moment a fight turns.",
-    "sources": ["European folklore", "Tolkien", "D&D", "Warhammer", "Warcraft", "The Elder Scrolls", "Pathfinder"]
+    "sources": [
+      "European folklore",
+      "Tolkien",
+      "D&D",
+      "Warhammer",
+      "Warcraft",
+      "The Elder Scrolls",
+      "Pathfinder"
+    ]
   },
   "hobgoblin": {
-    "name": "Hobgoblin", "taxonomy": { "domain": "mortal", "order": "humanoid", "family": "goblinkind" },
-    "size": "medium", "body": "biped", "level": 4,
-    "attributes": { "str": 50, "int": 35, "wil": 45, "agi": 40, "spd": 40, "end": 50, "per": 30, "lck": 40 },
-    "health": 60, "magickaMultiplier": 0.5, "resist": {},
-    "traits": ["living", "darkvision", "pack-tactics", "tool-user"],
-    "attacks": [{ "name": "spear", "damage": [4, 12], "type": "physical" }],
-    "habitat": ["hills", "forts"], "society": "tribal", "mind": "sentient",
+    "name": "Hobgoblin",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "humanoid",
+      "family": "goblinkind"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 4,
+    "attributes": {
+      "str": 50,
+      "int": 35,
+      "wil": 45,
+      "agi": 40,
+      "spd": 40,
+      "end": 50,
+      "per": 30,
+      "lck": 40
+    },
+    "health": 60,
+    "magickaMultiplier": 0.5,
+    "resist": {},
+    "traits": [
+      "living",
+      "darkvision",
+      "pack-tactics",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "spear",
+        "damage": [
+          4,
+          12
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "hills",
+      "forts"
+    ],
+    "society": "tribal",
+    "mind": "sentient",
     "description": "Larger, disciplined cousins of the goblin who fight in tight ranks and follow orders.",
-    "sources": ["English folklore", "D&D", "Warhammer", "Pathfinder"]
+    "sources": [
+      "English folklore",
+      "D&D",
+      "Warhammer",
+      "Pathfinder"
+    ],
+    "aliases": [
+      "bugbear"
+    ]
   },
   "orc": {
-    "name": "Orc", "taxonomy": { "domain": "mortal", "order": "humanoid", "family": "goblinkind" },
-    "size": "medium", "body": "biped", "level": 5,
-    "attributes": { "str": 60, "int": 30, "wil": 50, "agi": 35, "spd": 40, "end": 60, "per": 25, "lck": 40 },
-    "health": 80, "magickaMultiplier": 0.5, "resist": {},
-    "traits": ["living", "darkvision", "tusks", "rage", "tool-user"],
-    "attacks": [{ "name": "heavy blade", "damage": [5, 16], "type": "physical" }],
-    "habitat": ["steppes", "mountains", "war camps"], "society": "tribal", "mind": "sentient",
+    "name": "Orc",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "humanoid",
+      "family": "goblinkind"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 5,
+    "attributes": {
+      "str": 60,
+      "int": 30,
+      "wil": 50,
+      "agi": 35,
+      "spd": 40,
+      "end": 60,
+      "per": 25,
+      "lck": 40
+    },
+    "health": 80,
+    "magickaMultiplier": 0.5,
+    "resist": {},
+    "traits": [
+      "living",
+      "darkvision",
+      "tusks",
+      "rage",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "heavy blade",
+        "damage": [
+          5,
+          16
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "steppes",
+      "mountains",
+      "war camps"
+    ],
+    "society": "tribal",
+    "mind": "sentient",
     "description": "Broad, tusked warriors with grey-green skin who live for battle and strength. They grow fiercer the more they are hurt.",
-    "sources": ["Tolkien", "D&D", "Warhammer", "Warcraft", "The Elder Scrolls", "LEGO"]
+    "sources": [
+      "Tolkien",
+      "D&D",
+      "Warhammer",
+      "Warcraft",
+      "The Elder Scrolls",
+      "LEGO"
+    ]
   },
   "kobold": {
-    "name": "Kobold", "taxonomy": { "domain": "mortal", "order": "beastfolk", "family": "reptilefolk" },
-    "size": "small", "body": "biped", "level": 1,
-    "attributes": { "str": 25, "int": 30, "wil": 20, "agi": 50, "spd": 50, "end": 30, "per": 20, "lck": 40 },
-    "health": 20, "magickaMultiplier": 0.5, "resist": {},
-    "traits": ["living", "darkvision", "cunning", "pack-tactics", "tool-user"],
-    "attacks": [{ "name": "short spear", "damage": [1, 6], "type": "physical" }],
-    "habitat": ["mines", "tunnels"], "society": "tribal", "mind": "sentient",
+    "name": "Kobold",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beastfolk",
+      "family": "reptilefolk"
+    },
+    "size": "small",
+    "body": "biped",
+    "level": 1,
+    "attributes": {
+      "str": 25,
+      "int": 30,
+      "wil": 20,
+      "agi": 50,
+      "spd": 50,
+      "end": 30,
+      "per": 20,
+      "lck": 40
+    },
+    "health": 20,
+    "magickaMultiplier": 0.5,
+    "resist": {},
+    "traits": [
+      "living",
+      "darkvision",
+      "cunning",
+      "pack-tactics",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "short spear",
+        "damage": [
+          1,
+          6
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "mines",
+      "tunnels"
+    ],
+    "society": "tribal",
+    "mind": "sentient",
     "description": "Small, scrappy tunnel dwellers, part lizard and part mischief, who make up for size with traps and numbers.",
-    "sources": ["German folklore", "D&D", "Warcraft", "Pathfinder"]
+    "sources": [
+      "German folklore",
+      "D&D",
+      "Warcraft",
+      "Pathfinder"
+    ]
   },
   "ogre": {
-    "name": "Ogre", "taxonomy": { "domain": "mortal", "order": "humanoid", "family": "giantkind" },
-    "size": "large", "body": "biped", "level": 10,
-    "attributes": { "str": 90, "int": 20, "wil": 30, "agi": 25, "spd": 35, "end": 85, "per": 15, "lck": 40 },
-    "health": 200, "magickaMultiplier": 0, "resist": {},
-    "traits": ["living", "thick-hide", "tool-user"],
-    "attacks": [{ "name": "club", "damage": [8, 26], "type": "physical" }],
-    "habitat": ["hills", "swamps", "caves"], "society": "solitary", "mind": "dim",
+    "name": "Ogre",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "humanoid",
+      "family": "giantkind"
+    },
+    "size": "large",
+    "body": "biped",
+    "level": 10,
+    "attributes": {
+      "str": 90,
+      "int": 20,
+      "wil": 30,
+      "agi": 25,
+      "spd": 35,
+      "end": 85,
+      "per": 15,
+      "lck": 40
+    },
+    "health": 200,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "thick-hide",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "club",
+        "damage": [
+          8,
+          26
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "hills",
+      "swamps",
+      "caves"
+    ],
+    "society": "solitary",
+    "mind": "dim",
     "description": "Huge, hungry and not very bright, ogres swing tree-trunk clubs and think mostly about their next meal.",
-    "sources": ["French folklore", "D&D", "Warhammer", "Warcraft", "The Elder Scrolls"]
+    "sources": [
+      "French folklore",
+      "D&D",
+      "Warhammer",
+      "Warcraft",
+      "The Elder Scrolls"
+    ],
+    "aliases": [
+      "ogrillon"
+    ]
   },
   "troll": {
-    "name": "Troll", "taxonomy": { "domain": "mortal", "order": "humanoid", "family": "giantkind" },
-    "size": "large", "body": "biped", "level": 12,
-    "attributes": { "str": 85, "int": 15, "wil": 40, "agi": 35, "spd": 40, "end": 90, "per": 10, "lck": 40 },
-    "health": 220, "magickaMultiplier": 0, "resist": { "fire": -50 },
-    "traits": ["living", "regeneration", "thick-hide", "claws", "keen-senses"],
-    "attacks": [{ "name": "claws", "damage": [10, 30], "type": "physical" }],
-    "habitat": ["mountains", "forest", "bridges", "caves"], "society": "solitary", "mind": "dim",
+    "name": "Troll",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "humanoid",
+      "family": "giantkind"
+    },
+    "size": "large",
+    "body": "biped",
+    "level": 12,
+    "attributes": {
+      "str": 85,
+      "int": 15,
+      "wil": 40,
+      "agi": 35,
+      "spd": 40,
+      "end": 90,
+      "per": 10,
+      "lck": 40
+    },
+    "health": 220,
+    "magickaMultiplier": 0,
+    "resist": {
+      "fire": -50
+    },
+    "traits": [
+      "living",
+      "regeneration",
+      "thick-hide",
+      "claws",
+      "keen-senses"
+    ],
+    "attacks": [
+      {
+        "name": "claws",
+        "damage": [
+          10,
+          30
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "mountains",
+      "forest",
+      "bridges",
+      "caves"
+    ],
+    "society": "solitary",
+    "mind": "dim",
     "description": "Long-armed brutes with a hide like old bark. Their wounds close almost as fast as you make them, unless you bring fire.",
-    "sources": ["Norse folklore", "Tolkien", "D&D", "Warhammer", "Warcraft", "The Elder Scrolls", "The Witcher"]
+    "sources": [
+      "Norse folklore",
+      "Tolkien",
+      "D&D",
+      "Warhammer",
+      "Warcraft",
+      "The Elder Scrolls",
+      "The Witcher"
+    ]
   },
   "giant": {
-    "name": "Giant", "taxonomy": { "domain": "mortal", "order": "humanoid", "family": "giantkind" },
-    "size": "huge", "body": "biped", "level": 18,
-    "attributes": { "str": 120, "int": 30, "wil": 50, "agi": 25, "spd": 45, "end": 120, "per": 30, "lck": 40 },
-    "health": 450, "magickaMultiplier": 0, "resist": { "frost": 25 },
-    "traits": ["living", "thick-hide", "tool-user"],
-    "attacks": [{ "name": "thrown boulder", "damage": [20, 50], "type": "physical" }],
-    "habitat": ["mountains", "tundra"], "society": "tribal", "mind": "sentient",
+    "name": "Giant",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "humanoid",
+      "family": "giantkind"
+    },
+    "size": "huge",
+    "body": "biped",
+    "level": 18,
+    "attributes": {
+      "str": 120,
+      "int": 30,
+      "wil": 50,
+      "agi": 25,
+      "spd": 45,
+      "end": 120,
+      "per": 30,
+      "lck": 40
+    },
+    "health": 450,
+    "magickaMultiplier": 0,
+    "resist": {
+      "frost": 25
+    },
+    "traits": [
+      "living",
+      "thick-hide",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "thrown boulder",
+        "damage": [
+          20,
+          50
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "mountains",
+      "tundra"
+    ],
+    "society": "tribal",
+    "mind": "sentient",
     "description": "People the size of houses who herd mammoths, hurl boulders and mostly want to be left alone.",
-    "sources": ["Norse folklore", "Greek myth", "Tolkien", "D&D", "Warhammer", "The Elder Scrolls"]
+    "sources": [
+      "Norse folklore",
+      "Greek myth",
+      "Tolkien",
+      "D&D",
+      "Warhammer",
+      "The Elder Scrolls"
+    ],
+    "aliases": [
+      "hill giant",
+      "frost giant",
+      "fire giant",
+      "stone giant",
+      "cloud giant",
+      "storm giant",
+      "jotun"
+    ]
   },
   "cyclops": {
-    "name": "Cyclops", "taxonomy": { "domain": "mortal", "order": "humanoid", "family": "giantkind" },
-    "size": "huge", "body": "biped", "level": 15,
-    "attributes": { "str": 110, "int": 25, "wil": 40, "agi": 20, "spd": 40, "end": 110, "per": 20, "lck": 40 },
-    "health": 380, "magickaMultiplier": 0, "resist": {},
-    "traits": ["living", "single-eye", "thick-hide", "tool-user"],
-    "attacks": [{ "name": "great club", "damage": [18, 45], "type": "physical" }],
-    "habitat": ["islands", "caves"], "society": "solitary", "mind": "dim",
+    "name": "Cyclops",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "humanoid",
+      "family": "giantkind"
+    },
+    "size": "huge",
+    "body": "biped",
+    "level": 15,
+    "attributes": {
+      "str": 110,
+      "int": 25,
+      "wil": 40,
+      "agi": 20,
+      "spd": 40,
+      "end": 110,
+      "per": 20,
+      "lck": 40
+    },
+    "health": 380,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "single-eye",
+      "thick-hide",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "great club",
+        "damage": [
+          18,
+          45
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "islands",
+      "caves"
+    ],
+    "society": "solitary",
+    "mind": "dim",
     "description": "A one-eyed giant shepherd: dreadfully strong up close, poor at judging distance.",
-    "sources": ["Greek myth", "D&D", "Warhammer"]
+    "sources": [
+      "Greek myth",
+      "D&D",
+      "Warhammer"
+    ]
   },
   "lizardfolk": {
-    "name": "Lizardfolk", "taxonomy": { "domain": "mortal", "order": "beastfolk", "family": "reptilefolk" },
-    "size": "medium", "body": "biped", "level": 4,
-    "attributes": { "str": 50, "int": 30, "wil": 40, "agi": 45, "spd": 45, "end": 55, "per": 20, "lck": 40 },
-    "health": 70, "magickaMultiplier": 0.5, "resist": { "poison": 50, "disease": 50 },
-    "traits": ["living", "scales", "tail", "tool-user"],
-    "attacks": [{ "name": "spear", "damage": [4, 12], "type": "physical" }, { "name": "bite", "damage": [3, 9], "type": "physical" }],
-    "habitat": ["swamps", "jungle", "rivers"], "society": "tribal", "mind": "sentient",
+    "name": "Lizardfolk",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beastfolk",
+      "family": "reptilefolk"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 4,
+    "attributes": {
+      "str": 50,
+      "int": 30,
+      "wil": 40,
+      "agi": 45,
+      "spd": 45,
+      "end": 55,
+      "per": 20,
+      "lck": 40
+    },
+    "health": 70,
+    "magickaMultiplier": 0.5,
+    "resist": {
+      "poison": 50,
+      "disease": 50
+    },
+    "traits": [
+      "living",
+      "scales",
+      "tail",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "spear",
+        "damage": [
+          4,
+          12
+        ],
+        "type": "physical"
+      },
+      {
+        "name": "bite",
+        "damage": [
+          3,
+          9
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "swamps",
+      "jungle",
+      "rivers"
+    ],
+    "society": "tribal",
+    "mind": "sentient",
     "description": "Scaled, cold-blooded swamp dwellers who hold their breath for ages and shrug off poison and sickness.",
-    "sources": ["D&D", "Warhammer", "The Elder Scrolls", "Pathfinder"]
+    "sources": [
+      "D&D",
+      "Warhammer",
+      "The Elder Scrolls",
+      "Pathfinder"
+    ],
+    "aliases": [
+      "troglodyte"
+    ]
   },
   "ratfolk": {
-    "name": "Ratfolk", "taxonomy": { "domain": "mortal", "order": "beastfolk", "family": "mammalfolk" },
-    "size": "small", "body": "biped", "level": 2,
-    "attributes": { "str": 30, "int": 40, "wil": 25, "agi": 60, "spd": 60, "end": 35, "per": 20, "lck": 40 },
-    "health": 35, "magickaMultiplier": 0.75, "resist": { "disease": 50 },
-    "traits": ["living", "cunning", "keen-senses", "nimble", "cowardly", "tool-user"],
-    "attacks": [{ "name": "rusty blade", "damage": [2, 8], "type": "physical" }],
-    "habitat": ["sewers", "tunnels", "ruins"], "society": "hive", "mind": "sentient",
+    "name": "Ratfolk",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beastfolk",
+      "family": "mammalfolk"
+    },
+    "size": "small",
+    "body": "biped",
+    "level": 2,
+    "attributes": {
+      "str": 30,
+      "int": 40,
+      "wil": 25,
+      "agi": 60,
+      "spd": 60,
+      "end": 35,
+      "per": 20,
+      "lck": 40
+    },
+    "health": 35,
+    "magickaMultiplier": 0.75,
+    "resist": {
+      "disease": 50
+    },
+    "traits": [
+      "living",
+      "cunning",
+      "keen-senses",
+      "nimble",
+      "cowardly",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "rusty blade",
+        "damage": [
+          2,
+          8
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "sewers",
+      "tunnels",
+      "ruins"
+    ],
+    "society": "hive",
+    "mind": "sentient",
     "description": "Hunched, whiskered rat-people who scheme in tunnels under cities. Fast, sneaky and immune to most plagues.",
-    "sources": ["Warhammer", "Pathfinder", "D&D"]
+    "sources": [
+      "Warhammer",
+      "Pathfinder",
+      "D&D"
+    ]
   },
   "catfolk": {
-    "name": "Catfolk", "taxonomy": { "domain": "mortal", "order": "beastfolk", "family": "mammalfolk" },
-    "size": "medium", "body": "biped", "level": 3,
-    "attributes": { "str": 40, "int": 40, "wil": 35, "agi": 70, "spd": 60, "end": 40, "per": 45, "lck": 50 },
-    "health": 50, "magickaMultiplier": 1.0, "resist": {},
-    "traits": ["living", "fur", "claws", "darkvision", "nimble", "tool-user"],
-    "attacks": [{ "name": "claws", "damage": [3, 10], "type": "physical" }],
-    "habitat": ["deserts", "savanna", "jungle"], "society": "civilised", "mind": "sentient",
+    "name": "Catfolk",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beastfolk",
+      "family": "mammalfolk"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 3,
+    "attributes": {
+      "str": 40,
+      "int": 40,
+      "wil": 35,
+      "agi": 70,
+      "spd": 60,
+      "end": 40,
+      "per": 45,
+      "lck": 50
+    },
+    "health": 50,
+    "magickaMultiplier": 1.0,
+    "resist": {},
+    "traits": [
+      "living",
+      "fur",
+      "claws",
+      "darkvision",
+      "nimble",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "claws",
+        "damage": [
+          3,
+          10
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "deserts",
+      "savanna",
+      "jungle"
+    ],
+    "society": "civilised",
+    "mind": "sentient",
     "description": "Graceful cat-people with sharp claws, night eyes and a fine sense of balance.",
-    "sources": ["The Elder Scrolls", "D&D", "Pathfinder", "Final Fantasy"]
+    "sources": [
+      "The Elder Scrolls",
+      "D&D",
+      "Pathfinder",
+      "Final Fantasy"
+    ]
   },
   "minotaur": {
-    "name": "Minotaur", "taxonomy": { "domain": "mortal", "order": "beastfolk", "family": "mammalfolk" },
-    "size": "large", "body": "biped", "level": 10,
-    "attributes": { "str": 90, "int": 25, "wil": 50, "agi": 35, "spd": 50, "end": 85, "per": 20, "lck": 40 },
-    "health": 220, "magickaMultiplier": 0, "resist": {},
-    "traits": ["living", "horns", "fur", "rage", "keen-senses", "tool-user"],
-    "attacks": [{ "name": "great axe", "damage": [10, 28], "type": "physical" }, { "name": "gore", "damage": [8, 22], "type": "physical" }],
-    "habitat": ["labyrinths", "plains"], "society": "tribal", "mind": "dim",
+    "name": "Minotaur",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beastfolk",
+      "family": "mammalfolk"
+    },
+    "size": "large",
+    "body": "biped",
+    "level": 10,
+    "attributes": {
+      "str": 90,
+      "int": 25,
+      "wil": 50,
+      "agi": 35,
+      "spd": 50,
+      "end": 85,
+      "per": 20,
+      "lck": 40
+    },
+    "health": 220,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "horns",
+      "fur",
+      "rage",
+      "keen-senses",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "great axe",
+        "damage": [
+          10,
+          28
+        ],
+        "type": "physical"
+      },
+      {
+        "name": "gore",
+        "damage": [
+          8,
+          22
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "labyrinths",
+      "plains"
+    ],
+    "society": "tribal",
+    "mind": "dim",
     "description": "Bull-headed giants who charge with their horns and never lose their way in a maze.",
-    "sources": ["Greek myth", "D&D", "Warhammer", "The Elder Scrolls", "Warcraft"]
+    "sources": [
+      "Greek myth",
+      "D&D",
+      "Warhammer",
+      "The Elder Scrolls",
+      "Warcraft"
+    ]
   },
   "centaur": {
-    "name": "Centaur", "taxonomy": { "domain": "mortal", "order": "beastfolk", "family": "hybridfolk" },
-    "size": "large", "body": "taur", "level": 7,
-    "attributes": { "str": 65, "int": 40, "wil": 50, "agi": 45, "spd": 80, "end": 70, "per": 40, "lck": 40 },
-    "health": 150, "magickaMultiplier": 1.0, "resist": {},
-    "traits": ["living", "four-legs", "keen-senses", "tool-user"],
-    "attacks": [{ "name": "bow", "damage": [5, 14], "type": "physical" }, { "name": "hooves", "damage": [6, 16], "type": "physical" }],
-    "habitat": ["plains", "forest edges"], "society": "tribal", "mind": "sentient",
+    "name": "Centaur",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beastfolk",
+      "family": "hybridfolk"
+    },
+    "size": "large",
+    "body": "taur",
+    "level": 7,
+    "attributes": {
+      "str": 65,
+      "int": 40,
+      "wil": 50,
+      "agi": 45,
+      "spd": 80,
+      "end": 70,
+      "per": 40,
+      "lck": 40
+    },
+    "health": 150,
+    "magickaMultiplier": 1.0,
+    "resist": {},
+    "traits": [
+      "living",
+      "four-legs",
+      "keen-senses",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "bow",
+        "damage": [
+          5,
+          14
+        ],
+        "type": "physical"
+      },
+      {
+        "name": "hooves",
+        "damage": [
+          6,
+          16
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "plains",
+      "forest edges"
+    ],
+    "society": "tribal",
+    "mind": "sentient",
     "description": "Human above the waist, horse below: proud archers and stargazers of the open plains.",
-    "sources": ["Greek myth", "D&D", "Warcraft", "Narnia", "Harry Potter"]
+    "sources": [
+      "Greek myth",
+      "D&D",
+      "Warcraft",
+      "Narnia",
+      "Harry Potter"
+    ]
   },
   "merfolk": {
-    "name": "Merfolk", "taxonomy": { "domain": "mortal", "order": "beastfolk", "family": "aquafolk" },
-    "size": "medium", "body": "serpentine", "level": 3,
-    "attributes": { "str": 40, "int": 40, "wil": 40, "agi": 45, "spd": 40, "end": 40, "per": 50, "lck": 40 },
-    "health": 50, "magickaMultiplier": 1.25, "resist": { "frost": 25 },
-    "traits": ["living", "fins", "tool-user"],
-    "attacks": [{ "name": "trident", "damage": [4, 12], "type": "physical" }],
-    "habitat": ["seas", "reefs"], "society": "civilised", "mind": "sentient",
+    "name": "Merfolk",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beastfolk",
+      "family": "aquafolk"
+    },
+    "size": "medium",
+    "body": "serpentine",
+    "level": 3,
+    "attributes": {
+      "str": 40,
+      "int": 40,
+      "wil": 40,
+      "agi": 45,
+      "spd": 40,
+      "end": 40,
+      "per": 50,
+      "lck": 40
+    },
+    "health": 50,
+    "magickaMultiplier": 1.25,
+    "resist": {
+      "frost": 25
+    },
+    "traits": [
+      "living",
+      "fins",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "trident",
+        "damage": [
+          4,
+          12
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "seas",
+      "reefs"
+    ],
+    "society": "civilised",
+    "mind": "sentient",
     "description": "People with the tail of a fish, swift in water and helpless on land. Their songs carry far under the waves.",
-    "sources": ["European folklore", "D&D", "The Witcher", "Pirates of the Caribbean", "LEGO"]
+    "sources": [
+      "European folklore",
+      "D&D",
+      "The Witcher",
+      "Pirates of the Caribbean",
+      "LEGO"
+    ],
+    "aliases": [
+      "merrow",
+      "mermaid",
+      "merman"
+    ]
   },
   "harpy": {
-    "name": "Harpy", "taxonomy": { "domain": "mortal", "order": "beastfolk", "family": "avianfolk" },
-    "size": "medium", "body": "winged-biped", "level": 3,
-    "attributes": { "str": 30, "int": 25, "wil": 30, "agi": 60, "spd": 70, "end": 30, "per": 20, "lck": 40 },
-    "health": 40, "magickaMultiplier": 0.5, "resist": {},
-    "traits": ["living", "wings", "feathers", "claws", "cowardly"],
-    "attacks": [{ "name": "talons", "damage": [3, 9], "type": "physical" }],
-    "habitat": ["cliffs", "coasts"], "society": "pack", "mind": "bestial",
+    "name": "Harpy",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beastfolk",
+      "family": "avianfolk"
+    },
+    "size": "medium",
+    "body": "winged-biped",
+    "level": 3,
+    "attributes": {
+      "str": 30,
+      "int": 25,
+      "wil": 30,
+      "agi": 60,
+      "spd": 70,
+      "end": 30,
+      "per": 20,
+      "lck": 40
+    },
+    "health": 40,
+    "magickaMultiplier": 0.5,
+    "resist": {},
+    "traits": [
+      "living",
+      "wings",
+      "feathers",
+      "claws",
+      "cowardly"
+    ],
+    "attacks": [
+      {
+        "name": "talons",
+        "damage": [
+          3,
+          9
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "cliffs",
+      "coasts"
+    ],
+    "society": "pack",
+    "mind": "bestial",
     "description": "Shrieking bird-women with wings for arms who swoop on travellers and steal shiny things.",
-    "sources": ["Greek myth", "D&D", "Warcraft", "The Elder Scrolls", "The Witcher"]
+    "sources": [
+      "Greek myth",
+      "D&D",
+      "Warcraft",
+      "The Elder Scrolls",
+      "The Witcher"
+    ]
   },
   "werewolf": {
-    "name": "Werewolf", "taxonomy": { "domain": "mortal", "order": "beastfolk", "family": "mammalfolk" },
-    "size": "medium", "body": "biped", "level": 12,
-    "attributes": { "str": 75, "int": 25, "wil": 40, "agi": 65, "spd": 70, "end": 75, "per": 20, "lck": 40 },
-    "health": 180, "magickaMultiplier": 0, "resist": { "physical": 50 },
-    "traits": ["living", "shapeshifter", "fur", "claws", "regeneration", "keen-senses", "silver-weakness"],
-    "attacks": [{ "name": "claws and bite", "damage": [9, 24], "type": "physical" }],
-    "habitat": ["forest", "villages"], "society": "pack", "mind": "bestial",
+    "name": "Werewolf",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beastfolk",
+      "family": "mammalfolk"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 12,
+    "attributes": {
+      "str": 75,
+      "int": 25,
+      "wil": 40,
+      "agi": 65,
+      "spd": 70,
+      "end": 75,
+      "per": 20,
+      "lck": 40
+    },
+    "health": 180,
+    "magickaMultiplier": 0,
+    "resist": {
+      "physical": 50
+    },
+    "traits": [
+      "living",
+      "shapeshifter",
+      "fur",
+      "claws",
+      "regeneration",
+      "keen-senses",
+      "silver-weakness"
+    ],
+    "attacks": [
+      {
+        "name": "claws and bite",
+        "damage": [
+          9,
+          24
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "forest",
+      "villages"
+    ],
+    "society": "pack",
+    "mind": "bestial",
     "description": "A person who becomes a great wolf-beast. Ordinary weapons barely hurt it; silver does.",
-    "sources": ["European folklore", "D&D", "Warhammer", "Warcraft", "The Elder Scrolls", "The Witcher"]
+    "sources": [
+      "European folklore",
+      "D&D",
+      "Warhammer",
+      "Warcraft",
+      "The Elder Scrolls",
+      "The Witcher"
+    ],
+    "aliases": [
+      "lycanthrope",
+      "wererat",
+      "werebear",
+      "weretiger",
+      "wereboar",
+      "jackalwere"
+    ]
   },
   "dragon": {
-    "name": "Dragon", "taxonomy": { "domain": "mortal", "order": "dragon", "family": "true-dragon" },
-    "size": "gargantuan", "body": "winged-quadruped", "level": 40,
-    "attributes": { "str": 180, "int": 90, "wil": 110, "agi": 50, "spd": 80, "end": 180, "per": 80, "lck": 50 },
-    "health": 1500, "magickaMultiplier": 2.0, "resist": { "magic": 25 },
-    "traits": ["living", "wings", "scales", "fire-breath", "claws", "tail", "hoarder", "innate-magic"],
-    "attacks": [{ "name": "bite", "damage": [40, 80], "type": "physical" }, { "name": "fire breath", "damage": [50, 100], "type": "fire" }],
-    "habitat": ["mountains", "ruins"], "society": "solitary", "mind": "brilliant",
+    "name": "Dragon",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "dragon",
+      "family": "true-dragon"
+    },
+    "size": "gargantuan",
+    "body": "winged-quadruped",
+    "level": 40,
+    "attributes": {
+      "str": 180,
+      "int": 90,
+      "wil": 110,
+      "agi": 50,
+      "spd": 80,
+      "end": 180,
+      "per": 80,
+      "lck": 50
+    },
+    "health": 1500,
+    "magickaMultiplier": 2.0,
+    "resist": {
+      "magic": 25
+    },
+    "traits": [
+      "living",
+      "wings",
+      "scales",
+      "fire-breath",
+      "claws",
+      "tail",
+      "hoarder",
+      "innate-magic"
+    ],
+    "attacks": [
+      {
+        "name": "bite",
+        "damage": [
+          40,
+          80
+        ],
+        "type": "physical"
+      },
+      {
+        "name": "fire breath",
+        "damage": [
+          50,
+          100
+        ],
+        "type": "fire"
+      }
+    ],
+    "habitat": [
+      "mountains",
+      "ruins"
+    ],
+    "society": "solitary",
+    "mind": "brilliant",
     "description": "The great winged, scaled, fire-breathing serpent of a hundred worlds: ancient, clever and sleeping on its treasure.",
-    "sources": ["Folklore worldwide", "Tolkien", "D&D", "Warhammer", "Warcraft", "The Elder Scrolls", "The Witcher", "LEGO"]
+    "sources": [
+      "Folklore worldwide",
+      "Tolkien",
+      "D&D",
+      "Warhammer",
+      "Warcraft",
+      "The Elder Scrolls",
+      "The Witcher",
+      "LEGO"
+    ],
+    "aliases": [
+      "chromatic dragon",
+      "metallic dragon",
+      "red dragon",
+      "blue dragon",
+      "green dragon",
+      "black dragon",
+      "white dragon",
+      "gold dragon",
+      "silver dragon",
+      "bronze dragon",
+      "wyrm"
+    ]
   },
   "wyvern": {
-    "name": "Wyvern", "taxonomy": { "domain": "mortal", "order": "dragon", "family": "lesser-dragon" },
-    "size": "large", "body": "winged-biped", "level": 16,
-    "attributes": { "str": 100, "int": 15, "wil": 40, "agi": 55, "spd": 85, "end": 100, "per": 15, "lck": 40 },
-    "health": 400, "magickaMultiplier": 0, "resist": {},
-    "traits": ["living", "wings", "scales", "venom", "tail", "bestial"],
-    "attacks": [{ "name": "stinger", "damage": [15, 35], "type": "poison" }, { "name": "bite", "damage": [12, 30], "type": "physical" }],
-    "habitat": ["cliffs", "badlands"], "society": "solitary", "mind": "bestial",
+    "name": "Wyvern",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "dragon",
+      "family": "lesser-dragon"
+    },
+    "size": "large",
+    "body": "winged-biped",
+    "level": 16,
+    "attributes": {
+      "str": 100,
+      "int": 15,
+      "wil": 40,
+      "agi": 55,
+      "spd": 85,
+      "end": 100,
+      "per": 15,
+      "lck": 40
+    },
+    "health": 400,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "wings",
+      "scales",
+      "venom",
+      "tail",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "stinger",
+        "damage": [
+          15,
+          35
+        ],
+        "type": "poison"
+      },
+      {
+        "name": "bite",
+        "damage": [
+          12,
+          30
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "cliffs",
+      "badlands"
+    ],
+    "society": "solitary",
+    "mind": "bestial",
     "description": "A two-legged lesser dragon whose wings are its forelimbs and whose tail ends in a poisoned sting.",
-    "sources": ["Heraldry", "D&D", "Warhammer", "Warcraft", "The Witcher"]
+    "sources": [
+      "Heraldry",
+      "D&D",
+      "Warhammer",
+      "Warcraft",
+      "The Witcher"
+    ]
   },
   "gryphon": {
-    "name": "Gryphon", "taxonomy": { "domain": "mortal", "order": "beast", "family": "hybrid-beast" },
-    "size": "large", "body": "winged-quadruped", "level": 12,
-    "attributes": { "str": 85, "int": 20, "wil": 50, "agi": 65, "spd": 100, "end": 80, "per": 40, "lck": 40 },
-    "health": 300, "magickaMultiplier": 0, "resist": {},
-    "traits": ["living", "wings", "feathers", "beak", "claws", "keen-senses", "bestial"],
-    "attacks": [{ "name": "talons and beak", "damage": [14, 32], "type": "physical" }],
-    "habitat": ["mountains", "cliffs"], "society": "solitary", "mind": "bestial",
+    "name": "Gryphon",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beast",
+      "family": "hybrid-beast"
+    },
+    "size": "large",
+    "body": "winged-quadruped",
+    "level": 12,
+    "attributes": {
+      "str": 85,
+      "int": 20,
+      "wil": 50,
+      "agi": 65,
+      "spd": 100,
+      "end": 80,
+      "per": 40,
+      "lck": 40
+    },
+    "health": 300,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "wings",
+      "feathers",
+      "beak",
+      "claws",
+      "keen-senses",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "talons and beak",
+        "damage": [
+          14,
+          32
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "mountains",
+      "cliffs"
+    ],
+    "society": "solitary",
+    "mind": "bestial",
     "description": "Eagle in front, lion behind: a proud, fierce flyer that can be tamed as a mount by the patient.",
-    "sources": ["Ancient myth", "Heraldry", "D&D", "Warcraft", "The Witcher", "Harry Potter"]
+    "sources": [
+      "Ancient myth",
+      "Heraldry",
+      "D&D",
+      "Warcraft",
+      "The Witcher",
+      "Harry Potter"
+    ],
+    "aliases": [
+      "griffon",
+      "griffin"
+    ]
   },
   "unicorn": {
-    "name": "Unicorn", "taxonomy": { "domain": "mortal", "order": "beast", "family": "equine" },
-    "size": "large", "body": "quadruped", "level": 15,
-    "attributes": { "str": 60, "int": 55, "wil": 90, "agi": 70, "spd": 100, "end": 70, "per": 90, "lck": 70 },
-    "health": 250, "magickaMultiplier": 3.0, "resist": { "poison": 100 },
-    "traits": ["living", "four-legs", "horns", "magic-resistance", "innate-magic", "keen-senses"],
-    "attacks": [{ "name": "horn", "damage": [10, 26], "type": "physical" }],
-    "habitat": ["enchanted forest"], "society": "solitary", "mind": "sentient",
+    "name": "Unicorn",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beast",
+      "family": "equine"
+    },
+    "size": "large",
+    "body": "quadruped",
+    "level": 15,
+    "attributes": {
+      "str": 60,
+      "int": 55,
+      "wil": 90,
+      "agi": 70,
+      "spd": 100,
+      "end": 70,
+      "per": 90,
+      "lck": 70
+    },
+    "health": 250,
+    "magickaMultiplier": 3.0,
+    "resist": {
+      "poison": 100
+    },
+    "traits": [
+      "living",
+      "four-legs",
+      "horns",
+      "magic-resistance",
+      "innate-magic",
+      "keen-senses"
+    ],
+    "attacks": [
+      {
+        "name": "horn",
+        "damage": [
+          10,
+          26
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "enchanted forest"
+    ],
+    "society": "solitary",
+    "mind": "sentient",
     "description": "A white horse with a single spiralled horn that heals poison and wards off dark magic. Shy, fast and almost never seen.",
-    "sources": ["European folklore", "D&D", "The Elder Scrolls", "Harry Potter", "LEGO"]
+    "sources": [
+      "European folklore",
+      "D&D",
+      "The Elder Scrolls",
+      "Harry Potter",
+      "LEGO"
+    ]
   },
   "basilisk": {
-    "name": "Basilisk", "taxonomy": { "domain": "mortal", "order": "beast", "family": "reptile" },
-    "size": "large", "body": "octopod", "level": 14,
-    "attributes": { "str": 70, "int": 10, "wil": 60, "agi": 25, "spd": 25, "end": 90, "per": 10, "lck": 40 },
-    "health": 300, "magickaMultiplier": 1.0, "resist": {},
-    "traits": ["living", "scales", "petrifying-gaze", "venom", "bestial"],
-    "attacks": [{ "name": "bite", "damage": [12, 28], "type": "poison" }],
-    "habitat": ["deserts", "caves", "ruins"], "society": "solitary", "mind": "bestial",
+    "name": "Basilisk",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beast",
+      "family": "reptile"
+    },
+    "size": "large",
+    "body": "octopod",
+    "level": 14,
+    "attributes": {
+      "str": 70,
+      "int": 10,
+      "wil": 60,
+      "agi": 25,
+      "spd": 25,
+      "end": 90,
+      "per": 10,
+      "lck": 40
+    },
+    "health": 300,
+    "magickaMultiplier": 1.0,
+    "resist": {},
+    "traits": [
+      "living",
+      "scales",
+      "petrifying-gaze",
+      "venom",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "bite",
+        "damage": [
+          12,
+          28
+        ],
+        "type": "poison"
+      }
+    ],
+    "habitat": [
+      "deserts",
+      "caves",
+      "ruins"
+    ],
+    "society": "solitary",
+    "mind": "bestial",
     "description": "A slow, many-legged reptile whose stare turns flesh to stone. Mirrors are its undoing.",
-    "sources": ["European folklore", "D&D", "The Witcher", "Harry Potter"]
+    "sources": [
+      "European folklore",
+      "D&D",
+      "The Witcher",
+      "Harry Potter"
+    ]
   },
   "giant-spider": {
-    "name": "Giant spider", "taxonomy": { "domain": "mortal", "order": "beast", "family": "arachnid" },
-    "size": "large", "body": "octopod", "level": 6,
-    "attributes": { "str": 50, "int": 10, "wil": 30, "agi": 75, "spd": 65, "end": 45, "per": 5, "lck": 40 },
-    "health": 90, "magickaMultiplier": 0, "resist": {},
-    "traits": ["living", "venom", "web", "darkvision", "bestial"],
-    "attacks": [{ "name": "venomous bite", "damage": [6, 16], "type": "poison" }],
-    "habitat": ["dark forest", "caves"], "society": "solitary", "mind": "bestial",
+    "name": "Giant spider",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beast",
+      "family": "arachnid"
+    },
+    "size": "large",
+    "body": "octopod",
+    "level": 6,
+    "attributes": {
+      "str": 50,
+      "int": 10,
+      "wil": 30,
+      "agi": 75,
+      "spd": 65,
+      "end": 45,
+      "per": 5,
+      "lck": 40
+    },
+    "health": 90,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "venom",
+      "web",
+      "darkvision",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "venomous bite",
+        "damage": [
+          6,
+          16
+        ],
+        "type": "poison"
+      }
+    ],
+    "habitat": [
+      "dark forest",
+      "caves"
+    ],
+    "society": "solitary",
+    "mind": "bestial",
     "description": "A spider as big as a pony that waits in its web in the darkest woods.",
-    "sources": ["Tolkien", "D&D", "Warcraft", "The Elder Scrolls", "Harry Potter", "LEGO"]
+    "sources": [
+      "Tolkien",
+      "D&D",
+      "Warcraft",
+      "The Elder Scrolls",
+      "Harry Potter",
+      "LEGO"
+    ],
+    "aliases": [
+      "ettercap",
+      "phase spider"
+    ]
   },
   "skeleton": {
-    "name": "Skeleton", "taxonomy": { "domain": "undead", "order": "corporeal", "family": "animated-dead" },
-    "size": "medium", "body": "biped", "level": 2,
-    "attributes": { "str": 40, "int": 10, "wil": 20, "agi": 40, "spd": 35, "end": 50, "per": 0, "lck": 20 },
-    "health": 40, "magickaMultiplier": 0, "resist": { "physical": 15 },
-    "traits": ["undead", "mindless", "tireless", "darkvision", "tool-user"],
-    "attacks": [{ "name": "old sword", "damage": [3, 10], "type": "physical" }],
-    "habitat": ["tombs", "ruins"], "society": "hive", "mind": "mindless",
+    "name": "Skeleton",
+    "taxonomy": {
+      "domain": "undead",
+      "order": "corporeal",
+      "family": "animated-dead"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 2,
+    "attributes": {
+      "str": 40,
+      "int": 10,
+      "wil": 20,
+      "agi": 40,
+      "spd": 35,
+      "end": 50,
+      "per": 0,
+      "lck": 20
+    },
+    "health": 40,
+    "magickaMultiplier": 0,
+    "resist": {
+      "physical": 15
+    },
+    "traits": [
+      "undead",
+      "mindless",
+      "tireless",
+      "darkvision",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "old sword",
+        "damage": [
+          3,
+          10
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "tombs",
+      "ruins"
+    ],
+    "society": "hive",
+    "mind": "mindless",
     "description": "Rattling bones bound together by old magic, still guarding the tomb they were told to guard.",
-    "sources": ["Folklore", "D&D", "Warhammer", "Warcraft", "The Elder Scrolls", "LEGO", "Pirates of the Caribbean"]
+    "sources": [
+      "Folklore",
+      "D&D",
+      "Warhammer",
+      "Warcraft",
+      "The Elder Scrolls",
+      "LEGO",
+      "Pirates of the Caribbean"
+    ],
+    "aliases": [
+      "skeleton warrior"
+    ]
   },
   "zombie": {
-    "name": "Zombie", "taxonomy": { "domain": "undead", "order": "corporeal", "family": "animated-dead" },
-    "size": "medium", "body": "biped", "level": 3,
-    "attributes": { "str": 55, "int": 5, "wil": 10, "agi": 15, "spd": 15, "end": 60, "per": 0, "lck": 20 },
-    "health": 70, "magickaMultiplier": 0, "resist": { "fire": -25 },
-    "traits": ["undead", "mindless", "tireless"],
-    "attacks": [{ "name": "grab", "damage": [4, 12], "type": "physical" }],
-    "habitat": ["graveyards", "ruins"], "society": "hive", "mind": "mindless",
+    "name": "Zombie",
+    "taxonomy": {
+      "domain": "undead",
+      "order": "corporeal",
+      "family": "animated-dead"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 3,
+    "attributes": {
+      "str": 55,
+      "int": 5,
+      "wil": 10,
+      "agi": 15,
+      "spd": 15,
+      "end": 60,
+      "per": 0,
+      "lck": 20
+    },
+    "health": 70,
+    "magickaMultiplier": 0,
+    "resist": {
+      "fire": -25
+    },
+    "traits": [
+      "undead",
+      "mindless",
+      "tireless"
+    ],
+    "attacks": [
+      {
+        "name": "grab",
+        "damage": [
+          4,
+          12
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "graveyards",
+      "ruins"
+    ],
+    "society": "hive",
+    "mind": "mindless",
     "description": "A slow, shambling body that just keeps coming. Easy to outrun, hard to stop.",
-    "sources": ["Caribbean folklore", "D&D", "Warhammer", "Warcraft", "The Elder Scrolls", "LEGO"]
+    "sources": [
+      "Caribbean folklore",
+      "D&D",
+      "Warhammer",
+      "Warcraft",
+      "The Elder Scrolls",
+      "LEGO"
+    ],
+    "aliases": [
+      "walker",
+      "draugr"
+    ]
   },
   "ghost": {
-    "name": "Ghost", "taxonomy": { "domain": "undead", "order": "incorporeal", "family": "spirit-dead" },
-    "size": "medium", "body": "biped", "level": 8,
-    "attributes": { "str": 10, "int": 40, "wil": 60, "agi": 60, "spd": 50, "end": 40, "per": 30, "lck": 40 },
-    "health": 60, "magickaMultiplier": 1.5, "resist": {},
-    "traits": ["undead", "incorporeal", "life-drain", "invisibility"],
-    "attacks": [{ "name": "chilling touch", "damage": [5, 15], "type": "frost" }],
-    "habitat": ["old houses", "ruins", "shipwrecks"], "society": "solitary", "mind": "sentient",
+    "name": "Ghost",
+    "taxonomy": {
+      "domain": "undead",
+      "order": "incorporeal",
+      "family": "spirit-dead"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 8,
+    "attributes": {
+      "str": 10,
+      "int": 40,
+      "wil": 60,
+      "agi": 60,
+      "spd": 50,
+      "end": 40,
+      "per": 30,
+      "lck": 40
+    },
+    "health": 60,
+    "magickaMultiplier": 1.5,
+    "resist": {},
+    "traits": [
+      "undead",
+      "incorporeal",
+      "life-drain",
+      "invisibility"
+    ],
+    "attacks": [
+      {
+        "name": "chilling touch",
+        "damage": [
+          5,
+          15
+        ],
+        "type": "frost"
+      }
+    ],
+    "habitat": [
+      "old houses",
+      "ruins",
+      "shipwrecks"
+    ],
+    "society": "solitary",
+    "mind": "sentient",
     "description": "The pale echo of someone long gone, bound to a place by unfinished business. Swords pass right through it.",
-    "sources": ["Folklore worldwide", "D&D", "Warhammer", "The Elder Scrolls", "The Witcher", "Pirates of the Caribbean", "LEGO"]
+    "sources": [
+      "Folklore worldwide",
+      "D&D",
+      "Warhammer",
+      "The Elder Scrolls",
+      "The Witcher",
+      "Pirates of the Caribbean",
+      "LEGO"
+    ],
+    "aliases": [
+      "specter",
+      "spectre",
+      "phantom",
+      "poltergeist"
+    ]
   },
   "vampire": {
-    "name": "Vampire", "taxonomy": { "domain": "undead", "order": "corporeal", "family": "noble-dead" },
-    "size": "medium", "body": "biped", "level": 20,
-    "attributes": { "str": 80, "int": 60, "wil": 70, "agi": 70, "spd": 75, "end": 80, "per": 70, "lck": 40 },
-    "health": 250, "magickaMultiplier": 1.5, "resist": { "fire": -50 },
-    "traits": ["undead", "life-drain", "regeneration", "charming-gaze", "shapeshifter", "sunlight-weakness", "darkvision", "tool-user"],
-    "attacks": [{ "name": "claws", "damage": [10, 24], "type": "physical" }, { "name": "draining bite", "damage": [8, 20], "type": "magic" }],
-    "habitat": ["castles", "cities at night"], "society": "solitary", "mind": "brilliant",
+    "name": "Vampire",
+    "taxonomy": {
+      "domain": "undead",
+      "order": "corporeal",
+      "family": "noble-dead"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 20,
+    "attributes": {
+      "str": 80,
+      "int": 60,
+      "wil": 70,
+      "agi": 70,
+      "spd": 75,
+      "end": 80,
+      "per": 70,
+      "lck": 40
+    },
+    "health": 250,
+    "magickaMultiplier": 1.5,
+    "resist": {
+      "fire": -50
+    },
+    "traits": [
+      "undead",
+      "life-drain",
+      "regeneration",
+      "charming-gaze",
+      "shapeshifter",
+      "sunlight-weakness",
+      "darkvision",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "claws",
+        "damage": [
+          10,
+          24
+        ],
+        "type": "physical"
+      },
+      {
+        "name": "draining bite",
+        "damage": [
+          8,
+          20
+        ],
+        "type": "magic"
+      }
+    ],
+    "habitat": [
+      "castles",
+      "cities at night"
+    ],
+    "society": "solitary",
+    "mind": "brilliant",
     "description": "An elegant, ageless night-dweller who drains life to stay young. Charming in the dark, helpless in the sun.",
-    "sources": ["Eastern European folklore", "D&D", "Warhammer", "The Elder Scrolls", "The Witcher", "LEGO"]
+    "sources": [
+      "Eastern European folklore",
+      "D&D",
+      "Warhammer",
+      "The Elder Scrolls",
+      "The Witcher",
+      "LEGO"
+    ]
   },
   "lich": {
-    "name": "Lich", "taxonomy": { "domain": "undead", "order": "corporeal", "family": "noble-dead" },
-    "size": "medium", "body": "biped", "level": 30,
-    "attributes": { "str": 30, "int": 120, "wil": 120, "agi": 30, "spd": 30, "end": 60, "per": 50, "lck": 40 },
-    "health": 300, "magickaMultiplier": 3.0, "resist": { "frost": 50, "physical": 25 },
-    "traits": ["undead", "spellmaster", "magic-resistance", "darkvision", "tireless"],
-    "attacks": [{ "name": "frost bolt", "damage": [20, 50], "type": "frost" }, { "name": "touch", "damage": [5, 15], "type": "frost" }],
-    "habitat": ["towers", "crypts"], "society": "solitary", "mind": "brilliant",
+    "name": "Lich",
+    "taxonomy": {
+      "domain": "undead",
+      "order": "corporeal",
+      "family": "noble-dead"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 30,
+    "attributes": {
+      "str": 30,
+      "int": 120,
+      "wil": 120,
+      "agi": 30,
+      "spd": 30,
+      "end": 60,
+      "per": 50,
+      "lck": 40
+    },
+    "health": 300,
+    "magickaMultiplier": 3.0,
+    "resist": {
+      "frost": 50,
+      "physical": 25
+    },
+    "traits": [
+      "undead",
+      "spellmaster",
+      "magic-resistance",
+      "darkvision",
+      "tireless"
+    ],
+    "attacks": [
+      {
+        "name": "frost bolt",
+        "damage": [
+          20,
+          50
+        ],
+        "type": "frost"
+      },
+      {
+        "name": "touch",
+        "damage": [
+          5,
+          15
+        ],
+        "type": "frost"
+      }
+    ],
+    "habitat": [
+      "towers",
+      "crypts"
+    ],
+    "society": "solitary",
+    "mind": "brilliant",
     "description": "A great wizard who cheated death and became a crowned skeleton of pure, cold magic.",
-    "sources": ["D&D", "Warhammer", "Warcraft", "The Elder Scrolls", "Pathfinder"]
+    "sources": [
+      "D&D",
+      "Warhammer",
+      "Warcraft",
+      "The Elder Scrolls",
+      "Pathfinder"
+    ]
   },
   "pixie": {
-    "name": "Pixie", "taxonomy": { "domain": "fey", "order": "small-fey", "family": "small-fey" },
-    "size": "tiny", "body": "winged-biped", "level": 2,
-    "attributes": { "str": 5, "int": 50, "wil": 40, "agi": 85, "spd": 75, "end": 15, "per": 70, "lck": 70 },
-    "health": 8, "magickaMultiplier": 2.0, "resist": { "magic": 25 },
-    "traits": ["living", "wings", "innate-magic", "invisibility", "nimble"],
-    "attacks": [{ "name": "fairy spark", "damage": [2, 8], "type": "magic" }],
-    "habitat": ["meadows", "enchanted forest"], "society": "pack", "mind": "sentient",
+    "name": "Pixie",
+    "taxonomy": {
+      "domain": "fey",
+      "order": "small-fey",
+      "family": "small-fey"
+    },
+    "size": "tiny",
+    "body": "winged-biped",
+    "level": 2,
+    "attributes": {
+      "str": 5,
+      "int": 50,
+      "wil": 40,
+      "agi": 85,
+      "spd": 75,
+      "end": 15,
+      "per": 70,
+      "lck": 70
+    },
+    "health": 8,
+    "magickaMultiplier": 2.0,
+    "resist": {
+      "magic": 25
+    },
+    "traits": [
+      "living",
+      "wings",
+      "innate-magic",
+      "invisibility",
+      "nimble"
+    ],
+    "attacks": [
+      {
+        "name": "fairy spark",
+        "damage": [
+          2,
+          8
+        ],
+        "type": "magic"
+      }
+    ],
+    "habitat": [
+      "meadows",
+      "enchanted forest"
+    ],
+    "society": "pack",
+    "mind": "sentient",
     "description": "A hand-sized winged sprite full of pranks, glitter and small but annoying magic.",
-    "sources": ["British folklore", "D&D", "Warcraft", "The Witcher", "Peter Pan"]
+    "sources": [
+      "British folklore",
+      "D&D",
+      "Warcraft",
+      "The Witcher",
+      "Peter Pan"
+    ],
+    "aliases": [
+      "sprite",
+      "fairy",
+      "faerie"
+    ]
   },
   "treant": {
-    "name": "Treant", "taxonomy": { "domain": "fey", "order": "plantkind", "family": "plantkind" },
-    "size": "huge", "body": "biped", "level": 20,
-    "attributes": { "str": 120, "int": 50, "wil": 80, "agi": 10, "spd": 15, "end": 140, "per": 40, "lck": 40 },
-    "health": 600, "magickaMultiplier": 1.0, "resist": { "frost": 25 },
-    "traits": ["living", "bark", "regeneration", "tireless"],
-    "attacks": [{ "name": "branch slam", "damage": [20, 45], "type": "physical" }],
-    "habitat": ["ancient forest"], "society": "solitary", "mind": "sentient",
+    "name": "Treant",
+    "taxonomy": {
+      "domain": "fey",
+      "order": "plantkind",
+      "family": "plantkind"
+    },
+    "size": "huge",
+    "body": "biped",
+    "level": 20,
+    "attributes": {
+      "str": 120,
+      "int": 50,
+      "wil": 80,
+      "agi": 10,
+      "spd": 15,
+      "end": 140,
+      "per": 40,
+      "lck": 40
+    },
+    "health": 600,
+    "magickaMultiplier": 1.0,
+    "resist": {
+      "frost": 25
+    },
+    "traits": [
+      "living",
+      "bark",
+      "regeneration",
+      "tireless"
+    ],
+    "attacks": [
+      {
+        "name": "branch slam",
+        "damage": [
+          20,
+          45
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "ancient forest"
+    ],
+    "society": "solitary",
+    "mind": "sentient",
     "description": "A walking, talking tree that guards the oldest forests. Slow to anger, slower to forgive. Hates fire.",
-    "sources": ["Tolkien", "D&D", "Warhammer", "Warcraft", "The Elder Scrolls", "LEGO"]
+    "sources": [
+      "Tolkien",
+      "D&D",
+      "Warhammer",
+      "Warcraft",
+      "The Elder Scrolls",
+      "LEGO"
+    ]
   },
   "golem": {
-    "name": "Golem", "taxonomy": { "domain": "construct", "order": "animated", "family": "golem" },
-    "size": "large", "body": "biped", "level": 18,
-    "attributes": { "str": 130, "int": 0, "wil": 50, "agi": 20, "spd": 25, "end": 150, "per": 0, "lck": 0 },
-    "health": 500, "magickaMultiplier": 0, "resist": {},
-    "traits": ["construct", "stone-skin", "mindless", "magic-resistance", "tireless"],
-    "attacks": [{ "name": "stone fist", "damage": [20, 45], "type": "physical" }],
-    "habitat": ["ruins", "wizard towers"], "society": "solitary", "mind": "mindless",
+    "name": "Golem",
+    "taxonomy": {
+      "domain": "construct",
+      "order": "animated",
+      "family": "golem"
+    },
+    "size": "large",
+    "body": "biped",
+    "level": 18,
+    "attributes": {
+      "str": 130,
+      "int": 0,
+      "wil": 50,
+      "agi": 20,
+      "spd": 25,
+      "end": 150,
+      "per": 0,
+      "lck": 0
+    },
+    "health": 500,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "construct",
+      "stone-skin",
+      "mindless",
+      "magic-resistance",
+      "tireless"
+    ],
+    "attacks": [
+      {
+        "name": "stone fist",
+        "damage": [
+          20,
+          45
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "ruins",
+      "wizard towers"
+    ],
+    "society": "solitary",
+    "mind": "mindless",
     "description": "A giant of stone or clay brought to life to obey a single command, forever.",
-    "sources": ["Jewish folklore", "D&D", "Warhammer", "Warcraft", "The Witcher", "Pathfinder"]
+    "sources": [
+      "Jewish folklore",
+      "D&D",
+      "Warhammer",
+      "Warcraft",
+      "The Witcher",
+      "Pathfinder"
+    ],
+    "aliases": [
+      "shield guardian",
+      "clay golem",
+      "iron golem",
+      "flesh golem"
+    ]
   },
   "slime": {
-    "name": "Slime", "taxonomy": { "domain": "ooze", "order": "amorphous", "family": "slime" },
-    "size": "medium", "body": "amorphous", "level": 5,
-    "attributes": { "str": 30, "int": 0, "wil": 0, "agi": 10, "spd": 10, "end": 80, "per": 0, "lck": 0 },
-    "health": 120, "magickaMultiplier": 0, "resist": { "poison": 100, "disease": 100 },
-    "traits": ["living", "amorphous", "mindless", "tireless"],
-    "attacks": [{ "name": "acid engulf", "damage": [6, 18], "type": "poison" }],
-    "habitat": ["dungeons", "sewers"], "society": "solitary", "mind": "mindless",
+    "name": "Slime",
+    "taxonomy": {
+      "domain": "ooze",
+      "order": "amorphous",
+      "family": "slime"
+    },
+    "size": "medium",
+    "body": "amorphous",
+    "level": 5,
+    "attributes": {
+      "str": 30,
+      "int": 0,
+      "wil": 0,
+      "agi": 10,
+      "spd": 10,
+      "end": 80,
+      "per": 0,
+      "lck": 0
+    },
+    "health": 120,
+    "magickaMultiplier": 0,
+    "resist": {
+      "poison": 100,
+      "disease": 100
+    },
+    "traits": [
+      "living",
+      "amorphous",
+      "mindless",
+      "tireless"
+    ],
+    "attacks": [
+      {
+        "name": "acid engulf",
+        "damage": [
+          6,
+          18
+        ],
+        "type": "poison"
+      }
+    ],
+    "habitat": [
+      "dungeons",
+      "sewers"
+    ],
+    "society": "solitary",
+    "mind": "mindless",
     "description": "A wobbling heap of jelly that slides through dungeons and digests whatever it rolls over.",
-    "sources": ["D&D", "Dragon Quest", "Warcraft", "The Elder Scrolls", "Minecraft"]
+    "sources": [
+      "D&D",
+      "Dragon Quest",
+      "Warcraft",
+      "The Elder Scrolls",
+      "Minecraft"
+    ],
+    "aliases": [
+      "ooze",
+      "jelly",
+      "gelatinous cube",
+      "pudding"
+    ]
   },
   "imp": {
-    "name": "Imp", "taxonomy": { "domain": "fiend", "order": "lesser-fiend", "family": "imp" },
-    "size": "tiny", "body": "winged-biped", "level": 3,
-    "attributes": { "str": 20, "int": 50, "wil": 40, "agi": 70, "spd": 70, "end": 25, "per": 30, "lck": 50 },
-    "health": 25, "magickaMultiplier": 1.5, "resist": { "fire": 75, "frost": -25 },
-    "traits": ["living", "wings", "innate-magic", "invisibility", "cunning", "nimble"],
-    "attacks": [{ "name": "fire spark", "damage": [3, 10], "type": "fire" }],
-    "habitat": ["volcanoes", "wizard towers"], "society": "solitary", "mind": "sentient",
+    "name": "Imp",
+    "taxonomy": {
+      "domain": "fiend",
+      "order": "lesser-fiend",
+      "family": "imp"
+    },
+    "size": "tiny",
+    "body": "winged-biped",
+    "level": 3,
+    "attributes": {
+      "str": 20,
+      "int": 50,
+      "wil": 40,
+      "agi": 70,
+      "spd": 70,
+      "end": 25,
+      "per": 30,
+      "lck": 50
+    },
+    "health": 25,
+    "magickaMultiplier": 1.5,
+    "resist": {
+      "fire": 25,
+      "frost": -25
+    },
+    "traits": [
+      "fiend",
+      "wings",
+      "innate-magic",
+      "invisibility",
+      "cunning",
+      "nimble"
+    ],
+    "attacks": [
+      {
+        "name": "fire spark",
+        "damage": [
+          3,
+          10
+        ],
+        "type": "fire"
+      }
+    ],
+    "habitat": [
+      "volcanoes",
+      "wizard towers"
+    ],
+    "society": "solitary",
+    "mind": "sentient",
     "description": "A small, red, winged trickster from a fiery realm, often a wizard's sly little helper.",
-    "sources": ["European folklore", "D&D", "Warcraft", "The Elder Scrolls", "Warhammer"]
+    "sources": [
+      "European folklore",
+      "D&D",
+      "Warcraft",
+      "The Elder Scrolls",
+      "Warhammer"
+    ],
+    "aliases": [
+      "mephit",
+      "quasit"
+    ]
   },
   "fire-elemental": {
-    "name": "Fire elemental", "taxonomy": { "domain": "elemental", "order": "primal", "family": "fire" },
-    "size": "large", "body": "elemental", "level": 14,
-    "attributes": { "str": 70, "int": 30, "wil": 60, "agi": 70, "spd": 70, "end": 90, "per": 20, "lck": 40 },
-    "health": 300, "magickaMultiplier": 2.0, "resist": { "physical": 25 },
-    "traits": ["elemental", "fire-body", "mindless", "tireless"],
-    "attacks": [{ "name": "burning touch", "damage": [15, 35], "type": "fire" }],
-    "habitat": ["volcanoes", "summoning circles"], "society": "solitary", "mind": "mindless",
+    "name": "Fire elemental",
+    "taxonomy": {
+      "domain": "elemental",
+      "order": "primal",
+      "family": "fire"
+    },
+    "size": "large",
+    "body": "elemental",
+    "level": 14,
+    "attributes": {
+      "str": 70,
+      "int": 30,
+      "wil": 60,
+      "agi": 70,
+      "spd": 70,
+      "end": 90,
+      "per": 20,
+      "lck": 40
+    },
+    "health": 300,
+    "magickaMultiplier": 2.0,
+    "resist": {
+      "physical": 25
+    },
+    "traits": [
+      "elemental",
+      "fire-body",
+      "mindless",
+      "tireless"
+    ],
+    "attacks": [
+      {
+        "name": "burning touch",
+        "damage": [
+          15,
+          35
+        ],
+        "type": "fire"
+      }
+    ],
+    "habitat": [
+      "volcanoes",
+      "summoning circles"
+    ],
+    "society": "solitary",
+    "mind": "mindless",
     "description": "A roaring pillar of living flame that sets everything around it alight.",
-    "sources": ["Classical elements", "D&D", "Warcraft", "The Elder Scrolls", "Pathfinder"]
+    "sources": [
+      "Classical elements",
+      "D&D",
+      "Warcraft",
+      "The Elder Scrolls",
+      "Pathfinder"
+    ],
+    "aliases": [
+      "azer",
+      "magmin",
+      "salamander"
+    ]
+  },
+  "banshee": {
+    "name": "Banshee",
+    "taxonomy": {
+      "domain": "undead",
+      "order": "incorporeal",
+      "family": "spirit-dead"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 9,
+    "attributes": {
+      "str": 10,
+      "int": 40,
+      "wil": 70,
+      "agi": 60,
+      "spd": 50,
+      "end": 40,
+      "per": 40,
+      "lck": 40
+    },
+    "health": 70,
+    "magickaMultiplier": 1.5,
+    "resist": {},
+    "traits": [
+      "undead",
+      "incorporeal",
+      "frightful"
+    ],
+    "attacks": [
+      {
+        "name": "wail",
+        "damage": [
+          8,
+          20
+        ],
+        "type": "magic"
+      }
+    ],
+    "habitat": [
+      "moors",
+      "old castles"
+    ],
+    "society": "solitary",
+    "mind": "sentient",
+    "description": "A weeping spirit whose wail chills the blood and warns of misfortune.",
+    "sources": [
+      "Irish folklore",
+      "D&D",
+      "Warcraft",
+      "The Witcher"
+    ]
+  },
+  "wight": {
+    "name": "Wight",
+    "taxonomy": {
+      "domain": "undead",
+      "order": "corporeal",
+      "family": "barrow-dead"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 7,
+    "attributes": {
+      "str": 55,
+      "int": 40,
+      "wil": 50,
+      "agi": 45,
+      "spd": 40,
+      "end": 60,
+      "per": 30,
+      "lck": 30
+    },
+    "health": 110,
+    "magickaMultiplier": 1.0,
+    "resist": {},
+    "traits": [
+      "undead",
+      "life-drain",
+      "darkvision",
+      "sunlight-weakness",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "barrow blade",
+        "damage": [
+          5,
+          14
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "barrows",
+      "tombs"
+    ],
+    "society": "solitary",
+    "mind": "sentient",
+    "description": "An armoured dead warrior who rises from an old burial mound, cold-eyed and hungry for life.",
+    "sources": [
+      "Norse folklore",
+      "Tolkien",
+      "D&D",
+      "The Elder Scrolls"
+    ]
+  },
+  "wraith": {
+    "name": "Wraith",
+    "taxonomy": {
+      "domain": "undead",
+      "order": "incorporeal",
+      "family": "spirit-dead"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 12,
+    "attributes": {
+      "str": 10,
+      "int": 50,
+      "wil": 70,
+      "agi": 60,
+      "spd": 60,
+      "end": 50,
+      "per": 30,
+      "lck": 30
+    },
+    "health": 120,
+    "magickaMultiplier": 1.5,
+    "resist": {},
+    "traits": [
+      "undead",
+      "incorporeal",
+      "life-drain",
+      "sunlight-weakness",
+      "darkvision"
+    ],
+    "attacks": [
+      {
+        "name": "withering touch",
+        "damage": [
+          10,
+          25
+        ],
+        "type": "magic"
+      }
+    ],
+    "habitat": [
+      "ruins",
+      "dark places"
+    ],
+    "society": "solitary",
+    "mind": "sentient",
+    "description": "A hooded shape of darkness and hate whose touch withers the living.",
+    "sources": [
+      "Scottish folklore",
+      "Tolkien",
+      "D&D",
+      "Warcraft",
+      "The Witcher"
+    ]
+  },
+  "shadow": {
+    "name": "Shadow",
+    "taxonomy": {
+      "domain": "undead",
+      "order": "incorporeal",
+      "family": "spirit-dead"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 5,
+    "attributes": {
+      "str": 10,
+      "int": 25,
+      "wil": 40,
+      "agi": 65,
+      "spd": 50,
+      "end": 40,
+      "per": 10,
+      "lck": 30
+    },
+    "health": 50,
+    "magickaMultiplier": 0.5,
+    "resist": {},
+    "traits": [
+      "undead",
+      "incorporeal",
+      "life-drain",
+      "sunlight-weakness"
+    ],
+    "attacks": [
+      {
+        "name": "draining touch",
+        "damage": [
+          4,
+          12
+        ],
+        "type": "frost"
+      }
+    ],
+    "habitat": [
+      "dungeons",
+      "ruins"
+    ],
+    "society": "pack",
+    "mind": "sentient",
+    "description": "A living shadow that slides along walls and drains strength from whoever it touches.",
+    "sources": [
+      "Folklore",
+      "D&D",
+      "Warcraft",
+      "Pathfinder"
+    ]
+  },
+  "mummy": {
+    "name": "Mummy",
+    "taxonomy": {
+      "domain": "undead",
+      "order": "corporeal",
+      "family": "embalmed-dead"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 10,
+    "attributes": {
+      "str": 70,
+      "int": 30,
+      "wil": 60,
+      "agi": 25,
+      "spd": 25,
+      "end": 80,
+      "per": 30,
+      "lck": 30
+    },
+    "health": 200,
+    "magickaMultiplier": 1.0,
+    "resist": {
+      "fire": -50
+    },
+    "traits": [
+      "undead",
+      "curse",
+      "frightful",
+      "tireless"
+    ],
+    "attacks": [
+      {
+        "name": "rotting fist",
+        "damage": [
+          8,
+          20
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "tombs",
+      "deserts"
+    ],
+    "society": "solitary",
+    "mind": "sentient",
+    "description": "A bandaged ruler of a forgotten kingdom, guarding its tomb with a curse.",
+    "sources": [
+      "Egyptian-inspired legend",
+      "D&D",
+      "Warcraft",
+      "The Elder Scrolls",
+      "LEGO"
+    ]
+  },
+  "ghoul": {
+    "name": "Ghoul",
+    "taxonomy": {
+      "domain": "undead",
+      "order": "corporeal",
+      "family": "animated-dead"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 4,
+    "attributes": {
+      "str": 45,
+      "int": 25,
+      "wil": 30,
+      "agi": 50,
+      "spd": 50,
+      "end": 45,
+      "per": 10,
+      "lck": 30
+    },
+    "health": 70,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "undead",
+      "paralysing-touch",
+      "claws",
+      "darkvision"
+    ],
+    "attacks": [
+      {
+        "name": "claws",
+        "damage": [
+          4,
+          10
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "graveyards",
+      "crypts"
+    ],
+    "society": "pack",
+    "mind": "bestial",
+    "description": "A grey, crouching graveyard scavenger whose claws make you go stiff.",
+    "sources": [
+      "Arabian folklore",
+      "D&D",
+      "Warcraft",
+      "The Witcher",
+      "Fallout"
+    ]
+  },
+  "revenant": {
+    "name": "Revenant",
+    "taxonomy": {
+      "domain": "undead",
+      "order": "corporeal",
+      "family": "animated-dead"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 10,
+    "attributes": {
+      "str": 70,
+      "int": 40,
+      "wil": 90,
+      "agi": 45,
+      "spd": 45,
+      "end": 80,
+      "per": 30,
+      "lck": 40
+    },
+    "health": 180,
+    "magickaMultiplier": 0.5,
+    "resist": {},
+    "traits": [
+      "undead",
+      "regeneration",
+      "tireless",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "fists",
+        "damage": [
+          8,
+          20
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "anywhere"
+    ],
+    "society": "solitary",
+    "mind": "sentient",
+    "description": "Someone who came back from the grave for one purpose, and will not rest until it is done.",
+    "sources": [
+      "Medieval folklore",
+      "D&D",
+      "The Elder Scrolls"
+    ]
+  },
+  "chimera": {
+    "name": "Chimera",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beast",
+      "family": "hybrid-beast"
+    },
+    "size": "large",
+    "body": "winged-quadruped",
+    "level": 12,
+    "attributes": {
+      "str": 85,
+      "int": 15,
+      "wil": 40,
+      "agi": 45,
+      "spd": 70,
+      "end": 80,
+      "per": 15,
+      "lck": 40
+    },
+    "health": 300,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "wings",
+      "horns",
+      "fire-breath",
+      "claws",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "bites",
+        "damage": [
+          12,
+          28
+        ],
+        "type": "physical"
+      },
+      {
+        "name": "fire breath",
+        "damage": [
+          10,
+          30
+        ],
+        "type": "fire"
+      }
+    ],
+    "habitat": [
+      "mountains",
+      "badlands"
+    ],
+    "society": "solitary",
+    "mind": "bestial",
+    "description": "Lion, goat and serpent in one body, with wings and a fiery breath.",
+    "sources": [
+      "Greek myth",
+      "D&D",
+      "Final Fantasy",
+      "Warcraft"
+    ]
+  },
+  "hydra": {
+    "name": "Hydra",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beast",
+      "family": "reptile"
+    },
+    "size": "huge",
+    "body": "serpentine",
+    "level": 16,
+    "attributes": {
+      "str": 100,
+      "int": 10,
+      "wil": 50,
+      "agi": 40,
+      "spd": 40,
+      "end": 120,
+      "per": 10,
+      "lck": 40
+    },
+    "health": 500,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "multi-headed",
+      "regeneration",
+      "scales",
+      "amphibious",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "bites",
+        "damage": [
+          15,
+          35
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "swamps",
+      "lakes"
+    ],
+    "society": "solitary",
+    "mind": "bestial",
+    "description": "A many-headed water serpent; cut off one head and two grow back, unless you bring fire.",
+    "sources": [
+      "Greek myth",
+      "D&D",
+      "Warhammer",
+      "The Witcher",
+      "Final Fantasy"
+    ]
+  },
+  "manticore": {
+    "name": "Manticore",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beast",
+      "family": "hybrid-beast"
+    },
+    "size": "large",
+    "body": "winged-quadruped",
+    "level": 10,
+    "attributes": {
+      "str": 75,
+      "int": 20,
+      "wil": 40,
+      "agi": 50,
+      "spd": 60,
+      "end": 70,
+      "per": 20,
+      "lck": 40
+    },
+    "health": 220,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "wings",
+      "claws",
+      "spike-volley",
+      "cunning"
+    ],
+    "attacks": [
+      {
+        "name": "tail spikes",
+        "damage": [
+          8,
+          20
+        ],
+        "type": "physical"
+      },
+      {
+        "name": "claws",
+        "damage": [
+          10,
+          24
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "mountains",
+      "deserts"
+    ],
+    "society": "solitary",
+    "mind": "sentient",
+    "description": "A lion with bat wings, a human-like face and a tail full of spikes it can throw.",
+    "sources": [
+      "Persian myth",
+      "D&D",
+      "Warhammer",
+      "The Witcher",
+      "Final Fantasy"
+    ]
+  },
+  "cockatrice": {
+    "name": "Cockatrice",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beast",
+      "family": "hybrid-beast"
+    },
+    "size": "small",
+    "body": "winged-biped",
+    "level": 3,
+    "attributes": {
+      "str": 20,
+      "int": 5,
+      "wil": 30,
+      "agi": 50,
+      "spd": 50,
+      "end": 30,
+      "per": 5,
+      "lck": 40
+    },
+    "health": 30,
+    "magickaMultiplier": 0.5,
+    "resist": {},
+    "traits": [
+      "living",
+      "wings",
+      "feathers",
+      "beak",
+      "petrifying-touch",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "peck",
+        "damage": [
+          2,
+          6
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "farmland",
+      "ruins"
+    ],
+    "society": "pack",
+    "mind": "bestial",
+    "description": "A rooster-snake creature whose peck slowly turns you to stone.",
+    "sources": [
+      "Medieval folklore",
+      "D&D",
+      "The Witcher",
+      "Final Fantasy"
+    ]
+  },
+  "sphinx": {
+    "name": "Sphinx",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beast",
+      "family": "hybrid-beast"
+    },
+    "size": "large",
+    "body": "winged-quadruped",
+    "level": 20,
+    "attributes": {
+      "str": 90,
+      "int": 100,
+      "wil": 100,
+      "agi": 50,
+      "spd": 70,
+      "end": 90,
+      "per": 90,
+      "lck": 50
+    },
+    "health": 450,
+    "magickaMultiplier": 2.0,
+    "resist": {
+      "magic": 25
+    },
+    "traits": [
+      "living",
+      "wings",
+      "claws",
+      "innate-magic",
+      "keen-senses"
+    ],
+    "attacks": [
+      {
+        "name": "claws",
+        "damage": [
+          12,
+          28
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "deserts",
+      "temples"
+    ],
+    "society": "solitary",
+    "mind": "brilliant",
+    "description": "A wise lion with wings and a human face who guards secrets and asks riddles.",
+    "sources": [
+      "Egyptian and Greek myth",
+      "D&D",
+      "Pathfinder",
+      "Final Fantasy"
+    ]
+  },
+  "roc": {
+    "name": "Roc",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beast",
+      "family": "avian"
+    },
+    "size": "gargantuan",
+    "body": "winged-biped",
+    "level": 25,
+    "attributes": {
+      "str": 160,
+      "int": 10,
+      "wil": 50,
+      "agi": 40,
+      "spd": 100,
+      "end": 150,
+      "per": 20,
+      "lck": 40
+    },
+    "health": 1000,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "wings",
+      "feathers",
+      "beak",
+      "claws",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "talons",
+        "damage": [
+          30,
+          70
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "mountain peaks",
+      "islands"
+    ],
+    "society": "solitary",
+    "mind": "bestial",
+    "description": "A bird so large it carries off elephants and blots out the sun.",
+    "sources": [
+      "Arabian Nights",
+      "D&D",
+      "Final Fantasy",
+      "Warhammer"
+    ]
+  },
+  "pegasus": {
+    "name": "Pegasus",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beast",
+      "family": "equine"
+    },
+    "size": "large",
+    "body": "winged-quadruped",
+    "level": 8,
+    "attributes": {
+      "str": 60,
+      "int": 30,
+      "wil": 60,
+      "agi": 60,
+      "spd": 100,
+      "end": 60,
+      "per": 50,
+      "lck": 50
+    },
+    "health": 160,
+    "magickaMultiplier": 0.5,
+    "resist": {},
+    "traits": [
+      "living",
+      "wings",
+      "feathers",
+      "four-legs",
+      "keen-senses"
+    ],
+    "attacks": [
+      {
+        "name": "hooves",
+        "damage": [
+          6,
+          16
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "mountains",
+      "sky"
+    ],
+    "society": "pack",
+    "mind": "sentient",
+    "description": "A white winged horse, proud and free, that lets only the worthy ride it.",
+    "sources": [
+      "Greek myth",
+      "D&D",
+      "Warhammer",
+      "LEGO"
+    ]
+  },
+  "hippogriff": {
+    "name": "Hippogriff",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beast",
+      "family": "hybrid-beast"
+    },
+    "size": "large",
+    "body": "winged-quadruped",
+    "level": 6,
+    "attributes": {
+      "str": 60,
+      "int": 15,
+      "wil": 40,
+      "agi": 55,
+      "spd": 90,
+      "end": 55,
+      "per": 30,
+      "lck": 40
+    },
+    "health": 140,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "wings",
+      "feathers",
+      "beak",
+      "four-legs",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "beak and claws",
+        "damage": [
+          6,
+          16
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "mountains",
+      "forest edges"
+    ],
+    "society": "pack",
+    "mind": "bestial",
+    "description": "Half eagle, half horse: a proud flyer that bows to those who bow first.",
+    "sources": [
+      "Italian epic poetry",
+      "D&D",
+      "Warcraft",
+      "Harry Potter",
+      "Warhammer"
+    ]
+  },
+  "peryton": {
+    "name": "Peryton",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beast",
+      "family": "hybrid-beast"
+    },
+    "size": "medium",
+    "body": "winged-quadruped",
+    "level": 6,
+    "attributes": {
+      "str": 50,
+      "int": 15,
+      "wil": 40,
+      "agi": 55,
+      "spd": 80,
+      "end": 45,
+      "per": 15,
+      "lck": 40
+    },
+    "health": 100,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "wings",
+      "feathers",
+      "horns",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "antlers",
+        "damage": [
+          6,
+          16
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "cliffs",
+      "mountains"
+    ],
+    "society": "pack",
+    "mind": "bestial",
+    "description": "A stag with the wings of a great bird, casting the shadow of a man.",
+    "sources": [
+      "Borges' bestiary",
+      "D&D",
+      "Pathfinder"
+    ]
+  },
+  "kraken": {
+    "name": "Kraken",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beast",
+      "family": "cephalopod"
+    },
+    "size": "gargantuan",
+    "body": "octopod",
+    "level": 35,
+    "attributes": {
+      "str": 180,
+      "int": 60,
+      "wil": 90,
+      "agi": 40,
+      "spd": 60,
+      "end": 180,
+      "per": 40,
+      "lck": 40
+    },
+    "health": 1600,
+    "magickaMultiplier": 1.0,
+    "resist": {
+      "frost": 25
+    },
+    "traits": [
+      "living",
+      "tentacles",
+      "fins",
+      "constrict",
+      "swallow",
+      "cunning"
+    ],
+    "attacks": [
+      {
+        "name": "tentacles",
+        "damage": [
+          40,
+          80
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "deep sea"
+    ],
+    "society": "solitary",
+    "mind": "sentient",
+    "description": "A sea monster with arms longer than ships, rising from the deep to drag sailors down.",
+    "sources": [
+      "Norse folklore",
+      "D&D",
+      "Pirates of the Caribbean",
+      "Warhammer",
+      "LEGO"
+    ]
+  },
+  "dryad": {
+    "name": "Dryad",
+    "taxonomy": {
+      "domain": "fey",
+      "order": "nymph",
+      "family": "dryad"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 4,
+    "attributes": {
+      "str": 25,
+      "int": 50,
+      "wil": 60,
+      "agi": 55,
+      "spd": 45,
+      "end": 40,
+      "per": 80,
+      "lck": 50
+    },
+    "health": 50,
+    "magickaMultiplier": 2.0,
+    "resist": {},
+    "traits": [
+      "living",
+      "charming-gaze",
+      "innate-magic",
+      "keen-senses"
+    ],
+    "attacks": [
+      {
+        "name": "thorn whip",
+        "damage": [
+          3,
+          9
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "ancient forest"
+    ],
+    "society": "solitary",
+    "mind": "sentient",
+    "description": "A tree spirit in the shape of a woman, bound to one tree she protects with charm and thorns.",
+    "sources": [
+      "Greek myth",
+      "D&D",
+      "Warcraft",
+      "The Witcher",
+      "Narnia"
+    ]
+  },
+  "satyr": {
+    "name": "Satyr",
+    "taxonomy": {
+      "domain": "fey",
+      "order": "woodfolk",
+      "family": "satyr"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 3,
+    "attributes": {
+      "str": 40,
+      "int": 40,
+      "wil": 40,
+      "agi": 60,
+      "spd": 60,
+      "end": 45,
+      "per": 60,
+      "lck": 60
+    },
+    "health": 60,
+    "magickaMultiplier": 1.0,
+    "resist": {},
+    "traits": [
+      "living",
+      "horns",
+      "fur",
+      "innate-magic",
+      "nimble",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "pipes of mischief",
+        "damage": [
+          3,
+          9
+        ],
+        "type": "magic"
+      },
+      {
+        "name": "headbutt",
+        "damage": [
+          3,
+          9
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "forest",
+      "meadows"
+    ],
+    "society": "pack",
+    "mind": "sentient",
+    "description": "Goat-legged forest folk who love music, wine and pranks.",
+    "sources": [
+      "Greek myth",
+      "D&D",
+      "Warcraft",
+      "Narnia"
+    ]
+  },
+  "hag": {
+    "name": "Hag",
+    "taxonomy": {
+      "domain": "fey",
+      "order": "crone",
+      "family": "hag"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 9,
+    "attributes": {
+      "str": 50,
+      "int": 70,
+      "wil": 70,
+      "agi": 40,
+      "spd": 40,
+      "end": 60,
+      "per": 20,
+      "lck": 40
+    },
+    "health": 120,
+    "magickaMultiplier": 2.0,
+    "resist": {},
+    "traits": [
+      "living",
+      "claws",
+      "innate-magic",
+      "illusion",
+      "cunning"
+    ],
+    "attacks": [
+      {
+        "name": "claws",
+        "damage": [
+          6,
+          14
+        ],
+        "type": "physical"
+      },
+      {
+        "name": "hex",
+        "damage": [
+          8,
+          18
+        ],
+        "type": "magic"
+      }
+    ],
+    "habitat": [
+      "swamps",
+      "dark forest"
+    ],
+    "society": "solitary",
+    "mind": "brilliant",
+    "description": "An old, sly witch of the wilds who makes bargains and keeps them in the worst way.",
+    "sources": [
+      "European folklore",
+      "D&D",
+      "The Witcher",
+      "Warcraft"
+    ]
+  },
+  "will-o-wisp": {
+    "name": "Will-o'-wisp",
+    "taxonomy": {
+      "domain": "fey",
+      "order": "small-fey",
+      "family": "wisp"
+    },
+    "size": "tiny",
+    "body": "orb",
+    "level": 6,
+    "attributes": {
+      "str": 0,
+      "int": 40,
+      "wil": 60,
+      "agi": 90,
+      "spd": 90,
+      "end": 30,
+      "per": 10,
+      "lck": 50
+    },
+    "health": 40,
+    "magickaMultiplier": 2.0,
+    "resist": {
+      "shock": 50
+    },
+    "traits": [
+      "spirit",
+      "incorporeal",
+      "invisibility",
+      "illusion"
+    ],
+    "attacks": [
+      {
+        "name": "shock",
+        "damage": [
+          6,
+          16
+        ],
+        "type": "shock"
+      }
+    ],
+    "habitat": [
+      "marshes",
+      "moors"
+    ],
+    "society": "solitary",
+    "mind": "sentient",
+    "description": "A floating light in the marsh that leads travellers astray.",
+    "sources": [
+      "European folklore",
+      "D&D",
+      "Warcraft",
+      "The Witcher"
+    ]
+  },
+  "gargoyle": {
+    "name": "Gargoyle",
+    "taxonomy": {
+      "domain": "construct",
+      "order": "animated",
+      "family": "gargoyle"
+    },
+    "size": "medium",
+    "body": "winged-biped",
+    "level": 6,
+    "attributes": {
+      "str": 60,
+      "int": 25,
+      "wil": 50,
+      "agi": 45,
+      "spd": 50,
+      "end": 70,
+      "per": 10,
+      "lck": 30
+    },
+    "health": 120,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "construct",
+      "stone-skin",
+      "wings",
+      "claws",
+      "disguise",
+      "tireless"
+    ],
+    "attacks": [
+      {
+        "name": "claws",
+        "damage": [
+          5,
+          14
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "rooftops",
+      "ruins"
+    ],
+    "society": "pack",
+    "mind": "sentient",
+    "description": "A stone statue on a roof that is not a statue at all.",
+    "sources": [
+      "Medieval architecture",
+      "D&D",
+      "Warcraft",
+      "The Elder Scrolls",
+      "Disney"
+    ]
+  },
+  "homunculus": {
+    "name": "Homunculus",
+    "taxonomy": {
+      "domain": "construct",
+      "order": "animated",
+      "family": "homunculus"
+    },
+    "size": "tiny",
+    "body": "winged-biped",
+    "level": 2,
+    "attributes": {
+      "str": 10,
+      "int": 40,
+      "wil": 40,
+      "agi": 60,
+      "spd": 50,
+      "end": 25,
+      "per": 20,
+      "lck": 40
+    },
+    "health": 15,
+    "magickaMultiplier": 1.0,
+    "resist": {},
+    "traits": [
+      "construct",
+      "wings",
+      "venom"
+    ],
+    "attacks": [
+      {
+        "name": "sleepy bite",
+        "damage": [
+          1,
+          4
+        ],
+        "type": "poison"
+      }
+    ],
+    "habitat": [
+      "wizard towers"
+    ],
+    "society": "solitary",
+    "mind": "sentient",
+    "description": "A tiny winged servant shaped by an alchemist from clay and a drop of blood.",
+    "sources": [
+      "Alchemical legend",
+      "D&D",
+      "Pathfinder",
+      "Fullmetal Alchemist"
+    ]
+  },
+  "scarecrow": {
+    "name": "Scarecrow",
+    "taxonomy": {
+      "domain": "construct",
+      "order": "animated",
+      "family": "scarecrow"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 4,
+    "attributes": {
+      "str": 40,
+      "int": 20,
+      "wil": 50,
+      "agi": 45,
+      "spd": 40,
+      "end": 40,
+      "per": 10,
+      "lck": 30
+    },
+    "health": 60,
+    "magickaMultiplier": 0.5,
+    "resist": {
+      "fire": -50
+    },
+    "traits": [
+      "construct",
+      "frightful",
+      "claws",
+      "tireless"
+    ],
+    "attacks": [
+      {
+        "name": "straw claws",
+        "damage": [
+          4,
+          10
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "fields",
+      "farmland"
+    ],
+    "society": "solitary",
+    "mind": "dim",
+    "description": "A straw guardian of the fields brought to life, frightening birds and people alike.",
+    "sources": [
+      "Folklore",
+      "D&D",
+      "The Wizard of Oz",
+      "Batman"
+    ]
+  },
+  "doppelganger": {
+    "name": "Doppelganger",
+    "taxonomy": {
+      "domain": "aberration",
+      "order": "shapeshifters",
+      "family": "doppelganger"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 6,
+    "attributes": {
+      "str": 45,
+      "int": 55,
+      "wil": 50,
+      "agi": 55,
+      "spd": 50,
+      "end": 50,
+      "per": 60,
+      "lck": 40
+    },
+    "health": 80,
+    "magickaMultiplier": 1.0,
+    "resist": {},
+    "traits": [
+      "living",
+      "shapeshifter",
+      "disguise",
+      "cunning",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "slam",
+        "damage": [
+          4,
+          12
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "cities"
+    ],
+    "society": "solitary",
+    "mind": "brilliant",
+    "description": "A grey, faceless shapeshifter that can take the face of anyone you know.",
+    "sources": [
+      "German folklore",
+      "D&D",
+      "The Witcher",
+      "Pathfinder"
+    ]
+  },
+  "ettin": {
+    "name": "Ettin",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "humanoid",
+      "family": "giantkind"
+    },
+    "size": "large",
+    "body": "biped",
+    "level": 11,
+    "attributes": {
+      "str": 95,
+      "int": 15,
+      "wil": 40,
+      "agi": 25,
+      "spd": 35,
+      "end": 90,
+      "per": 10,
+      "lck": 40
+    },
+    "health": 260,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "multi-headed",
+      "thick-hide",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "two clubs",
+        "damage": [
+          10,
+          26
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "hills",
+      "caves"
+    ],
+    "society": "solitary",
+    "mind": "dim",
+    "description": "A two-headed giant whose heads never agree on anything except smashing.",
+    "sources": [
+      "English folklore",
+      "D&D",
+      "Warhammer",
+      "Pathfinder"
+    ]
+  },
+  "fomorian": {
+    "name": "Fomorian",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "humanoid",
+      "family": "giantkind"
+    },
+    "size": "huge",
+    "body": "biped",
+    "level": 14,
+    "attributes": {
+      "str": 110,
+      "int": 35,
+      "wil": 50,
+      "agi": 25,
+      "spd": 35,
+      "end": 110,
+      "per": 10,
+      "lck": 40
+    },
+    "health": 380,
+    "magickaMultiplier": 1.0,
+    "resist": {},
+    "traits": [
+      "living",
+      "thick-hide",
+      "curse",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "great club",
+        "damage": [
+          15,
+          40
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "caves",
+      "coasts"
+    ],
+    "society": "tribal",
+    "mind": "dim",
+    "description": "A misshapen giant from the sea-caves whose evil eye can curse.",
+    "sources": [
+      "Irish myth",
+      "D&D",
+      "Pathfinder"
+    ]
+  },
+  "yeti": {
+    "name": "Yeti",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beastfolk",
+      "family": "mammalfolk"
+    },
+    "size": "large",
+    "body": "biped",
+    "level": 7,
+    "attributes": {
+      "str": 80,
+      "int": 15,
+      "wil": 40,
+      "agi": 40,
+      "spd": 50,
+      "end": 80,
+      "per": 15,
+      "lck": 40
+    },
+    "health": 180,
+    "magickaMultiplier": 0,
+    "resist": {
+      "frost": 50
+    },
+    "traits": [
+      "living",
+      "fur",
+      "claws",
+      "keen-senses",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "claws",
+        "damage": [
+          8,
+          20
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "snowy mountains"
+    ],
+    "society": "solitary",
+    "mind": "bestial",
+    "description": "A great white ape-man of the high snows, rarely seen and leaving huge footprints.",
+    "sources": [
+      "Himalayan folklore",
+      "D&D",
+      "Warcraft",
+      "The Elder Scrolls"
+    ]
+  },
+  "oni": {
+    "name": "Oni",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "humanoid",
+      "family": "giantkind"
+    },
+    "size": "large",
+    "body": "biped",
+    "level": 12,
+    "attributes": {
+      "str": 85,
+      "int": 50,
+      "wil": 60,
+      "agi": 40,
+      "spd": 45,
+      "end": 80,
+      "per": 40,
+      "lck": 40
+    },
+    "health": 240,
+    "magickaMultiplier": 1.5,
+    "resist": {},
+    "traits": [
+      "living",
+      "horns",
+      "regeneration",
+      "innate-magic",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "iron club",
+        "damage": [
+          10,
+          25
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "mountains",
+      "islands"
+    ],
+    "society": "tribal",
+    "mind": "sentient",
+    "description": "A horned, brightly coloured ogre with an iron club and a few magic tricks.",
+    "sources": [
+      "Japanese folklore",
+      "D&D",
+      "Final Fantasy",
+      "Pathfinder"
+    ]
+  },
+  "naga": {
+    "name": "Naga",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beastfolk",
+      "family": "reptilefolk"
+    },
+    "size": "large",
+    "body": "serpentine",
+    "level": 12,
+    "attributes": {
+      "str": 60,
+      "int": 70,
+      "wil": 80,
+      "agi": 45,
+      "spd": 45,
+      "end": 70,
+      "per": 60,
+      "lck": 40
+    },
+    "health": 200,
+    "magickaMultiplier": 2.0,
+    "resist": {
+      "poison": 50
+    },
+    "traits": [
+      "living",
+      "scales",
+      "venom",
+      "innate-magic",
+      "constrict"
+    ],
+    "attacks": [
+      {
+        "name": "bite",
+        "damage": [
+          8,
+          20
+        ],
+        "type": "poison"
+      }
+    ],
+    "habitat": [
+      "temples",
+      "jungle",
+      "water"
+    ],
+    "society": "solitary",
+    "mind": "brilliant",
+    "description": "A great serpent with a human face, wise in magic and fiercely protective of its realm.",
+    "sources": [
+      "Hindu and Buddhist myth",
+      "D&D",
+      "Warcraft",
+      "Pathfinder"
+    ]
+  },
+  "lamia": {
+    "name": "Lamia",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beastfolk",
+      "family": "hybridfolk"
+    },
+    "size": "large",
+    "body": "taur",
+    "level": 7,
+    "attributes": {
+      "str": 60,
+      "int": 50,
+      "wil": 60,
+      "agi": 50,
+      "spd": 60,
+      "end": 60,
+      "per": 70,
+      "lck": 40
+    },
+    "health": 140,
+    "magickaMultiplier": 1.5,
+    "resist": {},
+    "traits": [
+      "living",
+      "four-legs",
+      "claws",
+      "charming-gaze",
+      "illusion"
+    ],
+    "attacks": [
+      {
+        "name": "claws",
+        "damage": [
+          6,
+          16
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "deserts",
+      "ruins"
+    ],
+    "society": "solitary",
+    "mind": "sentient",
+    "description": "Half woman, half beast, who lures travellers with illusions.",
+    "sources": [
+      "Greek myth",
+      "D&D",
+      "Pathfinder",
+      "Warhammer"
+    ]
+  },
+  "gorgon": {
+    "name": "Gorgon",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beastfolk",
+      "family": "reptilefolk"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 10,
+    "attributes": {
+      "str": 40,
+      "int": 50,
+      "wil": 60,
+      "agi": 50,
+      "spd": 40,
+      "end": 50,
+      "per": 30,
+      "lck": 40
+    },
+    "health": 120,
+    "magickaMultiplier": 1.0,
+    "resist": {},
+    "traits": [
+      "living",
+      "scales",
+      "petrifying-gaze",
+      "venom",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "bow",
+        "damage": [
+          5,
+          12
+        ],
+        "type": "physical"
+      },
+      {
+        "name": "snake hair",
+        "damage": [
+          3,
+          9
+        ],
+        "type": "poison"
+      }
+    ],
+    "habitat": [
+      "ruins",
+      "islands"
+    ],
+    "society": "solitary",
+    "mind": "sentient",
+    "description": "A woman with living snakes for hair whose gaze turns onlookers to stone.",
+    "sources": [
+      "Greek myth",
+      "D&D",
+      "Warcraft",
+      "Pathfinder"
+    ]
+  },
+  "genie": {
+    "name": "Genie",
+    "taxonomy": {
+      "domain": "elemental",
+      "order": "primal",
+      "family": "genie"
+    },
+    "size": "large",
+    "body": "biped",
+    "level": 18,
+    "attributes": {
+      "str": 80,
+      "int": 70,
+      "wil": 80,
+      "agi": 60,
+      "spd": 70,
+      "end": 80,
+      "per": 80,
+      "lck": 50
+    },
+    "health": 350,
+    "magickaMultiplier": 3.0,
+    "resist": {
+      "magic": 25
+    },
+    "traits": [
+      "elemental",
+      "levitation",
+      "spellmaster",
+      "invisibility",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "scimitar",
+        "damage": [
+          12,
+          28
+        ],
+        "type": "physical"
+      },
+      {
+        "name": "whirlwind",
+        "damage": [
+          10,
+          30
+        ],
+        "type": "magic"
+      }
+    ],
+    "habitat": [
+      "deserts",
+      "lamps and bottles"
+    ],
+    "society": "solitary",
+    "mind": "brilliant",
+    "description": "A powerful spirit of air and fire who can grant wishes, if you word them very carefully.",
+    "sources": [
+      "Arabian folklore",
+      "D&D",
+      "Aladdin",
+      "Pathfinder"
+    ],
+    "aliases": [
+      "djinn",
+      "jinn",
+      "efreet",
+      "marid",
+      "dao"
+    ]
+  },
+  "air-elemental": {
+    "name": "Air elemental",
+    "taxonomy": {
+      "domain": "elemental",
+      "order": "primal",
+      "family": "air"
+    },
+    "size": "large",
+    "body": "elemental",
+    "level": 12,
+    "attributes": {
+      "str": 50,
+      "int": 20,
+      "wil": 50,
+      "agi": 90,
+      "spd": 110,
+      "end": 60,
+      "per": 10,
+      "lck": 40
+    },
+    "health": 250,
+    "magickaMultiplier": 1.5,
+    "resist": {
+      "physical": 25,
+      "shock": 50
+    },
+    "traits": [
+      "elemental",
+      "levitation",
+      "mindless",
+      "tireless"
+    ],
+    "attacks": [
+      {
+        "name": "whirlwind",
+        "damage": [
+          12,
+          28
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "sky",
+      "mountain peaks"
+    ],
+    "society": "solitary",
+    "mind": "mindless",
+    "description": "A howling whirlwind with a will of its own.",
+    "sources": [
+      "Classical elements",
+      "D&D",
+      "Warcraft",
+      "The Elder Scrolls",
+      "Pathfinder"
+    ],
+    "aliases": [
+      "invisible stalker"
+    ]
+  },
+  "water-elemental": {
+    "name": "Water elemental",
+    "taxonomy": {
+      "domain": "elemental",
+      "order": "primal",
+      "family": "water"
+    },
+    "size": "large",
+    "body": "elemental",
+    "level": 12,
+    "attributes": {
+      "str": 70,
+      "int": 20,
+      "wil": 50,
+      "agi": 50,
+      "spd": 50,
+      "end": 90,
+      "per": 10,
+      "lck": 40
+    },
+    "health": 280,
+    "magickaMultiplier": 1.5,
+    "resist": {
+      "fire": 50,
+      "physical": 25
+    },
+    "traits": [
+      "elemental",
+      "fins",
+      "mindless",
+      "tireless"
+    ],
+    "attacks": [
+      {
+        "name": "crashing wave",
+        "damage": [
+          12,
+          28
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "seas",
+      "lakes"
+    ],
+    "society": "solitary",
+    "mind": "mindless",
+    "description": "A towering wave in the shape of a body that crashes down and drags under.",
+    "sources": [
+      "Classical elements",
+      "D&D",
+      "Warcraft",
+      "Pathfinder"
+    ],
+    "aliases": [
+      "water weird"
+    ]
+  },
+  "earth-elemental": {
+    "name": "Earth elemental",
+    "taxonomy": {
+      "domain": "elemental",
+      "order": "primal",
+      "family": "earth"
+    },
+    "size": "large",
+    "body": "elemental",
+    "level": 14,
+    "attributes": {
+      "str": 110,
+      "int": 20,
+      "wil": 50,
+      "agi": 20,
+      "spd": 25,
+      "end": 120,
+      "per": 10,
+      "lck": 40
+    },
+    "health": 350,
+    "magickaMultiplier": 1.0,
+    "resist": {},
+    "traits": [
+      "elemental",
+      "stone-skin",
+      "burrowing",
+      "mindless",
+      "tireless"
+    ],
+    "attacks": [
+      {
+        "name": "stone fist",
+        "damage": [
+          15,
+          35
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "mountains",
+      "caves"
+    ],
+    "society": "solitary",
+    "mind": "mindless",
+    "description": "A walking mound of rock and soil that rises out of the ground.",
+    "sources": [
+      "Classical elements",
+      "D&D",
+      "Warcraft",
+      "The Elder Scrolls",
+      "Pathfinder"
+    ],
+    "aliases": [
+      "xorn",
+      "galeb duhr"
+    ]
+  },
+  "raptor": {
+    "name": "Raptor",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "animal",
+      "family": "dinosaur"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 4,
+    "attributes": {
+      "str": 45,
+      "int": 15,
+      "wil": 30,
+      "agi": 70,
+      "spd": 80,
+      "end": 45,
+      "per": 10,
+      "lck": 40
+    },
+    "health": 70,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "feathers",
+      "claws",
+      "pack-tactics",
+      "keen-senses",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "sickle claws",
+        "damage": [
+          5,
+          14
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "jungle",
+      "plains"
+    ],
+    "society": "pack",
+    "mind": "bestial",
+    "description": "A swift, clever hunting dinosaur that attacks in packs.",
+    "sources": [
+      "Jurassic Park",
+      "LEGO",
+      "ARK",
+      "Turok"
+    ]
+  },
+  "tyrannosaur": {
+    "name": "Tyrannosaur",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "animal",
+      "family": "dinosaur"
+    },
+    "size": "huge",
+    "body": "biped",
+    "level": 18,
+    "attributes": {
+      "str": 150,
+      "int": 10,
+      "wil": 50,
+      "agi": 35,
+      "spd": 65,
+      "end": 140,
+      "per": 15,
+      "lck": 40
+    },
+    "health": 700,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "thick-hide",
+      "keen-senses",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "bite",
+        "damage": [
+          30,
+          60
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "jungle",
+      "plains"
+    ],
+    "society": "solitary",
+    "mind": "bestial",
+    "description": "The king of the dinosaurs: tiny arms, enormous jaws.",
+    "sources": [
+      "Natural history",
+      "Jurassic Park",
+      "LEGO",
+      "D&D"
+    ]
+  },
+  "nightmare": {
+    "name": "Nightmare",
+    "taxonomy": {
+      "domain": "fiend",
+      "order": "fiendish-beast",
+      "family": "nightmare"
+    },
+    "size": "large",
+    "body": "quadruped",
+    "level": 9,
+    "attributes": {
+      "str": 70,
+      "int": 20,
+      "wil": 50,
+      "agi": 50,
+      "spd": 90,
+      "end": 70,
+      "per": 20,
+      "lck": 40
+    },
+    "health": 180,
+    "magickaMultiplier": 1.0,
+    "resist": {},
+    "traits": [
+      "fiend",
+      "four-legs",
+      "keen-senses"
+    ],
+    "attacks": [
+      {
+        "name": "burning hooves",
+        "damage": [
+          8,
+          20
+        ],
+        "type": "fire"
+      }
+    ],
+    "habitat": [
+      "the underworld",
+      "night skies"
+    ],
+    "society": "solitary",
+    "mind": "sentient",
+    "description": "A black horse with a mane of smoke and hooves of fire that gallops through bad dreams.",
+    "sources": [
+      "Germanic folklore",
+      "D&D",
+      "Pathfinder",
+      "Warcraft"
+    ]
+  },
+  "mimic": {
+    "name": "Mimic",
+    "taxonomy": {
+      "domain": "aberration",
+      "order": "mimics",
+      "family": "mimic"
+    },
+    "size": "medium",
+    "body": "amorphous",
+    "level": 6,
+    "attributes": {
+      "str": 60,
+      "int": 20,
+      "wil": 40,
+      "agi": 20,
+      "spd": 15,
+      "end": 70,
+      "per": 5,
+      "lck": 40
+    },
+    "health": 130,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "amorphous",
+      "disguise",
+      "cunning"
+    ],
+    "attacks": [
+      {
+        "name": "bite",
+        "damage": [
+          8,
+          20
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "dungeons",
+      "treasure rooms"
+    ],
+    "society": "solitary",
+    "mind": "bestial",
+    "description": "A treasure chest with teeth. Or a door. Or a chair. Never trust the loot.",
+    "sources": [
+      "D&D",
+      "Dark Souls",
+      "Dragon Quest",
+      "Final Fantasy",
+      "Terraria"
+    ]
+  },
+  "giant-worm": {
+    "name": "Giant worm",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beast",
+      "family": "worm"
+    },
+    "size": "gargantuan",
+    "body": "serpentine",
+    "level": 25,
+    "attributes": {
+      "str": 160,
+      "int": 0,
+      "wil": 40,
+      "agi": 10,
+      "spd": 40,
+      "end": 170,
+      "per": 0,
+      "lck": 40
+    },
+    "health": 1200,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "thick-hide",
+      "burrowing",
+      "swallow",
+      "mindless"
+    ],
+    "attacks": [
+      {
+        "name": "bite",
+        "damage": [
+          30,
+          70
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "deserts",
+      "underground"
+    ],
+    "society": "solitary",
+    "mind": "mindless",
+    "description": "A worm the size of a river that tunnels under the sand and swallows whatever stands above.",
+    "sources": [
+      "Dune",
+      "Tremors",
+      "D&D",
+      "Warcraft",
+      "The Elder Scrolls"
+    ]
+  },
+  "animated-armour": {
+    "name": "Animated armour",
+    "taxonomy": {
+      "domain": "construct",
+      "order": "animated",
+      "family": "armour"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 4,
+    "attributes": {
+      "str": 50,
+      "int": 0,
+      "wil": 50,
+      "agi": 30,
+      "spd": 30,
+      "end": 60,
+      "per": 0,
+      "lck": 0
+    },
+    "health": 70,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "construct",
+      "plating",
+      "mindless",
+      "tireless",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "sword",
+        "damage": [
+          4,
+          12
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "castles",
+      "dungeons"
+    ],
+    "society": "solitary",
+    "mind": "mindless",
+    "description": "An empty suit of armour that still stands guard, and still swings its sword.",
+    "sources": [
+      "Gothic tales",
+      "D&D",
+      "Dark Souls",
+      "Zelda",
+      "Disney"
+    ],
+    "aliases": [
+      "helmed horror",
+      "animated object"
+    ]
+  },
+  "hyenafolk": {
+    "name": "Hyenafolk",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beastfolk",
+      "family": "mammalfolk"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 4,
+    "attributes": {
+      "str": 50,
+      "int": 25,
+      "wil": 30,
+      "agi": 45,
+      "spd": 50,
+      "end": 50,
+      "per": 15,
+      "lck": 40
+    },
+    "health": 70,
+    "magickaMultiplier": 0.5,
+    "resist": {},
+    "traits": [
+      "living",
+      "fur",
+      "pack-tactics",
+      "keen-senses",
+      "rage",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "spear",
+        "damage": [
+          4,
+          12
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "savanna",
+      "badlands"
+    ],
+    "society": "tribal",
+    "mind": "sentient",
+    "description": "Tall, cackling hyena-people who roam in hungry war bands.",
+    "sources": [
+      "D&D",
+      "Warcraft",
+      "Pathfinder",
+      "Warhammer"
+    ],
+    "aliases": [
+      "gnoll"
+    ]
+  },
+  "birdfolk": {
+    "name": "Birdfolk",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beastfolk",
+      "family": "avianfolk"
+    },
+    "size": "medium",
+    "body": "winged-biped",
+    "level": 2,
+    "attributes": {
+      "str": 30,
+      "int": 40,
+      "wil": 40,
+      "agi": 60,
+      "spd": 50,
+      "end": 35,
+      "per": 40,
+      "lck": 40
+    },
+    "health": 40,
+    "magickaMultiplier": 1.0,
+    "resist": {},
+    "traits": [
+      "living",
+      "wings",
+      "feathers",
+      "beak",
+      "keen-senses",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "talons",
+        "damage": [
+          3,
+          9
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "mountain peaks",
+      "cities"
+    ],
+    "society": "tribal",
+    "mind": "sentient",
+    "description": "Feathered, beaked people who nest high and see far.",
+    "sources": [
+      "Japanese folklore (tengu)",
+      "D&D",
+      "Warcraft",
+      "The Elder Scrolls",
+      "Pathfinder"
+    ],
+    "aliases": [
+      "aarakocra",
+      "kenku",
+      "tengu"
+    ]
+  },
+  "frogfolk": {
+    "name": "Frogfolk",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beastfolk",
+      "family": "amphibianfolk"
+    },
+    "size": "small",
+    "body": "biped",
+    "level": 2,
+    "attributes": {
+      "str": 35,
+      "int": 25,
+      "wil": 30,
+      "agi": 45,
+      "spd": 40,
+      "end": 40,
+      "per": 20,
+      "lck": 40
+    },
+    "health": 40,
+    "magickaMultiplier": 0.5,
+    "resist": {},
+    "traits": [
+      "living",
+      "amphibious",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "spear",
+        "damage": [
+          3,
+          9
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "swamps",
+      "ponds"
+    ],
+    "society": "tribal",
+    "mind": "sentient",
+    "description": "Croaking frog-people of the swamps, fond of mud, bugs and long tongues.",
+    "sources": [
+      "D&D",
+      "Warcraft",
+      "Zelda",
+      "Pathfinder"
+    ],
+    "aliases": [
+      "bullywug",
+      "grippli"
+    ]
+  },
+  "fishfolk": {
+    "name": "Fishfolk",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beastfolk",
+      "family": "aquafolk"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 4,
+    "attributes": {
+      "str": 45,
+      "int": 35,
+      "wil": 40,
+      "agi": 45,
+      "spd": 45,
+      "end": 50,
+      "per": 15,
+      "lck": 40
+    },
+    "health": 60,
+    "magickaMultiplier": 0.75,
+    "resist": {},
+    "traits": [
+      "living",
+      "scales",
+      "amphibious",
+      "darkvision",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "trident",
+        "damage": [
+          4,
+          12
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "coasts",
+      "sunken ruins"
+    ],
+    "society": "tribal",
+    "mind": "sentient",
+    "description": "Scaly, goggle-eyed people of the deep who raid coasts from sunken ruins.",
+    "sources": [
+      "Lovecraft",
+      "D&D",
+      "Warcraft",
+      "Pirates of the Caribbean",
+      "Pathfinder"
+    ],
+    "aliases": [
+      "sahuagin",
+      "deep one"
+    ]
+  },
+  "insectfolk": {
+    "name": "Insectfolk",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beastfolk",
+      "family": "insectfolk"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 5,
+    "attributes": {
+      "str": 50,
+      "int": 35,
+      "wil": 40,
+      "agi": 60,
+      "spd": 60,
+      "end": 50,
+      "per": 15,
+      "lck": 40
+    },
+    "health": 70,
+    "magickaMultiplier": 0.5,
+    "resist": {},
+    "traits": [
+      "living",
+      "shell",
+      "venom",
+      "darkvision",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "glaive",
+        "damage": [
+          5,
+          14
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "deserts",
+      "hives"
+    ],
+    "society": "hive",
+    "mind": "sentient",
+    "description": "Many-armed mantis or ant people with a hard shell and a hive mind.",
+    "sources": [
+      "D&D",
+      "Warcraft",
+      "Warhammer",
+      "Pathfinder"
+    ],
+    "aliases": [
+      "thri-kreen",
+      "mantis folk"
+    ]
+  },
+  "mushroomfolk": {
+    "name": "Mushroomfolk",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "plantfolk",
+      "family": "fungus"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 2,
+    "attributes": {
+      "str": 30,
+      "int": 40,
+      "wil": 50,
+      "agi": 20,
+      "spd": 20,
+      "end": 50,
+      "per": 20,
+      "lck": 40
+    },
+    "health": 60,
+    "magickaMultiplier": 1.0,
+    "resist": {
+      "poison": 50
+    },
+    "traits": [
+      "living",
+      "spores",
+      "darkvision"
+    ],
+    "attacks": [
+      {
+        "name": "slam",
+        "damage": [
+          3,
+          9
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "caves",
+      "underground"
+    ],
+    "society": "hive",
+    "mind": "sentient",
+    "description": "Quiet, walking mushrooms who talk with spores and share one dreamy mind.",
+    "sources": [
+      "D&D",
+      "Warcraft",
+      "Mario",
+      "Pathfinder"
+    ],
+    "aliases": [
+      "myconid"
+    ]
+  },
+  "snakefolk": {
+    "name": "Snakefolk",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beastfolk",
+      "family": "reptilefolk"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 6,
+    "attributes": {
+      "str": 45,
+      "int": 55,
+      "wil": 55,
+      "agi": 55,
+      "spd": 50,
+      "end": 50,
+      "per": 50,
+      "lck": 40
+    },
+    "health": 80,
+    "magickaMultiplier": 1.5,
+    "resist": {
+      "poison": 50
+    },
+    "traits": [
+      "living",
+      "scales",
+      "venom",
+      "charming-gaze",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "curved blade",
+        "damage": [
+          4,
+          12
+        ],
+        "type": "physical"
+      },
+      {
+        "name": "bite",
+        "damage": [
+          3,
+          9
+        ],
+        "type": "poison"
+      }
+    ],
+    "habitat": [
+      "jungle temples"
+    ],
+    "society": "civilised",
+    "mind": "brilliant",
+    "description": "Scaled, hissing serpent-people with ancient temples and a hypnotic stare.",
+    "sources": [
+      "Robert E. Howard",
+      "D&D",
+      "Warcraft",
+      "Warhammer",
+      "Pathfinder"
+    ]
+  },
+  "angel": {
+    "name": "Angel",
+    "taxonomy": {
+      "domain": "celestial",
+      "order": "host",
+      "family": "angel"
+    },
+    "size": "medium",
+    "body": "winged-biped",
+    "level": 25,
+    "attributes": {
+      "str": 90,
+      "int": 80,
+      "wil": 100,
+      "agi": 70,
+      "spd": 80,
+      "end": 90,
+      "per": 100,
+      "lck": 60
+    },
+    "health": 500,
+    "magickaMultiplier": 2.5,
+    "resist": {
+      "fire": 25
+    },
+    "traits": [
+      "celestial",
+      "wings",
+      "radiant-light",
+      "magic-resistance",
+      "innate-magic",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "sword of light",
+        "damage": [
+          15,
+          35
+        ],
+        "type": "magic"
+      }
+    ],
+    "habitat": [
+      "the heavens"
+    ],
+    "society": "civilised",
+    "mind": "brilliant",
+    "description": "A winged messenger of light from the higher realms, shining and stern.",
+    "sources": [
+      "Abrahamic tradition",
+      "D&D",
+      "Warhammer",
+      "Diablo",
+      "Warcraft"
+    ],
+    "aliases": [
+      "seraph",
+      "deva",
+      "archon"
+    ]
+  },
+  "demon": {
+    "name": "Demon",
+    "taxonomy": {
+      "domain": "fiend",
+      "order": "greater-fiend",
+      "family": "demon"
+    },
+    "size": "large",
+    "body": "biped",
+    "level": 22,
+    "attributes": {
+      "str": 110,
+      "int": 40,
+      "wil": 70,
+      "agi": 50,
+      "spd": 60,
+      "end": 110,
+      "per": 30,
+      "lck": 40
+    },
+    "health": 500,
+    "magickaMultiplier": 1.5,
+    "resist": {},
+    "traits": [
+      "fiend",
+      "horns",
+      "wings",
+      "claws",
+      "rage",
+      "frightful"
+    ],
+    "attacks": [
+      {
+        "name": "claws",
+        "damage": [
+          15,
+          35
+        ],
+        "type": "physical"
+      },
+      {
+        "name": "fire lash",
+        "damage": [
+          12,
+          30
+        ],
+        "type": "fire"
+      }
+    ],
+    "habitat": [
+      "the underworld"
+    ],
+    "society": "tribal",
+    "mind": "sentient",
+    "description": "A huge horned brute of the underworld, all fire, fury and roaring.",
+    "sources": [
+      "Folklore worldwide",
+      "D&D",
+      "Warhammer",
+      "Warcraft",
+      "Diablo",
+      "The Elder Scrolls"
+    ],
+    "aliases": [
+      "balor",
+      "fiend lord"
+    ]
+  },
+  "devil": {
+    "name": "Devil",
+    "taxonomy": {
+      "domain": "fiend",
+      "order": "greater-fiend",
+      "family": "devil"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 18,
+    "attributes": {
+      "str": 70,
+      "int": 80,
+      "wil": 90,
+      "agi": 55,
+      "spd": 55,
+      "end": 80,
+      "per": 80,
+      "lck": 40
+    },
+    "health": 300,
+    "magickaMultiplier": 2.0,
+    "resist": {
+      "fire": 25
+    },
+    "traits": [
+      "fiend",
+      "horns",
+      "tail",
+      "illusion",
+      "innate-magic",
+      "cunning",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "trident",
+        "damage": [
+          10,
+          24
+        ],
+        "type": "physical"
+      },
+      {
+        "name": "hellfire",
+        "damage": [
+          10,
+          26
+        ],
+        "type": "fire"
+      }
+    ],
+    "habitat": [
+      "the underworld"
+    ],
+    "society": "civilised",
+    "mind": "brilliant",
+    "description": "A horned, smooth-talking schemer from below who loves contracts with small print.",
+    "sources": [
+      "Abrahamic tradition",
+      "Faust legend",
+      "D&D",
+      "Diablo",
+      "Warhammer"
+    ]
+  },
+  "hellhound": {
+    "name": "Hellhound",
+    "taxonomy": {
+      "domain": "fiend",
+      "order": "fiendish-beast",
+      "family": "hellhound"
+    },
+    "size": "medium",
+    "body": "quadruped",
+    "level": 6,
+    "attributes": {
+      "str": 55,
+      "int": 15,
+      "wil": 40,
+      "agi": 55,
+      "spd": 70,
+      "end": 55,
+      "per": 10,
+      "lck": 40
+    },
+    "health": 90,
+    "magickaMultiplier": 0.5,
+    "resist": {},
+    "traits": [
+      "fiend",
+      "four-legs",
+      "fire-breath",
+      "pack-tactics",
+      "keen-senses"
+    ],
+    "attacks": [
+      {
+        "name": "bite",
+        "damage": [
+          6,
+          16
+        ],
+        "type": "physical"
+      },
+      {
+        "name": "fire breath",
+        "damage": [
+          8,
+          20
+        ],
+        "type": "fire"
+      }
+    ],
+    "habitat": [
+      "the underworld",
+      "volcanoes"
+    ],
+    "society": "pack",
+    "mind": "bestial",
+    "description": "A black hound with glowing eyes that breathes fire and guards the gates below.",
+    "sources": [
+      "English folklore (black dog)",
+      "Greek myth",
+      "D&D",
+      "Warcraft",
+      "Diablo"
+    ]
+  },
+  "feathered-serpent": {
+    "name": "Feathered serpent",
+    "taxonomy": {
+      "domain": "celestial",
+      "order": "host",
+      "family": "feathered-serpent"
+    },
+    "size": "large",
+    "body": "serpentine",
+    "level": 14,
+    "attributes": {
+      "str": 60,
+      "int": 80,
+      "wil": 90,
+      "agi": 60,
+      "spd": 80,
+      "end": 60,
+      "per": 80,
+      "lck": 60
+    },
+    "health": 220,
+    "magickaMultiplier": 3.0,
+    "resist": {},
+    "traits": [
+      "celestial",
+      "wings",
+      "feathers",
+      "venom",
+      "constrict",
+      "innate-magic"
+    ],
+    "attacks": [
+      {
+        "name": "bite",
+        "damage": [
+          8,
+          20
+        ],
+        "type": "poison"
+      }
+    ],
+    "habitat": [
+      "jungle temples",
+      "sky"
+    ],
+    "society": "solitary",
+    "mind": "brilliant",
+    "description": "A shining winged serpent with rainbow feathers, wise and kind to the honest.",
+    "sources": [
+      "Mesoamerican myth",
+      "D&D",
+      "Pathfinder"
+    ]
+  },
+  "rakshasa": {
+    "name": "Rakshasa",
+    "taxonomy": {
+      "domain": "fiend",
+      "order": "greater-fiend",
+      "family": "rakshasa"
+    },
+    "size": "medium",
+    "body": "biped",
+    "level": 16,
+    "attributes": {
+      "str": 60,
+      "int": 80,
+      "wil": 80,
+      "agi": 60,
+      "spd": 60,
+      "end": 70,
+      "per": 70,
+      "lck": 40
+    },
+    "health": 250,
+    "magickaMultiplier": 2.0,
+    "resist": {},
+    "traits": [
+      "fiend",
+      "claws",
+      "illusion",
+      "shapeshifter",
+      "magic-resistance",
+      "cunning",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "claws",
+        "damage": [
+          8,
+          20
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "palaces",
+      "jungle"
+    ],
+    "society": "solitary",
+    "mind": "brilliant",
+    "description": "A tiger-headed trickster from the underworld, dressed in silk and living in lies.",
+    "sources": [
+      "Hindu epics",
+      "D&D",
+      "Pathfinder"
+    ]
+  },
+  "titan": {
+    "name": "Titan",
+    "taxonomy": {
+      "domain": "celestial",
+      "order": "host",
+      "family": "titan"
+    },
+    "size": "gargantuan",
+    "body": "biped",
+    "level": 35,
+    "attributes": {
+      "str": 180,
+      "int": 90,
+      "wil": 110,
+      "agi": 40,
+      "spd": 60,
+      "end": 180,
+      "per": 90,
+      "lck": 50
+    },
+    "health": 1400,
+    "magickaMultiplier": 2.0,
+    "resist": {},
+    "traits": [
+      "celestial",
+      "thick-hide",
+      "innate-magic",
+      "tool-user"
+    ],
+    "attacks": [
+      {
+        "name": "fist",
+        "damage": [
+          40,
+          80
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "mountain tops",
+      "the heavens"
+    ],
+    "society": "civilised",
+    "mind": "brilliant",
+    "description": "A god-like giant from the first age of the world, as old as the mountains.",
+    "sources": [
+      "Greek myth",
+      "Norse myth",
+      "D&D",
+      "Warcraft",
+      "God of War"
+    ],
+    "aliases": [
+      "empyrean"
+    ]
+  },
+  "wolf": {
+    "name": "Wolf",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "animal",
+      "family": "canine"
+    },
+    "size": "medium",
+    "body": "quadruped",
+    "level": 2,
+    "attributes": {
+      "str": 40,
+      "int": 10,
+      "wil": 30,
+      "agi": 50,
+      "spd": 70,
+      "end": 45,
+      "per": 10,
+      "lck": 40
+    },
+    "health": 40,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "fur",
+      "four-legs",
+      "pack-tactics",
+      "keen-senses",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "bite",
+        "damage": [
+          3,
+          9
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "forest",
+      "tundra"
+    ],
+    "society": "pack",
+    "mind": "bestial",
+    "description": "A grey hunter of the woods that never hunts alone.",
+    "sources": [
+      "Nature",
+      "Tolkien",
+      "D&D",
+      "Warcraft",
+      "The Elder Scrolls",
+      "The Witcher",
+      "LEGO"
+    ],
+    "aliases": [
+      "warg",
+      "worg",
+      "dire wolf"
+    ]
+  },
+  "bear": {
+    "name": "Bear",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "animal",
+      "family": "ursine"
+    },
+    "size": "large",
+    "body": "quadruped",
+    "level": 6,
+    "attributes": {
+      "str": 80,
+      "int": 10,
+      "wil": 40,
+      "agi": 35,
+      "spd": 55,
+      "end": 80,
+      "per": 10,
+      "lck": 40
+    },
+    "health": 160,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "fur",
+      "four-legs",
+      "claws",
+      "keen-senses",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "claws",
+        "damage": [
+          8,
+          20
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "forest",
+      "mountains"
+    ],
+    "society": "solitary",
+    "mind": "bestial",
+    "description": "A huge, shaggy forest giant: calm with honey, terrible when its cubs are near.",
+    "sources": [
+      "Nature",
+      "D&D",
+      "Warcraft",
+      "The Elder Scrolls",
+      "The Witcher"
+    ],
+    "aliases": [
+      "cave bear"
+    ]
+  },
+  "rat": {
+    "name": "Rat",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "animal",
+      "family": "rodent"
+    },
+    "size": "tiny",
+    "body": "quadruped",
+    "level": 1,
+    "attributes": {
+      "str": 5,
+      "int": 5,
+      "wil": 10,
+      "agi": 50,
+      "spd": 45,
+      "end": 15,
+      "per": 5,
+      "lck": 40
+    },
+    "health": 6,
+    "magickaMultiplier": 0,
+    "resist": {
+      "disease": 25
+    },
+    "traits": [
+      "living",
+      "keen-senses",
+      "nimble",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "bite",
+        "damage": [
+          1,
+          3
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "sewers",
+      "cellars",
+      "everywhere"
+    ],
+    "society": "pack",
+    "mind": "bestial",
+    "description": "The squeaking first enemy of every hero, found in every cellar in every world.",
+    "sources": [
+      "Nature",
+      "D&D",
+      "The Elder Scrolls",
+      "Warcraft",
+      "Fallout"
+    ]
+  },
+  "snake": {
+    "name": "Snake",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "animal",
+      "family": "serpent"
+    },
+    "size": "small",
+    "body": "serpentine",
+    "level": 1,
+    "attributes": {
+      "str": 10,
+      "int": 5,
+      "wil": 20,
+      "agi": 55,
+      "spd": 40,
+      "end": 20,
+      "per": 5,
+      "lck": 40
+    },
+    "health": 8,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "natural-armor",
+      "venom",
+      "keen-senses",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "venomous bite",
+        "damage": [
+          1,
+          4
+        ],
+        "type": "poison"
+      }
+    ],
+    "habitat": [
+      "grass",
+      "deserts",
+      "jungle"
+    ],
+    "society": "solitary",
+    "mind": "bestial",
+    "description": "A quiet, coiled snake with a poisoned bite.",
+    "sources": [
+      "Nature",
+      "D&D",
+      "Warcraft",
+      "The Elder Scrolls"
+    ]
+  },
+  "constrictor": {
+    "name": "Constrictor",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "animal",
+      "family": "serpent"
+    },
+    "size": "large",
+    "body": "serpentine",
+    "level": 5,
+    "attributes": {
+      "str": 70,
+      "int": 5,
+      "wil": 30,
+      "agi": 45,
+      "spd": 35,
+      "end": 60,
+      "per": 5,
+      "lck": 40
+    },
+    "health": 120,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "scales",
+      "constrict",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "squeeze",
+        "damage": [
+          6,
+          16
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "jungle",
+      "rivers"
+    ],
+    "society": "solitary",
+    "mind": "bestial",
+    "description": "A giant snake that wraps itself around its prey and squeezes.",
+    "sources": [
+      "Nature",
+      "D&D",
+      "The Jungle Book",
+      "Warcraft"
+    ]
+  },
+  "boar": {
+    "name": "Boar",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "animal",
+      "family": "suine"
+    },
+    "size": "medium",
+    "body": "quadruped",
+    "level": 2,
+    "attributes": {
+      "str": 50,
+      "int": 5,
+      "wil": 40,
+      "agi": 30,
+      "spd": 50,
+      "end": 50,
+      "per": 5,
+      "lck": 40
+    },
+    "health": 50,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "natural-armor",
+      "four-legs",
+      "tusks",
+      "rage",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "tusks",
+        "damage": [
+          3,
+          10
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "forest"
+    ],
+    "society": "pack",
+    "mind": "bestial",
+    "description": "A stubborn wild pig with sharp tusks that charges first and thinks later.",
+    "sources": [
+      "Nature",
+      "D&D",
+      "Warcraft",
+      "The Elder Scrolls",
+      "Asterix"
+    ]
+  },
+  "bat": {
+    "name": "Bat",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "animal",
+      "family": "chiropteran"
+    },
+    "size": "tiny",
+    "body": "winged-biped",
+    "level": 1,
+    "attributes": {
+      "str": 3,
+      "int": 5,
+      "wil": 10,
+      "agi": 60,
+      "spd": 60,
+      "end": 10,
+      "per": 5,
+      "lck": 40
+    },
+    "health": 4,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "wings",
+      "keen-senses",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "bite",
+        "damage": [
+          1,
+          2
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "caves"
+    ],
+    "society": "pack",
+    "mind": "bestial",
+    "description": "A fluttering cave dweller that hears its way through the dark.",
+    "sources": [
+      "Nature",
+      "D&D",
+      "Warcraft",
+      "The Elder Scrolls"
+    ]
+  },
+  "eagle": {
+    "name": "Eagle",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "animal",
+      "family": "avian"
+    },
+    "size": "small",
+    "body": "winged-biped",
+    "level": 1,
+    "attributes": {
+      "str": 15,
+      "int": 10,
+      "wil": 30,
+      "agi": 60,
+      "spd": 90,
+      "end": 20,
+      "per": 20,
+      "lck": 40
+    },
+    "health": 10,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "wings",
+      "feathers",
+      "beak",
+      "keen-senses",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "talons",
+        "damage": [
+          1,
+          5
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "mountains",
+      "sky"
+    ],
+    "society": "solitary",
+    "mind": "bestial",
+    "description": "A sharp-eyed bird of prey that sees a mouse from a mile up.",
+    "sources": [
+      "Nature",
+      "Tolkien",
+      "D&D",
+      "Warcraft"
+    ]
+  },
+  "raven": {
+    "name": "Raven",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "animal",
+      "family": "avian"
+    },
+    "size": "tiny",
+    "body": "winged-biped",
+    "level": 1,
+    "attributes": {
+      "str": 5,
+      "int": 30,
+      "wil": 30,
+      "agi": 55,
+      "spd": 70,
+      "end": 10,
+      "per": 20,
+      "lck": 50
+    },
+    "health": 4,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "wings",
+      "feathers",
+      "beak",
+      "keen-senses",
+      "cunning"
+    ],
+    "attacks": [
+      {
+        "name": "peck",
+        "damage": [
+          1,
+          2
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "everywhere"
+    ],
+    "society": "pack",
+    "mind": "sentient",
+    "description": "A clever black bird that remembers faces and carries messages.",
+    "sources": [
+      "Norse myth",
+      "Tolkien",
+      "D&D",
+      "The Witcher",
+      "Game of Thrones"
+    ]
+  },
+  "crocodile": {
+    "name": "Crocodile",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "animal",
+      "family": "reptile"
+    },
+    "size": "large",
+    "body": "quadruped",
+    "level": 4,
+    "attributes": {
+      "str": 70,
+      "int": 5,
+      "wil": 40,
+      "agi": 30,
+      "spd": 35,
+      "end": 70,
+      "per": 5,
+      "lck": 40
+    },
+    "health": 110,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "scales",
+      "amphibious",
+      "four-legs",
+      "tail",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "bite",
+        "damage": [
+          6,
+          16
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "rivers",
+      "swamps"
+    ],
+    "society": "solitary",
+    "mind": "bestial",
+    "description": "An armoured river lurker with a grin full of teeth.",
+    "sources": [
+      "Nature",
+      "D&D",
+      "Peter Pan",
+      "Warcraft"
+    ]
+  },
+  "shark": {
+    "name": "Shark",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "animal",
+      "family": "fish"
+    },
+    "size": "large",
+    "body": "serpentine",
+    "level": 5,
+    "attributes": {
+      "str": 70,
+      "int": 5,
+      "wil": 40,
+      "agi": 50,
+      "spd": 80,
+      "end": 60,
+      "per": 5,
+      "lck": 40
+    },
+    "health": 120,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "fins",
+      "keen-senses",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "bite",
+        "damage": [
+          6,
+          18
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "seas"
+    ],
+    "society": "solitary",
+    "mind": "bestial",
+    "description": "A sleek hunter of the sea that smells a single drop from far away.",
+    "sources": [
+      "Nature",
+      "D&D",
+      "Pirates of the Caribbean",
+      "LEGO"
+    ]
+  },
+  "lion": {
+    "name": "Lion",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "animal",
+      "family": "feline"
+    },
+    "size": "large",
+    "body": "quadruped",
+    "level": 4,
+    "attributes": {
+      "str": 65,
+      "int": 10,
+      "wil": 40,
+      "agi": 60,
+      "spd": 70,
+      "end": 55,
+      "per": 30,
+      "lck": 40
+    },
+    "health": 100,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "fur",
+      "four-legs",
+      "claws",
+      "pack-tactics",
+      "keen-senses",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "claws and bite",
+        "damage": [
+          5,
+          14
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "savanna"
+    ],
+    "society": "pack",
+    "mind": "bestial",
+    "description": "A great maned cat, king of the plains, hunting with its pride.",
+    "sources": [
+      "Nature",
+      "D&D",
+      "Narnia",
+      "The Lion King"
+    ],
+    "aliases": [
+      "tiger",
+      "panther",
+      "sabre-tooth cat"
+    ]
+  },
+  "horse": {
+    "name": "Horse",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "animal",
+      "family": "equine"
+    },
+    "size": "large",
+    "body": "quadruped",
+    "level": 1,
+    "attributes": {
+      "str": 60,
+      "int": 10,
+      "wil": 30,
+      "agi": 40,
+      "spd": 90,
+      "end": 60,
+      "per": 30,
+      "lck": 40
+    },
+    "health": 80,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "four-legs",
+      "keen-senses",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "hooves",
+        "damage": [
+          3,
+          9
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "plains",
+      "farmland"
+    ],
+    "society": "pack",
+    "mind": "bestial",
+    "description": "A strong, fast and loyal steed, the most important friend of any traveller.",
+    "sources": [
+      "Nature",
+      "Tolkien",
+      "D&D",
+      "The Elder Scrolls",
+      "The Witcher"
+    ]
+  },
+  "giant-scorpion": {
+    "name": "Giant scorpion",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beast",
+      "family": "arachnid"
+    },
+    "size": "large",
+    "body": "octopod",
+    "level": 5,
+    "attributes": {
+      "str": 55,
+      "int": 5,
+      "wil": 30,
+      "agi": 45,
+      "spd": 50,
+      "end": 55,
+      "per": 5,
+      "lck": 40
+    },
+    "health": 100,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "shell",
+      "claws",
+      "venom",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "sting",
+        "damage": [
+          6,
+          16
+        ],
+        "type": "poison"
+      },
+      {
+        "name": "pincers",
+        "damage": [
+          4,
+          10
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "deserts",
+      "caves"
+    ],
+    "society": "solitary",
+    "mind": "bestial",
+    "description": "A scorpion the size of a cart, with pincers and a sting.",
+    "sources": [
+      "D&D",
+      "Warcraft",
+      "The Mummy",
+      "Fallout"
+    ]
+  },
+  "giant-crab": {
+    "name": "Giant crab",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "beast",
+      "family": "crustacean"
+    },
+    "size": "medium",
+    "body": "octopod",
+    "level": 2,
+    "attributes": {
+      "str": 45,
+      "int": 5,
+      "wil": 20,
+      "agi": 25,
+      "spd": 30,
+      "end": 55,
+      "per": 5,
+      "lck": 40
+    },
+    "health": 50,
+    "magickaMultiplier": 0,
+    "resist": {},
+    "traits": [
+      "living",
+      "shell",
+      "amphibious",
+      "claws",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "pincers",
+        "damage": [
+          3,
+          9
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "beaches",
+      "coasts"
+    ],
+    "society": "pack",
+    "mind": "bestial",
+    "description": "A beach crab as big as a dog, with pincers that snap shut like traps.",
+    "sources": [
+      "D&D",
+      "The Elder Scrolls",
+      "Warcraft",
+      "Pirates of the Caribbean"
+    ]
+  },
+  "mammoth": {
+    "name": "Mammoth",
+    "taxonomy": {
+      "domain": "mortal",
+      "order": "animal",
+      "family": "proboscidean"
+    },
+    "size": "huge",
+    "body": "quadruped",
+    "level": 12,
+    "attributes": {
+      "str": 120,
+      "int": 10,
+      "wil": 40,
+      "agi": 20,
+      "spd": 50,
+      "end": 120,
+      "per": 10,
+      "lck": 40
+    },
+    "health": 500,
+    "magickaMultiplier": 0,
+    "resist": {
+      "frost": 50
+    },
+    "traits": [
+      "living",
+      "fur",
+      "four-legs",
+      "tusks",
+      "bestial"
+    ],
+    "attacks": [
+      {
+        "name": "tusks",
+        "damage": [
+          15,
+          35
+        ],
+        "type": "physical"
+      }
+    ],
+    "habitat": [
+      "tundra"
+    ],
+    "society": "pack",
+    "mind": "bestial",
+    "description": "A shaggy ice-age elephant with great curved tusks, herded by giants.",
+    "sources": [
+      "Natural history",
+      "The Elder Scrolls",
+      "Warhammer",
+      "Ice Age"
+    ]
   }
 }
