@@ -9,3 +9,4 @@ export { gooi, rnd } from "./rng.ts";
 export { standaardContent } from "./content.ts";
 export * from "./bestiary.ts";
 export * from "./armory.ts";
+export * from "./loot.ts";

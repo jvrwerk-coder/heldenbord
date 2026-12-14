@@ -1,0 +1,87 @@
+{
+ "grave-dust": {
+  "name": "Grave Dust",
+  "nl": "Grafstof",
+  "value": 6,
+  "icon": "icoon/edelsteen",
+  "tint": "steen",
+  "nlHet": true,
+  "domain": "undead"
+ },
+ "ectoplasm": {
+  "name": "Ectoplasm",
+  "nl": "Spooksel",
+  "value": 10,
+  "icon": "fles/mana",
+  "tint": "lucht",
+  "nlHet": true,
+  "trait": "incorporeal"
+ },
+ "fey-dust": {
+  "name": "Fey Dust",
+  "nl": "Feeënstof",
+  "value": 12,
+  "icon": "icoon/edelsteen",
+  "tint": "goud",
+  "nlHet": true,
+  "domain": "fey"
+ },
+ "brimstone": {
+  "name": "Brimstone Ember",
+  "nl": "Zwavelgloed",
+  "value": 12,
+  "icon": "icoon/vlam",
+  "tint": "vuur",
+  "domain": "fiend"
+ },
+ "starlight-mote": {
+  "name": "Starlight Mote",
+  "nl": "Sterrenlichtje",
+  "value": 20,
+  "icon": "icoon/edelsteen",
+  "tint": "lucht",
+  "nlHet": true,
+  "domain": "celestial"
+ },
+ "elemental-essence": {
+  "name": "Elemental Essence",
+  "nl": "Elementessence",
+  "value": 14,
+  "icon": "fles/mana",
+  "tint": "lucht",
+  "domain": "elemental"
+ },
+ "fire-essence": {
+  "name": "Fire Essence",
+  "nl": "Vuuressence",
+  "value": 16,
+  "icon": "icoon/vlam",
+  "tint": "vuur",
+  "trait": "fire-body"
+ },
+ "animus-core": {
+  "name": "Animus Core",
+  "nl": "Bezielingskern",
+  "value": 15,
+  "icon": "icoon/edelsteen",
+  "tint": "ijzer",
+  "domain": "construct"
+ },
+ "strange-residue": {
+  "name": "Strange Residue",
+  "nl": "Vreemd residu",
+  "value": 10,
+  "icon": "fles/mana",
+  "tint": "schaduw",
+  "nlHet": true,
+  "domain": "aberration"
+ },
+ "slime-jelly": {
+  "name": "Slime Jelly",
+  "nl": "Slijmgelei",
+  "value": 4,
+  "icon": "fles/mana",
+  "tint": "gif",
+  "domain": "ooze"
+ }
+}

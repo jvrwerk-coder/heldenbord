@@ -1,0 +1,1649 @@
+{
+ "potion-healing": {
+  "name": "{g} Potion of Healing",
+  "nl": "{g} helende drank",
+  "category": "consumable",
+  "kind": "potion",
+  "value": 6,
+  "weight": 0.2,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "fles/leven",
+  "graded": "potion",
+  "use": {
+   "type": "heal",
+   "resource": "health",
+   "amount": [
+    2,
+    4,
+    8,
+    12,
+    16
+   ]
+  },
+  "tags": [
+   "heal"
+  ],
+  "belt": true
+ },
+ "potion-magicka": {
+  "name": "{g} Potion of Magicka",
+  "nl": "{g} manadrank",
+  "category": "consumable",
+  "kind": "potion",
+  "value": 6,
+  "weight": 0.2,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "fles/mana",
+  "graded": "potion",
+  "use": {
+   "type": "heal",
+   "resource": "magicka",
+   "amount": [
+    2,
+    4,
+    8,
+    12,
+    16
+   ]
+  },
+  "tags": [
+   "magicka"
+  ],
+  "belt": true
+ },
+ "potion-strength": {
+  "name": "{g} Potion of Strength",
+  "nl": "{g} krachtdrank",
+  "category": "consumable",
+  "kind": "potion",
+  "value": 10,
+  "weight": 0.2,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "fles/leven",
+  "graded": "potion",
+  "use": {
+   "type": "buff",
+   "stat": "strength",
+   "amount": [
+    1,
+    1,
+    2,
+    2,
+    3
+   ],
+   "rounds": 3
+  },
+  "tags": [
+   "buff"
+  ],
+  "tint": "vuur",
+  "belt": true
+ },
+ "potion-swiftness": {
+  "name": "{g} Potion of Swiftness",
+  "nl": "{g} vlugdrank",
+  "category": "consumable",
+  "kind": "potion",
+  "value": 10,
+  "weight": 0.2,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "fles/mana",
+  "graded": "potion",
+  "use": {
+   "type": "buff",
+   "stat": "speed",
+   "amount": [
+    1,
+    1,
+    2,
+    2,
+    3
+   ],
+   "rounds": 3
+  },
+  "tags": [
+   "buff"
+  ],
+  "tint": "lucht",
+  "belt": true
+ },
+ "potion-toughness": {
+  "name": "{g} Potion of Toughness",
+  "nl": "{g} taaiheidsdrank",
+  "category": "consumable",
+  "kind": "potion",
+  "value": 10,
+  "weight": 0.2,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "fles/leven",
+  "graded": "potion",
+  "use": {
+   "type": "buff",
+   "stat": "defence",
+   "amount": [
+    1,
+    1,
+    2,
+    2,
+    3
+   ],
+   "rounds": 3
+  },
+  "tags": [
+   "buff"
+  ],
+  "tint": "steen",
+  "belt": true
+ },
+ "potion-fire-resistance": {
+  "name": "{g} Potion of Fire Resistance",
+  "nl": "{g} drank tegen vuur",
+  "category": "consumable",
+  "kind": "potion",
+  "value": 8,
+  "weight": 0.2,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "fles/mana",
+  "graded": "potion",
+  "use": {
+   "type": "resist",
+   "element": "fire"
+  },
+  "tags": [
+   "resist"
+  ],
+  "tint": "vuur",
+  "belt": true
+ },
+ "potion-frost-resistance": {
+  "name": "{g} Potion of Frost Resistance",
+  "nl": "{g} drank tegen vorst",
+  "category": "consumable",
+  "kind": "potion",
+  "value": 8,
+  "weight": 0.2,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "fles/mana",
+  "graded": "potion",
+  "use": {
+   "type": "resist",
+   "element": "frost"
+  },
+  "tags": [
+   "resist"
+  ],
+  "tint": "ijs",
+  "belt": true
+ },
+ "potion-invisibility": {
+  "name": "{g} Potion of Invisibility",
+  "nl": "{g} onzichtbaarheidsdrank",
+  "category": "consumable",
+  "kind": "potion",
+  "value": 20,
+  "weight": 0.2,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "fles/mana",
+  "graded": "potion",
+  "use": {
+   "type": "special",
+   "what": "invisibility"
+  },
+  "tags": [
+   "stealth"
+  ],
+  "tint": "schaduw",
+  "belt": true
+ },
+ "antidote": {
+  "name": "Antidote",
+  "nl": "Tegengif",
+  "category": "consumable",
+  "kind": "potion",
+  "value": 5,
+  "weight": 0.2,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "fles/leven",
+  "nlHet": true,
+  "use": {
+   "type": "cure",
+   "condition": "poisoned"
+  },
+  "tags": [
+   "cure"
+  ],
+  "tint": "gif",
+  "belt": true
+ },
+ "scroll-fire": {
+  "name": "{g} Scroll of Fire",
+  "nl": "{g} vuurrol",
+  "category": "consumable",
+  "kind": "scroll",
+  "value": 12,
+  "weight": 0.1,
+  "size": [
+   1,
+   2
+  ],
+  "icon": "icoon/rol",
+  "graded": "potion",
+  "use": {
+   "type": "damage",
+   "amount": [
+    2,
+    3,
+    4,
+    6,
+    8
+   ],
+   "ranged": true
+  },
+  "tags": [
+   "attack",
+   "magic"
+  ],
+  "tint": "vuur"
+ },
+ "scroll-frost": {
+  "name": "{g} Scroll of Frost",
+  "nl": "{g} vorstrol",
+  "category": "consumable",
+  "kind": "scroll",
+  "value": 14,
+  "weight": 0.1,
+  "size": [
+   1,
+   2
+  ],
+  "icon": "icoon/rol",
+  "graded": "potion",
+  "use": {
+   "type": "freeze",
+   "ranged": true
+  },
+  "tags": [
+   "attack",
+   "magic"
+  ],
+  "tint": "ijs"
+ },
+ "scroll-healing": {
+  "name": "{g} Scroll of Healing",
+  "nl": "{g} genezingsrol",
+  "category": "consumable",
+  "kind": "scroll",
+  "value": 12,
+  "weight": 0.1,
+  "size": [
+   1,
+   2
+  ],
+  "icon": "icoon/rol",
+  "graded": "potion",
+  "use": {
+   "type": "heal",
+   "resource": "health",
+   "amount": [
+    3,
+    6,
+    10,
+    14,
+    18
+   ],
+   "target": "friend"
+  },
+  "tags": [
+   "heal",
+   "magic"
+  ],
+  "tint": "woud"
+ },
+ "scroll-warding": {
+  "name": "{g} Scroll of Warding",
+  "nl": "{g} weerrol",
+  "category": "consumable",
+  "kind": "scroll",
+  "value": 12,
+  "weight": 0.1,
+  "size": [
+   1,
+   2
+  ],
+  "icon": "icoon/rol",
+  "graded": "potion",
+  "use": {
+   "type": "buff",
+   "stat": "defence",
+   "amount": [
+    1,
+    2,
+    2,
+    3,
+    4
+   ],
+   "rounds": 3,
+   "target": "friend"
+  },
+  "tags": [
+   "buff",
+   "magic"
+  ],
+  "tint": "goud"
+ },
+ "scroll-light": {
+  "name": "Scroll of Light",
+  "nl": "Lichtrol",
+  "category": "consumable",
+  "kind": "scroll",
+  "value": 6,
+  "weight": 0.1,
+  "size": [
+   1,
+   2
+  ],
+  "icon": "icoon/rol",
+  "use": {
+   "type": "special",
+   "what": "light"
+  },
+  "tags": [
+   "magic"
+  ],
+  "tint": "goud"
+ },
+ "scroll-escape": {
+  "name": "Scroll of Escape",
+  "nl": "Ontsnappingsrol",
+  "category": "consumable",
+  "kind": "scroll",
+  "value": 25,
+  "weight": 0.1,
+  "size": [
+   1,
+   2
+  ],
+  "icon": "icoon/rol",
+  "use": {
+   "type": "special",
+   "what": "escape"
+  },
+  "tags": [
+   "magic"
+  ],
+  "tint": "lucht"
+ },
+ "fire-flask": {
+  "name": "Fire Flask",
+  "nl": "Vuurfles",
+  "category": "consumable",
+  "kind": "bomb",
+  "value": 10,
+  "weight": 0.5,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/vlam",
+  "use": {
+   "type": "damage",
+   "amount": [
+    3
+   ],
+   "ranged": true
+  },
+  "tags": [
+   "attack"
+  ],
+  "tint": "vuur"
+ },
+ "frost-bomb": {
+  "name": "Frost Bomb",
+  "nl": "IJsbom",
+  "category": "consumable",
+  "kind": "bomb",
+  "value": 10,
+  "weight": 0.5,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/edelsteen",
+  "use": {
+   "type": "freeze",
+   "ranged": true
+  },
+  "tags": [
+   "attack"
+  ],
+  "tint": "ijs"
+ },
+ "poison-dart": {
+  "name": "Poison Dart",
+  "nl": "Gifpijl",
+  "category": "consumable",
+  "kind": "bomb",
+  "value": 8,
+  "weight": 0.1,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/boog",
+  "use": {
+   "type": "poison",
+   "ranged": true
+  },
+  "tags": [
+   "attack"
+  ],
+  "tint": "gif"
+ },
+ "smoke-bomb": {
+  "name": "Smoke Bomb",
+  "nl": "Rookbom",
+  "category": "consumable",
+  "kind": "bomb",
+  "value": 8,
+  "weight": 0.4,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/edelsteen",
+  "use": {
+   "type": "special",
+   "what": "smoke"
+  },
+  "tags": [
+   "stealth"
+  ],
+  "tint": "schaduw"
+ },
+ "bread": {
+  "name": "Loaf of Bread",
+  "nl": "Brood",
+  "category": "consumable",
+  "kind": "food",
+  "value": 1,
+  "weight": 0.3,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/brood",
+  "nlHet": true,
+  "use": {
+   "type": "heal",
+   "resource": "health",
+   "amount": [
+    1
+   ]
+  },
+  "tags": [
+   "food"
+  ],
+  "belt": true
+ },
+ "cheese": {
+  "name": "Wheel of Cheese",
+  "nl": "Kaas",
+  "category": "consumable",
+  "kind": "food",
+  "value": 2,
+  "weight": 0.3,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/brood",
+  "use": {
+   "type": "heal",
+   "resource": "health",
+   "amount": [
+    1
+   ]
+  },
+  "tags": [
+   "food"
+  ],
+  "belt": true
+ },
+ "apple": {
+  "name": "Apple",
+  "nl": "Appel",
+  "category": "consumable",
+  "kind": "food",
+  "value": 1,
+  "weight": 0.3,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/brood",
+  "use": {
+   "type": "heal",
+   "resource": "health",
+   "amount": [
+    1
+   ]
+  },
+  "tags": [
+   "food"
+  ],
+  "belt": true
+ },
+ "dried-meat": {
+  "name": "Dried Meat",
+  "nl": "Gedroogd vlees",
+  "category": "consumable",
+  "kind": "food",
+  "value": 2,
+  "weight": 0.3,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/brood",
+  "nlHet": true,
+  "use": {
+   "type": "heal",
+   "resource": "health",
+   "amount": [
+    1
+   ]
+  },
+  "tags": [
+   "food"
+  ],
+  "belt": true
+ },
+ "honey-cake": {
+  "name": "Honey Cake",
+  "nl": "Honingkoek",
+  "category": "consumable",
+  "kind": "food",
+  "value": 3,
+  "weight": 0.3,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/brood",
+  "use": {
+   "type": "heal",
+   "resource": "health",
+   "amount": [
+    2
+   ]
+  },
+  "tags": [
+   "food"
+  ],
+  "belt": true
+ },
+ "travel-ration": {
+  "name": "Travel Ration",
+  "nl": "Reisrantsoen",
+  "category": "consumable",
+  "kind": "food",
+  "value": 2,
+  "weight": 0.3,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/brood",
+  "nlHet": true,
+  "use": {
+   "type": "heal",
+   "resource": "health",
+   "amount": [
+    1
+   ]
+  },
+  "tags": [
+   "food"
+  ],
+  "belt": true
+ },
+ "gem-quartz": {
+  "name": "{g} Quartz",
+  "nl": "{g} kwarts",
+  "category": "valuable",
+  "kind": "gem",
+  "value": 4,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/edelsteen",
+  "nlHet": true,
+  "graded": "cut",
+  "tags": [
+   "gem"
+  ]
+ },
+ "gem-amethyst": {
+  "name": "{g} Amethyst",
+  "nl": "{g} amethist",
+  "category": "valuable",
+  "kind": "gem",
+  "value": 8,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/edelsteen",
+  "graded": "cut",
+  "tags": [
+   "gem"
+  ],
+  "tint": "schaduw"
+ },
+ "gem-garnet": {
+  "name": "{g} Garnet",
+  "nl": "{g} granaat",
+  "category": "valuable",
+  "kind": "gem",
+  "value": 10,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/edelsteen",
+  "graded": "cut",
+  "tags": [
+   "gem"
+  ],
+  "tint": "bloed"
+ },
+ "gem-topaz": {
+  "name": "{g} Topaz",
+  "nl": "{g} topaas",
+  "category": "valuable",
+  "kind": "gem",
+  "value": 14,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/edelsteen",
+  "graded": "cut",
+  "tags": [
+   "gem"
+  ],
+  "tint": "goud"
+ },
+ "gem-moonstone": {
+  "name": "{g} Moonstone",
+  "nl": "{g} maansteen",
+  "category": "valuable",
+  "kind": "gem",
+  "value": 16,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/edelsteen",
+  "graded": "cut",
+  "tags": [
+   "gem"
+  ],
+  "tint": "lucht"
+ },
+ "gem-sapphire": {
+  "name": "{g} Sapphire",
+  "nl": "{g} saffier",
+  "category": "valuable",
+  "kind": "gem",
+  "value": 25,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/edelsteen",
+  "graded": "cut",
+  "tags": [
+   "gem"
+  ],
+  "tint": "ijs"
+ },
+ "gem-emerald": {
+  "name": "{g} Emerald",
+  "nl": "{g} smaragd",
+  "category": "valuable",
+  "kind": "gem",
+  "value": 30,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/edelsteen",
+  "graded": "cut",
+  "tags": [
+   "gem"
+  ],
+  "tint": "woud"
+ },
+ "gem-ruby": {
+  "name": "{g} Ruby",
+  "nl": "{g} robijn",
+  "category": "valuable",
+  "kind": "gem",
+  "value": 35,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/edelsteen",
+  "graded": "cut",
+  "tags": [
+   "gem"
+  ],
+  "tint": "vuur"
+ },
+ "gem-diamond": {
+  "name": "{g} Diamond",
+  "nl": "{g} diamant",
+  "category": "valuable",
+  "kind": "gem",
+  "value": 50,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/edelsteen",
+  "graded": "cut",
+  "tags": [
+   "gem"
+  ],
+  "tint": "lucht"
+ },
+ "gem-starstone": {
+  "name": "{g} Starstone",
+  "nl": "{g} sterrensteen",
+  "category": "valuable",
+  "kind": "gem",
+  "value": 80,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/edelsteen",
+  "graded": "cut",
+  "tags": [
+   "gem"
+  ],
+  "tint": "goud"
+ },
+ "silver-goblet": {
+  "name": "Silver Goblet",
+  "nl": "Zilveren beker",
+  "category": "valuable",
+  "kind": "trinket",
+  "value": 25,
+  "weight": 0.5,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/ring",
+  "tags": [
+   "trinket"
+  ]
+ },
+ "carved-figurine": {
+  "name": "Carved Figurine",
+  "nl": "Gesneden beeldje",
+  "category": "valuable",
+  "kind": "trinket",
+  "value": 12,
+  "weight": 0.5,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/d20",
+  "nlHet": true,
+  "tags": [
+   "trinket"
+  ]
+ },
+ "painted-miniature": {
+  "name": "Painted Miniature",
+  "nl": "Geschilderd miniatuurtje",
+  "category": "valuable",
+  "kind": "trinket",
+  "value": 18,
+  "weight": 0.5,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/boek",
+  "nlHet": true,
+  "tags": [
+   "trinket"
+  ]
+ },
+ "music-box": {
+  "name": "Music Box",
+  "nl": "Speeldoosje",
+  "category": "valuable",
+  "kind": "trinket",
+  "value": 30,
+  "weight": 0.5,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/rugzak",
+  "nlHet": true,
+  "tags": [
+   "trinket"
+  ]
+ },
+ "bone-dice": {
+  "name": "Pair of Bone Dice",
+  "nl": "Benen dobbelstenen",
+  "category": "valuable",
+  "kind": "trinket",
+  "value": 4,
+  "weight": 0.5,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/d20",
+  "tags": [
+   "trinket"
+  ]
+ },
+ "jade-comb": {
+  "name": "Jade Comb",
+  "nl": "Jaden kam",
+  "category": "valuable",
+  "kind": "trinket",
+  "value": 15,
+  "weight": 0.5,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/ring",
+  "tags": [
+   "trinket"
+  ]
+ },
+ "ancient-coin": {
+  "name": "Ancient Coin",
+  "nl": "Oude munt",
+  "category": "valuable",
+  "kind": "trinket",
+  "value": 10,
+  "weight": 0.5,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/ring",
+  "tags": [
+   "trinket"
+  ]
+ },
+ "crystal-bell": {
+  "name": "Crystal Bell",
+  "nl": "Kristallen belletje",
+  "category": "valuable",
+  "kind": "trinket",
+  "value": 20,
+  "weight": 0.5,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/ring",
+  "nlHet": true,
+  "tags": [
+   "trinket"
+  ]
+ },
+ "golden-locket": {
+  "name": "Golden Locket",
+  "nl": "Gouden medaillon",
+  "category": "valuable",
+  "kind": "trinket",
+  "value": 35,
+  "weight": 0.5,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/ring",
+  "nlHet": true,
+  "tags": [
+   "trinket"
+  ]
+ },
+ "embroidered-banner": {
+  "name": "Embroidered Banner",
+  "nl": "Geborduurd vaandel",
+  "category": "valuable",
+  "kind": "trinket",
+  "value": 14,
+  "weight": 0.5,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/mantel",
+  "nlHet": true,
+  "tags": [
+   "trinket"
+  ]
+ },
+ "silk-bolt": {
+  "name": "Bolt of Silk",
+  "nl": "Rol zijde",
+  "category": "valuable",
+  "kind": "trade",
+  "value": 20,
+  "weight": 1,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/mantel",
+  "tags": [
+   "trade"
+  ],
+  "tint": "lucht"
+ },
+ "spice-pouch": {
+  "name": "Pouch of Spices",
+  "nl": "Zakje specerijen",
+  "category": "valuable",
+  "kind": "trade",
+  "value": 15,
+  "weight": 1,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/rugzak",
+  "nlHet": true,
+  "tags": [
+   "trade"
+  ],
+  "tint": "vuur"
+ },
+ "salt-block": {
+  "name": "Block of Salt",
+  "nl": "Blok zout",
+  "category": "valuable",
+  "kind": "trade",
+  "value": 4,
+  "weight": 1,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/edelsteen",
+  "nlHet": true,
+  "tags": [
+   "trade"
+  ]
+ },
+ "dye-jar": {
+  "name": "Jar of Dye",
+  "nl": "Pot verf",
+  "category": "valuable",
+  "kind": "trade",
+  "value": 8,
+  "weight": 1,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "fles/mana",
+  "tags": [
+   "trade"
+  ],
+  "tint": "bloed"
+ },
+ "wax-candles": {
+  "name": "Bundle of Candles",
+  "nl": "Bos kaarsen",
+  "category": "valuable",
+  "kind": "trade",
+  "value": 3,
+  "weight": 1,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/staf",
+  "tags": [
+   "trade"
+  ],
+  "tint": "goud"
+ },
+ "fine-tea": {
+  "name": "Tin of Fine Tea",
+  "nl": "Blik fijne thee",
+  "category": "valuable",
+  "kind": "trade",
+  "value": 12,
+  "weight": 1,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/rugzak",
+  "nlHet": true,
+  "tags": [
+   "trade"
+  ],
+  "tint": "woud"
+ },
+ "amber-lump": {
+  "name": "Lump of Amber",
+  "nl": "Klomp barnsteen",
+  "category": "valuable",
+  "kind": "trade",
+  "value": 18,
+  "weight": 1,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/edelsteen",
+  "tags": [
+   "trade"
+  ],
+  "tint": "goud"
+ },
+ "pearl": {
+  "name": "Pearl",
+  "nl": "Parel",
+  "category": "valuable",
+  "kind": "trade",
+  "value": 22,
+  "weight": 1,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/edelsteen",
+  "tags": [
+   "trade"
+  ],
+  "tint": "lucht"
+ },
+ "herb-silverleaf": {
+  "name": "Silverleaf",
+  "nl": "Zilverblad",
+  "category": "material",
+  "kind": "herb",
+  "value": 3,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/blad",
+  "tags": [
+   "herb",
+   "heal"
+  ],
+  "tint": "lucht"
+ },
+ "herb-moonpetal": {
+  "name": "Moonpetal",
+  "nl": "Maanblad",
+  "category": "material",
+  "kind": "herb",
+  "value": 4,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/blad",
+  "tags": [
+   "herb",
+   "magicka"
+  ],
+  "tint": "ijs"
+ },
+ "herb-emberroot": {
+  "name": "Emberroot",
+  "nl": "Gloedwortel",
+  "category": "material",
+  "kind": "herb",
+  "value": 4,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/blad",
+  "tags": [
+   "herb",
+   "fire"
+  ],
+  "tint": "vuur"
+ },
+ "herb-frostmoss": {
+  "name": "Frostmoss",
+  "nl": "Vorstmos",
+  "category": "material",
+  "kind": "herb",
+  "value": 4,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/blad",
+  "tags": [
+   "herb",
+   "frost"
+  ],
+  "tint": "ijs"
+ },
+ "herb-shadowcap": {
+  "name": "Shadowcap",
+  "nl": "Schaduwhoed",
+  "category": "material",
+  "kind": "herb",
+  "value": 5,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/blad",
+  "tags": [
+   "herb",
+   "poison"
+  ],
+  "tint": "schaduw"
+ },
+ "herb-sunbloom": {
+  "name": "Sunbloom",
+  "nl": "Zonnebloei",
+  "category": "material",
+  "kind": "herb",
+  "value": 5,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/blad",
+  "tags": [
+   "herb",
+   "light"
+  ],
+  "tint": "goud"
+ },
+ "herb-stoneroot": {
+  "name": "Stoneroot",
+  "nl": "Steenwortel",
+  "category": "material",
+  "kind": "herb",
+  "value": 3,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/blad",
+  "tags": [
+   "herb",
+   "toughness"
+  ],
+  "tint": "steen"
+ },
+ "herb-windgrass": {
+  "name": "Windgrass",
+  "nl": "Windgras",
+  "category": "material",
+  "kind": "herb",
+  "value": 3,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/blad",
+  "tags": [
+   "herb",
+   "speed"
+  ],
+  "tint": "lucht"
+ },
+ "herb-bittermint": {
+  "name": "Bittermint",
+  "nl": "Bittermunt",
+  "category": "material",
+  "kind": "herb",
+  "value": 2,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/blad",
+  "tags": [
+   "herb",
+   "cure"
+  ],
+  "tint": "woud"
+ },
+ "herb-glowcap": {
+  "name": "Glowcap",
+  "nl": "Gloeizwam",
+  "category": "material",
+  "kind": "herb",
+  "value": 4,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/blad",
+  "tags": [
+   "herb",
+   "magicka",
+   "light"
+  ],
+  "tint": "goud"
+ },
+ "herb-bloodthorn": {
+  "name": "Redthorn",
+  "nl": "Rooddoorn",
+  "category": "material",
+  "kind": "herb",
+  "value": 4,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/blad",
+  "tags": [
+   "herb",
+   "strength"
+  ],
+  "tint": "bloed"
+ },
+ "herb-dragontongue": {
+  "name": "Dragontongue",
+  "nl": "Drakentong",
+  "category": "material",
+  "kind": "herb",
+  "value": 9,
+  "weight": 0.05,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/blad",
+  "tags": [
+   "herb",
+   "fire",
+   "strength"
+  ],
+  "tint": "vuur"
+ },
+ "key-iron": {
+  "name": "Iron Key",
+  "nl": "IJzeren sleutel",
+  "category": "key",
+  "kind": "key",
+  "value": 1,
+  "weight": 0.1,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/sleutel",
+  "tags": [
+   "story"
+  ]
+ },
+ "key-bronze": {
+  "name": "Bronze Key",
+  "nl": "Bronzen sleutel",
+  "category": "key",
+  "kind": "key",
+  "value": 2,
+  "weight": 0.1,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/sleutel",
+  "tags": [
+   "story"
+  ]
+ },
+ "key-silver": {
+  "name": "Silver Key",
+  "nl": "Zilveren sleutel",
+  "category": "key",
+  "kind": "key",
+  "value": 8,
+  "weight": 0.1,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/sleutel",
+  "tags": [
+   "story"
+  ]
+ },
+ "key-ornate": {
+  "name": "Ornate Key",
+  "nl": "Sierlijke sleutel",
+  "category": "key",
+  "kind": "key",
+  "value": 15,
+  "weight": 0.1,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/sleutel",
+  "tags": [
+   "story"
+  ]
+ },
+ "map-torn": {
+  "name": "Torn Map",
+  "nl": "Gescheurde kaart",
+  "category": "key",
+  "kind": "lore",
+  "value": 3,
+  "weight": 0.1,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/rol",
+  "tags": [
+   "story"
+  ]
+ },
+ "map-treasure": {
+  "name": "Treasure Map",
+  "nl": "Schatkaart",
+  "category": "key",
+  "kind": "lore",
+  "value": 20,
+  "weight": 0.1,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/rol",
+  "tags": [
+   "story"
+  ]
+ },
+ "letter-sealed": {
+  "name": "Sealed Letter",
+  "nl": "Verzegelde brief",
+  "category": "key",
+  "kind": "lore",
+  "value": 2,
+  "weight": 0.1,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/rol",
+  "tags": [
+   "story"
+  ]
+ },
+ "journal-old": {
+  "name": "Old Journal",
+  "nl": "Oud dagboek",
+  "category": "key",
+  "kind": "lore",
+  "value": 6,
+  "weight": 0.1,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/boek",
+  "nlHet": true,
+  "tags": [
+   "story"
+  ]
+ },
+ "runestone": {
+  "name": "Runestone",
+  "nl": "Runensteen",
+  "category": "key",
+  "kind": "lore",
+  "value": 12,
+  "weight": 0.1,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/edelsteen",
+  "tags": [
+   "story"
+  ]
+ },
+ "bent-spoon": {
+  "name": "Bent Spoon",
+  "nl": "Kromme lepel",
+  "category": "curiosity",
+  "kind": "curiosity",
+  "value": 0,
+  "weight": 0.2,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/staf",
+  "tags": [
+   "curiosity"
+  ]
+ },
+ "jar-of-buttons": {
+  "name": "Jar of Buttons",
+  "nl": "Pot knopen",
+  "category": "curiosity",
+  "kind": "curiosity",
+  "value": 1,
+  "weight": 0.2,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "fles/mana",
+  "tags": [
+   "curiosity"
+  ]
+ },
+ "toy-horse": {
+  "name": "Wooden Toy Horse",
+  "nl": "Houten speelgoedpaardje",
+  "category": "curiosity",
+  "kind": "curiosity",
+  "value": 2,
+  "weight": 0.2,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/d20",
+  "nlHet": true,
+  "tags": [
+   "curiosity"
+  ]
+ },
+ "glass-marble": {
+  "name": "Glass Marble",
+  "nl": "Glazen knikker",
+  "category": "curiosity",
+  "kind": "curiosity",
+  "value": 1,
+  "weight": 0.2,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/edelsteen",
+  "tags": [
+   "curiosity"
+  ]
+ },
+ "lucky-pebble": {
+  "name": "Lucky Pebble",
+  "nl": "Geluksteentje",
+  "category": "curiosity",
+  "kind": "curiosity",
+  "value": 0,
+  "weight": 0.2,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/edelsteen",
+  "nlHet": true,
+  "tags": [
+   "curiosity"
+  ]
+ },
+ "odd-sock": {
+  "name": "Odd Sock",
+  "nl": "Losse sok",
+  "category": "curiosity",
+  "kind": "curiosity",
+  "value": 0,
+  "weight": 0.2,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/mantel",
+  "tags": [
+   "curiosity"
+  ]
+ },
+ "rusty-bell": {
+  "name": "Rusty Bell",
+  "nl": "Roestig belletje",
+  "category": "curiosity",
+  "kind": "curiosity",
+  "value": 1,
+  "weight": 0.2,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/ring",
+  "nlHet": true,
+  "tags": [
+   "curiosity"
+  ]
+ },
+ "feathered-hat": {
+  "name": "Feathered Hat",
+  "nl": "Hoed met veer",
+  "category": "curiosity",
+  "kind": "curiosity",
+  "value": 3,
+  "weight": 0.2,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/mantel",
+  "tags": [
+   "curiosity"
+  ]
+ },
+ "snail-shell": {
+  "name": "Pretty Snail Shell",
+  "nl": "Mooi slakkenhuis",
+  "category": "curiosity",
+  "kind": "curiosity",
+  "value": 1,
+  "weight": 0.2,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/schild",
+  "nlHet": true,
+  "tags": [
+   "curiosity"
+  ]
+ },
+ "tiny-portrait": {
+  "name": "Tiny Portrait",
+  "nl": "Piepklein portret",
+  "category": "curiosity",
+  "kind": "curiosity",
+  "value": 4,
+  "weight": 0.2,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "icoon/boek",
+  "nlHet": true,
+  "tags": [
+   "curiosity"
+  ]
+ }
+}

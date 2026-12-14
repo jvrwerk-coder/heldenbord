@@ -1,0 +1,244 @@
+{
+ "chest-small": {
+  "name": "Small Chest",
+  "nl": "Kleine kist",
+  "rolls": [
+   2,
+   3
+  ],
+  "gold": [
+   3,
+   15
+  ],
+  "entries": [
+   {
+    "weight": 25,
+    "pick": {
+     "kind": "potion"
+    }
+   },
+   {
+    "weight": 15,
+    "pick": {
+     "kind": "food"
+    }
+   },
+   {
+    "weight": 15,
+    "pick": {
+     "category": "valuable"
+    }
+   },
+   {
+    "weight": 10,
+    "pick": {
+     "kind": "scroll"
+    }
+   },
+   {
+    "weight": 10,
+    "pick": {
+     "category": "curiosity"
+    }
+   },
+   {
+    "weight": 8,
+    "pick": {
+     "category": "key"
+    }
+   },
+   {
+    "weight": 8,
+    "armory": {}
+   },
+   {
+    "weight": 9,
+    "pick": {
+     "kind": "herb"
+    }
+   }
+  ]
+ },
+ "chest-large": {
+  "name": "Large Chest",
+  "nl": "Grote kist",
+  "rolls": [
+   3,
+   5
+  ],
+  "gold": [
+   20,
+   60
+  ],
+  "gradeBonus": 1,
+  "entries": [
+   {
+    "weight": 20,
+    "pick": {
+     "kind": "potion"
+    }
+   },
+   {
+    "weight": 20,
+    "pick": {
+     "kind": "gem"
+    }
+   },
+   {
+    "weight": 15,
+    "pick": {
+     "kind": "trinket"
+    }
+   },
+   {
+    "weight": 10,
+    "pick": {
+     "kind": "scroll"
+    }
+   },
+   {
+    "weight": 15,
+    "armory": {}
+   },
+   {
+    "weight": 10,
+    "pick": {
+     "kind": "refined"
+    }
+   },
+   {
+    "weight": 10,
+    "pick": {
+     "kind": "trade"
+    }
+   }
+  ]
+ },
+ "pockets": {
+  "name": "Pockets",
+  "nl": "Zakken",
+  "rolls": [
+   1,
+   2
+  ],
+  "gold": [
+   1,
+   6
+  ],
+  "entries": [
+   {
+    "weight": 30,
+    "nothing": true
+   },
+   {
+    "weight": 20,
+    "pick": {
+     "kind": "food"
+    }
+   },
+   {
+    "weight": 20,
+    "pick": {
+     "category": "curiosity"
+    }
+   },
+   {
+    "weight": 10,
+    "pick": {
+     "category": "key"
+    }
+   },
+   {
+    "weight": 10,
+    "pick": {
+     "kind": "potion"
+    }
+   },
+   {
+    "weight": 10,
+    "pick": {
+     "kind": "trinket"
+    }
+   }
+  ]
+ },
+ "herb-patch": {
+  "name": "Herb Patch",
+  "nl": "Kruidenveldje",
+  "rolls": [
+   1,
+   3
+  ],
+  "entries": [
+   {
+    "weight": 1,
+    "pick": {
+     "kind": "herb"
+    }
+   }
+  ]
+ },
+ "dragon": {
+  "name": "Dragon Hoard",
+  "nl": "Drakenschat",
+  "extends": "derived",
+  "rolls": [
+   4,
+   7
+  ],
+  "gold": [
+   200,
+   600
+  ],
+  "gradeBonus": 1,
+  "entries": [
+   {
+    "weight": 30,
+    "pick": {
+     "kind": "gem"
+    }
+   },
+   {
+    "weight": 20,
+    "pick": {
+     "kind": "trinket"
+    }
+   },
+   {
+    "weight": 15,
+    "armory": {
+     "minRarity": "rare"
+    }
+   },
+   {
+    "weight": 10,
+    "pick": {
+     "kind": "refined"
+    }
+   },
+   {
+    "weight": 5,
+    "table": "chest-large"
+   }
+  ]
+ },
+ "goblin": {
+  "name": "Goblin Stash",
+  "nl": "Goblinbuit",
+  "extends": "derived",
+  "entries": [
+   {
+    "weight": 25,
+    "pick": {
+     "category": "curiosity"
+    }
+   },
+   {
+    "weight": 10,
+    "item": {
+     "base": "poison-dart"
+    }
+   }
+  ]
+ }
+}

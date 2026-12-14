@@ -1,0 +1,124 @@
+{
+ "forms": {
+  "metal": [
+   [
+    "Ore",
+    "erts",
+    "icoon/edelsteen",
+    1.0
+   ],
+   [
+    "Ingot",
+    "staaf",
+    "icoon/edelsteen",
+    2.5
+   ]
+  ],
+  "wood": [
+   [
+    "Log",
+    "blok",
+    "icoon/blad",
+    0.6
+   ],
+   [
+    "Plank",
+    "plank",
+    "icoon/staf",
+    1.2
+   ]
+  ],
+  "hide": [
+   [
+    "Strip",
+    "reep",
+    "icoon/mantel",
+    0.6
+   ],
+   [
+    "Roll",
+    "rol",
+    "icoon/mantel",
+    1.5
+   ]
+  ],
+  "cloth": [
+   [
+    "Scrap",
+    "lap",
+    "icoon/mantel",
+    0.3
+   ],
+   [
+    "Bolt",
+    "rol",
+    "icoon/mantel",
+    1.2
+   ]
+  ],
+  "bone": [
+   [
+    "Splinter",
+    "splinter",
+    "icoon/zwaard",
+    0.5
+   ],
+   [
+    "Block",
+    "blok",
+    "icoon/edelsteen",
+    1.2
+   ]
+  ],
+  "crystal": [
+   [
+    "Shard",
+    "scherf",
+    "icoon/edelsteen",
+    0.8
+   ],
+   [
+    "Block",
+    "blok",
+    "icoon/edelsteen",
+    2.0
+   ]
+  ],
+  "exotic": [
+   [
+    "Fragment",
+    "brok",
+    "icoon/edelsteen",
+    1.0
+   ],
+   [
+    "Ingot",
+    "staaf",
+    "icoon/edelsteen",
+    3.0
+   ]
+  ]
+ },
+ "noRaw": [
+  "steel"
+ ],
+ "nouns": {
+  "cloth": "linnen",
+  "leather": "leer",
+  "wood": "hout",
+  "bronze": "brons",
+  "iron": "ijzer",
+  "steel": "staal",
+  "silver": "zilver",
+  "bone": "bot",
+  "elvenwood": "elfenhout",
+  "obsidian": "obsidiaan",
+  "mithril": "mithril",
+  "adamantium": "adamantium",
+  "dragonbone": "drakenbot",
+  "dragonscale": "drakenschub",
+  "starmetal": "sterrenmetaal",
+  "crystal": "kristal",
+  "shadowsilk": "schaduwzijde"
+ }
+}

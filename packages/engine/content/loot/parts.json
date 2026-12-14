@@ -1,0 +1,183 @@
+{
+ "claws": {
+  "name": "Claw",
+  "nl": "klauw",
+  "value": 3,
+  "icon": "icoon/zwaard"
+ },
+ "horns": {
+  "name": "Horn",
+  "nl": "hoorn",
+  "value": 5,
+  "icon": "icoon/zwaard"
+ },
+ "tusks": {
+  "name": "Tusk",
+  "nl": "slagtand",
+  "value": 6,
+  "icon": "icoon/zwaard"
+ },
+ "beak": {
+  "name": "Beak",
+  "nl": "snavel",
+  "value": 3,
+  "icon": "icoon/zwaard",
+  "tint": "goud"
+ },
+ "fur": {
+  "name": "Pelt",
+  "nl": "vacht",
+  "value": 5,
+  "icon": "icoon/mantel"
+ },
+ "scales": {
+  "name": "Scale",
+  "nl": "schub",
+  "value": 4,
+  "icon": "icoon/schild",
+  "tint": "woud"
+ },
+ "thick-hide": {
+  "name": "Hide",
+  "nl": "huid",
+  "value": 4,
+  "icon": "icoon/mantel",
+  "tint": "steen"
+ },
+ "feathers": {
+  "name": "Feather",
+  "nl": "veer",
+  "value": 2,
+  "icon": "icoon/blad",
+  "tint": "lucht"
+ },
+ "venom": {
+  "name": "Venom Gland",
+  "nl": "gifklier",
+  "value": 6,
+  "icon": "fles/leven",
+  "tint": "gif"
+ },
+ "web": {
+  "name": "Silk",
+  "nl": "spinsel",
+  "value": 4,
+  "icon": "icoon/mantel",
+  "tint": "lucht",
+  "nlHet": true
+ },
+ "shell": {
+  "name": "Shell Plate",
+  "nl": "schaalplaat",
+  "value": 5,
+  "icon": "icoon/schild",
+  "tint": "steen"
+ },
+ "stone-skin": {
+  "name": "Stone Shard",
+  "nl": "steenscherf",
+  "value": 3,
+  "icon": "icoon/edelsteen",
+  "tint": "steen"
+ },
+ "bark": {
+  "name": "Bark",
+  "nl": "schors",
+  "value": 2,
+  "icon": "icoon/blad",
+  "tint": "woud"
+ },
+ "fins": {
+  "name": "Fin",
+  "nl": "vin",
+  "value": 2,
+  "icon": "icoon/blad",
+  "tint": "ijs"
+ },
+ "tentacles": {
+  "name": "Tentacle Tip",
+  "nl": "tentakelpunt",
+  "value": 3,
+  "icon": "icoon/blad",
+  "tint": "schaduw"
+ },
+ "wings": {
+  "name": "Wing Membrane",
+  "nl": "vleugelvlies",
+  "value": 4,
+  "icon": "icoon/mantel",
+  "tint": "schaduw",
+  "nlHet": true
+ },
+ "spores": {
+  "name": "Spore Sac",
+  "nl": "sporenzak",
+  "value": 3,
+  "icon": "fles/mana",
+  "tint": "woud"
+ },
+ "tail": {
+  "name": "Tail Tuft",
+  "nl": "staartpluim",
+  "value": 2,
+  "icon": "icoon/blad"
+ },
+ "fire-body": {
+  "name": "Ember Core",
+  "nl": "gloedkern",
+  "value": 10,
+  "icon": "icoon/vlam",
+  "tint": "vuur"
+ },
+ "regeneration": {
+  "name": "Mending Ichor",
+  "nl": "helend sap",
+  "value": 12,
+  "icon": "fles/leven",
+  "tint": "woud",
+  "nlHet": true
+ },
+ "frost-breath": {
+  "name": "Frost Gland",
+  "nl": "vorstklier",
+  "value": 10,
+  "icon": "fles/mana",
+  "tint": "ijs"
+ },
+ "fire-breath": {
+  "name": "Fire Gland",
+  "nl": "vuurklier",
+  "value": 10,
+  "icon": "fles/leven",
+  "tint": "vuur"
+ },
+ "poison-breath": {
+  "name": "Poison Gland",
+  "nl": "gifklier",
+  "value": 8,
+  "icon": "fles/leven",
+  "tint": "gif"
+ },
+ "plating": {
+  "name": "Plate Fragment",
+  "nl": "plaatfragment",
+  "value": 6,
+  "icon": "icoon/schild",
+  "tint": "ijzer",
+  "nlHet": true
+ },
+ "spike-volley": {
+  "name": "Spike",
+  "nl": "stekel",
+  "value": 3,
+  "icon": "icoon/zwaard",
+  "tint": "steen"
+ },
+ "natural-armor": {
+  "name": "Armour Plate",
+  "nl": "pantserplaat",
+  "value": 5,
+  "icon": "icoon/schild",
+  "tint": "steen"
+ }
+}

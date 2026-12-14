@@ -1,0 +1,76 @@
+{
+ "potion": [
+  "Minor",
+  "",
+  "Greater",
+  "Superior",
+  "Supreme"
+ ],
+ "cut": [
+  "Rough",
+  "Cut",
+  "Polished",
+  "Flawless",
+  "Perfect"
+ ],
+ "value": [
+  1,
+  2,
+  4,
+  8,
+  16
+ ],
+ "minLevel": [
+  1,
+  6,
+  12,
+  20,
+  30
+ ],
+ "nl": {
+  "potion": [
+   [
+    "klein",
+    "kleine"
+   ],
+   [
+    "",
+    ""
+   ],
+   [
+    "groot",
+    "grote"
+   ],
+   [
+    "sterk",
+    "sterke"
+   ],
+   [
+    "opperst",
+    "opperste"
+   ]
+  ],
+  "cut": [
+   [
+    "ruw",
+    "ruwe"
+   ],
+   [
+    "geslepen",
+    "geslepen"
+   ],
+   [
+    "gepolijst",
+    "gepolijste"
+   ],
+   [
+    "smetteloos",
+    "smetteloze"
+   ],
+   [
+    "volmaakt",
+    "volmaakte"
+   ]
+  ]
+ }
+}
