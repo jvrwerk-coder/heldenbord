@@ -1,5 +1,5 @@
 {
-  "_uitleg": "Per vel: raster (n), map in packages/app/src/beeld/img, formaat in px, en de namen rij voor rij. 'ook' geeft extra namen voor hetzelfde beeld (bv. de raaf ook als bestiarium-soort 'raven'). Zie docs/beeld-catalogi.md. 'vrij': geen vast raster maar losse vormen, met het aantal per rij. 'inkt': zwarte inkt op wit (doorzichtigheid uit de donkerte). Liggen <vel>_zwart en <vel>_wit allebei klaar, dan rekent het script de doorzichtigheid exact uit. 'gaten': false laat donkere vlakken binnen een vorm staan. 'rond': ronde medaillons, alles binnen de schijf is dicht.",
+  "_uitleg": "Per vel: raster (n), map in packages/app/src/beeld/img, formaat in px, en de namen rij voor rij. 'ook' geeft extra namen voor hetzelfde beeld (bv. de raaf ook als bestiarium-soort 'raven'). Zie docs/beeld-catalogi.md. 'vrij': geen vast raster maar losse vormen, met het aantal per rij. 'inkt': zwarte inkt op wit (doorzichtigheid uit de donkerte). Liggen <vel>_zwart en <vel>_wit allebei klaar, dan rekent het script de doorzichtigheid exact uit. 'gaten': false laat donkere vlakken binnen een vorm staan. 'rond': ronde medaillons, alles binnen de schijf is dicht. 'strak': ornamenten van de omlijsting, strak bijgesneden op ware grootte (geen vierkant, geen marge), zodat de rails precies op de rand vallen; 'px' is dan niet nodig.",
   "vel01": {
     "n": 4,
     "map": "icoon",
@@ -280,22 +280,6 @@
       "toestand-regeneratie"
     ],
     "rond": true
-  },
-  "vel06-blij": {
-    "n": 3,
-    "map": "wezen",
-    "px": 512,
-    "namen": [
-      "tovenaar-blij",
-      "strijder-blij",
-      "heks-blij",
-      "jager-blij",
-      "genezer-blij",
-      "dief-blij",
-      "druide-blij",
-      "ridder-blij",
-      "bard-blij"
-    ]
   },
   "vel06-gewond": {
     "n": 3,
@@ -600,6 +584,38 @@
       "treffer-magie",
       "treffer-steen",
       "treffer-wind"
+    ]
+  },
+  "vel16": {
+    "n": 3,
+    "map": "rand",
+    "strak": true,
+    "namen": [
+      "hoek-groot-boven",
+      "hoek-groot-onder",
+      "kroon-boven",
+      "kroon-onder",
+      "medaillon-ring",
+      "edelsteen",
+      "hoek-klein",
+      "lijn-eind",
+      "band-eind"
+    ]
+  },
+  "vel06-groei": {
+    "n": 3,
+    "map": "wezen",
+    "px": 512,
+    "namen": [
+      "tovenaar-groei",
+      "strijder-groei",
+      "heks-groei",
+      "jager-groei",
+      "genezer-groei",
+      "dief-groei",
+      "druide-groei",
+      "ridder-groei",
+      "bard-groei"
     ]
   }
 }
