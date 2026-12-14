@@ -22,7 +22,7 @@ import { Buitscherm } from "./buitscherm.tsx";
 export interface Melding { id: number; tekst: string; ic: string; soort: "goed" | "slecht" | "fout" | "gewoon" }
 let meldNr = 0;
 let meldingen: Melding[] = [];
-let zwevend: { id: number; naam: string; tekst: string; kleur: string; treffer?: string }[] = [];
+let zwevend: { id: number; naam: string; tekst: string; kleur: string; treffer?: string; mis?: boolean }[] = [];
 const meldLuister = new Set<() => void>();
 export function meld(m: Omit<Melding, "id">) {
   const id = ++meldNr;
@@ -30,9 +30,9 @@ export function meld(m: Omit<Melding, "id">) {
   meldLuister.forEach((f) => f());
   setTimeout(() => { meldingen = meldingen.filter((x) => x.id !== id); meldLuister.forEach((f) => f()); }, 2600);
 }
-function zweef(naam: string, tekst: string, kleur: string, treffer?: string) {
+function zweef(naam: string, tekst: string, kleur: string, treffer?: string, mis = false) {
   const id = ++meldNr;
-  zwevend = [...zwevend, { id, naam, tekst, kleur, ...(treffer ? { treffer } : {}) }];
+  zwevend = [...zwevend, { id, naam, tekst, kleur, ...(treffer ? { treffer } : {}), ...(mis ? { mis } : {}) }];
   setTimeout(() => { zwevend = zwevend.filter((x) => x.id !== id); meldLuister.forEach((f) => f()); }, 1400);
 }
 
@@ -40,6 +40,9 @@ function zweef(naam: string, tekst: string, kleur: string, treffer?: string) {
 function meldNieuw(nieuw: LogEvent[]) {
   for (const e of nieuw) {
     if (e.t === "schade") zweef(e.wie, `−${e.n}`, "#ff8a70", trefferBeeld(e.reden));
+    // ook een misser laat zien wie er werd aangevallen: het aanvalsbeeld vaag, met "mis"
+    if (e.t === "mis") zweef(e.doel, "mis", "#c9bfae", trefferBeeld(`${e.wie}: ${e.wapen}`), true);
+    if (e.t === "ontwijkt") zweef(e.wie, "ontwijkt", "#c9bfae", trefferBeeld(e.van), true);
     if (e.t === "herstel" && e.naar > e.van) zweef(e.wie, `+${e.naar - e.van}`, e.bron === "mana" ? "#8bb6e6" : "#9ee08a");
   }
   const belangrijk = nieuw.filter((e) => ["raak", "mis", "ontwijkt", "verslagen", "niveau", "weerstand", "opGrond", "kanNiet", "meester", "spreekt", "gebruikt", "niemand", "boos", "verloren", "wakker", "leert"].includes(e.t));
@@ -99,8 +102,8 @@ function trefferBeeld(reden: string): string | undefined {
 function Zwevend({ naam }: { naam: string }) {
   return <>{zwevend.filter((z) => z.naam === naam).map((z) => (
     <Fragment key={z.id}>
-      {z.treffer && <img class="treffer" src={z.treffer} alt="" draggable={false} />}
-      <span class="zweef" style={{ color: z.kleur }}>{z.tekst}</span>
+      {z.treffer && <img class={`treffer ${z.mis ? "mis" : ""}`} src={z.treffer} alt="" draggable={false} />}
+      <span class={`zweef ${z.mis ? "mis" : ""}`} style={{ color: z.kleur }}>{z.tekst}</span>
     </Fragment>
   ))}</>;
 }
@@ -119,6 +122,8 @@ function intentieTekst(s: GameState, m: Wezen): string {
 type Sleep = { actie: string; x: number; y: number; sx: number; sy: number; bezig: boolean };
 /** hoe lang je ziet wie er aan de beurt is voordat het monster toeslaat (tik = meteen) */
 const MONSTER_WACHT = 1300;
+/** zo lang blijft de beurt bij een held na zijn actie, voordat hij vanzelf doorgaat */
+const HELD_WACHT = 1500;
 let netGesleept = 0;
 type Kies = { actie?: string; stuk?: string } | null;
 type Paneel = null | "rugzak" | "carrousel" | "spelleider" | "groei" | "logboek" | "buit";
@@ -165,6 +170,15 @@ export function App() {
     const t = setTimeout(() => speelMonster(), MONSTER_WACHT);
     return () => clearTimeout(t);
   }, [beurtId, monsterAan, paneel, sessie.stand.log.length, sessie.netTerug]);
+
+  // helden: na hun ene actie zet de beurt zichzelf door, na een korte pauze zodat de treffer te zien is.
+  // Na Terug wacht hij op een tik (zoals bij monsters). "Beurt klaar" is er alleen nog om over te slaan.
+  const heldGedaan = fase === "gevecht" && zoek(sessie.stand, beurtId)?.kant === "goed" && sessie.stand.gedaan;
+  useEffect(() => {
+    if (!heldGedaan || paneel || sessie.netTerug) return;
+    const t = setTimeout(() => { setDoelModus(null); setGekozen(null); doe((s, c) => beurtKlaar(s, c)); }, HELD_WACHT);
+    return () => clearTimeout(t);
+  }, [beurtId, heldGedaan, paneel, sessie.netTerug]);
 
   // een actiekaart slepen naar het doelwit
   useEffect(() => {
@@ -263,7 +277,6 @@ export function App() {
             <div class="rij"><Balk nu={m.nu.leven} max={max} verlies={verlies(m, "leven")} w={118} /><span class="getal">{m.nu.leven}/{max}</span></div>
             {mmax > 0 && <div style={{ marginTop: "4px" }}><Balk nu={m.nu.mana} max={mmax} soort="mana" w={118} /></div>}
             <Medaillons w={m} />
-            {dood && <span class="stempel klein">Verslagen</span>}
             <Zwevend naam={m.naam} />
           </div>
         );

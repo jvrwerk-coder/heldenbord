@@ -239,3 +239,23 @@ p{margin:0}
   background:url(../beeld/img/rand/leeg-hoek.webp) 0 0 / 22px auto no-repeat,url(../beeld/img/rand/leeg-hoek-rb.webp) 100% 0 / 22px auto no-repeat,
   url(../beeld/img/rand/leeg-hoek-lo.webp) 0 100% / 22px auto no-repeat,url(../beeld/img/rand/leeg-hoek-ro.webp) 100% 100% / 22px auto no-repeat}
 .vel .lijst .leegvak{background-size:15px auto,15px auto,15px auto,15px auto}
+
+/* treffers: een misser toont het aanvalsbeeld vaag, met een kleiner woord; op de groepsbalk past het beeld het vak */
+.treffer.mis{opacity:.45;filter:grayscale(.6)}
+.zweef.mis{font-size:26px;text-shadow:0 2px 0 #000,0 0 10px rgba(0,0,0,.9)}
+.gk .treffer{width:125%;max-width:170px;top:50%}
+.gk .zweef.mis{font-size:22px}
+
+/* doorschijnende vlakken: de nevel schemert door de lijsten heen (15 december 2026). Volle schermen (rugzak,
+   grimoire) blijven bijna dicht, anders wordt tekst onrustig boven bewegende nevel. */
+.lijst{background:linear-gradient(180deg,rgba(30,27,24,.62),rgba(12,11,10,.72))}
+.lijst.paneel,.lijst.zk.groot{background:linear-gradient(180deg,rgba(30,27,24,.92),rgba(15,14,13,.94))}
+.vel .groepsbalk{background:linear-gradient(rgba(27,22,18,.6),rgba(14,11,9,.72))}
+.vel .gk{background:rgba(10,8,7,.55)}
+.vel .goudknop{background:radial-gradient(ellipse at 50% 30%,rgba(99,74,32,.82),rgba(42,29,12,.72) 80%) center / calc(100% + 4 * var(--u)) calc(100% - 20 * var(--u)) no-repeat border-box}
+
+/* knoppen in een venster (Naar het kamp, Op tafel …) in brons: goud blijft voor de hoofdactie onderin.
+   Het goud zelf iets getemperd: het mag gloeien, niet schreeuwen. */
+.vel .goudknop{filter:brightness(.86) saturate(.85) drop-shadow(0 8px 12px rgba(0,0,0,.55))}
+.vel .goudknop.rel{border-image-source:url(../beeld/img/rand/hoofdknop.webp);filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));color:#e6cf98;
+  background:radial-gradient(ellipse at 50% 30%,rgba(58,46,30,.85),rgba(22,18,13,.8) 80%) center / calc(100% + 4 * var(--u)) calc(100% - 20 * var(--u)) no-repeat border-box}
