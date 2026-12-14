@@ -17,6 +17,7 @@ import suffixesData from "../content/armory/suffixes.json" with { type: "json" }
 import legendaryData from "../content/armory/legendary.json" with { type: "json" };
 import setsData from "../content/armory/sets.json" with { type: "json" };
 import namesNlData from "../content/armory/names-nl.json" with { type: "json" };
+import iconVariantsData from "../content/armory/icon-variants.json" with { type: "json" };
 
 // ---------- vocabulary ----------
 
@@ -92,6 +93,8 @@ export interface Material {
   frequency: number;
   /** Heldenbord image tint (docs/graphics.md §3) */
   tint?: string;
+  /** own Heldenbord icon per base icon (a bone sword looks different, not just recoloured); replaces the tint */
+  icons?: Record<string, string>;
   /** built-in property, not an enchantment */
   special?: string;
 }
@@ -160,7 +163,11 @@ export interface Armory {
   legendary: Record<string, Item>;
   sets: Record<string, ArmorySet>;
   nl: NamesNl;
+  /** Heldenbord icon per base icon and rarity (content/armory/icon-variants.json) */
+  iconVariants?: IconVariants;
 }
+
+export interface IconVariants { rarityOrder: string[]; icons: Record<string, string[]> }
 
 export interface NamesNl {
   types: Record<string, [string, "de" | "het"]>;
@@ -185,6 +192,7 @@ export const standardArmory: Armory = {
   legendary: legendaryData as unknown as Record<string, Item>,
   sets: setsData as unknown as Record<string, ArmorySet>,
   nl: namesNlData as unknown as NamesNl,
+  iconVariants: iconVariantsData as unknown as IconVariants,
 };
 
 // ---------- validation ----------
@@ -540,8 +548,13 @@ export function itemToHeldenbord(item: Item, A: Armory = standardArmory): Helden
     prijs: Math.max(1, Math.round(d.value / 3)),
     tekst: "",
   };
-  const beeld: BeeldVariant = { van: `icoon/${t.icon}` };
-  if (m.tint) beeld.tint = m.tint;
+  // icon: own material icon > rarity variant > base icon with the material tint
+  const eigen = m.icons?.[t.icon];
+  const IV = A.iconVariants;
+  const stap = IV ? IV.rarityOrder.indexOf(item.rarity) : -1;
+  const variant = !eigen && stap > 0 ? IV!.icons[t.icon]?.[stap] : undefined;
+  const beeld: BeeldVariant = { van: `icoon/${eigen ?? variant ?? t.icon}` };
+  if (m.tint && !eigen && !variant) beeld.tint = m.tint;
   if (t.iconScale) beeld.maat = t.iconScale;
   if (t.kind === "weapon" && t.iconMirror) beeld.spiegel = true;
   const teken = item.enchantments.length ? A.enchantments[sterkste(item)[0]!.id]!.icon : undefined;

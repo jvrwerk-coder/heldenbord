@@ -1,0 +1,125 @@
+{
+ "_uitleg": "Per basisicoon het icoon per zeldzaamheid, in de volgorde van rarityOrder. Het eerste is het gewone basisicoon. Een materiaal met een eigen icoon (materials.json: icons) gaat voor.",
+ "rarityOrder": [
+  "common",
+  "uncommon",
+  "rare",
+  "epic",
+  "legendary",
+  "artifact"
+ ],
+ "icons": {
+  "zwaard": [
+   "zwaard",
+   "zwaard-fijn",
+   "zwaard-magisch",
+   "zwaard-3",
+   "zwaard-duister",
+   "zwaard-4"
+  ],
+  "schild": [
+   "schild",
+   "schild-fijn",
+   "schild-magisch",
+   "schild-magisch",
+   "schild-duister",
+   "schild-duister"
+  ],
+  "boog": [
+   "boog",
+   "boog-fijn",
+   "boog-magisch",
+   "boog-3",
+   "boog-duister",
+   "boog-duister"
+  ],
+  "staf": [
+   "staf",
+   "staf-fijn",
+   "staf-magisch",
+   "staf-magisch",
+   "staf-duister",
+   "staf-duister"
+  ],
+  "toverstok": [
+   "toverstok",
+   "staf-1",
+   "staf-2",
+   "staf-3",
+   "staf-5",
+   "staf-5"
+  ],
+  "bijl": [
+   "bijl",
+   "bijl-1",
+   "bijl-2",
+   "bijl-2",
+   "bijl-2",
+   "bijl-2"
+  ],
+  "hamer": [
+   "hamer",
+   "hamer-1",
+   "hamer-2",
+   "hamer-2",
+   "hamer-2",
+   "hamer-2"
+  ],
+  "speer": [
+   "speer",
+   "speer-1",
+   "speer-2",
+   "speer-3",
+   "speer-3",
+   "speer-3"
+  ],
+  "knots": [
+   "knots",
+   "knots-1",
+   "knots-2",
+   "knots-3",
+   "knots-3",
+   "knots-3"
+  ],
+  "helm": [
+   "helm",
+   "helm-1",
+   "helm-3",
+   "helm-4",
+   "helm-6",
+   "helm-7"
+  ],
+  "harnas": [
+   "harnas",
+   "harnas-1",
+   "harnas-2",
+   "harnas-3",
+   "harnas-4",
+   "harnas-12"
+  ],
+  "handschoen": [
+   "handschoen",
+   "handschoen-1",
+   "handschoen-4",
+   "handschoen-6",
+   "handschoen-7",
+   "handschoen-9"
+  ],
+  "laarzen": [
+   "laarzen",
+   "laarzen-1",
+   "laarzen-2",
+   "laarzen-3",
+   "laarzen-4",
+   "laarzen-5"
+  ],
+  "amulet": [
+   "amulet",
+   "amulet-1",
+   "amulet-2",
+   "amulet-3",
+   "amulet-4",
+   "amulet-6"
+  ]
+ }
+}

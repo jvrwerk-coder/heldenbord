@@ -86,7 +86,7 @@ Vul in, één per beeld:
 - `moeras`: misty marshland with reeds, still pools and twisted trees.
 - `vlakte`: open grassland under a big sky, a few distant farms.
 
-### Plekken, vel A (`art/ruw/vel16_zwart.jpeg`, 3×3)
+### Plekken, vel A (`art/ruw/vel17_zwart.jpeg`, 3×3)
 
 Alle plekken in hetzelfde perspectief en dezelfde schaal, met de voet plat op de onderkant van het vak. Zo staan ze straks netjes op de grondlijn.
 
@@ -99,7 +99,7 @@ Row 2: a wooden jetty on posts with a small rowing boat tied to it; a crumbling 
 Row 3: a village smithy with an open forge, anvil and chimney smoke; a small shop with a striped awning, crates and a hanging sign without text; a cosy timber inn with a lit window and a sign without text.
 ```
 
-### Plekken, vel B (`art/ruw/vel17_zwart.jpeg`, 3×3)
+### Plekken, vel B (`art/ruw/vel18_zwart.jpeg`, 3×3)
 
 Zelfde prompt, alleen de rijen anders:
 

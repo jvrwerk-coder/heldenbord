@@ -19,7 +19,10 @@
   "affinity": 1.0,
   "tier": 1,
   "armourClass": "light",
-  "frequency": 25
+  "frequency": 25,
+  "icons": {
+   "harnas": "harnas-leer"
+  }
  },
  "wood": {
   "name": "Wood",
@@ -30,7 +33,14 @@
   "affinity": 1.1,
   "tier": 1,
   "armourClass": "light",
-  "frequency": 25
+  "frequency": 25,
+  "icons": {
+   "zwaard": "zwaard-hout",
+   "schild": "schild-hout",
+   "toverstok": "toverstok-hout",
+   "ring": "ring-hout",
+   "staf": "staf-tak"
+  }
  },
  "bronze": {
   "name": "Bronze",
@@ -90,7 +100,14 @@
   "tier": 2,
   "armourClass": "medium",
   "frequency": 10,
-  "tint": "steen"
+  "tint": "steen",
+  "icons": {
+   "zwaard": "zwaard-bot",
+   "staf": "staf-bot",
+   "knots": "knots-bot",
+   "boog": "boog-hoorn",
+   "amulet": "amulet-tand"
+  }
  },
  "elvenwood": {
   "name": "Elvenwood",
@@ -103,7 +120,12 @@
   "armourClass": "light",
   "frequency": 5,
   "tint": "woud",
-  "special": "Silent: does not betray its bearer."
+  "special": "Silent: does not betray its bearer.",
+  "icons": {
+   "schild": "schild-hout",
+   "toverstok": "toverstok-hout",
+   "ring": "ring-hout"
+  }
  },
  "obsidian": {
   "name": "Obsidian",
@@ -116,7 +138,10 @@
   "armourClass": "heavy",
   "frequency": 4,
   "tint": "schaduw",
-  "special": "Very sharp, but brittle."
+  "special": "Very sharp, but brittle.",
+  "icons": {
+   "dolk": "dolk-obsidiaan"
+  }
  },
  "mithril": {
   "name": "Mithril",
@@ -154,7 +179,14 @@
   "tier": 5,
   "armourClass": "heavy",
   "frequency": 1.5,
-  "tint": "steen"
+  "tint": "steen",
+  "icons": {
+   "zwaard": "zwaard-bot",
+   "staf": "staf-bot",
+   "knots": "knots-bot",
+   "boog": "boog-hoorn",
+   "amulet": "amulet-tand"
+  }
  },
  "dragonscale": {
   "name": "Dragonscale",
@@ -191,7 +223,12 @@
   "tier": 3,
   "armourClass": "medium",
   "frequency": 4,
-  "tint": "ijs"
+  "tint": "ijs",
+  "icons": {
+   "zwaard": "zwaard-kristal",
+   "staf": "staf-kristal",
+   "schild": "schild-kristal"
+  }
  },
  "shadowsilk": {
   "name": "Shadowsilk",

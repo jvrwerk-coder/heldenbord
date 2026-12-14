@@ -2,6 +2,7 @@
  * Het spelscherm: de kaartentafel (CLAUDE.md §2). Monsters boven, middenlijn, held met hand en gordel onder.
  * Gebaren: één tik doet het voor de hand liggende, kaarten sleep je naar het doelwit. Geen dubbeltik (alleen straks in het grimoire). Worpen zie je nooit.
  */
+import { Fragment } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import {
   type GameState, type LogEvent, type Wezen,
@@ -9,7 +10,7 @@ import {
   WAKKER_LEVEN, beginGevecht, eindeGevecht, gewonnen, telSoort, verloren, waarde, wapen, wapenSchade, zin, zoek,
 } from "@heldenbord/engine";
 import { Balk, VBalk, initialen, opVel, oud, st } from "./beelden.tsx";
-import { Beeld, portret, wapenBeeld } from "./beeld/index.ts";
+import { Beeld, plaatjeUrl, portret, wapenBeeld } from "./beeld/index.ts";
 import { content as c, sessie } from "./sessie.ts";
 import { Carrousel, Groei, Logboek, Rugzak, Spelleider } from "./panelen.tsx";
 import { ZwaarteLabel, useInschatting } from "./zwaarte.tsx";
@@ -20,7 +21,7 @@ import { Buitscherm } from "./buitscherm.tsx";
 export interface Melding { id: number; tekst: string; ic: string; soort: "goed" | "slecht" | "fout" | "gewoon" }
 let meldNr = 0;
 let meldingen: Melding[] = [];
-let zwevend: { id: number; naam: string; tekst: string; kleur: string }[] = [];
+let zwevend: { id: number; naam: string; tekst: string; kleur: string; treffer?: string }[] = [];
 const meldLuister = new Set<() => void>();
 export function meld(m: Omit<Melding, "id">) {
   const id = ++meldNr;
@@ -28,16 +29,16 @@ export function meld(m: Omit<Melding, "id">) {
   meldLuister.forEach((f) => f());
   setTimeout(() => { meldingen = meldingen.filter((x) => x.id !== id); meldLuister.forEach((f) => f()); }, 2600);
 }
-function zweef(naam: string, tekst: string, kleur: string) {
+function zweef(naam: string, tekst: string, kleur: string, treffer?: string) {
   const id = ++meldNr;
-  zwevend = [...zwevend, { id, naam, tekst, kleur }];
+  zwevend = [...zwevend, { id, naam, tekst, kleur, ...(treffer ? { treffer } : {}) }];
   setTimeout(() => { zwevend = zwevend.filter((x) => x.id !== id); meldLuister.forEach((f) => f()); }, 1400);
 }
 
 /** maak meldingen van de nieuwe gebeurtenissen: alleen uitkomsten, met een klein symbool */
 function meldNieuw(nieuw: LogEvent[]) {
   for (const e of nieuw) {
-    if (e.t === "schade") zweef(e.wie, `−${e.n}`, "#ff8a70");
+    if (e.t === "schade") zweef(e.wie, `−${e.n}`, "#ff8a70", trefferBeeld(e.reden));
     if (e.t === "herstel" && e.naar > e.van) zweef(e.wie, `+${e.naar - e.van}`, e.bron === "mana" ? "#8bb6e6" : "#9ee08a");
   }
   const belangrijk = nieuw.filter((e) => ["raak", "mis", "ontwijkt", "verslagen", "niveau", "weerstand", "opGrond", "kanNiet", "meester", "spreekt", "gebruikt", "niemand", "boos", "verloren", "wakker", "leert"].includes(e.t));
@@ -79,8 +80,28 @@ function verlies(w: Wezen, k: "leven" | "mana"): number {
   return v ? Math.max(0, v.nu[k] - w.nu[k]) : 0;
 }
 
+/**
+ * Welk treffer-effect (icoon/treffer-*) bij een klap hoort, geraden uit de reden in het logboek
+ * ("Trol: Vuist", "Tovenaar: Vuur", "Vergiftigd"). Zonder plaatje: geen effect, alleen het getal.
+ */
+const TREFFERS: [RegExp, string][] = [
+  [/vuur|vlam|brand|hitte|gloed/i, "vuur"], [/ijs|vries|vorst|bevro|kou/i, "ijs"], [/gif|zuur/i, "gif"],
+  [/bliksem|vonk|donder/i, "bliksem"], [/wind|lucht|storm/i, "wind"],
+  [/boog|pijl|werp|speer|spies/i, "pijl"], [/steen|rots|aarde|hamer|knots|vuist|klap|staart|schildslag|knuppel|moker/i, "steen"],
+  [/magi|spreuk|arca|licht|schaduw|duister/i, "magie"],
+];
+function trefferBeeld(reden: string): string | undefined {
+  const soort = TREFFERS.find(([r]) => r.test(reden))?.[1] ?? "snee";
+  return plaatjeUrl(`icoon/treffer-${soort}`);
+}
+
 function Zwevend({ naam }: { naam: string }) {
-  return <>{zwevend.filter((z) => z.naam === naam).map((z) => <span key={z.id} class="zweef" style={{ color: z.kleur }}>{z.tekst}</span>)}</>;
+  return <>{zwevend.filter((z) => z.naam === naam).map((z) => (
+    <Fragment key={z.id}>
+      {z.treffer && <img class="treffer" src={z.treffer} alt="" draggable={false} />}
+      <span class="zweef" style={{ color: z.kleur }}>{z.tekst}</span>
+    </Fragment>
+  ))}</>;
 }
 
 function intentieTekst(s: GameState, m: Wezen): string {

@@ -45,6 +45,10 @@ body { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none
 .lijst.zk.gloei { animation: kiesbaar 1.1s ease-in-out infinite alternate; }
 
 /* zwevende getallen boven een kaart */
+/* treffer-effect over een portret (icoon/treffer-*): kort oplichten en vervagen */
+.treffer { position: absolute; left: 50%; top: 42%; width: 110%; max-width: 230px; transform: translate(-50%, -50%) scale(.7); pointer-events: none; z-index: 5; animation: treffer .9s ease-out forwards; }
+@keyframes treffer { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); } 15% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .treffer { animation-duration: .01s; } }
 .zweef { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); font-family: Kopcijfers,'IM Fell English SC',serif; font-weight: 700; font-size: 44px; text-shadow: 0 2px 0 #3a0c05, 0 0 14px rgba(0, 0, 0, .8); pointer-events: none; animation: zweef 1.4s ease-out forwards; z-index: 6; }
 @keyframes zweef { from { opacity: 1; margin-top: 0; } to { opacity: 0; margin-top: -60px; } }
 

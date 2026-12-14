@@ -365,7 +365,7 @@ Ruwe vellen staan in `art/ruw/` (niet in git); `python tools/beeld.py` knipt ze,
 
 | Vel | Wat | In de app |
 | --- | --- | --- |
-| 1, 2, 2b | uitrusting, basis en materialen | 1 en 2 gekoppeld; 2b (hout, bot, kristal, obsidiaan …) klaar, nog niet gekoppeld aan armory-materialen |
+| 1, 2, 2b | uitrusting, basis en materialen | gekoppeld; 2b via `materials.json` → `icons` (hout, elfenhout, leer, bot, drakenbot, obsidiaan, kristal): een eigen materiaalicoon gaat voor de tint |
 | 3 | acties en spreuken | gekoppeld |
 | 4 | 16 toestand-medaillons (`icoon/toestand-*`) | gekoppeld aan de effecten |
 | 5 | drankjes | gekoppeld |
@@ -373,9 +373,9 @@ Ruwe vellen staan in `art/ruw/` (niet in git); `python tools/beeld.py` knipt ze,
 | 6-groei, 6-gewond, 6-ko, 7-ko | helden bij niveau omhoog (stralend, met gloed), gewond, bewusteloos; familiars bewusteloos (`wezen/<naam>-groei`, `-gewond`, `-ko`) | gekoppeld: `-ko` bij 0 leven, `-gewond` onder 1/3 leven, `-groei` zolang een talent klaarligt |
 | 8 – 11b | monsters | gekoppeld via het bestiarium |
 | 12 (5 vellen) | 80 sigils, 10 scholen × 8 (`icoon/sigil-<school>-<spreuk>`), inkt | **nog niet**: de grimoire is er nog niet |
-| 13 | 81 uitrustingsvarianten in oplopende pracht (`icoon/zwaard-1` … `buidel-8`) | **nog niet** |
-| 14 | zwaard, schild, boog, staf in 4 graden (`-gewoon`, `-fijn`, `-magisch`, `-duister`) | **nog niet**: rariteit heeft nog geen beeld |
-| 15 | 9 treffer-effecten over een portret (`icoon/treffer-*`, zwart + wit = exacte doorzichtigheid) | **nog niet** |
+| 13 | 81 uitrustingsvarianten in oplopende pracht (`icoon/zwaard-1` … `buidel-8`) | gekoppeld aan zeldzaamheid via `content/armory/icon-variants.json` (per basisicoon één beeld per zeldzaamheid); de rest is reserve |
+| 14 | zwaard, schild, boog, staf in 4 graden (`-gewoon`, `-fijn`, `-magisch`, `-duister`) | gekoppeld aan zeldzaamheid (fijn = ongewoon, magisch = zeldzaam, duister = legendarisch) |
+| 15 | 9 treffer-effecten over een portret (`icoon/treffer-*`, zwart + wit = exacte doorzichtigheid) | gekoppeld: bij elke klap licht het effect kort op over het portret, gekozen uit de reden (vuur, ijs, gif, bliksem, wind, pijl, steen, magie; anders snee) |
 | 16 | 9 ornamenten voor de omlijsting (`rand/hoek-groot-boven` … `band-eind`, zwart + wit, strak bijgesneden) | gekoppeld in `stijl/nevel.css`: hoeken op elke `.lijst` (groot op panelen, kamp en monsterbeurt; klein op de rest), ring om de ronde icoonknoppen, tint brons/goud/rood. Kroon, edelsteen, lijn-eind en band-eind nog niet in gebruik |
 | sfeer | perkament en mistachtergrond | gekoppeld (automatisch) |
 
