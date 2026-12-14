@@ -257,6 +257,18 @@ export interface GameState {
   rng: number;
   /** teller voor nieuwe ids */
   teller: number;
+  /** "tussen" = tussen de gevechten (rusten, klaarzetten); leeg of "gevecht" = er wordt gevochten */
+  fase?: "gevecht" | "tussen";
+  /** hoe het vorige gevecht afliep, voor het venster tussen de gevechten */
+  vorig?: Terugblik | null;
+}
+
+export interface Terugblik {
+  uitslag: "gewonnen" | "verslagen" | "gestopt";
+  xp: number;
+  goud: number;
+  voorwerpen: string[];
+  rondes: number;
 }
 
 // ---------- logboek ----------
@@ -280,6 +292,9 @@ export type LogEvent = { ronde: number } & (
   | { t: "niemand"; wie: string }
   | { t: "boos"; wie: string; op: string }
   | { t: "verloren" }
+  | { t: "gewonnen" }
+  | { t: "rust" }
+  | { t: "begin" }
   | { t: "wakker"; wie: string }
   | { t: "meester"; wie: string; wapen: string }
   | { t: "xp"; wie: string; n: number; reden: string }

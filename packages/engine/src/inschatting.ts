@@ -5,7 +5,7 @@
  * Raakt de echte stand nooit aan (werkt op kopieën met een eigen seed).
  */
 import type { Content, GameState, Wezen } from "./model.ts";
-import { beurtKlaar, doeActie, drinkGordel, kanActie, monsterBeurt, plaatsMonster, zoek } from "./spel.ts";
+import { beginGevecht, beurtKlaar, doeActie, drinkGordel, kanActie, monsterBeurt, plaatsMonster, zoek } from "./spel.ts";
 import { levend, waarde } from "./waarden.ts";
 
 export type Zwaarte = "makkelijk" | "leuk" | "spannend" | "zwaar" | "te zwaar";
@@ -35,6 +35,7 @@ export function schatGevecht(s: GameState, c: Content, keer = NASPELEN): Inschat
   let gewonnen = 0, verlies = 0, gevallen = 0, rondes = 0;
   for (let i = 0; i < keer; i++) {
     const k = JSON.parse(basis) as GameState;
+    if (k.fase === "tussen") beginGevecht(k, c); // tussen de gevechten: schat het gevecht dat klaarstaat
     k.rng = (s.rng ^ Math.imul(i + 1, 0x9e3779b1)) | 0;
     const r = speelUit(k, c);
     if (r.gewonnen) gewonnen++;

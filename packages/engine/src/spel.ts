@@ -5,7 +5,7 @@
  * een volle rugzak weigert. Worpen zijn onzichtbaar: het log noemt alleen de uitkomst.
  */
 import type {
-  ActieDef, Content, Doel, GameState, Hulpbron, LogInput, Slot, Stap, Wezen,
+  ActieDef, Terugblik, Content, Doel, GameState, Hulpbron, LogInput, Slot, Stap, Wezen,
 } from "./model.ts";
 import { gooi, rnd, schud } from "./rng.ts";
 import { legIn, past, vrijeVakken } from "./rugzak.ts";
@@ -158,8 +158,15 @@ function startRonde(s: GameState, c: Content): void {
 /** naar de volgende in de volgorde; een bevroren of verdoofd wezen slaat over */
 export function volgende(s: GameState, c: Content): void {
   // alle helden verslagen: het gevecht is voorbij, niemand is meer aan de beurt (anders draaien de monsters eindeloos door)
+  if (s.fase === "tussen") { s.beurt = null; return; }
   if (verloren(s)) {
     if (s.beurt !== null || s.log[s.log.length - 1]?.t !== "verloren") log(s, { t: "verloren" });
+    s.beurt = null;
+    return;
+  }
+  // alle monsters verslagen: gewonnen, niemand meer aan de beurt; de spelers gaan naar het venster tussen de gevechten
+  if (gewonnen(s)) {
+    if (s.beurt !== null || s.log[s.log.length - 1]?.t !== "gewonnen") log(s, { t: "gewonnen" });
     s.beurt = null;
     return;
   }
@@ -187,6 +194,13 @@ export function volgende(s: GameState, c: Content): void {
     s.volgorde = sorteer(s, c, s.wezens.filter(levend).map((w) => w.id));
     s.beurt = null;
   }
+}
+
+/** zijn er monsters verslagen en staat er geen meer overeind, terwijl er nog een held staat? */
+export function gewonnen(s: GameState): boolean {
+  if (s.fase === "tussen") return false;
+  const kwaad = s.wezens.filter((w) => w.kant === "kwaad");
+  return kwaad.length > 0 && !kwaad.some(levend) && s.wezens.some((w) => w.kant === "goed" && levend(w));
 }
 
 /** zijn alle helden en familiars verslagen? (en waren er wel) */
@@ -639,6 +653,11 @@ export function plaatsMonster(s: GameState, c: Content, soort: string): Uitkomst
   if (m.beloning) m.beloning.xp += 2 * (gn - 1);
   m.nu.leven = waarde(m, "leven", c);
   s.wezens.push(m);
+  if (s.fase === "tussen") {
+    // tussen de gevechten: alleen klaarzetten; het gevecht begint met beginGevecht
+    log(s, { t: "erbij", wie: m.naam });
+    return OK;
+  }
   // invoegen tussen wie nog niet aan de beurt was
   const nu = s.beurt ? s.volgorde.indexOf(s.beurt) : -1;
   const snel = waarde(m, "aanvalssnelheid", c);
@@ -682,6 +701,8 @@ export function doelBereikt(s: GameState, c: Content): Uitkomst {
 export const WAKKER_LEVEN = 1;
 
 export function eindeGevecht(s: GameState, c: Content): Uitkomst {
+  if (s.fase === "tussen") return nee("Er is geen gevecht bezig.");
+  s.vorig = terugblik(s);
   s.wezens = s.wezens.filter((w) => w.kant === "goed");
   const wakker: string[] = [];
   for (const w of s.wezens) {
@@ -689,12 +710,49 @@ export function eindeGevecht(s: GameState, c: Content): Uitkomst {
     begrens(w, c);
     if (!levend(w)) { w.nu.leven = WAKKER_LEVEN; wakker.push(w.naam); }
   }
-  s.grond = [];
   s.ronde = 1;
   s.log = [];
-  log(s, { t: "start" });
+  s.fase = "tussen";
+  s.volgorde = [];
+  s.beurt = null;
+  s.gedaan = false;
   for (const naam of wakker) log(s, { t: "wakker", wie: naam });
+  return OK;
+}
+
+/** hoe het gevecht afliep, uit het logboek */
+function terugblik(s: GameState): Terugblik {
+  let xp = 0, goud = 0;
+  const voorwerpen: string[] = [];
+  for (const e of s.log) {
+    if (e.t === "xp") xp += e.n;
+    if (e.t === "buit") { goud += e.goud; voorwerpen.push(...e.voorwerpen); }
+  }
+  return { uitslag: verloren(s) ? "verslagen" : gewonnen(s) ? "gewonnen" : "gestopt", xp, goud, voorwerpen, rondes: s.ronde };
+}
+
+/** tussen de gevechten: begin het gevecht met de monsters die klaarstaan */
+export function beginGevecht(s: GameState, c: Content): Uitkomst {
+  if (s.fase !== "tussen") return nee("Er is al een gevecht bezig.");
+  if (!s.wezens.some((w) => w.kant === "kwaad" && levend(w))) return nee("Zet eerst een monster op tafel.");
+  s.fase = "gevecht";
+  s.ronde = 1;
+  s.log = [];
+  log(s, { t: "begin" });
   startRonde(s, c);
+  return OK;
+}
+
+/** rusten tussen de gevechten: leven en mana vol, tijdelijke effecten weg (verslagen helden worden ook wakker) */
+export function rust(s: GameState, c: Content): Uitkomst {
+  if (s.fase !== "tussen") return nee("Rusten kan alleen tussen de gevechten.");
+  for (const w of s.wezens.filter((w) => w.kant === "goed")) {
+    w.fx = w.fx.filter((a) => a.left == null && !a.totEigenBeurt);
+    w.nu.leven = waarde(w, "leven", c);
+    w.nu.mana = waarde(w, "mana", c);
+    w.woede = {};
+  }
+  log(s, { t: "rust" });
   return OK;
 }
 

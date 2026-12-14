@@ -3,7 +3,7 @@ import {
   type Content, type GameState, type Wezen,
   beurtKlaar, biedTalenten, doeActie, doeAf, draag, drinkGordel, geef, geefXp, kiesTalent, monsterBeurt,
   nieuwSpel, plaatsMonster, sorteer, stat, standaardContent, verplaats, voegEffectToe, haalEffectWeg,
-  legIn, waarde, zin, zoek, vrijeVakken, past, kiesDoelwit, doelwitKansen, verloren, eindeGevecht,
+  legIn, waarde, zin, zoek, vrijeVakken, past, kiesDoelwit, doelwitKansen, verloren, eindeGevecht, gewonnen, rust, beginGevecht,
 } from "../src/index.ts";
 
 const c: Content = standaardContent;
@@ -292,7 +292,8 @@ describe("gevecht: besluiten van 13 december", () => {
     const s = spel();
     plaatsMonster(s, c, "trol");
     for (let i = 0; i < 40; i++) {
-      const w = zoek(s, s.beurt)!;
+      const w = zoek(s, s.beurt);
+      if (!w) break; // gevecht voorbij (gewonnen)
       if (w.kant === "kwaad") monsterBeurt(s, c, w.id, wie(s, "Strijder").id);
       else {
         const trol = s.wezens.find((x) => x.kant === "kwaad" && x.nu.leven > 0);
@@ -392,6 +393,49 @@ describe("gevecht: besluiten van 13 december", () => {
     expect(s.log.length).toBe(lengte); // geen nieuwe rondes of "kan niemand raken"
     eindeGevecht(s, c);
     expect(s.wezens.every((w) => w.kant === "goed" && w.nu.leven === 1)).toBe(true);
+    expect(s.fase).toBe("tussen");
+    expect(s.vorig?.uitslag).toBe("verslagen");
+  });
+
+  it("alle monsters verslagen: gewonnen, niemand meer aan de beurt", () => {
+    const s = spel();
+    plaatsMonster(s, c, "trol");
+    const trol = wie(s, "Trol 1");
+    const st = wie(s, "Strijder");
+    trol.nu.leven = 1;
+    st.basis.kracht = 20;
+    beurtVan(s, st);
+    doeActie(s, c, st.id, "aanval", trol.id);
+    beurtKlaar(s, c);
+    expect(gewonnen(s)).toBe(true);
+    expect(s.beurt).toBeNull();
+    expect(s.log[s.log.length - 1]!.t).toBe("gewonnen");
+  });
+
+  it("tussen de gevechten: rusten, monsters klaarzetten zonder dat ze aanvallen, dan beginnen", () => {
+    const s = spel();
+    plaatsMonster(s, c, "trol");
+    const st = wie(s, "Strijder");
+    st.nu.leven = 2;
+    expect(rust(s, c).ok).toBe(false); // midden in een gevecht kan dat niet
+    eindeGevecht(s, c);
+    expect(s.vorig?.uitslag).toBe("gestopt");
+    expect(rust(s, c).ok).toBe(true);
+    expect(st.nu.leven).toBe(waarde(st, "leven", c));
+    plaatsMonster(s, c, "goblin");
+    plaatsMonster(s, c, "goblin");
+    expect(s.beurt).toBeNull();
+    expect(s.wezens.filter((w) => w.kant === "kwaad").length).toBe(2);
+    expect(beginGevecht(s, c).ok).toBe(true);
+    expect(s.fase).toBe("gevecht");
     expect(s.beurt).not.toBeNull();
+    expect(s.volgorde.length).toBe(6);
+  });
+
+  it("een gevecht beginnen kan niet zonder monster", () => {
+    const s = spel();
+    plaatsMonster(s, c, "trol");
+    eindeGevecht(s, c);
+    expect(beginGevecht(s, c).ok).toBe(false);
   });
 });

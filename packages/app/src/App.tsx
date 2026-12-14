@@ -6,13 +6,14 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import {
   type GameState, type LogEvent, type Wezen,
   beurtKlaar, doeActie, drinkGordel, gebruik, intentie, isHard, isHeld, kanActie, levend, monsterBeurt,
-  WAKKER_LEVEN, eindeGevecht, telSoort, verloren, waarde, wapen, wapenSchade, zin, zoek,
+  WAKKER_LEVEN, beginGevecht, eindeGevecht, gewonnen, telSoort, verloren, waarde, wapen, wapenSchade, zin, zoek,
 } from "@heldenbord/engine";
 import { Balk, VBalk, initialen, opVel, oud, st } from "./beelden.tsx";
 import { Beeld, wapenBeeld } from "./beeld/index.ts";
 import { content as c, sessie } from "./sessie.ts";
 import { Carrousel, Groei, Logboek, Rugzak, Spelleider } from "./panelen.tsx";
 import { ZwaarteLabel, useInschatting } from "./zwaarte.tsx";
+import { Gewonnen, Kamp } from "./kamp.tsx";
 
 // ---------------------------------------------------------------- meldingen
 export interface Melding { id: number; tekst: string; ic: string; soort: "goed" | "slecht" | "fout" | "gewoon" }
@@ -115,6 +116,14 @@ export function App() {
     meldLuister.add(f);
     const t = setInterval(() => { if (Date.now() - sessie.veranderdOp < 1700) f(); }, 400);
     return () => { a(); meldLuister.delete(f); clearInterval(t); };
+  }, []);
+
+  // oude opslag: een "gevecht" zonder monsters is eigenlijk tussen de gevechten
+  useEffect(() => {
+    const st0 = sessie.stand;
+    if (!st0.fase && !st0.wezens.some((w) => w.kant === "kwaad")) {
+      sessie.doe((s) => { s.fase = "tussen"; s.beurt = null; s.volgorde = []; return { ok: true }; });
+    }
   }, []);
 
   // monsters spelen vanzelf: de engine kiest het doelwit (woede + toeval). Na Terug wacht hij op een tik.
@@ -236,11 +245,12 @@ export function App() {
   );
 
   // ------------------------------------------------ middenlijn
+  const tussen = s.fase === "tussen";
   const idx = s.beurt ? s.volgorde.indexOf(s.beurt) : -1;
   const middenlijn = (
     <>
       <div class="midden">
-        <span class="ronde">Ronde {s.ronde}</span>
+        <span class="ronde">{tussen ? "Kamp" : `Ronde ${s.ronde}`}</span>
         <span class="goudtal">● {s.goud} goud</span>
         {inschatting && !verloren(s) && <ZwaarteLabel z={inschatting} onClick={(e) => { e.stopPropagation(); meld({ tekst: inschatting.uitleg, ic: "d20", soort: "gewoon" }); }} />}
         <span class="volg">
@@ -252,9 +262,11 @@ export function App() {
           })}
         </span>
       </div>
-      <div class={`goudknop beurtklaar ${heldNu ? "" : "uit"}`} onClick={(e) => { e.stopPropagation(); if (heldNu) { annuleer(); doe((s, c) => beurtKlaar(s, c)); } }}>
-        Beurt klaar
-      </div>
+      {tussen
+        ? <div class={`goudknop beurtklaar kamp-start ${monsters.some(levend) ? "" : "uit"}`} onClick={(e) => { e.stopPropagation(); doe((s, c) => beginGevecht(s, c)); }}>Gevecht beginnen</div>
+        : <div class={`goudknop beurtklaar ${heldNu ? "" : "uit"}`} onClick={(e) => { e.stopPropagation(); if (heldNu) { annuleer(); doe((s, c) => beurtKlaar(s, c)); } }}>
+            Beurt klaar
+          </div>}
     </>
   );
 
@@ -342,7 +354,7 @@ export function App() {
     <div class="lijst rood monsterbeurt verloren" style={st(32, 446, 980, 330)} onClick={(e) => e.stopPropagation()}>
       <div class="mb-beeld"><Beeld r={held.beeld} standaard="wezen/trol" w={180} h={210} vul="#2a2420" /></div>
       <p class="disp mb-kop">De helden zijn verslagen</p>
-      <p class="mb-tekst">Niemand gaat dood. De monsters trekken zich terug en de helden worden wakker met {WAKKER_LEVEN} leven; buit, goud en XP houden ze.</p>
+      <p class="mb-tekst">Niemand gaat dood. De monsters trekken zich terug en de helden worden wakker met {WAKKER_LEVEN} leven; buit, goud en XP houden ze. In het kamp kunnen ze daarna rusten.</p>
       <div class="mb-knoppen">
         <div class="lijnknop rel" onClick={() => doe((s, c) => eindeGevecht(s, c))}>Wakker worden</div>
         <div class={`lijnknop rel ${sessie.kanTerug ? "" : "uit"}`} onClick={() => { if (sessie.kanTerug) sessie.terug(); }}>Terug</div>
@@ -371,7 +383,10 @@ export function App() {
         <div class="lijst rond ik knop" style={st(1188, 20)} onClick={(e) => { e.stopPropagation(); setPaneel("spelleider"); }}><Beeld r="icoon/d20" kleur="#e3c07a" w={30} op="donker" /></div>
         {monsterRij}
         {middenlijn}
-        {verloren(s) ? verlorenPaneel : monsterPaneel ?? <>{heldPaneel}{hand}{zijknoppen}</>}
+        {tussen ? <Kamp open={(id, p) => { setPaneelHeld(id); setPaneel(p); }} />
+          : verloren(s) ? verlorenPaneel
+          : gewonnen(s) ? <Gewonnen />
+          : monsterPaneel ?? <>{heldPaneel}{hand}{zijknoppen}</>}
         <div class="meldingen">
           {meldingen.map((m) => (
             <div key={m.id} class={`lijst melding ${m.soort}`}><Beeld r={`icoon/${m.ic}`} op="donker" kleur={m.soort === "fout" ? "#f0a093" : "#f0c676"} w={28} /><span>{m.tekst}</span></div>
