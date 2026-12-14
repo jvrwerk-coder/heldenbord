@@ -259,3 +259,7 @@ p{margin:0}
 .vel .goudknop{filter:brightness(.86) saturate(.85) drop-shadow(0 8px 12px rgba(0,0,0,.55))}
 .vel .goudknop.rel{border-image-source:url(../beeld/img/rand/hoofdknop.webp);filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));color:#e6cf98;
   background:radial-gradient(ellipse at 50% 30%,rgba(58,46,30,.85),rgba(22,18,13,.8) 80%) center / calc(100% + 4 * var(--u)) calc(100% - 20 * var(--u)) no-repeat border-box}
+
+/* je eigen munt in de beurtvolgorde is de overslaan-knop */
+.vel .volg i.tik{cursor:pointer;pointer-events:auto}
+.vel .volg i.tik:active{transform:scale(.92)}

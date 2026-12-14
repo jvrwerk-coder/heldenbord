@@ -172,7 +172,7 @@ export function App() {
   }, [beurtId, monsterAan, paneel, sessie.stand.log.length, sessie.netTerug]);
 
   // helden: na hun ene actie zet de beurt zichzelf door, na een korte pauze zodat de treffer te zien is.
-  // Na Terug wacht hij op een tik (zoals bij monsters). "Beurt klaar" is er alleen nog om over te slaan.
+  // Na Terug wacht hij op een tik op zijn munt in de beurtvolgorde; daarmee sla je ook een beurt over.
   const heldGedaan = fase === "gevecht" && zoek(sessie.stand, beurtId)?.kant === "goed" && sessie.stand.gedaan;
   useEffect(() => {
     if (!heldGedaan || paneel || sessie.netTerug) return;
@@ -301,15 +301,14 @@ export function App() {
             const w = zoek(s, id);
             if (!w) return null;
             const cls = [id === s.beurt ? "nu" : "", w.kant === "kwaad" ? "m" : "", i < idx || !levend(w) ? "uit" : ""].join(" ");
-            return <i key={id} class={cls} title={w.naam}>{initialen(w.naam)}</i>;
+            // je eigen munt aantikken = beurt overslaan (er is geen Beurt-klaar-knop meer)
+            const overslaan = id === s.beurt && heldNu;
+            return <i key={id} class={`${cls} ${overslaan ? "tik" : ""}`} title={overslaan ? `${w.naam}: tik om de beurt over te slaan` : w.naam}
+              onClick={overslaan ? (e) => { e.stopPropagation(); annuleer(); doe((s, c) => beurtKlaar(s, c)); } : undefined}>{initialen(w.naam)}</i>;
           })}
         </span>
       </div>
-      {tussen
-        ? <div class={`goudknop beurtklaar kamp-start ${monsters.some(levend) ? "" : "uit"}`} onClick={(e) => { e.stopPropagation(); doe((s, c) => beginGevecht(s, c)); }}>Gevecht beginnen</div>
-        : <div class={`goudknop beurtklaar ${heldNu ? "" : "uit"}`} onClick={(e) => { e.stopPropagation(); if (heldNu) { annuleer(); doe((s, c) => beurtKlaar(s, c)); } }}>
-            Beurt klaar
-          </div>}
+      {tussen && <div class={`goudknop beurtklaar kamp-start ${monsters.some(levend) ? "" : "uit"}`} onClick={(e) => { e.stopPropagation(); doe((s, c) => beginGevecht(s, c)); }}>Gevecht beginnen</div>}
     </>
   );
 
@@ -357,7 +356,7 @@ export function App() {
           </div>
         );
       })}
-      <p class="abs letter hint" style={st(830, 616)}>{heldNu ? (doelModus?.stuk ? "tik het doelwit" : "sleep een kaart naar het doelwit") : ""}</p>
+      <p class="abs letter hint" style={st(830, 616)}>{heldNu ? (doelModus?.stuk ? "tik het doelwit" : "sleep een kaart naar het doelwit · tik je munt om over te slaan") : ""}</p>
     </>
   );
 
