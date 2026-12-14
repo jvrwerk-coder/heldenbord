@@ -1,5 +1,5 @@
 /* de groepsbalk onderin (groepsbalk.tsx): één strakke donkere balk, per lid een vak */
-.groepsbalk { position: absolute; left: 32px; top: 640px; width: 1216px; height: 152px; padding: 18px 14px 10px; display: flex; gap: 10px; z-index: 3;
+.groepsbalk { position: absolute; left: 32px; top: 640px; width: max-content; max-width: 1216px; height: 152px; padding: 18px 14px 10px; display: flex; gap: 10px; z-index: 3;
   background: linear-gradient(#1b1612, #0e0b09); border: 1px solid #4a3d2e; border-radius: 4px;
   box-shadow: 0 -6px 24px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(207, 169, 94, .18), inset 0 0 0 3px rgba(0, 0, 0, .6); }
 .gk { position: relative; flex: none; height: 124px; display: flex; gap: 3px; padding: 0; background: #0a0807; border: 1px solid #3c3226; box-shadow: inset 0 0 8px rgba(0, 0, 0, .9); transition: box-shadow .3s; }
