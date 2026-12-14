@@ -173,12 +173,24 @@ def plaatsen(rgba: np.ndarray, px: int, onderaan: bool) -> Image.Image:
     return doek
 
 
+def strak(rgba: np.ndarray) -> Image.Image:
+    """Randornament: strak op de dekkende vorm, ware grootte, zodat een rail precies op de beeldrand eindigt."""
+    ys, xs = np.where(rgba[..., 3] > 0.5)
+    if len(xs) == 0:
+        raise ValueError("lege cel")
+    stuk = rgba[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    return Image.fromarray(np.dstack([stuk[..., :3], stuk[..., 3] * 255]).round().astype(np.uint8), "RGBA")
+
+
 def controlevel(beelden: list[tuple[str, Image.Image]], n: int) -> Image.Image:
     t = 160
     vel = Image.new("RGB", (n * t * 2, n * t), DONKER)
     for i, (_, im) in enumerate(beelden):
         r, k = divmod(i, n)
-        klein = im.resize((t, t), Image.LANCZOS)
+        schaal = t / max(im.width, im.height)
+        klein = Image.new("RGBA", (t, t), (0, 0, 0, 0))
+        k2 = im.resize((max(1, round(im.width * schaal)), max(1, round(im.height * schaal))), Image.LANCZOS)
+        klein.alpha_composite(k2, ((t - k2.width) // 2, (t - k2.height) // 2))
         for j, ondergrond in enumerate((DONKER, PERKAMENT)):
             vak = Image.new("RGBA", (t, t), ondergrond + (255,))
             vak.alpha_composite(klein)
@@ -198,7 +210,7 @@ def verwerk(naam: str) -> None:
     tweede = laad(wit) if wit else None
     if tweede is not None and tweede.shape != bron.shape:
         tweede = None
-    px, mapnaam = cfg["px"], cfg["map"]
+    px, mapnaam = cfg.get("px", 0), cfg["map"]
     n = cfg.get("n") or max(cfg["vrij"])
     h, w = bron.shape[:2]
     doel = IMG / mapnaam
@@ -217,7 +229,7 @@ def verwerk(naam: str) -> None:
             rgba = inkt_uitknippen(bron[vak])
         else:
             rgba = uitknippen(bron[vak], kleur, gaten=cfg.get("gaten", True), rond=cfg.get("rond", False))
-        im = plaatsen(rgba, px, onderaan)
+        im = strak(rgba) if cfg.get("strak") else plaatsen(rgba, px, onderaan)
         for uit in [beeldnaam, *cfg.get("ook", {}).get(beeldnaam, [])]:
             im.save(doel / f"{uit}.webp", "WEBP", quality=88, method=4)
         beelden.append((beeldnaam, im))

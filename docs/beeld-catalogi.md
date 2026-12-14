@@ -312,7 +312,7 @@ Themes, row by row: fire, ice, lightning, wind / healing, blessing, protection, 
 
 Voor sigils is het "zwarte" vel niet nodig: zwarte inkt op wit is met één drempel al transparant te maken.
 
-## Vel 13 — Omlijsting: ornamenten van metaal (`rand/`, 3×3)
+## Vel 16 — Omlijsting: ornamenten van metaal (`rand/`, 3×3)
 
 **Achtergrond: ZWART.** In de app staat dit op: de donkere omlijsting van panelen, knoppen, titels en banden. Een eventueel randje valt daar weg tegen het donker. **Vraag hier wél ook de witte versie** (werkwijze stap 4): de diepe groeven in donker metaal zijn bijna zwart en zouden anders als gaten wegvallen.
 
@@ -340,7 +340,9 @@ Row 2: a BOTTOM-CENTRE ornament, perfectly symmetrical left to right, smaller an
 Row 3: a SMALL, SIMPLE TOP-LEFT frame corner with few bold details that stay readable at tiny size, one short rail to the right and one short rail downwards, both ending in flat cuts; a horizontal LINE ENDING: a thin rail entering from the left with a flat cut on its left end, finishing on the right in a pointed leaf-shaped spear tip; the RIGHT END of a horizontal metal banner plate: a short straight band of flat bronze plate, open on the left side with a flat vertical cut, finishing on the right in a notched swallow-tail point.
 ```
 
-Opslaan als `art/ruw/vel13_zwart.png` en `art/ruw/vel13_wit.png`. De omlijsting in de app gebruikt nog geen beelden: dat moet nog gekoppeld worden (spiegelen, tint, `drop-shadow`).
+Opslaan als `art/ruw/vel16_zwart.png` en `art/ruw/vel16_wit.png`. In `tools/vellen.json` staat dit vel met `"strak": true`: de stukken worden niet in een vierkant gezet maar strak en op ware grootte bijgesneden, zodat een rail precies op de beeldrand eindigt en de CSS-lijn er naadloos op aansluit.
+
+De eerste ronde (15 december 2026) is goed gelukt: zwart en wit liggen pixel-exact op elkaar, het licht komt van boven, en alle rails eindigen in een vlakke snede. Let wel op twee dingen. De rails van de hoeken zijn dikker (~12 px op het vel) dan die van de kronen en het lijn-eind (~8 px), dus schaal elk stuk apart zodat zijn rail op de lijndikte past. En de twee grote hoeken hebben een iets ander ontwerp (de hoek onder heeft een punt die het paneel in steekt).
 
 ## Sfeer (één beeld, geen raster)
 
@@ -372,6 +374,7 @@ Ruwe vellen staan in `art/ruw/` (niet in git); `python tools/beeld.py` knipt ze,
 | 13 | 81 uitrustingsvarianten in oplopende pracht (`icoon/zwaard-1` … `buidel-8`) | **nog niet** |
 | 14 | zwaard, schild, boog, staf in 4 graden (`-gewoon`, `-fijn`, `-magisch`, `-duister`) | **nog niet**: rariteit heeft nog geen beeld |
 | 15 | 9 treffer-effecten over een portret (`icoon/treffer-*`, zwart + wit = exacte doorzichtigheid) | **nog niet** |
+| 16 | 9 ornamenten voor de omlijsting (`rand/hoek-groot-boven` … `band-eind`, zwart + wit, strak bijgesneden) | **nog niet**: de omlijsting is nog CSS |
 | sfeer | perkament en mistachtergrond | gekoppeld (automatisch) |
 
 ## Volgorde van maken
