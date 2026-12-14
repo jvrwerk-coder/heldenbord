@@ -263,3 +263,8 @@ p{margin:0}
 /* je eigen munt in de beurtvolgorde is de overslaan-knop */
 .vel .volg i.tik{cursor:pointer;pointer-events:auto}
 .vel .volg i.tik:active{transform:scale(.92)}
+
+/* middenlijn: in gevecht staat er geen knop meer rechts, dus de rails lopen bijna tot de rand; in het kamp
+   maken ze plaats voor Gevecht beginnen */
+.vel .midden{width:1232px}
+.vel .midden:has(+ .kamp-start){width:1000px}
