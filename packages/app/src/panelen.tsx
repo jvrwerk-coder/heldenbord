@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import {
   type Inschatting, type Slot, type Stuk, type Wezen, schatMetErbij,
-  RASTER, STAT_KEYS, NAAM, biedTalenten, doeAf, doelBereikt, draag, eindeGevecht, fmt, gebruik, geef, goedIdee,
+  RASTER, STAT_KEYS, NAAM, biedTalenten, doeAf, doelBereikt, draag, eindeGevecht, fmt, gebruik, geef, goedIdee, leesBoek,
   isHeld, kiesTalent, levend, nodigXp, plaatsMonster, raapOp, stat, verplaats, vorm, zetGordel, zin, zoek,
 } from "@heldenbord/engine";
 import { Balk, opVel, oud, st } from "./beelden.tsx";
@@ -99,12 +99,13 @@ export function Rugzak({ heldId, sluit, gooi }: { heldId: string; sluit: () => v
     }
   }
 
-  /** wat je met een stuk kunt doen: drinken, gooien of dragen */
+  /** wat je met een stuk kunt doen: lezen, drinken, gooien of dragen */
   function knoppenVoor(stuk: Stuk): Knop[] {
     const d = c.voorwerpen[stuk.item]!;
     const k: Knop[] = [];
-    if (d.gebruik?.doel === "zelf") k.push({ tekst: d.drank ? "Drinken" : "Gebruiken", doe: () => doe((s, c) => gebruik(s, c, w.id, stuk.id)) });
-    else if (d.gebruik) k.push({ tekst: "Gooien", doe: () => { if (s.beurt !== w.id) meld({ tekst: `${w.naam} is niet aan de beurt.`, ic: "d20", soort: "fout" }); else gooi(stuk.id); } });
+    if (d.leert) k.push({ tekst: "Lezen", doe: () => doe((s, c) => leesBoek(s, c, w.id, stuk.id)) });
+    if (d.gebruik?.doel === "zelf") k.push({ tekst: d.drank && isFles(d.beeld) ? "Drinken" : d.drank ? "Eten" : "Gebruiken", doe: () => doe((s, c) => gebruik(s, c, w.id, stuk.id)) });
+    else if (d.gebruik) k.push({ tekst: d.gebruik.doel === "vriend" ? "Gebruiken" : "Gooien", doe: () => { if (s.beurt !== w.id) meld({ tekst: `${w.naam} is niet aan de beurt.`, ic: "d20", soort: "fout" }); else gooi(stuk.id); } });
     if (d.slot) k.push({ tekst: "Dragen", doe: () => doe((s, c) => draag(s, c, w.id, stuk.id)) });
     return k;
   }

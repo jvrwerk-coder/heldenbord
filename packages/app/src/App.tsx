@@ -39,7 +39,7 @@ function meldNieuw(nieuw: LogEvent[]) {
     if (e.t === "schade") zweef(e.wie, `−${e.n}`, "#ff8a70");
     if (e.t === "herstel" && e.naar > e.van) zweef(e.wie, `+${e.naar - e.van}`, e.bron === "mana" ? "#8bb6e6" : "#9ee08a");
   }
-  const belangrijk = nieuw.filter((e) => ["raak", "mis", "ontwijkt", "verslagen", "niveau", "weerstand", "opGrond", "kanNiet", "meester", "spreekt", "gebruikt", "niemand", "boos", "verloren", "wakker"].includes(e.t));
+  const belangrijk = nieuw.filter((e) => ["raak", "mis", "ontwijkt", "verslagen", "niveau", "weerstand", "opGrond", "kanNiet", "meester", "spreekt", "gebruikt", "niemand", "boos", "verloren", "wakker", "leert"].includes(e.t));
   for (const e of belangrijk.slice(-3)) {
     const ic = e.t === "raak" ? (e.superworp ? "groei" : "zwaard") : e.t === "ontwijkt" ? "boog" : e.t === "verslagen" ? "schild" : e.t === "niveau" ? "groei" : e.t === "spreekt" ? "vlam" : "d20";
     const soort = e.t === "verslagen" || e.t === "niveau" || e.t === "ontwijkt" ? "goed" : e.t === "mis" || e.t === "niemand" ? "gewoon" : "gewoon";

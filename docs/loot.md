@@ -2,14 +2,14 @@
 
 *Design document — 14 December 2026. First version built in `packages/engine/src/loot.ts`.*
 
-Third catalogue next to `docs/bestiary.md` (who you fight) and `docs/armory.md` (what you wield and wear). The loot library holds **everything else a fight can leave behind**, and the **loot tables** that decide what drops. Same principles: English, ruleset-neutral, modular, our own content, and an adapter to Heldenbord items.
+Third catalogue next to `docs/bestiary.md` (who you fight) and `docs/armory.md` (what you wield and wear). The loot library holds **everything else a fight can leave behind**, and the **leveled lists** that decide what drops. Same principles: English, ruleset-neutral, modular, our own content, and an adapter to Heldenbord items.
 
 ## 1. Goal
 
 - **One library** for consumables, valuables, crafting materials, monster parts, keys and curiosities, from any fictional world.
 - **Modular, like the armory:** most loot is a *base* × a *grade* (Minor Potion of Healing, Flawless Ruby, Mithril Ingot), so a few tables make hundreds of items.
-- **Loot follows from the monster.** A loot table for every bestiary species is *derived* from what the species is: its traits give parts (claws → Troll Claw), its domain gives essences (undead → Grave Dust), tool-users carry coins, potions and armory gear, hoarders sit on gems, and the level sets amounts and rarity. A hand-made table can replace or extend the derived one, but no monster needs one.
-- **One roll, one result:** `rollLoot` returns gold plus a list of loot items and armory items, seeded and reproducible.
+- **Loot follows from the monster.** Its traits give parts (claws → Troll Claw), its domain gives essences (undead → Grave Dust); tool-users carry coins, potions and gear, casters scrolls and spellbooks, hoarders gems.
+- **Distributed by leveled lists** (§6), Morrowind-style, on the group level.
 
 ## 2. Content policy
 
@@ -54,34 +54,38 @@ A loot item stores only its choices, like an armory item:
 
 Name, value, weight, size and effect are derived from the base, grade, material or species.
 
-## 6. Loot tables
+## 6. Distribution: leveled lists (decided 14 December 2026)
 
-A table is a list of **entries**; a roll draws from them.
+Loot is distributed the way Morrowind does it: with **leveled lists**. The weighted loot tables of the first version are gone; there is one system.
 
-```json
-{
-  "rolls": [1, 3],
-  "gold": [5, 20],
-  "entries": [
-    { "weight": 40, "nothing": true },
-    { "weight": 20, "pick": { "kind": "potion" } },
-    { "weight": 10, "pick": { "category": "valuable" } },
-    { "weight": 5, "armory": { "kind": "weapon" } },
-    { "weight": 15, "item": { "base": "key-iron" } }
-  ],
-  "always": [{ "parts": 1 }]
-}
-```
+A leveled list is a list of **lines**. Each line has a **level** and points to one thing: a fixed item, gold, another list, an armory or loot recipe, a spellbook, or "parts of this creature". Resolving a list at a level:
 
-- `item`: one exact loot item; `pick`: any base matching a filter, at a grade the level allows; `armory`: a generated armory item, rarity weighted by level; `parts` / `essence`: from the species; `table`: another table.
-- `always` entries drop every time (with an optional `chance`); `rolls` entries are drawn from the weighted list.
-- **Derived tables** (§1): `tableFor(species)` builds one from traits, domain, mind, society and level. Hand-made tables in `tables.json` keyed by species id replace it, or extend it with `"extends": "derived"`.
+1. **Chance none** (`kansNiets`, 0–100): first roll; on a hit the list gives nothing.
+2. Keep the lines whose level is **at most the level**. None left: nothing.
+3. **Calculate from all levels** (`alleNiveaus`): on, pick uniformly from all those lines; off, pick only among the lines with the **highest** level that is left. So with it off, an iron sword gives way to a steel one as the group grows; with it on, old gear keeps turning up as well.
+4. A line pointing to another list resolves that list at the same level (lists nest, as in Morrowind).
+5. **For each in count** (`elk`): a creature line can ask for a list *n* times; with `elk` on, each of the *n* is a fresh pick, otherwise one pick is repeated *n* times.
 
-## 7. Level scaling
+A `gewicht` on a line repeats it (Morrowind does that by listing an item twice).
 
-- **Gold** for tool-users: `level × [1, 4]`, hoarders × 5.
-- **Grade:** highest grade allowed by level (§4); a roll picks that grade or one below.
-- **Armory rarity:** common at level 1, shifting towards rare and epic from level 10 and 20. Legendary and artifact items never drop from a generated table; a hand-made table may name one.
+**Level** is the **group level** (the average hero level), the Heldenbord counterpart of Morrowind's player level. A goblin killed by a level-8 group drops better gear than the same goblin at level 1.
+
+**Concrete items, like Morrowind.** Lines never generate an item at the moment of the drop. The game's content is built once at load: the loot library (every base at every grade, every material form, every monster part of every species, every essence), the spellbooks, and fixed pools of armory items (all common type × material combinations, plus seeded sets of enchanted items per rarity). Lists point at those. Saved games stay valid because every item exists in the content.
+
+**Item level** for armory pools: material tier → 1, 3, 6, 10, 14, 18; quality adds 0 (common), +1 fine, +3 superior, +5 exquisite, +7 masterwork, −0 crude; rarity adds +2 uncommon, +5 rare, +9 epic. Legendary items sit in their own list from level 15.
+
+**Creatures** carry list lines in their reward (`beloning.lijsten`): `{ "lijst": "l_buit_magier", "aantal": 1, "soort": "troll" }`. `soort` is the bestiary species, for parts. The fixed reward (XP, gold, items) stays; lists come on top. For a bestiary species `creatureLists(species)` picks the generic lists that fit what it is (tool-user → warrior or caster lists, hoarder → treasure, beast → parts).
+
+## 7. Spellbooks (decided 14 December 2026)
+
+As in Might and Magic VII: a spellbook teaches one spell. Reading it:
+
+- only a hero of the right class (`magie`) can;
+- the hero needs the book's level (circle) — "Nog te moeilijk: vanaf niveau 3";
+- a spell you already know: the book stays, with a message;
+- success: the spell joins the hero's actions, the book is used up. No action cost, like drinking.
+
+A talent that only grants a spell the hero already knows is no longer offered. Books exist for every spell in the content; their level is in `buitlijsten.json` (`boeken`).
 
 ## 8. Adapter: Heldenbord item
 
@@ -91,20 +95,20 @@ A table is a list of **entries**; a roll draws from them.
 | --- | --- |
 | Healing / magicka potion | drink: `+2 / +4 / +8 / +12 / +16` life or mana; goes in the belt (minor healing = today's *Kleine helende drank*) |
 | Antidote | drink: removes poisoned |
-| Strength, speed potion | drink: an effect for a few rounds |
+| Strength, speed, toughness potion | drink: an effect for a few rounds |
 | Fire flask, frost bomb, poison dart | throw (costs your action): damage, frozen, poisoned |
-| Healing scroll, fire scroll | use: heal or damage |
+| Healing, fire, frost, warding scroll | use: heal, damage, freeze, protect |
 | Food | eat: +1 life |
 | Valuables, materials, parts, essences, curiosities | worth gold; no use at the table yet |
 | Keys, maps, letters | story items: the players decide what they open |
-| Resistance potions, invisibility, smoke | listed as *nog zonder regel*, like armory enchantments |
-
-**Not wired into the game.** Today a Heldenbord monster drops its fixed `beloning`. Replacing that with rolled loot is a rules decision; the library is ready for it (`rollLoot` + adapter) but does not change the game by itself.
+| Resistance potions, invisibility, light, escape, smoke | listed as *nog zonder regel*, like armory enchantments |
 
 ## 9. Where it lives
 
 | What | Where |
 | --- | --- |
-| Bases (all loot kinds), grades, parts, essences, tables, Dutch names | `packages/engine/content/loot/*.json` |
-| Code (naming, deriving, tables, rolling, adapter) | `packages/engine/src/loot.ts` |
+| Bases (all loot kinds), grades, parts, essences | `packages/engine/content/loot/*.json` |
+| Leveled lists, spellbook levels (Heldenbord) | `packages/engine/content/buitlijsten.json` |
+| Lists, content builder, reading books | `packages/engine/src/buitlijsten.ts`, `leesBoek` in `src/spel.ts` |
+| Code (naming, deriving, adapter) | `packages/engine/src/loot.ts` |
 | Tests | `packages/engine/test/loot.test.ts` |

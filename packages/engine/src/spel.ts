@@ -8,6 +8,7 @@ import type {
   ActieDef, Terugblik, Content, Doel, GameState, Hulpbron, LogInput, Slot, Stap, Wezen,
 } from "./model.ts";
 import { gooi, rnd, schud } from "./rng.ts";
+import { trekAanroep } from "./buitlijsten.ts";
 import { legIn, past, vrijeVakken } from "./rugzak.ts";
 import { MEESTER, groepsniveau, heeft, isHard, isHeld, levend, stat, waarde, wapen, wapenSchade } from "./waarden.ts";
 
@@ -276,10 +277,19 @@ function verslagen(s: GameState, c: Content, t: Wezen, bron?: Wezen): void {
   // XP naar wie de laatste klap gaf; bij een familiar naar zijn baas
   const krijger = bron?.baas ? zoek(s, bron.baas) : bron;
   if (krijger && isHeld(krijger)) geefXp(s, c, krijger, b.xp, `${t.naam} verslagen`);
-  s.goud += b.goud;
-  log(s, { t: "buit", van: t.naam, goud: b.goud, voorwerpen: b.voorwerpen.map((v) => c.voorwerpen[v]?.naam ?? v) });
+  // vaste buit plus leveled lists op het groepsniveau (docs/loot.md §6)
+  let goud = b.goud;
+  const voorwerpen = [...b.voorwerpen];
+  const niveau = groepsniveau(s);
+  for (const a of b.lijsten ?? []) {
+    const tr = trekAanroep(() => rnd(s), c, a, niveau);
+    goud += tr.goud;
+    voorwerpen.push(...tr.items);
+  }
+  s.goud += goud;
+  log(s, { t: "buit", van: t.naam, goud, voorwerpen: voorwerpen.map((v) => c.voorwerpen[v]?.naam ?? v) });
   // voorwerpen naar de held met de meeste ruimte; past het bij niemand, dan blijft het liggen
-  for (const item of b.voorwerpen) {
+  for (const item of voorwerpen) {
     const kandidaten = helden(s).sort((x, y) => vrijeVakken(y, c) - vrijeVakken(x, c));
     const aan = kandidaten.find((h) => legIn(s, h, c, item));
     if (aan) log(s, { t: "geeft", wie: t.naam, aan: aan.naam, voorwerp: c.voorwerpen[item]?.naam ?? item });
@@ -493,6 +503,8 @@ export function biedTalenten(s: GameState, c: Content, wie: string): Uitkomst {
   if (w.aanbod?.length) return OK;
   const pool = Object.entries(c.talenten)
     .filter(([id, t]) => (t.klasse === "alle" || t.klasse === w.klasse) && (w.talenten[id] ?? 0) < t.max)
+    // een talent dat alleen een spreuk geeft die hij al kent (bv. uit een spreukenboek), heeft geen zin
+    .filter(([, t]) => !t.geeft.every((g) => "actie" in g && w.acties.includes(g.actie)))
     .filter(([, t]) => (t.eis ?? []).every((e) =>
       "heeftActie" in e ? w.acties.includes(e.heeftActie) : s.wezens.some((f) => f.baas === w.id)))
     .map(([id]) => id);
@@ -549,6 +561,25 @@ export function gebruik(s: GameState, c: Content, wie: string, stukId: string, d
   voerStappenUit(s, c, w, g.stappen, t, d.naam);
   if (g.afstand && levend(w)) voegEffectToe(s, c, w, "uitwijken", null);
   s.gedaan = true;
+  return OK;
+}
+
+/** een spreukenboek lezen (MM7): de spreuk erbij, het boek is op. Kost geen actie. */
+export function leesBoek(s: GameState, c: Content, wie: string, stukId: string): Uitkomst {
+  const w = zoek(s, wie);
+  const stuk = w && stukVan(w, stukId);
+  const d = stuk && c.voorwerpen[stuk.item];
+  if (!w || !stuk || !d?.leert) return nee("Dat is geen spreukenboek.");
+  const l = d.leert;
+  const a = c.acties[l.actie];
+  if (!a) return nee("Die spreuk bestaat niet.");
+  if (!isHeld(w)) return nee(`${w.naam} kan geen boek lezen.`);
+  if (l.klasse && w.klasse !== l.klasse) return nee(`${w.naam} kan dit boek niet lezen: alleen wie magie kent.`);
+  if ((w.niveau ?? 1) < (l.niveau ?? 1)) return nee(`Nog te moeilijk voor ${w.naam}: vanaf niveau ${l.niveau}.`);
+  if (w.acties.includes(l.actie)) return nee(`${w.naam} kent ${a.naam} al.`);
+  w.acties.push(l.actie);
+  w.rugzak = w.rugzak.filter((x) => x !== stuk);
+  log(s, { t: "leert", wie: w.naam, spreuk: a.naam });
   return OK;
 }
 

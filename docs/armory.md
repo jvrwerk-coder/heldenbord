@@ -58,7 +58,7 @@ A type is a *shape*, not a material: "Longsword" exists once; "Steel Longsword" 
 | Polearm | Spear, Pike, Glaive, Halberd, Trident |
 | Ranged | Shortbow, Longbow, Crossbow, Sling |
 | Thrown | Throwing knife, Javelin, Throwing axe |
-| Arcane | Wand, Rod, Orb, Spellbook (focus items: carry enchantments, little damage) |
+| Arcane | Wand, Rod, Orb, Tome (focus items: carry enchantments, little damage; not the spellbooks that teach a spell, see `docs/loot.md` §7) |
 | Natural | Claw, Fang, Horn, Tail, Fist (for creatures and unarmed fighting; links to the bestiary) |
 
 **Armour families**, by body slot (first seed, about 20 types):

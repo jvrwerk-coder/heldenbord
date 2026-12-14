@@ -140,6 +140,8 @@ export interface VoorwerpDef {
   gebruik?: { doel: Doel; stappen: Stap[]; afstand?: boolean };
   /** mag in de gordel */
   drank?: boolean;
+  /** spreukenboek (MM7): lezen leert deze spreuk; alleen voor deze klasse en vanaf dit niveau */
+  leert?: { actie: string; klasse?: string; niveau?: number };
   prijs: number;
   tekst: string;
 }
@@ -164,6 +166,39 @@ export interface Beloning {
   xp: number;
   goud: number;
   voorwerpen: string[];
+  /** leveled lists (docs/loot.md §6): bovenop de vaste buit, getrokken op het groepsniveau */
+  lijsten?: LijstAanroep[];
+}
+
+// ---------- leveled lists (Morrowind-stijl, docs/loot.md §6) ----------
+/** een regel in een wezen: trek deze lijst (aantal keer); soort = bestiariumsoort voor onderdelen */
+export interface LijstAanroep { lijst: string; aantal?: number; soort?: string }
+export interface LijstRegel {
+  niveau: number;
+  /** herhaalt de regel (Morrowind zet een voorwerp daarvoor twee keer in de lijst) */
+  gewicht?: number;
+  item?: string;
+  lijst?: string;
+  goud?: [number, number];
+  /** onderdelen / essence van de soort uit de aanroep */
+  delen?: boolean;
+  essence?: boolean;
+  /** recepten: worden bij het laden omgezet in item */
+  armory?: { type?: string; material?: string; quality?: string; enchantments?: { id: string; power: number }[]; rarity?: string; legendary?: string };
+  loot?: { base: string; grade?: number; material?: string; species?: string };
+  boek?: string;
+}
+export interface Lijst {
+  naam?: string;
+  /** Chance None, 0–100 */
+  kansNiets?: number;
+  /** Calculate from all levels <= PC level: uit alle regels tot het niveau, anders alleen uit het hoogste niveau */
+  alleNiveaus?: boolean;
+  /** Calculate for each item in count: bij aantal n elke keer opnieuw trekken */
+  elk?: boolean;
+  regels: LijstRegel[];
+  /** pool uit de armory, bij het laden uitgeschreven tot regels */
+  maak?: { soort: "weapon" | "armour"; zeldzaamheid: string | string[]; aantal?: number; seed?: number };
 }
 /** sjabloon in de content; een wezen in het spel is daar een kopie van */
 export interface WezenDef {
@@ -234,6 +269,8 @@ export interface Content {
   acties: Record<string, ActieDef>;
   talenten: Record<string, TalentDef>;
   wezens: Record<string, WezenDef>;
+  /** leveled lists; gevuld bij het laden (buitlijsten.ts) */
+  lijsten?: Record<string, Lijst>;
 }
 
 export interface GameState {
@@ -295,6 +332,7 @@ export type LogEvent = { ronde: number } & (
   | { t: "gewonnen" }
   | { t: "rust" }
   | { t: "begin" }
+  | { t: "leert"; wie: string; spreuk: string }
   | { t: "wakker"; wie: string }
   | { t: "meester"; wie: string; wapen: string }
   | { t: "xp"; wie: string; n: number; reden: string }

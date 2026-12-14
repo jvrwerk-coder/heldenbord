@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
-  standardLoot as L, validateLoot, describeLoot, derivedTable, tableFor, rollLoot, maxGrade, essenceOf, lootToHeldenbord,
-  addLootToContent, type Drop,
+  standardLoot as L, validateLoot, describeLoot, essenceOf, partsOf, allLootItems, lootToHeldenbord, addLootToContent,
 } from "../src/loot.ts";
 import { standardBestiary as B } from "../src/bestiary.ts";
-import { validateItem } from "../src/armory.ts";
 import { standaardContent } from "../src/content.ts";
 import { gebruik, nieuwSpel, plaatsMonster } from "../src/spel.ts";
 import { legIn } from "../src/rugzak.ts";
@@ -35,68 +33,18 @@ describe("Loot library: catalogue", () => {
   });
 });
 
-describe("Loot library: tables follow from the species", () => {
-  it("traits give parts, domain gives essence, tool-users carry gold and gear", () => {
-    const troll = derivedTable(sp("troll"));
-    expect(troll.always).toEqual(expect.arrayContaining([{ parts: 1, chance: 0.7 }]));
+describe("Loot library: what a species leaves", () => {
+  it("traits give parts, domain gives essence", () => {
+    expect(partsOf(sp("troll"))).toEqual(expect.arrayContaining(["claws", "thick-hide"]));
     expect(essenceOf(sp("skeleton"))).toBe("grave-dust");
     expect(essenceOf(sp("ghost"))).toBe("ectoplasm");
-    const orc = derivedTable(sp("orc"));
-    expect(orc.gold).toBeTruthy();
-    expect(orc.entries.some((e) => e.armory)).toBe(true);
-    expect(derivedTable(sp("giant-spider")).gold).toBeUndefined();
+    expect(essenceOf(sp("human"))).toBeUndefined();
   });
 
-  it("a hand-made table can extend the derived one: the dragon's hoard", () => {
-    const t = tableFor("dragon")!;
-    expect(t.gold).toEqual([200, 600]);
-    expect(t.always!.some((a) => a.parts)).toBe(true);
-    expect(t.entries.some((e) => e.pick?.kind === "gem")).toBe(true);
-  });
-
-  it("grade follows the level", () => {
-    expect(maxGrade(1)).toBe(0);
-    expect(maxGrade(12)).toBe(2);
-    expect(maxGrade(40)).toBe(4);
-  });
-});
-
-describe("Loot library: rolling", () => {
-  const alles = (d: Drop[]) => d.map((x) => ("loot" in x ? x.loot.base : `armory:${x.armory.type}`));
-
-  it("same seed, same loot; every drop is a valid item", () => {
-    expect(rollLoot("orc", { seed: 7 })).toEqual(rollLoot("orc", { seed: 7 }));
-    for (const id of Object.keys(B.species)) {
-      for (let seed = 1; seed <= 20; seed++) {
-        const r = rollLoot(id, { seed });
-        expect(r.gold).toBeGreaterThanOrEqual(0);
-        for (const d of r.items) {
-          if ("loot" in d) expect(() => describeLoot(d.loot)).not.toThrow();
-          else expect(validateItem(d.armory)).toEqual([]);
-        }
-      }
-    }
-  });
-
-  it("a troll drops troll parts; a dragon sits on a hoard of gems", () => {
-    const troll = Array.from({ length: 30 }, (_, i) => rollLoot("troll", { seed: i + 1 }).items).flat();
-    expect(troll.some((d) => "loot" in d && d.loot.base.startsWith("part:") && d.loot.species === "troll")).toBe(true);
-    const draak = rollLoot("dragon", { seed: 3 });
-    expect(draak.gold).toBeGreaterThanOrEqual(200);
-    expect(alles(draak.items).length).toBeGreaterThanOrEqual(4);
-  });
-
-  it("named containers work without a species", () => {
-    const kist = rollLoot("chest-small", { seed: 11, level: 3 });
-    expect(kist.items.length).toBeGreaterThanOrEqual(2);
-    expect(kist.items.every((d) => !("loot" in d) || !d.loot.base.startsWith("part:"))).toBe(true);
-  });
-
-  it("higher levels give better grades", () => {
-    const grades = (level: number) => Array.from({ length: 40 }, (_, i) => rollLoot("chest-small", { seed: i + 1, level }).items)
-      .flat().flatMap((d) => ("loot" in d && d.loot.grade != null ? [d.loot.grade] : []));
-    const gem = (a: number[]) => a.reduce((n, x) => n + x, 0) / a.length;
-    expect(gem(grades(30))).toBeGreaterThan(gem(grades(1)) + 1.5);
+  it("every loot item there is can be described", () => {
+    const alle = allLootItems();
+    expect(alle.length).toBeGreaterThan(250);
+    for (const it of alle) expect(() => describeLoot(it)).not.toThrow();
   });
 });
 

@@ -1265,6 +1265,12 @@
     "goud": 5,
     "voorwerpen": [
      "leven2"
+    ],
+    "lijsten": [
+     {
+      "lijst": "l_buit_beest",
+      "soort": "troll"
+     }
     ]
    }
   },
@@ -1297,6 +1303,11 @@
     "goud": 8,
     "voorwerpen": [
      "mana1"
+    ],
+    "lijsten": [
+     {
+      "lijst": "l_buit_magier"
+     }
     ]
    }
   },
@@ -1330,6 +1341,12 @@
     "goud": 3,
     "voorwerpen": [
      "sleutel"
+    ],
+    "lijsten": [
+     {
+      "lijst": "l_buit_krijger",
+      "soort": "goblin"
+     }
     ]
    }
   },
@@ -1363,6 +1380,13 @@
     "voorwerpen": [
      "edelsteen",
      "malie"
+    ],
+    "lijsten": [
+     {
+      "lijst": "l_buit_krijger",
+      "aantal": 2,
+      "soort": "giant"
+     }
     ]
    }
   }

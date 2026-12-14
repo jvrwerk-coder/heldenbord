@@ -817,8 +817,8 @@
   ],
   "icon": "edelsteen"
  },
- "spellbook": {
-  "name": "Spellbook",
+ "tome": {
+  "name": "Tome",
   "kind": "weapon",
   "family": "arcane",
   "classes": [
