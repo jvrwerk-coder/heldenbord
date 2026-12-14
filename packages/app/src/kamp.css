@@ -1,18 +1,18 @@
 /* het venster tussen de gevechten (kamp.tsx) */
 .lijst.kamp { padding: 22px 30px; }
-.kamp-kop { font-size: 30px; color: #f0c676; }
+.kamp-kop { font-size: 30px; color: #d4ae6a; }
 .kamp.gewonnen .kamp-kop { font-size: 40px; }
 .kamp-sub { font-size: 18px; color: #d8cfbf; margin-top: 4px; }
 .kamp-groep { display: flex; gap: 16px; margin-top: 16px; }
 .lijst.kamp-lid { position: relative; width: 150px; padding: 8px 10px 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .kamp-lid .naam { font-size: 16px; }
-.kamp-lid .naam small { color: #b8b1a5; font-family: 'Alegreya Sans'; }
+.kamp-lid .naam small { color: #a59884; font-family: Spectral; }
 .kamp-lid .getal { font-size: 13px; }
-.mini-med.goud { border-color: #cfa95e; color: #f0c676; top: -10px; }
+.mini-med.goud { border-color: #cfa95e; color: #d4ae6a; top: -10px; }
 .kamp-grond { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
 .kamp-grond .chip { display: inline-flex; align-items: center; gap: 4px; }
 .goudknop.rust { position: absolute; right: 30px; top: 26px; width: 200px; height: 70px; font-size: 24px; display: flex; align-items: center; justify-content: center; gap: 10px; }
 .goudknop.rust.uit { opacity: .4; }
-.kamp-hint { position: absolute; left: 30px; bottom: 16px; font-size: 15px; color: #b8b1a5; font-style: italic; }
+.kamp-hint { position: absolute; left: 30px; bottom: 16px; font-size: 15px; color: #a59884; font-style: italic; }
 .mb-knoppen .goudknop.rel { position: relative; height: 64px; padding: 0 30px; display: flex; align-items: center; font-size: 22px; }
 .kamp-start { font-size: 21px !important; white-space: nowrap; }

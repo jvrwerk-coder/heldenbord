@@ -600,7 +600,16 @@
       "hoek-klein",
       "lijn-eind",
       "band-eind"
-    ]
+    ],
+    "rails": {
+      "rail-boven": ["hoek-groot-boven", 170, 0, 250, 34],
+      "rail-links": ["hoek-groot-boven", 0, 170, 34, 250],
+      "rail-onder": ["hoek-groot-onder", 170, 221, 250, 255],
+      "rail-klein-boven": ["hoek-klein", 100, 0, 136, 28],
+      "rail-klein-links": ["hoek-klein", 0, 100, 28, 134],
+      "hoek-klein-onder": ["hoek-klein", "spiegel"],
+      "rail-klein-onder": ["rail-klein-boven", "spiegel"]
+    }
   },
   "vel06-groei": {
     "n": 3,

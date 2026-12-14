@@ -175,11 +175,25 @@ def plaatsen(rgba: np.ndarray, px: int, onderaan: bool) -> Image.Image:
 
 def strak(rgba: np.ndarray) -> Image.Image:
     """Randornament: strak op de dekkende vorm, ware grootte, zodat een rail precies op de beeldrand eindigt."""
+    rgba = rgba.copy()
+    # het randlicht uit de prompt laat een zwak waas (dekking ~0,25) rond het metaal: weg ermee
+    rgba[..., 3] = np.clip((rgba[..., 3] - 0.3) / 0.7, 0, 1)
     ys, xs = np.where(rgba[..., 3] > 0.5)
     if len(xs) == 0:
         raise ValueError("lege cel")
     stuk = rgba[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     return Image.fromarray(np.dstack([stuk[..., :3], stuk[..., 3] * 255]).round().astype(np.uint8), "RGBA")
+
+
+def rails(doel: Path, spec: dict) -> None:
+    """Rechte stukken rail, geknipt uit de hoeken zelf: de CSS-rand wordt zo hetzelfde metaal als het ornament.
+    spec: naam -> [bronbeeld, x0, y0, x1, y1] of [bronbeeld, "spiegel"]. De rail houdt dezelfde afstand tot de beeldrand als in de hoek,
+    zodat hij in de app op dezelfde schaal precies op de rail van de hoek aansluit."""
+    for naam, (bron, *vak) in spec.items():
+        im = Image.open(doel / f"{bron}.webp").convert("RGBA")
+        # ["bron", "spiegel"]: boven-onder gespiegeld (alleen voor kleine stukken: daar valt het omgekeerde licht niet op)
+        im = im.transpose(Image.FLIP_TOP_BOTTOM) if vak == ["spiegel"] else im.crop(tuple(vak))
+        im.save(doel / f"{naam}.webp", "WEBP", lossless=True)
 
 
 def controlevel(beelden: list[tuple[str, Image.Image]], n: int) -> Image.Image:
@@ -235,6 +249,8 @@ def verwerk(naam: str) -> None:
         beelden.append((beeldnaam, im))
     VOORBEELD.mkdir(parents=True, exist_ok=True)
     controlevel(beelden, n).save(VOORBEELD / f"{naam}.png")
+    if cfg.get("rails"):
+        rails(doel, cfg["rails"])
     soort = "zwart+wit" if tweede is not None else ("inkt" if cfg.get("inkt") else kleur)
     print(f"{naam}: {len(beelden)} beelden ({soort}) -> img/{mapnaam}/")
 

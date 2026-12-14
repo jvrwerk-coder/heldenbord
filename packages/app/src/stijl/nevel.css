@@ -1,14 +1,17 @@
+/* Koppen in IM Fell English SC, tekst in Spectral (15 december 2026). IM Fell heeft ouderwetse cijfers (een 1 lijkt een ı):
+   de cijfers in koppen komen daarom uit Spectral, via een eigen lettertype dat alleen 0-9 dekt. */
+@font-face{font-family:Kopcijfers;src:url(../../../../node_modules/@fontsource/spectral/files/spectral-latin-600-normal.woff2) format('woff2');unicode-range:U+0030-0039;font-display:swap}
 
 *{box-sizing:border-box}
-body{margin:0;background:#0b0b0c;font-family:'Alegreya Sans',Arial,sans-serif}
+body{margin:0;background:#0b0b0c;font-family:Spectral,Georgia,serif;font-weight:500;font-synthesis-weight:none}
 p{margin:0}
 .blok{width:1280px;margin:0 0 24px}
-.vel{position:relative;width:1280px;height:800px;overflow:hidden;color:#ebe6dc;
+.vel{position:relative;width:1280px;height:800px;overflow:hidden;color:#d9ccb2;
   background:linear-gradient(180deg,#151516 0%,#0f0f10 55%,#0a0a0b 100%)}
 .uitleg{height:80px;padding:12px 28px;font-size:17px;color:#cbbfa8;background:#17150f;line-height:1.35;border-top:1px solid #3b3326}
-.uitleg b{color:#e3c07a}
-.uitleg .titel{font-family:Cinzel,serif;color:#ebe6dc;font-size:19px;margin-right:10px}
-.disp{font-family:Cinzel,serif}
+.uitleg b{color:#c8a362}
+.uitleg .titel{font-family:Kopcijfers,'IM Fell English SC',serif;color:#d9ccb2;font-size:19px;margin-right:10px}
+.disp{font-family:Kopcijfers,'IM Fell English SC',serif}
 .abs{position:absolute}
 .zacht{color:#4e3a24}
 .dim{position:absolute;inset:0;background:rgba(4,4,5,.74)}
@@ -29,20 +32,20 @@ p{margin:0}
 .pk.gloei::before{filter:url(#rafel) drop-shadow(0 0 12px rgba(255,200,90,.85)) drop-shadow(0 10px 14px rgba(0,0,0,.7))}
 .pk.glad.gloei::before{filter:drop-shadow(0 0 10px rgba(255,200,90,.85)) drop-shadow(0 6px 10px rgba(0,0,0,.6))}
 .pk.vaag{opacity:.55}
-.leeg{position:absolute;border:2px dashed rgba(200,185,160,.45);border-radius:8px;color:#b8b1a5;display:flex;align-items:center;justify-content:center;text-align:center}
+.leeg{position:absolute;border:2px dashed rgba(200,185,160,.45);border-radius:8px;color:#a59884;display:flex;align-items:center;justify-content:center;text-align:center}
 .leegvak{border:2px dashed rgba(60,35,15,.35);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#6b5640;font-size:16px}
 
 /* knoppen die geen kaart zijn */
 .goudknop{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:40px;
   background:radial-gradient(ellipse at 50% 30%,#e8c67c 0%,#cfa95e 55%,#9c7632 100%);color:#1a1208;
-  font-family:Cinzel,serif;font-weight:700;box-shadow:0 0 0 2px #6b4c18,0 10px 22px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,240,200,.5)}
-.lijnknop{position:absolute;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid #8a8073;border-radius:28px;color:#ebe6dc;font-size:18px;background:rgba(10,10,11,.55)}
+  font-family:Kopcijfers,'IM Fell English SC',serif;font-weight:700;box-shadow:0 0 0 2px #6b4c18,0 10px 22px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,240,200,.5)}
+.lijnknop{position:absolute;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid #8a8073;border-radius:28px;color:#d9ccb2;font-size:18px;background:rgba(10,10,11,.55)}
 
 /* spelscherm */
-.verteller{position:absolute;left:32px;top:28px;width:290px;font-size:20px;font-style:italic;color:#b8b1a5;line-height:1.35}
+.verteller{position:absolute;left:32px;top:28px;width:290px;font-size:20px;font-style:italic;color:#a59884;line-height:1.35}
 .mk{width:180px;height:262px;padding:12px 12px;text-align:center}
 .mk .beeld{height:146px;border-radius:3px;background:rgba(70,40,15,.22);box-shadow:inset 0 0 12px rgba(50,25,5,.5);display:flex;align-items:center;justify-content:center;font-size:76px}
-.mk .naam{font-family:Cinzel,serif;font-size:23px;margin-top:6px}
+.mk .naam{font-family:Kopcijfers,'IM Fell English SC',serif;font-size:23px;margin-top:6px}
 .harten{font-size:17px;color:#8a2a1a;letter-spacing:1px;white-space:nowrap}
 .harten b{color:#24170c;margin-left:4px}
 .harten .weg{opacity:.28}
@@ -50,7 +53,7 @@ p{margin:0}
 .med.r{border-color:#9a2e1c;color:#7a2414}
 .intentie{position:absolute;top:-17px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#8a2a1a;color:#fbeee2;font-size:17px;font-weight:700;padding:4px 12px;border-radius:16px;box-shadow:0 4px 10px rgba(0,0,0,.5);z-index:3}
 .midden{position:absolute;left:24px;top:352px;width:1000px;height:64px;display:flex;align-items:center;gap:24px;padding:0 20px;border-top:1px solid #6d655a;border-bottom:1px solid #6d655a}
-.ronde{font-family:Cinzel,serif;font-size:24px}
+.ronde{font-family:Kopcijfers,'IM Fell English SC',serif;font-size:24px}
 .goudtal{font-size:20px;color:#cfa95e;font-weight:700}
 .volg{display:flex;gap:8px;align-items:center}
 .volg i{font-style:normal;width:46px;height:46px;border-radius:50%;border:1.5px solid #6d655a;display:flex;align-items:center;justify-content:center;font-size:24px;background:#1a1a1b}
@@ -59,18 +62,18 @@ p{margin:0}
 .volg i.uit{opacity:.35}
 .held{position:absolute;left:32px;top:446px;width:230px}
 .portret{width:200px;height:250px;border-radius:100px 100px 14px 14px;border:3px solid #cfa95e;background:radial-gradient(ellipse at 50% 40%,#3a3326 0%,#1d1b17 80%);display:flex;align-items:center;justify-content:center;font-size:110px;box-shadow:0 0 24px rgba(207,169,94,.4)}
-.hnaam{font-family:Cinzel,serif;font-size:26px;margin-top:8px}
-.hnaam small{font-family:'Alegreya Sans';font-size:16px;color:#b8b1a5}
-.held .harten b{color:#ebe6dc}
+.hnaam{font-family:Kopcijfers,'IM Fell English SC',serif;font-size:26px;margin-top:8px}
+.hnaam small{font-family:Spectral;font-size:16px;color:#a59884}
+.held .harten b{color:#d9ccb2}
 .held .harten{color:#d0574a}
 .held .med{background:none;border-color:#7aa8dc;color:#9cc0ea}
 .held .med.r{border-color:#e07a6c;color:#f0a093}
 .kp{width:92px;height:104px;padding:8px 4px;text-align:center;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;line-height:1.2}
 .kp .gez{font-size:40px;line-height:1.1}
 .ak{width:142px;height:200px;padding:16px 10px;text-align:center;display:flex;flex-direction:column;align-items:center}
-.ak .ico{font-size:44px;line-height:1.2;margin:8px 0 6px}
-.ak .anaam{font-family:Cinzel,serif;font-size:20px}
-.ak .atekst{font-size:17px;color:#4e3a24;margin-top:6px;line-height:1.25}
+.ak .ico{font-size:44px;line-height:1.2;margin:4px 0 2px}
+.ak .anaam{font-family:Kopcijfers,'IM Fell English SC',serif;font-size:20px}
+.ak .atekst{font-size:17px;color:#4e3a24;margin-top:4px;line-height:1.15;letter-spacing:-.015em}
 .zk{width:190px;height:60px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;font-size:19px}
 .zk b{color:#5c2a10}
 .ik{width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:26px}
@@ -82,41 +85,51 @@ p{margin:0}
 .tab{position:absolute;left:1132px;border-radius:0 6px 6px 0;width:62px;height:70px;display:flex;align-items:center;justify-content:center;font-size:30px}
 .tab.open{left:1112px;width:80px;border-left-color:transparent;border-radius:0 6px 6px 0}
 .onderbalk{position:absolute;left:14px;right:14px;top:686px;height:100px;border:1px solid #5a4632;border-radius:12px;background:linear-gradient(180deg,#24190f,#1a120b);padding:14px 26px}
-.onderbalk .t{font-family:Cinzel,serif;font-size:28px;color:#f0c676}
+.onderbalk .t{font-family:Kopcijfers,'IM Fell English SC',serif;font-size:28px;color:#d4ae6a}
 .onderbalk .r{font-size:19px;color:#e9dcc4;margin-top:4px}
 .onderbalk .hint{position:absolute;right:26px;top:58px;font-size:19px;font-style:italic;color:#b5a88f}
-.kop{font-family:Cinzel,serif;font-size:30px}
+.kop{font-family:Kopcijfers,'IM Fell English SC',serif;font-size:30px}
 .sub{font-size:17px;color:#4e3a24}
 .inkt{height:14px;border-radius:7px;border:1.5px solid #4e3a24;overflow:hidden;background:rgba(60,35,15,.12)}
 .inkt i{display:block;height:100%;background:linear-gradient(90deg,#6b4416,#8a5a12)}
 
-.banner{position:absolute;left:0;right:0;height:120px;display:flex;align-items:center;justify-content:center;gap:24px;font-family:Cinzel,serif;font-size:44px}
-.stempel{position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#b8402c 0%,#8a2a1a 60%,#5e1a0f 100%);color:#f5d9c8;display:flex;align-items:center;justify-content:center;font-family:Cinzel,serif;font-size:22px;font-weight:700;transform:rotate(-14deg);box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 0 0 6px rgba(0,0,0,.15)}
-.zwevend{position:absolute;font-family:Cinzel,serif;font-weight:700;font-size:46px;color:#ff8a70;text-shadow:0 2px 0 #3a0c05,0 0 14px rgba(255,90,60,.6)}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:20px;font-size:18px;border:1.5px solid #6d655a;color:#d8d0c2;margin-right:8px}
-.chip.aan{border-color:#cfa95e;color:#f0c676;background:rgba(207,169,94,.12)}
-.pm{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-family:Cinzel,serif}
-.pm span{width:52px;height:52px;border-radius:50%;border:2px solid #4e3a24;display:inline-flex;align-items:center;justify-content:center;font-family:'Alegreya Sans';font-size:30px;color:#4e3a24}
+.banner{position:absolute;left:0;right:0;height:120px;display:flex;align-items:center;justify-content:center;gap:24px;font-family:Kopcijfers,'IM Fell English SC',serif;font-size:44px}
+.stempel{position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#b8402c 0%,#8a2a1a 60%,#5e1a0f 100%);color:#f5d9c8;display:flex;align-items:center;justify-content:center;font-family:Kopcijfers,'IM Fell English SC',serif;font-size:22px;font-weight:700;transform:rotate(-14deg);box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 0 0 6px rgba(0,0,0,.15)}
+.zwevend{position:absolute;font-family:Kopcijfers,'IM Fell English SC',serif;font-weight:700;font-size:46px;color:#ff8a70;text-shadow:0 2px 0 #3a0c05,0 0 14px rgba(255,90,60,.6)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:20px;font-size:18px;border:1.5px solid #6d655a;color:#c6b9a2;margin-right:8px}
+.chip.aan{border-color:#cfa95e;color:#d4ae6a;background:rgba(207,169,94,.12)}
+.pm{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-family:Kopcijfers,'IM Fell English SC',serif}
+.pm span{width:52px;height:52px;border-radius:50%;border:2px solid #4e3a24;display:inline-flex;align-items:center;justify-content:center;font-family:Spectral;font-size:30px;color:#4e3a24}
 
 /* omlijsting: alles wat geen kaart is (panelen, menu's, knoppen, het heldenboek) */
-.lijst{position:absolute;color:#ebe6dc;background:linear-gradient(180deg,rgba(30,27,24,.95),rgba(15,14,13,.95));border:var(--rd) solid #54412f;border-radius:6px;
-  box-shadow:0 12px 30px rgba(0,0,0,.65),inset 0 0 0 4px rgba(10,10,11,.85),inset 0 0 0 5px rgba(207,169,94,.3)}
-/* Hoeken van gegoten brons (vel 16, img/rand). ::before draagt de linkerhoeken, ::after dezelfde gespiegeld:
-   het licht valt van boven, dus alleen links-rechts spiegelen. De rechte rand is de CSS-lijn (--rd dik);
-   de rail van een hoek valt er precies op (--rs = hoe ver het ornament buiten de lijn steekt).
-   Tint via --tint: brons gewoon, goud = gekozen of aan de beurt, rood = monster. */
-.lijst{--rd:2.5px;--hk:26px;--rs:1.3px;--hb:url(../beeld/img/rand/hoek-klein.webp);--ho:url(../beeld/img/rand/hoek-groot-onder.webp)}
-.lijst.paneel,.lijst.kamp,.lijst.monsterbeurt{--rd:4px;--hk:76px;--rs:3.8px;--hb:url(../beeld/img/rand/hoek-groot-boven.webp)}
+.lijst{position:absolute;color:#d9ccb2;background:linear-gradient(180deg,rgba(30,27,24,.95),rgba(15,14,13,.95));border:var(--rd) solid #6f5a44;border-radius:6px;
+  box-shadow:0 12px 30px rgba(0,0,0,.65),inset 0 0 0 4px rgba(10,10,11,.85),inset 0 0 0 5px rgba(150,118,80,.3)}
+/* Omlijsting van gegoten brons (vel 16, img/rand). Hoeken én rechte rail zijn beeld, geknipt uit hetzelfde stuk,
+   zodat lijn en ornament hetzelfde metaal en licht hebben; de CSS-rand zelf is doorzichtig (houdt alleen de maat).
+   ::before draagt de linkerhoeken, de rail boven, onder en links; ::after dezelfde hoeken en linkerrail, gespiegeld
+   (licht van boven, dus alleen links-rechts spiegelen). De rails worden over de lengte uitgerekt: geen naden.
+   --rs = hoe ver het ornament buiten de rand steekt, zodat de rail precies op de rand valt.
+   Tint via --tint: brons gewoon, goud = gekozen of aan de beurt, rood = monster.
+   Geen drop-shadow en wel een vaste eigen laag (will-change): een filter boven de bewegende mist liet de rand flikkeren. */
+.lijst{--rd:1.5px;--rs:1.3px;--hk:26px;--rh:5.3px;
+  --hb:url(../beeld/img/rand/hoek-klein.webp);--ho:url(../beeld/img/rand/hoek-klein-onder.webp);
+  --rb:url(../beeld/img/rand/rail-klein-boven.webp);--rl:url(../beeld/img/rand/rail-klein-links.webp);--ro:url(../beeld/img/rand/rail-klein-onder.webp)}
+.lijst:not(.rond):not(.kp):not(.zk):not(.tab){--rd:2.8px;--rs:1.16px;border-color:transparent}
+.lijst.paneel,.lijst.kamp,.lijst.monsterbeurt{--rd:4.5px!important;--rs:3.3px!important;--hk:76px;--rh:10.17px;
+  --hb:url(../beeld/img/rand/hoek-groot-boven.webp);--ho:url(../beeld/img/rand/hoek-groot-onder.webp);
+  --rb:url(../beeld/img/rand/rail-boven.webp);--rl:url(../beeld/img/rand/rail-links.webp);--ro:url(../beeld/img/rand/rail-onder.webp)}
 .lijst::before,.lijst::after{content:'';position:absolute;inset:calc(0px - var(--rd) - var(--rs));pointer-events:none;z-index:1;
-  background:var(--hb) 0 0/var(--hk) var(--hk) no-repeat,var(--ho) 0 100%/var(--hk) var(--hk) no-repeat;
-  filter:var(--tint,) drop-shadow(0 2px 2px rgba(0,0,0,.8))}
-.lijst::after{transform:scaleX(-1)}
+  filter:var(--tint,);will-change:transform;backface-visibility:hidden}
+.lijst::before{background:var(--hb) 0 0/var(--hk) auto no-repeat,var(--ho) 0 100%/var(--hk) auto no-repeat,
+  var(--rb) 0 0/100% var(--rh) no-repeat,var(--ro) 0 100%/100% var(--rh) no-repeat,var(--rl) 0 0/var(--rh) 100% no-repeat}
+.lijst::after{transform:scaleX(-1);background:var(--hb) 0 0/var(--hk) auto no-repeat,var(--ho) 0 100%/var(--hk) auto no-repeat,
+  var(--rl) 0 0/var(--rh) 100% no-repeat}
 .lijst.goud,.lijst.gloei{--tint:sepia(.55) saturate(2.4) brightness(1.5)}
 .lijst.rood{--tint:sepia(1) saturate(4.5) hue-rotate(-48deg) brightness(.78)}
-/* ronde icoonknop: de medaillonring van brons in plaats van een lijn */
-.lijst.rond.ik{border-color:transparent}
-.lijst.rond.ik::before{display:none}
-.lijst.rond.ik::after{display:block;inset:-11px;transform:none;background:url(../beeld/img/rand/medaillon-ring.webp) center/contain no-repeat}
+/* ronde icoonknop: de medaillonring van brons in plaats van een lijn (niet om portretten: daar is hij te zwaar) */
+.lijst.rond.ik:not(.geef){border-color:transparent}
+.lijst.rond.ik:not(.geef)::after{display:block;inset:-11px;transform:none;background:url(../beeld/img/rand/medaillon-ring.webp) center/contain no-repeat}
+.lijst.rond.geef{border:2px solid #7a6248;box-shadow:0 0 0 1px #1a130d,0 6px 14px rgba(0,0,0,.6)}
 
 /* ---- slijtage: zes sjablonen, vast per kaart gekozen (hash van de naam), zodat geen twee kaarten gelijk ogen ---- */
 .pk.r3::before{filter:url(#rafel3) drop-shadow(0 10px 14px rgba(0,0,0,.7))}
@@ -140,13 +153,13 @@ p{margin:0}
 .lijst.kp::before,.lijst.zk::before,.lijst.tab::before,.lijst.kp::after,.lijst.zk::after,.lijst.tab::after{display:none}
 .lijst.goud,.lijst.gloei{border-color:#b08a45;box-shadow:0 12px 30px rgba(0,0,0,.65),0 0 16px rgba(207,169,94,.35),inset 0 0 0 4px rgba(10,10,11,.85),inset 0 0 0 5px rgba(207,169,94,.45)}
 .lijst.rood{border-color:#8e3424;box-shadow:0 12px 30px rgba(0,0,0,.65),inset 0 0 0 4px rgba(10,10,11,.85),inset 0 0 0 5px rgba(176,64,47,.4)}
-.lijst .sub,.lijst .zacht{color:#b8b1a5}
-.lijst b{color:#f0c676}
-.lijst .harten{color:#e07a6c}.lijst .harten b{color:#ebe6dc}
+.lijst .sub,.lijst .zacht{color:#a59884}
+.lijst b{color:#d4ae6a}
+.lijst .harten{color:#e07a6c}.lijst .harten b{color:#d9ccb2}
 .lijst .med{border-color:#7aa8dc;color:#9cc0ea;background:none}
-.lijst .pm span{border-color:#8a8073;color:#ebe6dc}
+.lijst .pm span{border-color:#8a8073;color:#d9ccb2}
 .lijst .inkt{border-color:#8a7458;background:rgba(255,255,255,.05)}.lijst .inkt i{background:linear-gradient(90deg,#8a5a12,#cfa95e)}
-.lijst .leegvak{border-color:rgba(200,185,160,.35);color:#b8b1a5}
+.lijst .leegvak{border-color:rgba(200,185,160,.35);color:#a59884}
 .pk b{color:inherit}
 .pk .harten b{color:#24170c}
 
@@ -161,19 +174,19 @@ p{margin:0}
 .vbalk i.verlies{background:#e8c9a0;opacity:.75}
 .vbalk.mana i{background:linear-gradient(90deg,#8bb6e6,#2e5c96 60%,#1b3560)}
 .vbalk::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 45%,rgba(0,0,0,.25))}
-.getal{font-family:Cinzel,serif;font-size:17px;color:#ebe6dc}
+.getal{font-family:Kopcijfers,'IM Fell English SC',serif;font-size:17px;color:#d9ccb2}
 .pk .getal{color:#24170c}
 .vak{position:absolute;width:68px;height:68px;border:1px solid #5d4e3c;background:radial-gradient(ellipse at 50% 40%,#211c17,#110e0c);box-shadow:inset 0 0 10px rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center}
-.vak .tel{position:absolute;right:4px;bottom:1px;font-family:Cinzel,serif;font-size:16px;color:#ebe6dc;text-shadow:0 1px 2px #000}
+.vak .tel{position:absolute;right:4px;bottom:1px;font-family:Kopcijfers,'IM Fell English SC',serif;font-size:16px;color:#d9ccb2;text-shadow:0 1px 2px #000}
 .vak.gekozen{border:2px solid #cfa95e;box-shadow:inset 0 0 10px rgba(0,0,0,.9),0 0 12px rgba(207,169,94,.5)}
 .vak.leeg{opacity:.55}
-.kosten{position:absolute;right:12px;top:10px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8bb6e6,#2e5c96 60%,#1b3560);color:#fff;font-family:Cinzel,serif;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,.5);z-index:2}
-.letter{font-family:Cinzel,serif;font-size:15px;color:#d8cfbf}
+.kosten{position:absolute;right:12px;top:10px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8bb6e6,#2e5c96 60%,#1b3560);color:#fff;font-family:Kopcijfers,'IM Fell English SC',serif;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,.5);z-index:2}
+.letter{font-family:Kopcijfers,'IM Fell English SC',serif;font-size:15px;color:#d8cfbf}
 .vel-volw .intentie{border-radius:3px;font-size:16px;letter-spacing:.5px}
 .vel-volw .ak .anaam{font-size:19px}
 
 .schakel{display:inline-block;width:64px;height:34px;border-radius:17px;background:#2a241d;border:1px solid #8a7458;position:relative;vertical-align:middle}
 .schakel::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#8a8073;box-shadow:0 2px 4px rgba(0,0,0,.6)}
-.schakel.aan{background:rgba(207,169,94,.35);border-color:#cfa95e}.schakel.aan::after{left:33px;background:#f0c676}
+.schakel.aan{background:rgba(207,169,94,.35);border-color:#cfa95e}.schakel.aan::after{left:33px;background:#d4ae6a}
 .instel{position:absolute;left:36px;right:36px;display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(138,116,88,.35)}
-.instel .n{font-size:21px}.instel .u{font-size:15px;color:#b8b1a5;margin-top:2px}
+.instel .n{font-size:21px}.instel .u{font-size:15px;color:#a59884;margin-top:2px}

@@ -1,9 +1,8 @@
 import { render } from "preact";
-import "@fontsource/cinzel/500.css";
-import "@fontsource/cinzel/700.css";
-import "@fontsource/alegreya-sans/400.css";
-import "@fontsource/alegreya-sans/400-italic.css";
-import "@fontsource/alegreya-sans/700.css";
+import "@fontsource/im-fell-english-sc/400.css";
+import "@fontsource/spectral/500.css";
+import "@fontsource/spectral/500-italic.css";
+import "@fontsource/spectral/700.css";
 import "./stijl/nevel.css";
 import "./stijl/mist.css";
 import "./app.css";

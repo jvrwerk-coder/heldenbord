@@ -9,8 +9,8 @@
     "check": "tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource/alegreya-sans": "^5.3.1",
-    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/im-fell-english-sc": "^5.3.1",
+    "@fontsource/spectral": "^5.3.1",
     "@heldenbord/engine": "0.1.0",
     "@preact/preset-vite": "^2.10.6",
     "preact": "^11.3.0"
