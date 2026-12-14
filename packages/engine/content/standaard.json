@@ -151,21 +151,17 @@
   },
   "veer": {
    "naam": "Vliegend",
-   "beeld": {
-    "van": "icoon/wind"
-   },
+   "beeld": "icoon/toestand-vliegend",
    "toestand": "vliegend"
   },
   "vliegend": {
    "naam": "Vliegend",
-   "beeld": {
-    "van": "icoon/wind"
-   },
+   "beeld": "icoon/toestand-vliegend",
    "toestand": "vliegend"
   },
   "kreet": {
    "naam": "Strijdkreet",
-   "beeld": "icoon/strijdkreet",
+   "beeld": "icoon/toestand-sterker",
    "duur": 2,
    "mods": [
     {
@@ -177,10 +173,7 @@
   },
   "snel": {
    "naam": "Versneld",
-   "beeld": {
-    "van": "icoon/laarzen",
-    "tint": "lucht"
-   },
+   "beeld": "icoon/toestand-versneld",
    "duur": 2,
    "mods": [
     {
@@ -199,40 +192,34 @@
   },
   "ijs": {
    "naam": "Bevroren",
-   "beeld": "icoon/ijs",
+   "beeld": "icoon/toestand-bevroren",
    "duur": 2,
    "toestand": "bevroren",
    "hard": true
   },
   "verdoofd": {
    "naam": "Verdoofd",
-   "beeld": {
-    "van": "icoon/d20",
-    "tint": "steen"
-   },
+   "beeld": "icoon/toestand-verdoofd",
    "duur": 1,
    "toestand": "verdoofd",
    "hard": true
   },
   "weerstand": {
    "naam": "Weerstand",
-   "beeld": {
-    "van": "icoon/schild",
-    "tint": "steen"
-   },
+   "beeld": "icoon/toestand-weerstand",
    "duur": 2,
    "toestand": "weerstand"
   },
   "gif": {
    "naam": "Vergiftigd",
-   "beeld": "icoon/gif",
+   "beeld": "icoon/toestand-gif",
    "duur": 3,
    "toestand": "vergiftigd",
    "tick": 1
   },
   "kikker": {
    "naam": "Kikker",
-   "beeld": "icoon/kikker",
+   "beeld": "icoon/toestand-kikker",
    "duur": 3,
    "toestand": "kikker",
    "mods": [
@@ -259,7 +246,7 @@
   },
   "zegen": {
    "naam": "Zegen",
-   "beeld": "icoon/zegen",
+   "beeld": "icoon/toestand-gezegend",
    "duur": 3,
    "mods": [
     {

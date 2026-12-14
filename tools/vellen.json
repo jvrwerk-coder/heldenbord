@@ -1,57 +1,605 @@
 {
-  "_uitleg": "Per vel: raster (n), map in packages/app/src/beeld/img, formaat in px, en de namen rij voor rij. 'ook' geeft extra namen voor hetzelfde beeld (bv. de raaf ook als bestiarium-soort 'raven'). Zie docs/beeld-catalogi.md.",
-  "vel01": { "n": 4, "map": "icoon", "px": 256, "namen": [
-    "zwaard", "schild", "boog", "staf",
-    "ring", "edelsteen", "mantel", "kroon",
-    "rol", "boek", "sleutel", "rugzak",
-    "brood", "blad", "vlam", "ijs"] },
-  "vel02": { "n": 4, "map": "icoon", "px": 256, "namen": [
-    "dolk", "bijl", "hamer", "speer",
-    "toverstok", "kruisboog", "pijlkoker", "knots",
-    "helm", "harnas", "malien", "handschoen",
-    "laarzen", "amulet", "gordel", "buidel"] },
-  "vel03": { "n": 4, "map": "icoon", "px": 256, "namen": [
-    "aanval", "vuurbal", "ijspijl", "bliksem",
-    "genees", "zegen", "beschermen", "schildslag",
-    "strijdkreet", "teleport", "kikker", "gif",
-    "wind", "aarde", "schaduw", "groei"] },
-  "vel05": { "n": 3, "map": "fles", "px": 256, "namen": [
-    "leven1", "leven2", "leven3",
-    "mana1", "mana2", "mana3",
-    "gif", "kracht", "snelheid"],
-    "ook": { "leven2": ["leven"], "mana2": ["mana"] } },
-  "vel06": { "n": 3, "map": "wezen", "px": 512, "namen": [
-    "tovenaar", "strijder", "heks",
-    "jager", "genezer", "dief",
-    "druide", "ridder", "bard"] },
-  "vel06b": { "n": 3, "map": "wezen", "px": 512, "namen": [
-    "volk-elf", "volk-dwerg", "volk-halfling",
-    "volk-gnoom", "volk-halfork", "volk-hagedis",
-    "volk-kat", "volk-meermens", "volk-centaur"] },
-  "vel07": { "n": 3, "map": "wezen", "px": 512, "namen": [
-    "uil", "kat", "raaf",
-    "vos", "pad", "slang",
-    "draakje", "geestlicht", "wolfwelp"],
-    "ook": { "raaf": ["raven"], "slang": ["snake"] } },
-  "vel08": { "n": 3, "map": "wezen", "px": 512, "namen": [
-    "human", "elf", "dwarf",
-    "halfling", "gnome", "goblin",
-    "hobgoblin", "orc", "kobold"] },
-  "vel09": { "n": 3, "map": "wezen", "px": 512, "namen": [
-    "ogre", "troll", "giant",
-    "cyclops", "lizardfolk", "ratfolk",
-    "catfolk", "minotaur", "centaur"],
-    "ook": { "troll": ["trol"] } },
-  "vel10": { "n": 3, "map": "wezen", "px": 512, "namen": [
-    "merfolk", "harpy", "werewolf",
-    "dragon", "wyvern", "gryphon",
-    "unicorn", "basilisk", "giant-spider"] },
-  "vel11": { "n": 3, "map": "wezen", "px": 512, "namen": [
-    "skeleton", "zombie", "ghost",
-    "vampire", "lich", "pixie",
-    "treant", "golem", "slime"] },
-  "vel11b": { "n": 3, "map": "wezen", "px": 512, "namen": [
-    "imp", "fire-elemental", "ice-elemental",
-    "bat", "rat", "giant-beetle",
-    "wolf", "bear", "boar"] }
+  "_uitleg": "Per vel: raster (n), map in packages/app/src/beeld/img, formaat in px, en de namen rij voor rij. 'ook' geeft extra namen voor hetzelfde beeld (bv. de raaf ook als bestiarium-soort 'raven'). Zie docs/beeld-catalogi.md. 'vrij': geen vast raster maar losse vormen, met het aantal per rij. 'inkt': zwarte inkt op wit (doorzichtigheid uit de donkerte). Liggen <vel>_zwart en <vel>_wit allebei klaar, dan rekent het script de doorzichtigheid exact uit. 'gaten': false laat donkere vlakken binnen een vorm staan. 'rond': ronde medaillons, alles binnen de schijf is dicht.",
+  "vel01": {
+    "n": 4,
+    "map": "icoon",
+    "px": 256,
+    "namen": [
+      "zwaard",
+      "schild",
+      "boog",
+      "staf",
+      "ring",
+      "edelsteen",
+      "mantel",
+      "kroon",
+      "rol",
+      "boek",
+      "sleutel",
+      "rugzak",
+      "brood",
+      "blad",
+      "vlam",
+      "ijs"
+    ]
+  },
+  "vel02": {
+    "n": 4,
+    "map": "icoon",
+    "px": 256,
+    "namen": [
+      "dolk",
+      "bijl",
+      "hamer",
+      "speer",
+      "toverstok",
+      "kruisboog",
+      "pijlkoker",
+      "knots",
+      "helm",
+      "harnas",
+      "malien",
+      "handschoen",
+      "laarzen",
+      "amulet",
+      "gordel",
+      "buidel"
+    ]
+  },
+  "vel03": {
+    "n": 4,
+    "map": "icoon",
+    "px": 256,
+    "namen": [
+      "aanval",
+      "vuurbal",
+      "ijspijl",
+      "bliksem",
+      "genees",
+      "zegen",
+      "beschermen",
+      "schildslag",
+      "strijdkreet",
+      "teleport",
+      "kikker",
+      "gif",
+      "wind",
+      "aarde",
+      "schaduw",
+      "groei"
+    ]
+  },
+  "vel05": {
+    "n": 3,
+    "map": "fles",
+    "px": 256,
+    "namen": [
+      "leven1",
+      "leven2",
+      "leven3",
+      "mana1",
+      "mana2",
+      "mana3",
+      "gif",
+      "kracht",
+      "snelheid"
+    ],
+    "ook": {
+      "leven2": [
+        "leven"
+      ],
+      "mana2": [
+        "mana"
+      ]
+    }
+  },
+  "vel06": {
+    "n": 3,
+    "map": "wezen",
+    "px": 512,
+    "namen": [
+      "tovenaar",
+      "strijder",
+      "heks",
+      "jager",
+      "genezer",
+      "dief",
+      "druide",
+      "ridder",
+      "bard"
+    ]
+  },
+  "vel06b": {
+    "n": 3,
+    "map": "wezen",
+    "px": 512,
+    "namen": [
+      "volk-elf",
+      "volk-dwerg",
+      "volk-halfling",
+      "volk-gnoom",
+      "volk-halfork",
+      "volk-hagedis",
+      "volk-kat",
+      "volk-meermens",
+      "volk-centaur"
+    ]
+  },
+  "vel07": {
+    "n": 3,
+    "map": "wezen",
+    "px": 512,
+    "namen": [
+      "uil",
+      "kat",
+      "raaf",
+      "vos",
+      "pad",
+      "slang",
+      "draakje",
+      "geestlicht",
+      "wolfwelp"
+    ],
+    "ook": {
+      "raaf": [
+        "raven"
+      ],
+      "slang": [
+        "snake"
+      ]
+    }
+  },
+  "vel08": {
+    "n": 3,
+    "map": "wezen",
+    "px": 512,
+    "namen": [
+      "human",
+      "elf",
+      "dwarf",
+      "halfling",
+      "gnome",
+      "goblin",
+      "hobgoblin",
+      "orc",
+      "kobold"
+    ]
+  },
+  "vel09": {
+    "n": 3,
+    "map": "wezen",
+    "px": 512,
+    "namen": [
+      "ogre",
+      "troll",
+      "giant",
+      "cyclops",
+      "lizardfolk",
+      "ratfolk",
+      "catfolk",
+      "minotaur",
+      "centaur"
+    ],
+    "ook": {
+      "troll": [
+        "trol"
+      ]
+    }
+  },
+  "vel10": {
+    "n": 3,
+    "map": "wezen",
+    "px": 512,
+    "namen": [
+      "merfolk",
+      "harpy",
+      "werewolf",
+      "dragon",
+      "wyvern",
+      "gryphon",
+      "unicorn",
+      "basilisk",
+      "giant-spider"
+    ]
+  },
+  "vel11": {
+    "n": 3,
+    "map": "wezen",
+    "px": 512,
+    "namen": [
+      "skeleton",
+      "zombie",
+      "ghost",
+      "vampire",
+      "lich",
+      "pixie",
+      "treant",
+      "golem",
+      "slime"
+    ]
+  },
+  "vel11b": {
+    "n": 3,
+    "map": "wezen",
+    "px": 512,
+    "namen": [
+      "imp",
+      "fire-elemental",
+      "ice-elemental",
+      "bat",
+      "rat",
+      "giant-beetle",
+      "wolf",
+      "bear",
+      "boar"
+    ]
+  },
+  "vel02b": {
+    "n": 4,
+    "map": "icoon",
+    "px": 256,
+    "namen": [
+      "zwaard-hout",
+      "zwaard-bot",
+      "dolk-obsidiaan",
+      "zwaard-kristal",
+      "staf-kristal",
+      "staf-bot",
+      "staf-tak",
+      "toverstok-hout",
+      "schild-hout",
+      "schild-huid",
+      "schild-kristal",
+      "harnas-leer",
+      "knots-bot",
+      "boog-hoorn",
+      "ring-hout",
+      "amulet-tand"
+    ]
+  },
+  "vel04": {
+    "n": 4,
+    "map": "icoon",
+    "px": 256,
+    "namen": [
+      "toestand-gif",
+      "toestand-verdoofd",
+      "toestand-bevroren",
+      "toestand-slaap",
+      "toestand-brandend",
+      "toestand-vliegend",
+      "toestand-weerstand",
+      "toestand-kikker",
+      "toestand-versneld",
+      "toestand-sterker",
+      "toestand-gezegend",
+      "toestand-bang",
+      "toestand-onzichtbaar",
+      "toestand-bloeden",
+      "toestand-verzwakt",
+      "toestand-regeneratie"
+    ],
+    "rond": true
+  },
+  "vel06-blij": {
+    "n": 3,
+    "map": "wezen",
+    "px": 512,
+    "namen": [
+      "tovenaar-blij",
+      "strijder-blij",
+      "heks-blij",
+      "jager-blij",
+      "genezer-blij",
+      "dief-blij",
+      "druide-blij",
+      "ridder-blij",
+      "bard-blij"
+    ]
+  },
+  "vel06-gewond": {
+    "n": 3,
+    "map": "wezen",
+    "px": 512,
+    "namen": [
+      "tovenaar-gewond",
+      "strijder-gewond",
+      "heks-gewond",
+      "jager-gewond",
+      "genezer-gewond",
+      "dief-gewond",
+      "druide-gewond",
+      "ridder-gewond",
+      "bard-gewond"
+    ]
+  },
+  "vel06-ko": {
+    "n": 3,
+    "map": "wezen",
+    "px": 512,
+    "namen": [
+      "tovenaar-ko",
+      "strijder-ko",
+      "heks-ko",
+      "jager-ko",
+      "genezer-ko",
+      "dief-ko",
+      "druide-ko",
+      "ridder-ko",
+      "bard-ko"
+    ]
+  },
+  "vel07-ko": {
+    "n": 3,
+    "map": "wezen",
+    "px": 512,
+    "namen": [
+      "uil-ko",
+      "kat-ko",
+      "raaf-ko",
+      "vos-ko",
+      "pad-ko",
+      "slang-ko",
+      "draakje-ko",
+      "geestlicht-ko",
+      "wolfwelp-ko"
+    ]
+  },
+  "vel12-geest-arcaan": {
+    "n": 4,
+    "map": "icoon",
+    "px": 256,
+    "inkt": true,
+    "namen": [
+      "sigil-geest-angst-weg",
+      "sigil-geest-geestesstoot",
+      "sigil-geest-geest-weerstand",
+      "sigil-geest-telepathie",
+      "sigil-geest-verlamming-weg",
+      "sigil-geest-razernij",
+      "sigil-geest-massa-angst",
+      "sigil-geest-psychische-schok",
+      "sigil-arcaan-magische-pijl",
+      "sigil-arcaan-manaschild",
+      "sigil-arcaan-desintegratie",
+      "sigil-arcaan-spreukspiegel",
+      "sigil-arcaan-magische-explosie",
+      "sigil-arcaan-betoveren",
+      "sigil-arcaan-manaroof",
+      "sigil-arcaan-tijdstop"
+    ]
+  },
+  "vel12-aarde-vuur": {
+    "n": 4,
+    "map": "icoon",
+    "px": 256,
+    "inkt": true,
+    "namen": [
+      "sigil-aarde-verdoven",
+      "sigil-aarde-vertragen",
+      "sigil-aarde-aarde-weerstand",
+      "sigil-aarde-zwerm",
+      "sigil-aarde-stenen-huid",
+      "sigil-aarde-klingen",
+      "sigil-aarde-steen-naar-vlees",
+      "sigil-aarde-rotsstoot",
+      "sigil-vuur-fakkel",
+      "sigil-vuur-vuurpijl",
+      "sigil-vuur-vuur-weerstand",
+      "sigil-vuur-vuurwapen",
+      "sigil-vuur-haast",
+      "sigil-vuur-vuurbal",
+      "sigil-vuur-vuurmantel",
+      "sigil-vuur-meteorenregen"
+    ]
+  },
+  "vel12-lichaam-ziel": {
+    "n": 4,
+    "map": "icoon",
+    "px": 256,
+    "inkt": true,
+    "namen": [
+      "sigil-lichaam-zwakte-weg",
+      "sigil-lichaam-genezen",
+      "sigil-lichaam-lichaam-weerstand",
+      "sigil-lichaam-verwonden",
+      "sigil-lichaam-regeneratie",
+      "sigil-lichaam-gif-weg",
+      "sigil-lichaam-vuistkracht",
+      "sigil-lichaam-grote-genezing",
+      "sigil-ziel-leven-zien",
+      "sigil-ziel-zegen",
+      "sigil-ziel-lot",
+      "sigil-ziel-ondoden-weren",
+      "sigil-ziel-vloek-weg",
+      "sigil-ziel-behoud",
+      "sigil-ziel-heldenmoed",
+      "sigil-ziel-opwekken"
+    ]
+  },
+  "vel12-lucht-water": {
+    "n": 4,
+    "map": "icoon",
+    "px": 256,
+    "inkt": true,
+    "namen": [
+      "sigil-lucht-tovenaarsoog",
+      "sigil-lucht-veerval",
+      "sigil-lucht-lucht-weerstand",
+      "sigil-lucht-vonken",
+      "sigil-lucht-sprong",
+      "sigil-lucht-schild",
+      "sigil-lucht-bliksem",
+      "sigil-lucht-vliegen",
+      "sigil-water-wekken",
+      "sigil-water-gifstraal",
+      "sigil-water-water-weerstand",
+      "sigil-water-ijspijl",
+      "sigil-water-over-water",
+      "sigil-water-opladen",
+      "sigil-water-zuurstoot",
+      "sigil-water-terugreis"
+    ]
+  },
+  "vel12-duister-licht": {
+    "n": 4,
+    "map": "icoon",
+    "px": 256,
+    "inkt": true,
+    "namen": [
+      "sigil-duister-gifwolk",
+      "sigil-duister-vampierwapen",
+      "sigil-duister-krimpstraal",
+      "sigil-duister-scherven",
+      "sigil-duister-ondoden-sturen",
+      "sigil-duister-pijnspiegel",
+      "sigil-duister-drakenadem",
+      "sigil-duister-embleem",
+      "sigil-licht-lichtstraal",
+      "sigil-licht-ondoden-vernietigen",
+      "sigil-licht-magie-opheffen",
+      "sigil-licht-verlammen",
+      "sigil-licht-elementaal-oproepen",
+      "sigil-licht-godenzegen",
+      "sigil-licht-regenboog",
+      "sigil-licht-krachtig-uur"
+    ]
+  },
+  "vel13": {
+    "vrij": [
+      11,
+      13,
+      11,
+      11,
+      9,
+      11,
+      7,
+      8
+    ],
+    "map": "icoon",
+    "px": 256,
+    "namen": [
+      "zwaard-1",
+      "zwaard-2",
+      "zwaard-3",
+      "zwaard-4",
+      "bijl-1",
+      "bijl-2",
+      "hamer-1",
+      "hamer-2",
+      "speer-1",
+      "speer-2",
+      "speer-3",
+      "staf-1",
+      "staf-2",
+      "staf-3",
+      "staf-4",
+      "staf-5",
+      "boog-1",
+      "boog-2",
+      "boog-3",
+      "pijlkoker-1",
+      "pijlkoker-2",
+      "knots-1",
+      "knots-2",
+      "knots-3",
+      "helm-1",
+      "helm-2",
+      "helm-3",
+      "helm-4",
+      "helm-5",
+      "helm-6",
+      "helm-7",
+      "harnas-1",
+      "harnas-2",
+      "harnas-3",
+      "harnas-4",
+      "helm-8",
+      "helm-9",
+      "helm-10",
+      "harnas-5",
+      "harnas-6",
+      "harnas-7",
+      "harnas-8",
+      "harnas-9",
+      "harnas-10",
+      "harnas-11",
+      "harnas-12",
+      "handschoen-1",
+      "handschoen-2",
+      "handschoen-3",
+      "handschoen-4",
+      "handschoen-5",
+      "handschoen-6",
+      "handschoen-7",
+      "handschoen-8",
+      "handschoen-9",
+      "laarzen-1",
+      "laarzen-2",
+      "laarzen-3",
+      "laarzen-4",
+      "laarzen-5",
+      "amulet-1",
+      "amulet-2",
+      "amulet-3",
+      "amulet-4",
+      "amulet-5",
+      "amulet-6",
+      "gordel-1",
+      "gordel-2",
+      "gordel-3",
+      "gordel-4",
+      "gordel-5",
+      "gordel-6",
+      "gordel-7",
+      "buidel-1",
+      "buidel-2",
+      "buidel-3",
+      "buidel-4",
+      "buidel-5",
+      "buidel-6",
+      "buidel-7",
+      "buidel-8"
+    ]
+  },
+  "vel14": {
+    "n": 4,
+    "map": "icoon",
+    "px": 256,
+    "namen": [
+      "zwaard-gewoon",
+      "zwaard-fijn",
+      "zwaard-magisch",
+      "zwaard-duister",
+      "schild-gewoon",
+      "schild-fijn",
+      "schild-magisch",
+      "schild-duister",
+      "boog-gewoon",
+      "boog-fijn",
+      "boog-magisch",
+      "boog-duister",
+      "staf-gewoon",
+      "staf-fijn",
+      "staf-magisch",
+      "staf-duister"
+    ]
+  },
+  "vel15": {
+    "n": 3,
+    "map": "icoon",
+    "px": 512,
+    "midden": true,
+    "namen": [
+      "treffer-vuur",
+      "treffer-snee",
+      "treffer-ijs",
+      "treffer-pijl",
+      "treffer-gif",
+      "treffer-bliksem",
+      "treffer-magie",
+      "treffer-steen",
+      "treffer-wind"
+    ]
+  }
 }

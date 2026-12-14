@@ -3,6 +3,7 @@ Knipt AI-beeldvellen in losse, transparante WebP's voor de app.
 
     python tools/beeld.py              alle vellen in art/ruw
     python tools/beeld.py vel01 vel03  alleen deze vellen
+    python tools/beeld.py sfeer        alleen de sfeerbeelden (art/ruw/sfeer-<naam>.*)
 
 Invoer: art/ruw/<vel>_zwart.(jpeg|jpg|png) of <vel>_wit.(...), één achtergrond is genoeg.
 Welke cel welke naam krijgt staat in tools/vellen.json.
@@ -45,16 +46,71 @@ DONKER = (20, 16, 13)
 PERKAMENT = (196, 171, 124)
 
 
-def zoek_vel(naam: str) -> tuple[Path, str] | None:
-    for kleur in ("zwart", "wit"):
-        for ext in ("jpeg", "jpg", "png", "webp"):
-            p = RUW / f"{naam}_{kleur}.{ext}"
-            if p.exists():
-                return p, kleur
+def zoek_bestand(naam: str, kleur: str) -> Path | None:
+    for ext in ("jpeg", "jpg", "png", "webp"):
+        p = RUW / f"{naam}_{kleur}.{ext}"
+        if p.exists():
+            return p
     return None
 
 
-def uitknippen(cel: np.ndarray, kleur: str) -> np.ndarray:
+def zoek_vel(naam: str) -> tuple[Path, str] | None:
+    for kleur in ("zwart", "wit"):
+        p = zoek_bestand(naam, kleur)
+        if p:
+            return p, kleur
+    return None
+
+
+def laad(p: Path) -> np.ndarray:
+    return np.asarray(Image.open(p).convert("RGB"), dtype=np.float32)
+
+
+def paar_uitknippen(zw: np.ndarray, wi: np.ndarray) -> np.ndarray:
+    """Hetzelfde beeld op zwart en op wit: doorzichtigheid exact uit het verschil."""
+    alfa = np.clip(1 - (wi - zw).mean(axis=2) / 255.0, 0, 1)
+    alfa = np.where(alfa < 0.03, 0.0, alfa)
+    a = np.maximum(alfa, 1e-3)[..., None]
+    return np.dstack([np.clip(zw / a, 0, 255), alfa])
+
+
+INKT = np.array([30, 22, 14], dtype=np.float32)
+
+
+def inkt_uitknippen(cel: np.ndarray) -> np.ndarray:
+    """Zwarte inkt op wit: overal dezelfde inktkleur, doorzichtigheid uit de donkerte (de app kleurt en laat gloeien)."""
+    d = 255 - cel.min(axis=2)
+    alfa = np.clip((d - RUIS) / (200 - RUIS), 0, 1)
+    return np.dstack([np.broadcast_to(INKT, cel.shape), alfa])
+
+
+def losse_vormen(bron: np.ndarray, per_rij: list[int]) -> list[np.ndarray]:
+    """Vel zonder vast raster: zoek de losse vormen, rij voor rij van links naar rechts."""
+    bg = np.median(np.concatenate([bron[0], bron[-1], bron[:, 0], bron[:, -1]]), axis=0)
+    d = np.abs(bron - bg).max(axis=2)
+    vorm = ndimage.binary_dilation(d > ACHTERGROND, iterations=4)
+    lab, n = ndimage.label(vorm)
+    vakken = ndimage.find_objects(lab)
+    maten = ndimage.sum(np.ones_like(d), lab, index=np.arange(1, n + 1))
+    stukken = [(i + 1, v) for i, v in enumerate(vakken) if maten[i] >= 400]
+    if len(stukken) != sum(per_rij):
+        raise ValueError(f"{len(stukken)} vormen gevonden, {sum(per_rij)} verwacht")
+    stukken.sort(key=lambda t: (t[1][0].start + t[1][0].stop) / 2)
+    uit, i = [], 0
+    for aantal in per_rij:
+        rij = sorted(stukken[i:i + aantal], key=lambda t: t[1][1].start)
+        i += aantal
+        for nr, (ys, xs) in rij:
+            y0, y1 = max(0, ys.start - 8), min(bron.shape[0], ys.stop + 8)
+            x0, x1 = max(0, xs.start - 8), min(bron.shape[1], xs.stop + 8)
+            cel = bron[y0:y1, x0:x1].copy()
+            ander = (lab[y0:y1, x0:x1] != nr) & (lab[y0:y1, x0:x1] > 0)
+            cel[ander] = bg  # buren die in het vak steken weghalen
+            uit.append(cel)
+    return uit
+
+
+def uitknippen(cel: np.ndarray, kleur: str, gaten: bool = True, rond: bool = False) -> np.ndarray:
     """cel: HxWx3 float (0-255) → HxWx4 float met alfa 0-1 en teruggerekende kleur."""
     rand = np.concatenate([cel[0], cel[-1], cel[:, 0], cel[:, -1]])
     bg = np.median(rand, axis=0)
@@ -65,7 +121,7 @@ def uitknippen(cel: np.ndarray, kleur: str) -> np.ndarray:
     randlabels = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
     achter = np.isin(lab, randlabels[randlabels > 0])
     # omsloten gaten: vlak, bijna exact de achtergrondkleur, niet te klein
-    glab, ng = ndimage.label(d < GAT)
+    glab, ng = ndimage.label(d < GAT) if gaten else (None, 0)
     if ng:
         maten = ndimage.sum(np.ones_like(d), glab, index=np.arange(1, ng + 1))
         groot = np.flatnonzero(maten >= GAT_MIN) + 1
@@ -77,8 +133,16 @@ def uitknippen(cel: np.ndarray, kleur: str) -> np.ndarray:
         alfa = np.where(achter, 0.0, zwak)
     else:
         # op zwart kunnen figuren zelf donker zijn (raaf, zwarte kat): diep binnenin altijd dekkend
-        diep = np.clip(ndimage.distance_transform_edt(~achter) / DIEPTE, 0, 1)
+        diep = np.clip(ndimage.distance_transform_edt(~achter) / (DIEPTE if gaten else 4.0), 0, 1)
         alfa = np.where(achter, zwak * 0.5, np.maximum(zwak, diep))
+
+    if rond:
+        # medaillon: alles binnen de schijf is dicht, ook waar het donker is
+        ys, xs = np.where(alfa > 0.5)
+        cy, cx = (ys.min() + ys.max()) / 2, (xs.min() + xs.max()) / 2
+        r = min(ys.max() - ys.min(), xs.max() - xs.min()) / 2 * 0.9
+        yy, xx = np.ogrid[:alfa.shape[0], :alfa.shape[1]]
+        alfa = np.where((yy - cy) ** 2 + (xx - cx) ** 2 <= r * r, 1.0, alfa)
 
     # kleur terugrekenen: pixel = a*kleur + (1-a)*bg
     a = np.maximum(alfa, 1e-3)[..., None]
@@ -129,26 +193,50 @@ def verwerk(naam: str) -> None:
         print(f"{naam}: geen bestand in art/ruw")
         return
     pad, kleur = gevonden
-    bron = np.asarray(Image.open(pad).convert("RGB"), dtype=np.float32)
-    n, px, mapnaam = cfg["n"], cfg["px"], cfg["map"]
+    bron = laad(pad)
+    wit = zoek_bestand(naam, "wit") if kleur == "zwart" else None
+    tweede = laad(wit) if wit else None
+    if tweede is not None and tweede.shape != bron.shape:
+        tweede = None
+    px, mapnaam = cfg["px"], cfg["map"]
+    n = cfg.get("n") or max(cfg["vrij"])
     h, w = bron.shape[:2]
     doel = IMG / mapnaam
     doel.mkdir(parents=True, exist_ok=True)
     onderaan = mapnaam == "wezen"
+    vormen = losse_vormen(bron, cfg["vrij"]) if "vrij" in cfg else None
     beelden = []
     for i, beeldnaam in enumerate(cfg["namen"]):
         r, k = divmod(i, n)
-        cel = bron[round(r * h / n):round((r + 1) * h / n), round(k * w / n):round((k + 1) * w / n)]
-        im = plaatsen(uitknippen(cel, kleur), px, onderaan)
+        vak = (slice(round(r * h / n), round((r + 1) * h / n)), slice(round(k * w / n), round((k + 1) * w / n)))
+        if vormen is not None:
+            rgba = uitknippen(vormen[i], kleur)
+        elif tweede is not None:
+            rgba = paar_uitknippen(bron[vak], tweede[vak])
+        elif cfg.get("inkt"):
+            rgba = inkt_uitknippen(bron[vak])
+        else:
+            rgba = uitknippen(bron[vak], kleur, gaten=cfg.get("gaten", True), rond=cfg.get("rond", False))
+        im = plaatsen(rgba, px, onderaan)
         for uit in [beeldnaam, *cfg.get("ook", {}).get(beeldnaam, [])]:
             im.save(doel / f"{uit}.webp", "WEBP", quality=88, method=4)
         beelden.append((beeldnaam, im))
     VOORBEELD.mkdir(parents=True, exist_ok=True)
     controlevel(beelden, n).save(VOORBEELD / f"{naam}.png")
-    print(f"{naam}: {len(beelden)} beelden ({kleur}) -> img/{mapnaam}/")
+    soort = "zwart+wit" if tweede is not None else ("inkt" if cfg.get("inkt") else kleur)
+    print(f"{naam}: {len(beelden)} beelden ({soort}) -> img/{mapnaam}/")
+
+
+def sfeer() -> None:
+    """Sfeerbeelden (geen raster): art/ruw/sfeer-<naam>.* wordt img/sfeer/<naam>.webp."""
+    for p in sorted(RUW.glob("sfeer-*.*")):
+        uit = IMG / "sfeer" / f"{p.stem.removeprefix('sfeer-')}.webp"
+        uit.parent.mkdir(parents=True, exist_ok=True)
+        Image.open(p).convert("RGB").save(uit, "WEBP", quality=85, method=4)
+        print(f"sfeer: {p.name} -> img/sfeer/{uit.name}")
 
 
 if __name__ == "__main__":
-    namen = sys.argv[1:] or [k for k in VELLEN if not k.startswith("_")]
+    namen = sys.argv[1:] or [k for k in VELLEN if not k.startswith("_")] + ["sfeer"]
     for v in namen:
-        verwerk(v)
+        sfeer() if v == "sfeer" else verwerk(v)

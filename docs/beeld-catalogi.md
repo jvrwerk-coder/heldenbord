@@ -355,25 +355,24 @@ A seamless tileable texture of old damaged parchment, colour around #c4ab7c, sof
 A very dark, almost black background (#0d0b0a) with soft drifting dark grey-blue mist clouds, subtle and calm, low contrast, no objects, no light sources, no text. Wide 16:10 image for a tablet.
 ```
 
-## Stand (14 december 2026)
+## Stand (15 december 2026)
 
-Ruwe vellen staan in `art/ruw/` (niet in git). Alle vellen hebben een schoon raster: geen beeld loopt over een rasterlijn, geen watermerk.
+Ruwe vellen staan in `art/ruw/` (niet in git); `python tools/beeld.py` knipt ze, namen per cel in `tools/vellen.json`. Alle vellen hieronder zijn geknipt en staan in `packages/app/src/beeld/img/`.
 
-| Vel | Bestand | Stand |
+| Vel | Wat | In de app |
 | --- | --- | --- |
-| 1 basisiconen | `vel01_zwart.jpeg` | klaar (`vel01_wit_ouder.jpeg` is een eerdere witte versie, ander beeld, niet te koppelen) |
-| 2 uitrusting | `vel02_zwart.jpeg` | klaar |
-| 2b materialen | — | **ontbreekt** |
-| 3 acties en spreuken | `vel03_wit.jpeg` | klaar; *zegen* en *beschermen* zijn heel licht en kunnen bij het uitknippen van wit te vaag worden |
-| 4 toestanden | — | **ontbreekt** |
-| 5 drankjes | `vel05_zwart.jpeg` | klaar |
-| 6 helden | `vel06_zwart.jpeg` | klaar |
-| 6b volken | `vel06b_zwart.jpeg` | klaar; de centaur (rechtsonder) is alleen een man zonder hemd, geen paardenlijf te zien |
-| 7 familiars | `vel07_zwart.jpeg` | klaar |
-| 8 – 11b monsters | `vel08` t/m `vel11b_zwart.jpeg` | klaar: alle 38 wezens uit het bestiarium plus 7 extra beesten |
-| 12 sigils | — | **ontbreekt** |
-| 13 omlijsting | — | **ontbreekt** (zwart én wit) |
-| sfeer perkament, tafel | — | **ontbreekt** |
+| 1, 2, 2b | uitrusting, basis en materialen | 1 en 2 gekoppeld; 2b (hout, bot, kristal, obsidiaan …) klaar, nog niet gekoppeld aan armory-materialen |
+| 3 | acties en spreuken | gekoppeld |
+| 4 | 16 toestand-medaillons (`icoon/toestand-*`) | gekoppeld aan de effecten |
+| 5 | drankjes | gekoppeld |
+| 6, 6b, 7 | helden, volken, familiars | helden en uil gekoppeld |
+| 6-blij, 6-gewond, 6-ko, 7-ko | helden blij, gewond, bewusteloos; familiars bewusteloos (`wezen/<naam>-blij` enz.) | **nog niet**: de app kent nog geen portretstanden |
+| 8 – 11b | monsters | gekoppeld via het bestiarium |
+| 12 (5 vellen) | 80 sigils, 10 scholen × 8 (`icoon/sigil-<school>-<spreuk>`), inkt | **nog niet**: de grimoire is er nog niet |
+| 13 | 81 uitrustingsvarianten in oplopende pracht (`icoon/zwaard-1` … `buidel-8`) | **nog niet** |
+| 14 | zwaard, schild, boog, staf in 4 graden (`-gewoon`, `-fijn`, `-magisch`, `-duister`) | **nog niet**: rariteit heeft nog geen beeld |
+| 15 | 9 treffer-effecten over een portret (`icoon/treffer-*`, zwart + wit = exacte doorzichtigheid) | **nog niet** |
+| sfeer | perkament en mistachtergrond | gekoppeld (automatisch) |
 
 ## Volgorde van maken
 
