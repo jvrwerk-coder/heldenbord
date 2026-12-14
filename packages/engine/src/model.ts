@@ -142,6 +142,8 @@ export interface VoorwerpDef {
   drank?: boolean;
   /** spreukenboek (MM7): lezen leert deze spreuk; alleen voor deze klasse en vanaf dit niveau */
   leert?: { actie: string; klasse?: string; niveau?: number };
+  /** buitlijsten: in welke groep en vanaf welk niveau; weglaten = berekend uit wat het is en wat het kost (docs/loot.md §6) */
+  buit?: { groep?: string; niveau?: number; nooit?: boolean };
   prijs: number;
   tekst: string;
 }
@@ -183,10 +185,10 @@ export interface LijstRegel {
   /** onderdelen / essence van de soort uit de aanroep */
   delen?: boolean;
   essence?: boolean;
-  /** recepten: worden bij het laden omgezet in item */
-  armory?: { type?: string; material?: string; quality?: string; enchantments?: { id: string; power: number }[]; rarity?: string; legendary?: string };
-  loot?: { base: string; grade?: number; material?: string; species?: string };
-  boek?: string;
+  /** een berekende groep, bv. "drank:healing" (wordt lijst g:drank:healing) */
+  groep?: string;
+  /** alle groepen die zo beginnen, bv. "drank:": één regel per groep, vanaf het laagste niveau in die groep */
+  groepen?: string;
 }
 export interface Lijst {
   naam?: string;
@@ -197,8 +199,6 @@ export interface Lijst {
   /** Calculate for each item in count: bij aantal n elke keer opnieuw trekken */
   elk?: boolean;
   regels: LijstRegel[];
-  /** pool uit de armory, bij het laden uitgeschreven tot regels */
-  maak?: { soort: "weapon" | "armour"; zeldzaamheid: string | string[]; aantal?: number; seed?: number };
 }
 /** sjabloon in de content; een wezen in het spel is daar een kopie van */
 export interface WezenDef {
@@ -215,6 +215,8 @@ export interface WezenDef {
   /** blijvende effecten van zichzelf, bv. de uil die altijd vliegt */
   aard?: string[];
   beloning?: Beloning;
+  /** soort uit het bestiarium (bv. "troll"): bepaalt welke buitlijsten hij krijgt en welke onderdelen hij laat vallen */
+  bestiarium?: string;
 }
 
 /** een voorwerp in het rugzakraster */
@@ -302,7 +304,7 @@ export interface GameState {
   buitPot?: BuitBron[];
 }
 
-/** iets wat buit geeft: een verslagen monster, later ook een beloning of een kist (docs/loot.md §6.4) */
+/** iets wat buit geeft: een verslagen monster, later ook een beloning of een kist (docs/loot.md §6.3) */
 export interface BuitBron {
   van: string;
   goud?: number;

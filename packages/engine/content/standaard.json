@@ -632,6 +632,9 @@
       "fx": "kikker"
      }
     ]
+   },
+   "buit": {
+    "groep": "rol:kikker"
    }
   },
   "sleutel": {
@@ -642,7 +645,10 @@
     1
    ],
    "prijs": 1,
-   "tekst": "past ergens op"
+   "tekst": "past ergens op",
+   "buit": {
+    "groep": "sleutel"
+   }
   },
   "edelsteen": {
    "naam": "Edelsteen",
@@ -651,7 +657,10 @@
     "tint": "goud"
    },
    "prijs": 20,
-   "tekst": "glinstert"
+   "tekst": "glinstert",
+   "buit": {
+    "groep": "edelsteen"
+   }
   }
  },
  "acties": {
@@ -1265,14 +1274,9 @@
     "goud": 5,
     "voorwerpen": [
      "leven2"
-    ],
-    "lijsten": [
-     {
-      "lijst": "l_buit_beest",
-      "soort": "troll"
-     }
     ]
-   }
+   },
+   "bestiarium": "troll"
   },
   "ijsheks": {
    "naam": "IJsheks",
@@ -1303,11 +1307,6 @@
     "goud": 8,
     "voorwerpen": [
      "mana1"
-    ],
-    "lijsten": [
-     {
-      "lijst": "l_buit_magier"
-     }
     ]
    }
   },
@@ -1341,14 +1340,9 @@
     "goud": 3,
     "voorwerpen": [
      "sleutel"
-    ],
-    "lijsten": [
-     {
-      "lijst": "l_buit_krijger",
-      "soort": "goblin"
-     }
     ]
-   }
+   },
+   "bestiarium": "goblin"
   },
   "reus": {
    "naam": "Bergreus",
@@ -1380,15 +1374,9 @@
     "voorwerpen": [
      "edelsteen",
      "malie"
-    ],
-    "lijsten": [
-     {
-      "lijst": "l_buit_krijger",
-      "aantal": 2,
-      "soort": "giant"
-     }
     ]
-   }
+   },
+   "bestiarium": "giant"
   }
  }
 }

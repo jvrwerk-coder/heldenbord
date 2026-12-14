@@ -1,22 +1,27 @@
 /**
  * Buit verdelen met leveled lists, zoals Morrowind (docs/loot.md §6), en de spreukenboeken (§7).
  *
- * - metBuit(content) zet bij het laden alles in de content waar lijsten naar kunnen wijzen: de hele
- *   lootbibliotheek, de spreukenboeken en vaste pools uit de armory. Recepten in de lijsten worden
- *   omgezet in voorwerp-ids. Zo bestaat elk voorwerp dat kan vallen echt, en blijven opslagen geldig.
- * - trekLijst lost een lijst op een niveau op: kans op niets, regels tot het niveau, alle niveaus
- *   of alleen het hoogste, geneste lijsten.
- * - Het niveau is het groepsniveau (bij Morrowind het spelersniveau).
+ * Berekend, niet met de hand ingevuld:
+ * - metBuit(content) zet bij het laden alles in de content wat kan vallen (de lootbibliotheek, spreukenboeken,
+ *   gewone en betoverde wapens en pantser uit de armory, legendarische stukken). Zo bestaat elk voorwerp echt
+ *   en blijven opslagen geldig.
+ * - Elk voorwerp krijgt een groep (wat het is) en een niveau (wat het kost, of bij wapens en pantser: materiaal,
+ *   kwaliteit en zeldzaamheid). Elke groep wordt vanzelf een lijst "g:<groep>". Een nieuw voorwerp doet dus
+ *   meteen mee; met `buit` in het voorwerp kun je dat bijsturen.
+ * - buitlijsten.json bevat alleen de opbouw: welke groepen samen een lijst vormen, met kansen en gewichten.
+ * - Welke lijsten een monster krijgt, volgt uit het monster zelf (lijstenVoorWezen).
+ * - trekLijst lost een lijst op het groepsniveau op (bij Morrowind het spelersniveau).
  */
-import type { Content, Lijst, LijstAanroep, LijstRegel, VoorwerpDef } from "./model.ts";
+import type { Content, Lijst, LijstAanroep, LijstRegel, VoorwerpDef, Wezen } from "./model.ts";
 import { type Item, generateItem, itemId, itemToHeldenbord, standardArmory } from "./armory.ts";
-import { type LootItem, allLootItems, essenceOf, lootId, lootToHeldenbord, partsOf } from "./loot.ts";
+import { type LootItem, allLootItems, essenceOf, lootId, lootToHeldenbord, partsOf, standardLoot } from "./loot.ts";
 import { type Species, standardBestiary } from "./bestiary.ts";
 import data from "../content/buitlijsten.json" with { type: "json" };
 
 export interface BuitData {
-  /** per spreuk (actie-id): vanaf welk niveau het boek te lezen is (de kring, MM7) */
-  boeken: Record<string, { niveau: number; klasse?: string }>;
+  /** per spreuk (actie-id): vanaf welk niveau het boek te lezen is (de kring, MM7); anders berekend uit de manakost */
+  boeken?: Record<string, { niveau: number; klasse?: string }>;
+  /** de opbouw: lijsten die groepen en andere lijsten samenvoegen */
   lijsten: Record<string, Lijst>;
 }
 export const standaardBuit = data as unknown as BuitData;
@@ -25,36 +30,56 @@ export const standaardBuit = data as unknown as BuitData;
 export const armoryVoorwerp = (it: Item) => `a_${itemId(it)}`;
 export const lootVoorwerp = (it: LootItem) => `b_${lootId(it)}`;
 export const boekVoorwerp = (actie: string) => `boek_${actie}`;
+export const groepLijst = (groep: string) => `g:${groep}`;
 
-// ---------- niveau van een armory-voorwerp (docs/loot.md §6) ----------
+// ---------- niveaus ----------
 const TIER_NIVEAU: Record<number, number> = { 1: 1, 2: 3, 3: 6, 4: 10, 5: 14, 6: 18 };
 const KWALITEIT_NIVEAU: Record<string, number> = { crude: 0, common: 0, fine: 1, superior: 3, exquisite: 5, masterwork: 7 };
 const ZELDZAAM_NIVEAU: Record<string, number> = { common: 0, uncommon: 2, rare: 5, epic: 9, legendary: 15, artifact: 20 };
+/** niveau van een wapen of pantser: materiaal + kwaliteit + zeldzaamheid */
 export function itemNiveau(it: Item): number {
   const m = standardArmory.materials[it.material];
   return Math.max(1, (TIER_NIVEAU[m?.tier ?? 1] ?? 1) + (KWALITEIT_NIVEAU[it.quality] ?? 0) + (ZELDZAAM_NIVEAU[it.rarity] ?? 0));
 }
+/** niveau uit de prijs, binnen een familie (drank, edelsteen, …): het goedkoopste is niveau 1, elke verdubbeling +3 */
+export const prijsNiveau = (prijs: number, goedkoopst: number) =>
+  prijs <= 0 || goedkoopst <= 0 ? 1 : Math.min(30, Math.max(1, 1 + Math.round(3 * Math.log2(prijs / goedkoopst))));
+/** kring van een spreukenboek zonder vaste waarde: uit de manakost */
+const kringUitKost = (kost: number) => Math.max(1, 1 + 2 * (kost - 1));
+
+// ---------- in welke groep hoort iets ----------
+const LOOT_GROEP: Record<string, (base: string) => string | null> = {
+  potion: (b) => `drank:${b.replace(/^potion-/, "")}`,
+  scroll: (b) => `rol:${b.replace(/^scroll-/, "")}`,
+  bomb: () => "bom", food: () => "eten", gem: () => "edelsteen", trinket: () => "snuisterij", trade: () => "snuisterij",
+  herb: () => "kruid", key: () => "sleutel", lore: () => "sleutel", curiosity: () => "curiositeit",
+};
+function lootGroep(it: LootItem): string | null {
+  if (it.base.startsWith("material:")) return "materiaal";
+  if (it.base.startsWith("part:") || it.base.startsWith("essence:")) return null; // vallen via delen / essence
+  const b = standardLoot.bases[it.base];
+  return b ? (LOOT_GROEP[b.kind]?.(it.base) ?? "curiositeit") : null;
+}
+function armoryGroep(it: Item): string {
+  if (it.rarity === "legendary" || it.rarity === "artifact") return "legendarisch";
+  return `${it.kind === "weapon" ? "wapen" : "pantser"}:${it.rarity === "common" ? "gewoon" : "betoverd"}`;
+}
+/** een voorwerp zonder bekende herkomst (zelf gemaakt, uit standaard.json): wat is het? */
+export function groepUitEigenschappen(d: VoorwerpDef): string | null {
+  if (d.leert) return "boek";
+  if (d.slot === "wapen") return "wapen:gewoon";
+  if (d.slot) return "pantser:gewoon";
+  const herstel = d.gebruik?.stappen.find((x) => x.soort === "herstel") as { bron?: string } | undefined;
+  if (herstel) return herstel.bron === "mana" ? "drank:magicka" : "drank:healing";
+  if (d.gebruik && d.drank) return "drank:overig";
+  if (d.gebruik) return d.gebruik.doel === "ieder" ? "bom" : "rol:overig";
+  if (d.prijs >= 10) return "snuisterij";
+  return "curiositeit";
+}
+
+export interface BuitInfo { groep: string; niveau: number }
 
 // ---------- content opbouwen ----------
-
-function zetArmory(c: Content, it: Item): string {
-  const id = armoryVoorwerp(it);
-  if (!c.voorwerpen[id]) {
-    const hb = itemToHeldenbord(it);
-    c.voorwerpen[id] = hb.voorwerp;
-    if (hb.effect) c.effecten[hb.effect.id] = hb.effect.def;
-  }
-  return id;
-}
-function zetLoot(c: Content, it: LootItem): string {
-  const id = lootVoorwerp(it);
-  if (!c.voorwerpen[id]) {
-    const hb = lootToHeldenbord(it);
-    c.voorwerpen[id] = hb.voorwerp;
-    if (hb.effect) c.effecten[hb.effect.id] = hb.effect.def;
-  }
-  return id;
-}
 
 /** een spreukenboek voor een spreuk (MM7): lezen leert de spreuk */
 export function maakBoek(c: Content, actie: string, niveau: number, klasse = "magie"): VoorwerpDef {
@@ -70,68 +95,110 @@ export function maakBoek(c: Content, actie: string, niveau: number, klasse = "ma
   };
 }
 
-/** de pool van een lijst met "maak": alle gewone type × materiaal, of een vaste set betoverde voorwerpen */
-function pool(c: Content, l: Lijst): LijstRegel[] {
-  const m = l.maak!;
-  const uit: LijstRegel[] = [];
-  const gezien = new Set<string>();
-  const voeg = (it: Item) => {
-    const id = zetArmory(c, it);
-    if (gezien.has(id)) return;
-    gezien.add(id);
-    uit.push({ niveau: itemNiveau(it), item: id });
-  };
-  const zeldzaam = Array.isArray(m.zeldzaamheid) ? m.zeldzaamheid : [m.zeldzaamheid];
-  for (const [ri, rar] of zeldzaam.entries()) {
-    if (rar === "common" && !m.aantal) {
-      for (const [type, t] of Object.entries(standardArmory.types)) {
-        if (t.kind !== m.soort || t.natural) continue;
-        for (const [mat, mt] of Object.entries(standardArmory.materials)) {
-          if (t.accepts.includes(mt.category)) voeg({ kind: t.kind, type, material: mat, quality: "common", enchantments: [], rarity: "common" });
-        }
-      }
-    } else {
-      for (let i = 0; i < (m.aantal ?? 20); i++) {
-        const it = generateItem({ seed: (m.seed ?? 1) * 1000 + ri * 100 + i, kind: m.soort, rarity: rar });
-        if (it) voeg(it);
+/** alles wat in de wereld kan vallen: de armory-voorwerpen (gewone combinaties, vaste betoverde sets, legendarisch) */
+function armoryVoorwerpen(): Item[] {
+  const uit: Item[] = [];
+  for (const [type, t] of Object.entries(standardArmory.types)) {
+    if (t.natural) continue;
+    for (const [mat, mt] of Object.entries(standardArmory.materials)) {
+      if (t.accepts.includes(mt.category)) uit.push({ kind: t.kind, type, material: mat, quality: "common", enchantments: [], rarity: "common" });
+    }
+  }
+  for (const [ki, kind] of (["weapon", "armour"] as const).entries()) {
+    for (const [ri, rarity] of ["uncommon", "rare", "epic"].entries()) {
+      for (let i = 0; i < 40; i++) {
+        const it = generateItem({ seed: (1401 + ki) * 1000 + ri * 100 + i, kind, rarity });
+        if (it) uit.push(it);
       }
     }
   }
+  uit.push(...Object.values(standardArmory.legendary));
   return uit;
 }
 
-/** zet een recept-regel om in een regel met een voorwerp-id */
-function vastRegel(c: Content, r: LijstRegel, boeken: BuitData["boeken"]): LijstRegel {
-  const { armory, loot, boek, ...rest } = r;
-  if (armory) {
-    const it: Item | undefined = armory.legendary
-      ? standardArmory.legendary[armory.legendary]
-      : { kind: standardArmory.types[armory.type!]!.kind, type: armory.type!, material: armory.material!, quality: armory.quality ?? "common", enchantments: armory.enchantments ?? [], rarity: armory.rarity ?? "common" };
-    if (!it) throw new Error(`onbekend legendarisch voorwerp ${armory.legendary}`);
-    return { ...rest, item: zetArmory(c, it) };
-  }
-  if (loot) return { ...rest, item: zetLoot(c, loot) };
-  if (boek) {
-    if (!c.voorwerpen[boekVoorwerp(boek)] && c.acties[boek]) c.voorwerpen[boekVoorwerp(boek)] = maakBoek(c, boek, boeken[boek]?.niveau ?? 1, boeken[boek]?.klasse);
-    return { ...rest, item: boekVoorwerp(boek) };
-  }
-  return r;
-}
-
-/** content met alles erin wat buitlijsten kunnen geven, en de uitgeschreven lijsten */
-export function metBuit(basis: Content, buit: BuitData = standaardBuit): Content {
+/**
+ * Content met alles erin wat kan vallen, de berekende groeplijsten (g:…) en de opbouwlijsten uit buitlijsten.json.
+ * `c.buitInfo` zegt per voorwerp in welke groep en op welk niveau het zit.
+ */
+export function metBuit(basis: Content, buit: BuitData = standaardBuit): Content & { buitInfo: Record<string, BuitInfo> } {
   const c: Content = { ...basis, voorwerpen: { ...basis.voorwerpen }, effecten: { ...basis.effecten }, lijsten: {} };
-  for (const it of allLootItems()) zetLoot(c, it);
+  const info: Record<string, BuitInfo> = {};
+  const groep: Record<string, string> = {};
+  const vast: Record<string, number> = {}; // niveau dat al vaststaat (armory, boeken)
+  const nooit = new Set<string>(); // onderdelen en essences: die vallen via "delen" / "essence", niet uit een groep
+  const opNaam = new Map(Object.entries(basis.voorwerpen).map(([id, d]) => [d.naam, id] as const));
+
+  // 1. de lootbibliotheek; staat iets met dezelfde naam al in de content (Kleine helende drank), dan is dat hetzelfde voorwerp
+  for (const it of allLootItems()) {
+    const hb = lootToHeldenbord(it);
+    const g = lootGroep(it);
+    const bestaand = opNaam.get(hb.voorwerp.naam);
+    const id = bestaand ?? lootVoorwerp(it);
+    if (!bestaand && !c.voorwerpen[id]) {
+      c.voorwerpen[id] = hb.voorwerp;
+      if (hb.effect) c.effecten[hb.effect.id] = hb.effect.def;
+    }
+    if (g && !groep[id]) groep[id] = g;
+    else if (!g && !bestaand) nooit.add(id);
+  }
+  // 2. wapens en pantser
+  for (const it of armoryVoorwerpen()) {
+    const id = armoryVoorwerp(it);
+    if (c.voorwerpen[id]) continue;
+    const hb = itemToHeldenbord(it);
+    c.voorwerpen[id] = hb.voorwerp;
+    if (hb.effect) c.effecten[hb.effect.id] = hb.effect.def;
+    groep[id] = armoryGroep(it);
+    // legendarisch: vast niveau 15, artefact 20 (anders zou het pas ver na het eind van het spel vallen)
+    vast[id] = groep[id] === "legendarisch" ? ZELDZAAM_NIVEAU[it.rarity]! : itemNiveau(it);
+  }
+  // 3. een spreukenboek voor elke spreuk
   for (const [actie, a] of Object.entries(c.acties)) {
-    if (a.spreuk && !c.voorwerpen[boekVoorwerp(actie)]) c.voorwerpen[boekVoorwerp(actie)] = maakBoek(c, actie, buit.boeken[actie]?.niveau ?? 1, buit.boeken[actie]?.klasse);
+    if (!a.spreuk) continue;
+    const id = boekVoorwerp(actie);
+    const kring = buit.boeken?.[actie]?.niveau ?? kringUitKost(a.kost ?? 1);
+    if (!c.voorwerpen[id]) c.voorwerpen[id] = maakBoek(c, actie, kring, buit.boeken?.[actie]?.klasse);
+    groep[id] = "boek";
+    vast[id] = c.voorwerpen[id]!.leert?.niveau ?? kring;
   }
+  // 4. groep en niveau voor elk voorwerp
+  const familie = (g: string) => g.split(":")[0]!;
+  const goedkoopst: Record<string, number> = {};
+  const voorlopig: [string, string, VoorwerpDef][] = [];
+  for (const [id, d] of Object.entries(c.voorwerpen)) {
+    if (d.buit?.nooit || (nooit.has(id) && !d.buit?.groep)) continue;
+    const g = d.buit?.groep ?? groep[id] ?? groepUitEigenschappen(d);
+    if (!g) continue;
+    voorlopig.push([id, g, d]);
+    if (d.prijs > 0 && vast[id] == null) goedkoopst[familie(g)] = Math.min(goedkoopst[familie(g)] ?? Infinity, d.prijs);
+  }
+  for (const [id, g, d] of voorlopig) {
+    info[id] = { groep: g, niveau: d.buit?.niveau ?? vast[id] ?? prijsNiveau(d.prijs, goedkoopst[familie(g)] ?? d.prijs) };
+  }
+  // 5. elke groep wordt een lijst; dranken en rollen groeien mee (alleen het beste dat past), de rest uit alle niveaus
+  for (const [id, { groep: g, niveau }] of Object.entries(info)) {
+    const l = (c.lijsten![groepLijst(g)] ??= { naam: g, alleNiveaus: !/^(drank|rol):/.test(g), regels: [] });
+    l.regels.push({ niveau, item: id });
+  }
+  for (const l of Object.values(c.lijsten!)) l.regels.sort((a, b) => a.niveau - b.niveau);
+  // 6. de opbouwlijsten: "groep" wordt een verwijzing, "groepen" één regel per passende groep
+  const laagste = (g: string) => c.lijsten![groepLijst(g)]!.regels[0]!.niveau;
+  const groepIds = Object.keys(c.lijsten!);
   for (const [id, l] of Object.entries(buit.lijsten)) {
-    const regels = l.regels.map((r) => vastRegel(c, r, buit.boeken));
-    if (l.maak) regels.push(...pool(c, l));
-    const { maak: _m, ...rest } = l;
-    c.lijsten![id] = { ...rest, regels };
+    const regels: LijstRegel[] = [];
+    for (const r of l.regels) {
+      const { groep: g, groepen, ...rest } = r;
+      if (g) { if (c.lijsten![groepLijst(g)]) regels.push({ ...rest, niveau: Math.max(r.niveau, laagste(g)), lijst: groepLijst(g) }); }
+      else if (groepen) {
+        for (const k of groepIds) {
+          if (!k.startsWith(`g:${groepen}`)) continue;
+          regels.push({ ...rest, niveau: Math.max(r.niveau, laagste(k.slice(2))), lijst: k });
+        }
+      } else regels.push(r);
+    }
+    c.lijsten![id] = { ...l, regels };
   }
-  return c;
+  return Object.assign(c, { buitInfo: info });
 }
 
 /** klopt elke verwijzing? (lege lijst = alles goed) */
@@ -147,9 +214,9 @@ export function controleerLijsten(c: Content): string[] {
       if (soorten !== 1) e.push(`${id}: een regel wijst naar ${soorten} dingen`);
     }
   }
-  for (const w of Object.values(c.wezens)) for (const a of w.beloning?.lijsten ?? []) {
-    if (!c.lijsten?.[a.lijst]) e.push(`${w.naam}: onbekende lijst ${a.lijst}`);
-    if (a.soort && !standardBestiary.species[a.soort]) e.push(`${w.naam}: onbekende soort ${a.soort}`);
+  for (const w of Object.values(c.wezens)) {
+    if (w.bestiarium && !standardBestiary.species[w.bestiarium]) e.push(`${w.naam}: onbekende bestiariumsoort ${w.bestiarium}`);
+    for (const a of w.beloning?.lijsten ?? []) if (!c.lijsten?.[a.lijst]) e.push(`${w.naam}: onbekende lijst ${a.lijst}`);
   }
   return e;
 }
@@ -215,4 +282,24 @@ export function lijstenVoorSoort(id: string, s: Species = standardBestiary.speci
   if (essenceOf(s)) uit.push({ lijst: "l_buit_geest", soort: id });
   if (t.includes("hoarder")) uit.push({ lijst: "l_buit_schat", soort: id });
   return uit;
+}
+
+/**
+ * Welke lijsten een monster krijgt, berekend uit het monster (docs/loot.md §6.2):
+ * staat er een bestiariumsoort bij, dan uit die soort; anders uit wat het kan (spreuken → magiër,
+ * een wapen → krijger, anders beest). Sterkere monsters (meer XP) trekken vaker.
+ * Lijsten die in de beloning zelf staan, gaan voor.
+ */
+export function lijstenVoorWezen(c: Content, w: Pick<Wezen, "soort" | "acties" | "beloning"> & { wapen?: { naam: string } }): LijstAanroep[] {
+  if (w.beloning?.lijsten) return w.beloning.lijsten;
+  const def = c.wezens[w.soort];
+  const sp = def?.bestiarium;
+  let uit: LijstAanroep[];
+  if (sp && standardBestiary.species[sp]) uit = lijstenVoorSoort(sp);
+  else if (w.acties.some((a) => c.acties[a]?.spreuk)) uit = [{ lijst: "l_buit_magier" }];
+  else if (w.wapen) uit = [{ lijst: "l_buit_krijger" }];
+  else uit = [{ lijst: "l_buit_beest" }];
+  if (!uit.length) uit = [{ lijst: "l_buit_beest", ...(sp ? { soort: sp } : {}) }];
+  const extra = Math.floor((w.beloning?.xp ?? 0) / 10);
+  return uit.map((a, i) => (i === 0 && extra ? { ...a, aantal: (a.aantal ?? 1) + extra } : a));
 }

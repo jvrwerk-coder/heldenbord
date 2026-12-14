@@ -70,13 +70,30 @@ A `gewicht` on a line repeats it (Morrowind does that by listing an item twice).
 
 **Level** is the **group level** (the average hero level), the Heldenbord counterpart of Morrowind's player level. A goblin killed by a level-8 group drops better gear than the same goblin at level 1.
 
-**Concrete items, like Morrowind.** Lines never generate an item at the moment of the drop. The game's content is built once at load: the loot library (every base at every grade, every material form, every monster part of every species, every essence), the spellbooks, and fixed pools of armory items (all common type × material combinations, plus seeded sets of enchanted items per rarity). Lists point at those. Saved games stay valid because every item exists in the content.
+**Concrete items, like Morrowind.** Lines never generate an item at the moment of the drop. Everything that can drop is put in the content once, at load: the loot library (every base at every grade, every material form, every monster part, every essence), a spellbook per spell, all common armory type × material combinations, seeded sets of enchanted items per rarity, and the legendary items. Saved games stay valid because every item exists in the content. A loot item with the same name as an existing item (Kleine helende drank) *is* that item.
 
-**Item level** for armory pools: material tier → 1, 3, 6, 10, 14, 18; quality adds 0 (common), +1 fine, +3 superior, +5 exquisite, +7 masterwork, −0 crude; rarity adds +2 uncommon, +5 rare, +9 epic. Legendary items sit in their own list from level 15.
+### 6.1 Computed, not hand-filled (decided 14 December 2026)
 
-**Creatures** carry list lines in their reward (`beloning.lijsten`): `{ "lijst": "l_buit_magier", "aantal": 1, "soort": "troll" }`. `soort` is the bestiary species, for parts. The fixed reward (XP, gold, items) stays; lists come on top. For a bestiary species `creatureLists(species)` picks the generic lists that fit what it is (tool-user → warrior or caster lists, hoarder → treasure, beast → parts).
+The lists are **computed**, so a new item or monster joins at once:
 
-### 6.4 When lists are drawn, and other sources
+- **Group per item** (what it is). From its origin: loot kind (potion → `drank:<base>`, scroll → `rol:<base>`, gem → `edelsteen`, trinket/trade → `snuisterij`, herb → `kruid`, key/lore → `sleutel`, food, bomb, curiosity, material), armory (`wapen:gewoon`, `wapen:betoverd`, `pantser:…`, `legendarisch`), spellbooks (`boek`). Anything else from its properties: teaches a spell → boek, worn in the weapon slot → weapon, other slot → armour, restores life/mana → healing/magicka potion, other usable drink → `drank:overig`, thrown → `bom`, worth 10+ → snuisterij, else curiositeit. Parts and essences have no group: they drop through `delen` / `essence`.
+- **Level per item.** Armory: material tier → 1, 3, 6, 10, 14, 18; quality +0/+1/+3/+5/+7; rarity +2 uncommon, +5 rare, +9 epic; legendary fixed at 15, artifact 20. Spellbooks: the circle (from the spell's mana cost, `1 + 2 × (cost − 1)`, unless `boeken` in the json says otherwise). Everything else: **from its price within its family** (`drank`, `rol`, `edelsteen`, …): the cheapest is level 1, every doubling of the price adds 3, so Kleine/Helende/Grote helende drank land on 1, 4, 7.
+- **Every group becomes a list** `g:<group>`. Potions and scrolls use "highest level only" (the potion grows with the group); the rest "all levels".
+- **Steering an item**: `buit: { groep?, niveau?, nooit? }` in a `VoorwerpDef` overrides the group or level, or keeps it out of all lists.
+- **The json is only the structure** (`content/buitlijsten.json`): which groups and lists combine, with chance none and weights. A line `{ "groep": "edelsteen" }` points at a group list; `{ "groepen": "drank:" }` adds one line per group starting with that, from the lowest level in that group (so invisibility potions only join at the level where the cheapest exists).
+
+### 6.2 Which lists a monster gets
+
+Computed from the monster (`lijstenVoorWezen`), at the moment it is defeated:
+
+- With a bestiary species (`bestiarium` in the `WezenDef`, e.g. `"troll"`): from the species — tool-user → warrior or caster loot, parts → beast loot, essence → spirit loot, hoarder → treasure.
+- Without: knows a spell → caster loot; carries a weapon → warrior loot; otherwise beast loot.
+- Stronger monsters draw more: +1 count on the first list per 10 XP.
+- Lists written in the reward (`beloning.lijsten`) still win, for a special monster.
+
+The fixed reward (XP, gold, items) stays; lists come on top.
+
+### 6.3 When lists are drawn, and other sources
 
 - **End of the fight.** A defeated monster gives its XP at once, but its loot goes into the loot pot (`GameState.buitPot`, one `BuitBron` per monster). `eindeGevecht` empties the pot: `verdeelBuit` calls `geefBuit` per source, which draws the lists at the group level, adds the gold and hands out the items (emptiest rucksack first, otherwise on the ground in the camp). The camp shows the result. A lost fight still pays out what was already defeated.
 - **One entry point for every source.** `geefBuit(s, c, {van, goud?, voorwerpen?, lijsten?})` works in and out of a fight, so the same lists serve:

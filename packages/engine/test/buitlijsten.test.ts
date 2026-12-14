@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { controleerLijsten, trekLijst, trekAanroep, lijstenVoorSoort, boekVoorwerp, itemNiveau } from "../src/buitlijsten.ts";
+import { controleerLijsten, trekLijst, trekAanroep, lijstenVoorSoort, lijstenVoorWezen, boekVoorwerp, itemNiveau, metBuit, prijsNiveau } from "../src/buitlijsten.ts";
+import data from "../content/standaard.json" with { type: "json" };
 import { standaardContent } from "../src/content.ts";
 import type { Content, Lijst } from "../src/model.ts";
 import { biedTalenten, doeActie, eindeGevecht, geefBuit, leesBoek, nieuwSpel, plaatsMonster } from "../src/spel.ts";
@@ -19,7 +20,7 @@ describe("leveled lists: Morrowind-regels", () => {
   });
 
   it("zonder 'alle niveaus' komt alleen het hoogste niveau tot het groepsniveau: de drank groeit mee", () => {
-    const naam = (lv: number) => c.voorwerpen[trekLijst(r, c, "l_drank_genees", lv).items[0]!]!.naam;
+    const naam = (lv: number) => c.voorwerpen[trekLijst(r, c, "g:drank:healing", lv).items[0]!]!.naam;
     expect(naam(1)).toBe("Kleine helende drank");
     expect(naam(5)).toBe("Helende drank");
     expect(naam(9)).toBe("Grote helende drank");
@@ -75,6 +76,42 @@ describe("leveled lists: Morrowind-regels", () => {
     expect(lijstenVoorSoort("orc").map((a) => a.lijst)).toContain("l_buit_krijger");
     expect(lijstenVoorSoort("skeleton").map((a) => a.lijst)).toContain("l_buit_geest");
     expect(lijstenVoorSoort("dragon").map((a) => a.lijst)).toContain("l_buit_schat");
+  });
+});
+
+describe("berekende lijsten", () => {
+  const basis = data as unknown as Content;
+  it("een nieuw voorwerp komt vanzelf in de lijst van zijn soort, op een niveau uit zijn prijs", () => {
+    const eigen = metBuit({ ...basis, voorwerpen: { ...basis.voorwerpen,
+      zalf: { naam: "Trollenzalf", prijs: 24, tekst: "", drank: true, gebruik: { doel: "zelf", stappen: [{ soort: "herstel", bron: "leven", n: 9 }] } } } });
+    const r = eigen.lijsten!["g:drank:healing"]!.regels.find((x) => x.item === "zalf");
+    expect(r?.niveau).toBe(prijsNiveau(24, 3)); // goedkoopste drank kost 3: 24 is drie keer verdubbeld
+    expect(eigen.buitInfo.zalf).toEqual({ groep: "drank:healing", niveau: 10 });
+  });
+
+  it("met buit in het voorwerp stuur je het bij, of houd je het eruit", () => {
+    const eigen = metBuit({ ...basis, voorwerpen: { ...basis.voorwerpen,
+      kroon: { naam: "Kroon van de koning", prijs: 500, tekst: "", buit: { nooit: true } },
+      steen: { naam: "Steen", prijs: 0, tekst: "", buit: { groep: "edelsteen", niveau: 7 } } } });
+    expect(eigen.buitInfo.kroon).toBeUndefined();
+    expect(eigen.buitInfo.steen).toEqual({ groep: "edelsteen", niveau: 7 });
+  });
+
+  it("dranken in de lijst: een groep die pas later bestaat, staat er pas vanaf dat niveau in", () => {
+    const onz = c.lijsten!.l_drank!.regels.find((r) => r.lijst === "g:drank:invisibility")!;
+    expect(onz.niveau).toBeGreaterThan(1);
+    expect(trekLijst(r, c, "g:drank:invisibility", 1).items).toEqual([]);
+  });
+
+  it("monsters krijgen hun lijsten uit zichzelf: bestiariumsoort, spreuken, wapen, sterkte", () => {
+    const voor = (id: string) => lijstenVoorWezen(c, { soort: id, acties: c.wezens[id]!.acties ?? [], beloning: c.wezens[id]!.beloning, wapen: c.wezens[id]!.wapen });
+    expect(voor("trol")).toEqual([{ lijst: "l_buit_beest", soort: "troll" }]);
+    expect(voor("ijsheks")).toEqual([{ lijst: "l_buit_magier" }]);
+    expect(voor("reus")[0]).toMatchObject({ lijst: "l_buit_krijger", soort: "giant", aantal: 2 });
+    // een monster zonder soort en zonder spreuken, met een wapen: krijger
+    expect(lijstenVoorWezen(c, { soort: "nieuw", acties: ["aanval"], wapen: { naam: "zwaard" }, beloning: { xp: 3, goud: 0, voorwerpen: [] } })).toEqual([{ lijst: "l_buit_krijger" }]);
+    // lijsten in de beloning gaan voor
+    expect(lijstenVoorWezen(c, { soort: "trol", acties: [], beloning: { xp: 1, goud: 0, voorwerpen: [], lijsten: [{ lijst: "l_kist_klein" }] } })).toEqual([{ lijst: "l_kist_klein" }]);
   });
 });
 

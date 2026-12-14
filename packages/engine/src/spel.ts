@@ -8,7 +8,7 @@ import type {
   ActieDef, BuitBron, Terugblik, Content, Doel, GameState, Hulpbron, LogInput, Slot, Stap, Wezen,
 } from "./model.ts";
 import { gooi, rnd, schud } from "./rng.ts";
-import { trekAanroep } from "./buitlijsten.ts";
+import { lijstenVoorWezen, trekAanroep } from "./buitlijsten.ts";
 import { legIn, past, vrijeVakken } from "./rugzak.ts";
 import { MEESTER, groepsniveau, heeft, isHard, isHeld, levend, stat, waarde, wapen, wapenSchade } from "./waarden.ts";
 
@@ -278,13 +278,14 @@ function verslagen(s: GameState, c: Content, t: Wezen, bron?: Wezen): void {
   const krijger = bron?.baas ? zoek(s, bron.baas) : bron;
   if (krijger && isHeld(krijger)) geefXp(s, c, krijger, b.xp, `${t.naam} verslagen`);
   // de buit gaat in de pot; getrokken en verdeeld wordt pas aan het einde van het gevecht
-  (s.buitPot ??= []).push({ van: t.naam, goud: b.goud, voorwerpen: [...b.voorwerpen], lijsten: b.lijsten });
+  // welke lijsten: berekend uit het monster (soort, spreuken, wapen, sterkte), tenzij de beloning ze zelf noemt
+  (s.buitPot ??= []).push({ van: t.naam, goud: b.goud, voorwerpen: [...b.voorwerpen], lijsten: lijstenVoorWezen(c, { ...t, beloning: b }) });
 }
 
 /**
  * Buit geven uit een bron: vaste goud en voorwerpen plus de leveled lists, op het groepsniveau.
  * Goud naar de groep, voorwerpen naar de held met de meeste ruimte; past het nergens, dan op de grond.
- * Gebruikt bij het einde van een gevecht; ook bruikbaar voor een beloning of een kist (docs/loot.md §6.4).
+ * Gebruikt bij het einde van een gevecht; ook bruikbaar voor een beloning of een kist (docs/loot.md §6.3).
  */
 export function geefBuit(s: GameState, c: Content, bron: BuitBron): void {
   let goud = bron.goud ?? 0;
