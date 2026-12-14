@@ -14,7 +14,7 @@ import { Beeld, plaatjeUrl, portret, wapenBeeld } from "./beeld/index.ts";
 import { content as c, sessie } from "./sessie.ts";
 import { Carrousel, Groei, Logboek, Rugzak, Spelleider } from "./panelen.tsx";
 import { ZwaarteLabel, useInschatting } from "./zwaarte.tsx";
-import { Gewonnen, Kamp } from "./kamp.tsx";
+import { Gewonnen, Kamp, KampAchtergrond } from "./kamp.tsx";
 import { Groepsbalk } from "./groepsbalk.tsx";
 import { Buitscherm } from "./buitscherm.tsx";
 
@@ -261,8 +261,10 @@ export function App() {
   // ------------------------------------------------ monsters
   const breed = monsters.length * 204 + 146;
   const schaal = Math.min(1, 760 / breed);
+  // in het kamp staat de monsterkeuze klein linksboven, zodat de omgeving zichtbaar blijft
+  const inKamp = s.fase === "tussen";
   const monsterRij = (
-    <div class="monsterrij" style={{ transform: `scale(${schaal})` }}>
+    <div class={`monsterrij ${inKamp ? "in-kamp" : ""}`} style={{ transform: `scale(${inKamp ? schaal * 0.5 : schaal})` }}>
       {monsters.map((m) => {
         const dood = !levend(m);
         const max = waarde(m, "leven", c), mmax = waarde(m, "mana", c);
@@ -308,7 +310,10 @@ export function App() {
           })}
         </span>
       </div>
-      {tussen && <div class={`goudknop beurtklaar kamp-start ${monsters.some(levend) ? "" : "uit"}`} onClick={(e) => { e.stopPropagation(); doe((s, c) => beginGevecht(s, c)); }}>Gevecht beginnen</div>}
+      {/* zonder klaargezette monsters opent de kampknop de monsterkeuze; daarna begint hij het gevecht */}
+      {tussen && (monsters.some(levend)
+        ? <div class="goudknop beurtklaar kamp-start" onClick={(e) => { e.stopPropagation(); doe((s, c) => beginGevecht(s, c)); }}>Gevecht beginnen</div>
+        : <div class="goudknop beurtklaar kamp-start" onClick={(e) => { e.stopPropagation(); setPaneel("carrousel"); }}>Kamp verlaten</div>)}
     </>
   );
 
@@ -399,6 +404,7 @@ export function App() {
   return (
     <div class="podium">
       <div class="vel vel-volw spel" onClick={annuleer}>
+        {tussen && <KampAchtergrond />}
         <div class="mist m1" /><div class="mist m2" /><div class="mistrand" />
         <p class="verteller">{doelModus ? "Tik het doelwit…" : laatste ? zin(laatste) : ""}</p>
         <div class="lijst rond ik knop" style={st(1110, 20)} onClick={(e) => { e.stopPropagation(); setPaneel("logboek"); }}><Beeld r="icoon/rol" kleur="#e3c07a" w={30} op="donker" /></div>

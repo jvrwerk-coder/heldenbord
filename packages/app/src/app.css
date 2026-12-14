@@ -14,6 +14,7 @@ body { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none
 /* monsters bovenaan */
 .monsterrij { position: absolute; left: 330px; top: 46px; width: 770px; display: flex; justify-content: center; align-items: flex-start; gap: 24px; transform-origin: top center; }
 .monsterrij .pk.mk { position: relative; flex: none; }
+.monsterrij.in-kamp { left: 32px; top: 96px; width: auto; justify-content: flex-start; transform-origin: top left; }
 .pk.mk .naam { white-space: nowrap; }
 .pk.mk .rij { margin-top: 2px; }
 .pk .getal { font-size: 15px; }
