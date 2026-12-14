@@ -1,0 +1,260 @@
+# Beeldcatalogi: veel beelden per generatie
+
+14 december 2026. Aanvulling op `docs/graphics.md` §4: in plaats van één beeld per keer laat je een **vel** maken met een raster van beelden. Die zijn dan vanzelf even groot en in dezelfde stijl; een script knipt ze los.
+
+## Waar gratis genereren
+
+| Dienst | Gratis | Goed voor | Let op |
+| --- | --- | --- | --- |
+| **Google Gemini** (gemini.google.com, beeldmodel "Nano Banana") | Ja, met dagelijkse limiet | **Eerste keus.** Volgt rasters goed, en kan *hetzelfde* beeld opnieuw maken op zwart (nodig voor echte transparantie). Dit is al de werkwijze van het project. | Vierkant vragen ("square image, 1:1"). Klein watermerkje in de hoek: valt buiten de cellen als je marge vraagt. |
+| **Microsoft Designer / Bing Image Creator** (bing.com/create) | Ja, met dagelijkse snelle credits, daarna trager | Tweede bron als Gemini op is. Mooie geschilderde stijl. | Kan niet "zelfde beeld op zwart": dan transparant maken met een achtergrond-verwijderaar. |
+| **ChatGPT** (gratis account) | Een paar beelden per dag | Zeer goede rasters en tekst-loze iconen. Kan ook direct een transparante achtergrond geven ("transparent background"). | Snel op. |
+| **Leonardo.ai / Ideogram** | Dagelijkse gratis credits | Extra ronde, varianten. | Vaak openbaar zichtbaar op gratis tier. |
+| **Eigen pc: Fooocus of ComfyUI** (Stable Diffusion / Flux) | Onbeperkt, lokaal | Veel varianten van één stijl, met een vaste seed. | Vraagt een goede videokaart (≥ 8 GB) en wat installeerwerk. |
+
+Limieten veranderen vaak; check ze per dienst. Voor een vaste stijl: maak **alle vellen in één gesprek** in Gemini, en begin elk vel met dezelfde stijlzin.
+
+## Werkwijze
+
+1. Plak de prompt (stijlzin zit er al in). Witte achtergrond.
+2. Goed? In hetzelfde gesprek: *"Exactly the same image, identical layout and objects, but on a plain flat black background."*
+3. Sla op als `art/ruw/<vel>_wit.png` en `art/ruw/<vel>_zwart.png` (bv. `iconen-a_wit.png`).
+4. Het knipscript (`tools/beeld.py`, nog te maken uit `MM7/tools/matte.py`) maakt transparante WebP's en zet ze op de juiste plek met de namen uit de tabel bij het vel.
+
+**Rastergrootte en resolutie.** Een generator geeft meestal ~1024 px vierkant (soms 2048):
+
+- **Iconen 4×4** → 256 px per cel = precies het app-formaat.
+- **Portretten 2×2** → 512 px per cel = precies het app-formaat. 3×3 kan ook (≈340 px, scherp genoeg op de tablet), en geeft meer avatars per keer.
+- Groter dan 4×4 gaat mis: cellen lopen in elkaar en de volgorde klopt niet meer.
+
+Controleer na het genereren of de **volgorde** klopt met de tabel; generators verwisselen soms twee cellen. Dat is in het knipscript makkelijk om te zetten.
+
+## Vaste blokken (staan al in elke prompt hieronder)
+
+**Rasterzin**
+> A sprite sheet: a square image divided into an even N×N grid of equal square cells, with generous empty white margin around each object so no object touches a cell edge or another object. One object per cell, all at the same scale and centred, ordered row by row, left to right. No grid lines, no borders, no text, no numbers, no labels.
+
+**Stijlzin** (uit `graphics.md`, vastgesteld)
+> Hand-painted fantasy RPG art in the style of late-1990s classic computer RPGs: warm muted colours, soft painterly shading, clear readable silhouette, friendly rather than scary (for a family game with an 8-year-old), plain flat white background.
+
+Geen namen van bestaande spellen in de prompt zelf nodig; de beschrijving is genoeg en voorkomt nagemaakte beschermde beelden (CLAUDE.md §1).
+
+---
+
+## Vel 1 — Iconen: de 16 basisbeelden (`icoon/`, 4×4)
+
+Dit vel heeft de meeste impact: deze 16 dragen samen bijna alle voorwerpen, talenten en buit.
+
+| | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| **A** | zwaard | schild | boog | staf |
+| **B** | ring | edelsteen | mantel | kroon |
+| **C** | rol | boek | sleutel | rugzak |
+| **D** | brood | blad | vlam | ijs |
+
+```text
+A sprite sheet: a square image (1:1) divided into an even 4×4 grid of equal square cells, with generous empty white margin around each object so no object touches a cell edge or another object. One object per cell, all at the same scale and centred, ordered row by row, left to right. No grid lines, no borders, no text, no numbers, no labels.
+Hand-painted fantasy RPG item icons in the style of late-1990s classic computer RPGs: warm muted colours, soft painterly shading, clear readable silhouette, friendly rather than scary (for a family game with an 8-year-old), plain flat white background.
+Row 1: a plain steel longsword with leather grip; a round wooden shield with iron rim; a wooden longbow with string; a gnarled wizard's staff with a glowing crystal on top.
+Row 2: a simple gold ring with a small gem; a large faceted gemstone (neutral white-blue so it can be recoloured); a folded hooded travelling cloak; a small gold crown.
+Row 3: a rolled parchment scroll with wax seal; a closed leather-bound book with brass corners; an old iron key; a leather adventurer's backpack.
+Row 4: a round loaf of bread; a single green leaf; a single flickering flame (no fuel, just the fire); a cluster of ice crystals.
+```
+
+## Vel 2 — Iconen: meer uitrusting (`icoon/`, 4×4)
+
+Nieuwe basisbeelden, om meer buit en armory-spullen een eigen silhouet te geven.
+
+| | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| **A** | dolk | bijl | hamer | speer |
+| **B** | toverstok | kruisboog | pijlkoker | knots |
+| **C** | helm | harnas | maliën | handschoen |
+| **D** | laarzen | amulet | gordel | buidel |
+
+```text
+A sprite sheet: a square image (1:1) divided into an even 4×4 grid of equal square cells, with generous empty white margin around each object so no object touches a cell edge or another object. One object per cell, all at the same scale and centred, ordered row by row, left to right. No grid lines, no borders, no text, no numbers, no labels.
+Hand-painted fantasy RPG item icons in the style of late-1990s classic computer RPGs: warm muted colours, soft painterly shading, clear readable silhouette, friendly rather than scary (for a family game with an 8-year-old), plain flat white background.
+Row 1: a short dagger; a single-bladed battle axe; a heavy war hammer; a long spear.
+Row 2: a slender magic wand; a wooden crossbow; a leather quiver full of arrows; a spiked wooden club.
+Row 3: an open-faced iron helmet; a steel breastplate; a chainmail shirt; a single leather gauntlet.
+Row 4: a pair of leather boots; a pendant amulet on a chain; a leather belt with buckle; a small coin pouch tied with string.
+```
+
+## Vel 3 — Acties en spreuken (`icoon/`, 4×4)
+
+Talentkaarten lenen deze beelden. Effecten, geen voorwerpen: dus "een gebaar of uitbarsting", zonder personage.
+
+| | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| **A** | aanval | vuurbal | ijspijl | bliksem |
+| **B** | genees | zegen | beschermen | schildslag |
+| **C** | strijdkreet | teleport | kikker | gif |
+| **D** | wind | aarde | schaduw | groei |
+
+```text
+A sprite sheet: a square image (1:1) divided into an even 4×4 grid of equal square cells, with generous empty white margin around each object so no object touches a cell edge or another object. One emblem per cell, all at the same scale and centred, ordered row by row, left to right. No grid lines, no borders, no text, no numbers, no labels, no characters or people.
+Hand-painted fantasy RPG spell and skill icons in the style of late-1990s classic computer RPGs: warm muted colours, soft painterly shading with a gentle magical glow, clear readable silhouette, friendly rather than scary (for a family game with an 8-year-old), plain flat white background. No religious symbols (no crosses, pentagrams or stars of David).
+Row 1: two crossed swords with a slash streak (attack); a blazing fireball; a sharp shard of ice flying; a forked lightning bolt.
+Row 2: a soft green glow with a leaf and sparkles (healing); a beam of warm golden light from above with sparkles (blessing); a translucent blue dome of protection; a shield with an impact burst (shield bash).
+Row 3: an open shouting war horn with sound waves (battle cry); a swirling purple portal with sparkles (teleport); a cute green frog with a tiny magic sparkle (polymorph); a dripping green poison drop with a bubble.
+Row 4: a curling gust of wind; a cracked rock bursting from the ground; a dark purple wisp of shadow; a green upward arrow made of vines (growth / upgrade).
+```
+
+## Vel 4 — Toestanden (medaillons, `icoon/toestand-*`, 4×4)
+
+Kleine ronde schijfjes die bij een held of monster staan. Ze moeten op 48 px nog leesbaar zijn: één simpel symbool.
+
+| | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| **A** | gif | verdoofd | bevroren | slaap |
+| **B** | brandend | vliegend | weerstand | kikker |
+| **C** | versneld | sterker | gezegend | bang |
+| **D** | onzichtbaar | bloeden | verzwakt | geregenereerd |
+
+```text
+A sprite sheet: a square image (1:1) divided into an even 4×4 grid of equal square cells, with generous empty white margin around each object so no object touches a cell edge or another object. One round medallion per cell, all exactly the same size and centred, ordered row by row, left to right. No grid lines, no borders, no text, no numbers, no labels.
+Each medallion: a dark round disc with a thin gold rim, and in the centre ONE bold, simple painted symbol that stays readable at very small size. Hand-painted fantasy RPG status icons, late-1990s classic computer RPG style, warm muted colours, soft shading, friendly for a family game with an 8-year-old, plain flat white background. No religious symbols.
+Row 1: green poison drop (poisoned); small yellow stars circling (stunned); white-blue snowflake (frozen); "Zzz"-like sleepy crescent moon, no letters (asleep).
+Row 2: orange flame (burning); white feathered wing (flying); grey stone shield (resistant); green frog face (turned into a frog).
+Row 3: blue lightning-fast boot with speed lines (hasted); red flexed arm (stronger); golden sun ray (blessed); pale wide-eyed ghost face (scared).
+Row 4: faint dotted outline of an eye (invisible); red drop (bleeding); cracked grey downward arrow (weakened); green heart with a small plus-shaped sparkle made of leaves (regenerating).
+```
+
+Rij A (gif, verdoofd, bevroren, slaap) bestaat al uit het MM7-HUD-werk; dit vel maakt ze opnieuw, in dezelfde stijl als de rest.
+
+## Vel 5 — Drankjes (`fles/`, 3×3)
+
+| | 1 | 2 | 3 |
+| --- | --- | --- | --- |
+| **A** | leven1 | leven2 | leven3 |
+| **B** | mana1 | mana2 | mana3 |
+| **C** | gif | kracht | snelheid |
+
+```text
+A sprite sheet: a square image (1:1) divided into an even 3×3 grid of equal square cells, with generous empty white margin around each object so no object touches a cell edge or another object. One potion bottle per cell, standing upright, centred, ordered row by row, left to right. No grid lines, no borders, no text, no numbers, no labels.
+Hand-painted fantasy RPG potion icons in the style of late-1990s classic computer RPGs: warm muted colours, soft painterly shading, glass with soft highlights, cork stoppers, friendly for a family game with an 8-year-old, plain flat white background.
+Row 1: red healing potions in three sizes: a tiny round vial, a medium round flask, a large ornate bottle.
+Row 2: blue mana potions in the same three bottle shapes and sizes as row 1.
+Row 3: a green bubbling potion; an orange potion in a square bottle; a pale yellow fizzing potion in a tall thin bottle.
+```
+
+## Vel 6 — Helden en avatars (`wezen/`, 3×3)
+
+Portretten: hoofd en schouders, iets naar links gekeken. 3×3 geeft 9 avatars per keer; wil je ze scherper, vraag dan 2×2 met vier ervan.
+
+| | 1 | 2 | 3 |
+| --- | --- | --- | --- |
+| **A** | tovenaar | strijder | heks (ijsheks) |
+| **B** | jager | genezer | dief |
+| **C** | druïde | ridder | bard |
+
+```text
+A character sheet: a square image (1:1) divided into an even 3×3 grid of equal square cells, with generous empty white margin around each portrait so no portrait touches a cell edge or another portrait. One portrait per cell, all at the same scale, head and shoulders, facing slightly left, ordered row by row, left to right. No grid lines, no borders, no frames, no text, no labels.
+Hand-painted fantasy RPG character portraits in the style of late-1990s classic computer RPGs: warm muted colours, soft painterly shading, clear readable silhouette, friendly and heroic rather than scary (for a family game with an 8-year-old), plain flat white background. A varied group: mixed ages, genders and skin tones.
+Row 1: a kind old wizard with a long beard and a pointed hat; a young sturdy warrior in a dented iron helmet; a cool ice witch with frosty white hair and a pale blue hood.
+Row 2: a hooded ranger with a bow over the shoulder; a gentle healer with a herb satchel and a simple circlet (no religious symbols); a grinning rogue with a dark scarf over the mouth pulled down.
+Row 3: a druid with antlers woven into a crown of leaves; a knight in shining plate armour, helmet under the arm so the face shows; a cheerful bard with a feathered cap and a lute strap.
+```
+
+**Vel 6b — volken als avatar** (dezelfde prompt, regels vervangen):
+
+```text
+Row 1: an elf archer with long pointed ears; a broad bearded dwarf smith; a cheerful halfling with curly hair.
+Row 2: a small clever gnome with goggles on the forehead; a friendly half-orc with small tusks; a lizardfolk scout with a feathered headband.
+Row 3: a catfolk adventurer with green eyes; a young merfolk with fin-like ears; a tall centaur seen from the chest up.
+```
+
+## Vel 7 — Familiars (`wezen/`, 3×3)
+
+| | 1 | 2 | 3 |
+| --- | --- | --- | --- |
+| **A** | uil | kat | raaf |
+| **B** | vos | pad | slang |
+| **C** | draakje | geestlicht | wolf |
+
+```text
+A character sheet: a square image (1:1) divided into an even 3×3 grid of equal square cells, with generous empty white margin around each animal so none touches a cell edge or another. One small magical companion animal per cell, all at the same scale, three-quarter view, sitting or standing so its feet are at the bottom of the cell, ordered row by row, left to right. No grid lines, no borders, no text, no labels.
+Hand-painted fantasy RPG art in the style of late-1990s classic computer RPGs: warm muted colours, soft painterly shading, clear readable silhouette, cute and friendly (for a family game with an 8-year-old), plain flat white background.
+Row 1: a wise brown owl; a black cat with bright eyes; a glossy black raven.
+Row 2: a red fox; a fat warty toad; a small green snake coiled up.
+Row 3: a tiny baby dragon the size of a cat; a floating ball of soft blue light with a sleepy face; a grey wolf pup.
+```
+
+## Vel 8 tot en met 11 — Monsters (`wezen/`, 3×3)
+
+Hele figuur, voeten onderaan de cel (de app lijnt onderaan uit). Deze sleutels volgen `docs/bestiary-prompts.md`. Eén basisvel per groep; maat en tint maken er in de app meer van (een trol wordt ook goblin en bergreus).
+
+**Basisprompt** (vervang de drie Row-regels per vel):
+
+```text
+A creature sheet: a square image (1:1) divided into an even 3×3 grid of equal square cells, with generous empty white margin around each creature so none touches a cell edge or another. One creature per cell, full body, three-quarter view, standing with its feet at the bottom of the cell, each drawn to fill its cell (do not keep real-world scale between cells), ordered row by row, left to right. No grid lines, no borders, no text, no labels, no gore.
+Hand-painted fantasy RPG monster art in the style of late-1990s classic computer RPGs: warm muted colours, soft painterly shading, clear readable silhouette, a little menacing but never gruesome (for a family game with an 8-year-old), plain flat white background.
+```
+
+**Vel 8 — volken** (`human, elf, dwarf / halfling, gnome, goblin / hobgoblin, orc, kobold`)
+```text
+Row 1: an ordinary adult human villager-fighter; a slender elf with long pointed ears and a bow; a short broad bearded dwarf with an axe.
+Row 2: a cheerful small halfling with bare feet; a tiny curious gnome with a big nose; a small sneaky green goblin with a rusty knife.
+Row 3: a disciplined hobgoblin soldier in red-brown armour; a broad tusked grey-green orc warrior; a small scrappy lizard-like kobold with a spear.
+```
+
+**Vel 9 — reuzen en beestmensen** (`ogre, troll, giant / cyclops, lizardfolk, ratfolk / catfolk, minotaur, centaur`)
+```text
+Row 1: a huge hungry ogre with a tree-trunk club; a long-armed troll with bark-like hide; a giant in furs carrying a boulder.
+Row 2: a one-eyed cyclops shepherd; a scaled lizardfolk swamp warrior; a hunched whiskered ratfolk sneak.
+Row 3: a graceful catfolk with claws; a bull-headed minotaur with an axe; a centaur archer.
+```
+
+**Vel 10 — vliegers en fabeldieren** (`merfolk, harpy, werewolf / dragon, wyvern, gryphon / unicorn, basilisk, giant-spider`)
+```text
+Row 1: a merfolk with a fish tail resting on a rock; a harpy with wings for arms; a werewolf on two legs.
+Row 2: a great red dragon, wings half open; a two-legged wyvern with a stinger tail; a gryphon, eagle front and lion back.
+Row 3: a white unicorn; a basilisk (eight-legged lizard); a giant spider.
+```
+
+**Vel 11 — ondoden en magische wezens** (`skeleton, zombie, ghost / vampire, lich, pixie / treant, golem, slime`)
+```text
+Row 1: a rattling skeleton warrior with a shield; a shambling grey zombie in rags (not gory); a translucent floating ghost.
+Row 2: a pale vampire noble in a high-collared cape; a lich, a robed skeletal sorcerer with a glowing staff; a tiny pixie with dragonfly wings.
+Row 3: a walking tree-giant with a bark face; a walking stone golem; a green gelatinous slime blob.
+```
+
+**Vel 11b — rest** (`imp, fire-elemental` + vrije cellen voor eigen monsters van je zoon)
+```text
+Row 1: a small red mischievous imp with bat wings; a fire elemental made of living flame; an ice elemental made of jagged ice.
+Row 2: a giant bat; a giant rat; a giant beetle.
+Row 3: a wolf; a bear; a wild boar.
+```
+
+## Vel 12 — Grimoire-sigils (`icoon/sigil-*`, 4×4)
+
+Inkttekens voor in het spreukenboek: géén kleur, géén schaduw, zodat de app ze kan laten gloeien en vervagen.
+
+```text
+A sheet of magical sigils: a square image (1:1) divided into an even 4×4 grid of equal square cells, with generous empty white margin around each sigil. One sigil per cell, centred, all the same size, ordered row by row, left to right. No grid lines, no text, no letters, no numbers.
+Each sigil: an original hand-inked magical glyph in black ink, drawn with a quill: interlocking circles, arcs, small runes-like marks and dots, symmetrical and elegant, clearly different from each other. Pure black ink on plain flat white, no colour, no shading, no paper texture. No religious or occult symbols: no crosses, no pentagrams, no hexagrams, no stars of David.
+Themes, row by row: fire, ice, lightning, wind / healing, blessing, protection, light / poison, shadow, sleep, fear / earth, growth, teleport, transformation.
+```
+
+Voor sigils is het "zwarte" vel niet nodig: zwarte inkt op wit is met één drempel al transparant te maken.
+
+## Sfeer (één beeld, geen raster)
+
+**`sfeer/perkament.webp`** — kaarttextuur
+```text
+A seamless tileable texture of old damaged parchment, colour around #c4ab7c, soft stains, faint water marks, subtle fibres, evenly lit, no burnt edges, no text, no objects, no border, flat top-down scan. Square 1:1.
+```
+(De verbrande randen tekent de app per kaart; de textuur zelf moet naadloos zijn.)
+
+**`sfeer/tafel.webp`** — ondergrond met mist
+```text
+A very dark, almost black background (#0d0b0a) with soft drifting dark grey-blue mist clouds, subtle and calm, low contrast, no objects, no light sources, no text. Wide 16:10 image for a tablet.
+```
+
+## Volgorde van maken
+
+1. Vel 1 (16 basisiconen) — vervangt de meeste tekeningen in één keer.
+2. Vel 6 en 7 (helden, familiars) — die zie je de hele avond.
+3. Vel 8 en 9 (monsters) en vel 4 (toestanden).
+4. De rest als er credits over zijn.
