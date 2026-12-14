@@ -1,0 +1,36 @@
+/* de groepsbalk onderin (groepsbalk.tsx): één strakke donkere balk, per lid een vak */
+.groepsbalk { position: absolute; left: 32px; top: 640px; width: 1216px; height: 152px; padding: 18px 14px 10px; display: flex; gap: 10px; z-index: 3;
+  background: linear-gradient(#1b1612, #0e0b09); border: 1px solid #4a3d2e; border-radius: 4px;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(207, 169, 94, .18), inset 0 0 0 3px rgba(0, 0, 0, .6); }
+.gk { position: relative; flex: none; height: 124px; display: flex; gap: 3px; padding: 0; background: #0a0807; border: 1px solid #3c3226; box-shadow: inset 0 0 8px rgba(0, 0, 0, .9); transition: box-shadow .3s; }
+.gk-beeld { width: 112px; height: 122px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; background: radial-gradient(ellipse at 50% 30%, #3a3020, #120f0c); }
+.gk-vbalk { width: 7px; height: 122px; background: #050404; display: flex; flex-direction: column; justify-content: flex-end; }
+.gk-vbalk i { display: block; width: 100%; transition: height .5s ease-out; }
+.gk-vbalk.leven i { background: linear-gradient(90deg, #7d1d14, #d2483a 55%, #8f2318); box-shadow: 0 0 6px rgba(210, 72, 58, .5); }
+.gk-vbalk.mana i { background: linear-gradient(90deg, #1d3d73, #4f86d0 55%, #224a86); box-shadow: 0 0 6px rgba(79, 134, 208, .5); }
+/* effecten (en talent klaar) als munten half over de bovenrand van het portret */
+.gk-munten { position: absolute; top: -13px; left: 12px; right: 12px; display: flex; justify-content: center; gap: 3px; pointer-events: none; z-index: 2; }
+.gk-munt { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #e3c07a;
+  background: radial-gradient(circle at 40% 35%, #2e2620, #0d0a08); border: 1.5px solid #8a6f45; box-shadow: 0 2px 4px rgba(0, 0, 0, .8); }
+.gk-munt.slecht { border-color: #b0402f; }
+.gk-munt.goud { pointer-events: auto; cursor: pointer; background: radial-gradient(circle at 40% 35%, #f6d98c, #b4883e); border-color: #f0c676; box-shadow: 0 0 10px rgba(255, 200, 90, .8); animation: kiesbaar 1.1s ease-in-out infinite alternate; }
+.gk .zweef { top: 15%; font-size: 36px; }
+.gk .treffer { max-width: 150px; }
+.gk.vaag { opacity: .5; }
+/* wie aan de beurt is: een gloeiend gouden kader */
+.gk.aan-beurt { border-color: #f0c676; animation: aan-beurt 1.3s ease-in-out infinite alternate; }
+@keyframes aan-beurt {
+  from { box-shadow: 0 0 0 1px rgba(240, 198, 118, .8), 0 0 10px 2px rgba(255, 200, 90, .4); }
+  to { box-shadow: 0 0 0 2px rgba(255, 214, 130, 1), 0 0 24px 6px rgba(255, 200, 90, .75); }
+}
+.gk.kiesbaar { box-shadow: 0 0 18px rgba(255, 200, 90, .85); animation: kiesbaar 1.1s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .gk.aan-beurt { animation: none; box-shadow: 0 0 0 2px #f0c676, 0 0 22px 4px rgba(255, 200, 90, .7); } }
+
+/* het middenvlak boven de groepsbalk: vensters zijn lager dan vroeger */
+.lijst.monsterbeurt { padding: 18px 30px 18px 200px; }
+.mb-beeld { left: 20px; top: 16px; width: 160px; height: 164px; }
+.mb-kop { font-size: 28px; }
+.mb-tekst { font-size: 20px; margin-top: 6px; }
+.mb-vraag { margin-top: 12px; }
+.mb-knoppen { margin-top: 10px; }
+.mb-knoppen .lijnknop, .mb-knoppen .goudknop.rel { height: 56px; }

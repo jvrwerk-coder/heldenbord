@@ -52,7 +52,11 @@ Eén omgeving = **achtergrond + tot 3 plekken + tijd van de dag**. Alles hergebr
 | Kampvuur | **Rusten** (bestaande regel: leven en mana vol) | — |
 | Alle andere | aantikbaar: naam + "komt later" | winkel, smidse (repareren/verbeteren), tempel (zegen/genezen), herberg … |
 
-## 5. Partybalk tijdens gevechten?
+## 5. Groepsbalk (gebouwd 15 december 2026)
+
+De groepsbalk staat onderin het hele spel, in gevecht en kamp (`packages/app/src/groepsbalk.tsx`). Indeling naar voorbeeld van de gebruiker: één strakke donkere balk, per lid een portret met een dunne verticale levensbalk links en manabalk rechts, effecten als munten half over de bovenrand, een gouden groei-munt als er een talent klaarligt. Wie aan de beurt is, krijgt een gloeiend gouden kader. Tik = rugzak, groei-munt = Groei, en tijdens het kiezen van een doelwit is het vak het doelwit.
+
+### Oude vraag: partybalk tijdens gevechten?
 
 De vraag stond nog open. **Standaard in dit plan: alleen in het rustscherm.** Het gevechtsscherm blijft zoals het is. Wil je de kaartenrij ook in gevechten, dan is dat een tweede stap: het heldenblad links verandert dan mee.
 

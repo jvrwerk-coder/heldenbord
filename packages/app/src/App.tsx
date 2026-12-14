@@ -9,12 +9,13 @@ import {
   beurtKlaar, doeActie, drinkGordel, gebruik, intentie, isHard, isHeld, kanActie, levend, monsterBeurt,
   WAKKER_LEVEN, beginGevecht, eindeGevecht, gewonnen, telSoort, verloren, waarde, wapen, wapenSchade, zin, zoek,
 } from "@heldenbord/engine";
-import { Balk, VBalk, initialen, opVel, oud, st } from "./beelden.tsx";
+import { Balk, initialen, opVel, oud, st } from "./beelden.tsx";
 import { Beeld, plaatjeUrl, portret, wapenBeeld } from "./beeld/index.ts";
 import { content as c, sessie } from "./sessie.ts";
 import { Carrousel, Groei, Logboek, Rugzak, Spelleider } from "./panelen.tsx";
 import { ZwaarteLabel, useInschatting } from "./zwaarte.tsx";
 import { Gewonnen, Kamp } from "./kamp.tsx";
+import { Groepsbalk } from "./groepsbalk.tsx";
 import { Buitscherm } from "./buitscherm.tsx";
 
 // ---------------------------------------------------------------- meldingen
@@ -196,7 +197,6 @@ export function App() {
   // wie staat onderaan: de held die aan de beurt is, anders de eerste held
   const held = heldNu ?? s.wezens.find(isHeld)!;
   const monsters = s.wezens.filter((w) => w.kant === "kwaad");
-  const vrienden = s.wezens.filter((w) => w.kant === "goed" && w.id !== held.id);
 
   const annuleer = () => { setDoelModus(null); setGekozen(null); };
 
@@ -300,37 +300,17 @@ export function App() {
     </>
   );
 
-  // ------------------------------------------------ onderhelft: held of monsterbeurt
-  const hmax = waarde(held, "leven", c), mmax = waarde(held, "mana", c);
-  const heldPaneel = (
-    <>
-      <div class={`portret2 ${kiesbaar(held) ? "kiesbaar" : ""} ${levend(held) ? "" : "vaag"}`} style={st(32, 446, 190, 250)} data-doel={held.id}
-        onClick={(e) => { e.stopPropagation(); if (!opDoel(held)) { setPaneelHeld(held.id); setPaneel("rugzak"); } }}>
-        <Beeld r={portret(held)} standaard="wezen/trol" w={190} h={250} gloed="rgba(240,198,118,.35)" />
-        {!levend(held) && <span class="stempel klein">Verslagen</span>}
-        <Zwevend naam={held.naam} />
-      </div>
-      <VBalk x={230} y={446} h={250} nu={held.nu.leven} max={hmax} verlies={verlies(held, "leven")} />
-      {mmax > 0 && <VBalk x={254} y={446} h={250} nu={held.nu.mana} max={mmax} soort="mana" />}
-      <p class="abs getal" style={{ ...st(226, 702), fontSize: "14px", color: "#e07a6c" }}>{held.nu.leven}</p>
-      {mmax > 0 && <p class="abs getal" style={{ ...st(252, 702), fontSize: "14px", color: "#8bb6e6" }}>{held.nu.mana}</p>}
-      <p class="abs hnaam" style={{ ...st(32, 712), fontSize: "24px" }}>{held.naam} {held.niveau && <small>niveau {held.niveau}</small>}</p>
-      <div class="abs held-meds" style={st(32, 748, 360)}><Medaillons w={held} licht /></div>
-      {vrienden.slice(0, 3).map((v, i) => (
-        <div key={v.id} class={`lijst kp vriend ${kiesbaar(v) ? "kiesbaar" : ""} ${levend(v) ? "" : "vaag"}`} style={st(290, 446 + i * 112, 96, 102)} data-doel={v.id}
-          onClick={(e) => { e.stopPropagation(); if (!opDoel(v)) { setPaneelHeld(v.id); setPaneel("rugzak"); } }}>
-          <Beeld r={portret(v)} standaard="wezen/trol" w={92} h={66} gloed="rgba(240,198,118,.2)" />
-          <p class="letter" style={{ fontSize: "14px" }}>{v.naam}</p>
-          <div style={{ width: "80px" }}><Balk nu={v.nu.leven} max={waarde(v, "leven", c)} verlies={verlies(v, "leven")} /></div>
-          {v.fx.some((a) => isSlecht(a.fx)) && <span class="mini-med">{c.effecten[v.fx.find((a) => isSlecht(a.fx))!.fx]!.naam}</span>}
-          <Zwevend naam={v.naam} />
-        </div>
-      ))}
-    </>
+  // ------------------------------------------------ onderin: de groepsbalk (MM7), altijd in beeld
+  const groep = s.wezens.filter((w) => w.kant === "goed");
+  const groepsbalk = (
+    <Groepsbalk leden={groep} beurt={s.beurt} kiesbaar={kiesbaar}
+      opTik={(w) => { if (!opDoel(w)) { setPaneelHeld(w.id); setPaneel("rugzak"); } }}
+      opTalent={(w) => { setPaneelHeld(w.id); setPaneel("groei"); }}
+      extra={(w) => <Zwevend naam={w.naam} />} />
   );
 
   const acties = heldNu ? held.acties : [];
-  const stap = acties.length > 1 ? Math.min(152, 600 / (acties.length - 1)) : 0;
+  const stap = acties.length > 1 ? Math.min(152, 600 / (acties.length - 1)) : 0; // kaarten van x 40 tot hooguit 782
   const hand = (
     <>
       {acties.map((id, i) => {
@@ -343,7 +323,7 @@ export function App() {
         const rot = (i - (acties.length - 1) / 2) * 3.5;
         return (
           <div key={id} class={`pk ak ${d.spreuk ? "k-spreuk blauw" : "k-actie"} ${oud(d.naam)} ${gekozen === id ? "gloei goud" : ""} ${kan ? "" : "vaag"}`}
-            style={{ ...st(412 + i * stap, 470 + Math.abs(rot) * 2.4), transform: `rotate(${rot}deg)` }}
+            style={{ ...st(40 + i * stap, 428 + Math.abs(rot) * 1.2), transform: `rotate(${rot}deg)` }}
             onPointerDown={(e) => { e.stopPropagation(); pakKaart(e, id); }}
             onClick={(e) => { e.stopPropagation(); if (performance.now() - netGesleept < 400) return; setGekozen(id); setDoelModus(null); meld({ tekst: `${d.naam}: sleep de kaart naar ${d.doel === "vriend" ? "een vriend" : d.doel === "geen" || d.doel === "zelf" ? "de tafel" : "het doelwit"}.`, ic: "zwaard", soort: "gewoon" }); }}>
             {d.kost ? <span class="kosten">{d.kost}</span> : null}
@@ -353,24 +333,24 @@ export function App() {
           </div>
         );
       })}
-      <p class="abs letter" style={st(420, 690)}>gordel</p>
+      <p class="abs letter" style={st(830, 440)}>gordel</p>
       {held.gordel.map((soort, i) => {
         const n = soort ? telSoort(held, soort) : 0;
         const d = soort ? c.voorwerpen[soort] : undefined;
         return (
-          <div key={i} class={`vak ${soort && n ? "" : "leeg"}`} style={st(420 + i * 76, 712)}
+          <div key={i} class={`vak ${soort && n ? "" : "leeg"}`} style={st(830 + i * 76, 464)}
             onClick={(e) => { e.stopPropagation(); if (soort && n) doe((s, c) => drinkGordel(s, c, held.id, i)); else meld({ tekst: "Sleep in de rugzak een drank naar dit vak.", ic: "rugzak", soort: "gewoon" }); }}>
             {d ? <><Beeld r={d.beeld} w={52} op="donker" /><span class="tel">{n}</span></> : <span class="letter" style={{ fontSize: "22px", opacity: 0.6 }}>+</span>}
           </div>
         );
       })}
-      <p class="abs letter hint" style={st(730, 736)}>{heldNu ? (doelModus?.stuk ? "tik het doelwit" : "sleep een kaart naar het doelwit") : ""}</p>
+      <p class="abs letter hint" style={st(830, 616)}>{heldNu ? (doelModus?.stuk ? "tik het doelwit" : "sleep een kaart naar het doelwit") : ""}</p>
     </>
   );
 
   const monsterPaneel = monsterNu && (
-    <div class="lijst rood monsterbeurt" style={st(32, 446, 980, 330)} onClick={(e) => { e.stopPropagation(); if (!sessie.netTerug) speelMonster(); }}>
-      <div class="mb-beeld"><Beeld r={portret(monsterNu)} standaard="wezen/trol" w={180} h={210} /></div>
+    <div class="lijst rood monsterbeurt" style={st(32, 430, 1216, 196)} onClick={(e) => { e.stopPropagation(); if (!sessie.netTerug) speelMonster(); }}>
+      <div class="mb-beeld"><Beeld r={portret(monsterNu)} standaard="wezen/trol" w={160} h={170} /></div>
       <p class="disp mb-kop">{monsterNu.naam} is aan de beurt</p>
       <p class="mb-tekst">{monsterZin(s, monsterNu)}</p>
       {sessie.netTerug
@@ -381,8 +361,8 @@ export function App() {
 
   // alle helden verslagen: het gevecht is voorbij. Niemand gaat dood (CLAUDE.md §2).
   const verlorenPaneel = (
-    <div class="lijst rood monsterbeurt verloren" style={st(32, 446, 980, 330)} onClick={(e) => e.stopPropagation()}>
-      <div class="mb-beeld"><Beeld r={portret(held)} standaard="wezen/trol" w={180} h={210} vul="#2a2420" /></div>
+    <div class="lijst rood monsterbeurt verloren" style={st(32, 430, 1216, 196)} onClick={(e) => e.stopPropagation()}>
+      <div class="mb-beeld"><Beeld r={portret(held)} standaard="wezen/trol" w={160} h={170} vul="#2a2420" /></div>
       <p class="disp mb-kop">De helden zijn verslagen</p>
       <p class="mb-tekst">Niemand gaat dood. De monsters trekken zich terug en de helden worden wakker met {WAKKER_LEVEN} leven; buit, goud en XP houden ze. In het kamp kunnen ze daarna rusten.</p>
       <div class="mb-knoppen">
@@ -395,7 +375,7 @@ export function App() {
   const zijknoppen = (
     <>
       {([["rugzak", "Rugzak", `${40 - vrijeVakkenVan(held)}/40`], ["groei", "Groei", held.niveau ? `${held.xp}/${Math.round(10 * held.niveau * s.tempo)}` : ""]] as const).map(([p, n, w], i) => (
-        <div key={p} class={`lijst zk knop ${p === "groei" && (held.open ?? 0) > 0 ? "goud gloei" : ""}`} style={st(1050, 470 + i * 72)}
+        <div key={p} class={`lijst zk knop ${p === "groei" && (held.open ?? 0) > 0 ? "goud gloei" : ""}`} style={st(830 + i * 206, 548)}
           onClick={(e) => { e.stopPropagation(); setPaneelHeld(held.id); setPaneel(p); }}>
           <span class="rij"><Beeld r={`icoon/${p}`} kleur="#e3c07a" w={30} op="donker" />{n}</span><b>{w}</b>
         </div>
@@ -416,7 +396,8 @@ export function App() {
         {tussen ? <Kamp open={(id, p) => { setPaneelHeld(id); setPaneel(p); }} />
           : verloren(s) ? verlorenPaneel
           : gewonnen(s) ? <Gewonnen />
-          : monsterPaneel ?? <>{heldPaneel}{hand}{zijknoppen}</>}
+          : monsterPaneel ?? <>{hand}{zijknoppen}</>}
+        {groepsbalk}
         <div class="meldingen">
           {meldingen.map((m) => (
             <div key={m.id} class={`lijst melding ${m.soort}`}><Beeld r={`icoon/${m.ic}`} op="donker" kleur={m.soort === "fout" ? "#f0a093" : "#f0c676"} w={28} /><span>{m.tekst}</span></div>
