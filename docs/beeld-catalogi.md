@@ -340,11 +340,85 @@ Row 2: a BOTTOM-CENTRE ornament, perfectly symmetrical left to right, smaller an
 Row 3: a SMALL, SIMPLE TOP-LEFT frame corner with few bold details that stay readable at tiny size, one short rail to the right and one short rail downwards, both ending in flat cuts; a horizontal LINE ENDING: a thin rail entering from the left with a flat cut on its left end, finishing on the right in a pointed leaf-shaped spear tip; the RIGHT END of a horizontal metal banner plate: a short straight band of flat bronze plate, open on the left side with a flat vertical cut, finishing on the right in a notched swallow-tail point.
 ```
 
-In de app (15 december 2026): `::before` draagt de twee linkerhoeken, `::after` dezelfde gespiegeld. Kleine elementen gebruiken `hoek-klein` boven en een verkleinde `hoek-groot-onder` onder; een eigen kleine onderhoek kan in een volgende ronde. De rechte rand is een CSS-lijn in de kleur van de rail.
+In de app (15 december 2026): `::before` draagt de twee linkerhoeken en de rails boven, onder en links; `::after` dezelfde hoeken en linkerrail, gespiegeld. De rechte rand is de rail zelf, uit de hoek geknipt (`rail-*`, via `"rails"` in `vellen.json`) en over de lengte uitgerekt; de CSS-rand is doorzichtig. Kleine elementen krijgen `hoek-klein` boven en dezelfde, boven-onder gespiegeld, onder (`hoek-klein-onder`; op knopmaat valt het omgekeerde licht niet op). Geen `drop-shadow` op de hoeken: een filter boven de bewegende mist liet de rand flikkeren.
 
 Opslaan als `art/ruw/vel16_zwart.png` en `art/ruw/vel16_wit.png`. In `tools/vellen.json` staat dit vel met `"strak": true`: de stukken worden niet in een vierkant gezet maar strak en op ware grootte bijgesneden, zodat een rail precies op de beeldrand eindigt en de CSS-lijn er naadloos op aansluit.
 
 De eerste ronde (15 december 2026) is goed gelukt: zwart en wit liggen pixel-exact op elkaar, het licht komt van boven, en alle rails eindigen in een vlakke snede. Let wel op twee dingen. De rails van de hoeken zijn dikker (~12 px op het vel) dan die van de kronen en het lijn-eind (~8 px), dus schaal elk stuk apart zodat zijn rail op de lijndikte past. En de twee grote hoeken hebben een iets ander ontwerp (de hoek onder heeft een punt die het paneel in steekt).
+
+## Vel 17 en 18 — De rest van de interface in hetzelfde brons (`rand/`, 3×3)
+
+Vel 16 kleedt alleen de omlijsting aan. De rest van het gevechtsscherm is nog vlakke CSS: dunne beige lijnen, gestippelde vakken, een gouden pil als knop. Daardoor voelt het scherm als twee stijlen. Deze twee vellen geven elk overgebleven onderdeel hetzelfde gegoten brons. Vel 17 is het gevechtsscherm (dat zie je de hele avond); vel 18 de panelen en bediening.
+
+**Maak ze in hetzelfde Gemini-gesprek als vel 16**, direct erna, zodat materiaal, licht en raildikte gelijk blijven. De prompts verwijzen daar ook naar. Zelfde werkwijze: **zwart én wit**, opslaan als `art/ruw/vel17_zwart.png` + `vel17_wit.png` (en 18), knippen met `"strak": true`.
+
+Wat deze stukken extra moeten kunnen:
+
+- **Uitrekbaar (9-slice).** Knoppen, balken, vakken en lijsten hebben elke maat. Daarom: alle versiering in de hoeken of uiteinden, en **lange, kale, rechte middenstukken**. De app rekt alleen die middenstukken op (`border-image`); de hoeken blijven scherp.
+- **Leeg van binnen.** Het binnenvlak is helemaal zwart (wordt doorzichtig). De app zet er zelf het donkere vlak, de tekst, het portret of de balk in.
+- **Zelfde rail.** Waar een stuk een rand heeft, is dat dezelfde dunne rail als op vel 16. Dan sluit alles op elkaar aan.
+
+### Vel 17 — Gevechtsscherm
+
+| | 1 | 2 | 3 |
+| --- | --- | --- | --- |
+| **A** | portret-boog | portret-klein | balk-koker |
+| **B** | knop-plaat | hoofdknop | vak |
+| **C** | munt | cartouche | leeg-hoek |
+
+| Stuk | Vervangt | Hoe in de app |
+| --- | --- | --- |
+| portret-boog | de gouden 2 px-lijn om de held aan de beurt (`.portret2`) | 9-slice; spitsboog bovenaan, rest rechte rail |
+| portret-klein | de lijn om de vriendkaartjes (`.lijst.kp`) en kleine portretten | 9-slice, dun |
+| balk-koker | de kale buis om leven en mana (`.vbalk`) | 9-slice in de lengte; de app vult hem met rood of blauw |
+| knop-plaat | Rugzak, Groei, Lezen, Drinken: alle `.lijnknop` en `.lijst.zk` | 9-slice in de breedte |
+| hoofdknop | de gouden pil "Beurt klaar" / "Op tafel" (`.goudknop`) | 9-slice; getint goud, want dit is de knop voor wie aan de beurt is |
+| vak | rugzak-, gordel- en uitrustingsvakken (`.vak`, `.leegvak`) | vast vierkant, geschaald |
+| munt | de rondjes van de beurtvolgorde (`.volg i`) en de portretten bij "geven aan" | geschaald; dun, veel lichter dan de medaillonring |
+| cartouche | het label "Ronde 1", het zwaarte-label, het intentiebordje boven een monster | 9-slice in de breedte |
+| leeg-hoek | de stippellijnen van lege plekken ("+ monster", lege vakken) | één hoekbeugel, 4× gespiegeld: samen een open kader zonder lijn ertussen |
+
+```text
+A sprite sheet: a square image (1:1) divided into an even 3×3 grid of equal square cells, with generous empty black margin around each object so no object touches a cell edge or another object. One object per cell, all at the same scale and centred, ordered row by row, left to right. No grid lines, no borders, no text, no numbers, no labels.
+More separate building blocks for the same dark fantasy game interface as the previous sheet, in exactly the same material, lighting and rail thickness: aged, dark, slightly blackened bronze with engraved lines, raised relief, gothic leaf shapes, finely worn edges. Neutral, desaturated medium-dark brown-bronze with only subtle warm highlights, no bright gold, no chrome, no silver: the pieces will be recoloured later. Front-facing orthographic view, flat like a relief, no perspective. Soft light coming from DIRECTLY ABOVE, identical for every piece.
+These pieces will be stretched by the game (nine-slice): put all ornament in the corners or at the ends, and make every middle section a LONG, PLAIN, STRAIGHT rail of constant thickness with no ornament at all. Every frame is open: the inside is completely empty and pure black, with nothing behind it.
+Plain flat pure black background (#000000). Light every object with a soft warm rim light along its edges, so that dark parts stay clearly separated from the black background. Nothing may spill onto the background: no cast shadows, no haze, no glow beyond the object itself. No religious symbols: no crosses, no fleur-de-lis, no pentagrams, no stars of David. No skulls, no wings, no faces.
+Row 1: a tall upright portrait frame (about 3:4) made of thin rail, with a pointed gothic arch at the top and small carved corner pieces at the two bottom corners, the long straight sides plain, the inside empty; a small square portrait frame of thin rail with only a tiny carved knot at each of the four corners, very light and delicate, the inside empty; a long vertical gauge housing like an empty tube holder: two thin parallel vertical rails with a small carved cap at the top and a small carved foot at the bottom, the long middle plain and straight, the inside empty.
+Row 2: a wide rectangular button plate (about 4:1) of thin rail with small carved corners and long plain straight top and bottom edges, the inside empty; a larger, heavier main button plate (about 4:1) with pointed, arrow-like left and right ends and a small round boss at each end, long plain straight top and bottom edges, the inside empty; a square inventory slot: a thin bevelled square frame with a tiny rivet in each corner, looking slightly recessed, the inside empty.
+Row 3: a small round token ring, much thinner and plainer than a medallion, just a narrow bevelled ring with four tiny studs at the top, bottom, left and right, the centre empty; a small horizontal label plaque (cartouche, about 3:1) with rounded scroll-like ends curling inward, long plain straight top and bottom edges, the inside empty; a single small thin L-shaped corner bracket (top-left), two short arms of thin rail meeting in a tiny carved knot, both arms ending in flat cuts.
+```
+
+### Vel 18 — Panelen en bediening
+
+| | 1 | 2 | 3 |
+| --- | --- | --- | --- |
+| **A** | tab-dicht | tab-open | lijn-midden |
+| **B** | balk-liggend | schakel-goot | schakel-knop |
+| **C** | knop-rond | intentie-bord | zegel |
+
+| Stuk | Vervangt | Hoe in de app |
+| --- | --- | --- |
+| tab-dicht, tab-open | de tabs van heldenboek, winkel en grimoire (`.lijst.tab`, `.groeptabs`) | 9-slice in de breedte; de open tab sluit aan op het paneel |
+| lijn-midden | het midden van de middenlijn en scheidingslijnen in panelen | middenstuk; links en rechts loopt de rail van vel 16 door, met `lijn-eind` aan de uiteinden |
+| balk-liggend | XP- en meesterschapsbalk (`.balk`) | 9-slice in de breedte; liggend apart, want gedraaid klopt het licht niet |
+| schakel-goot, schakel-knop | de aan/uit-schakelaar in ⚙ Spel (`.schakel`) | goot 9-slice, de knop schuift erin |
+| knop-rond | de − en + van tellers (`.pm span`) | geschaald; de app zet het teken erin |
+| intentie-bord | het rode bordje boven een monsterkaart (`.intentie`) | 9-slice in de breedte; getint rood |
+| zegel | het "Verslagen"-stempel (`.stempel`) | geschaald; de app zet het woord erop |
+
+```text
+A sprite sheet: a square image (1:1) divided into an even 3×3 grid of equal square cells, with generous empty black margin around each object so no object touches a cell edge or another object. One object per cell, all at the same scale and centred, ordered row by row, left to right. No grid lines, no borders, no text, no numbers, no labels.
+More separate building blocks for the same dark fantasy game interface as the previous sheets, in exactly the same material, lighting and rail thickness: aged, dark, slightly blackened bronze with engraved lines, raised relief, gothic leaf shapes, finely worn edges. Neutral, desaturated medium-dark brown-bronze with only subtle warm highlights, no bright gold, no chrome, no silver: the pieces will be recoloured later. Front-facing orthographic view, flat like a relief, no perspective. Soft light coming from DIRECTLY ABOVE, identical for every piece.
+These pieces will be stretched by the game (nine-slice): put all ornament in the corners or at the ends, and make every middle section a LONG, PLAIN, STRAIGHT rail of constant thickness with no ornament at all. Every frame is open: the inside is completely empty and pure black, with nothing behind it.
+Plain flat pure black background (#000000). Light every object with a soft warm rim light along its edges, so that dark parts stay clearly separated from the black background. Nothing may spill onto the background: no cast shadows, no haze, no glow beyond the object itself. No religious symbols: no crosses, no fleur-de-lis, no pentagrams, no stars of David. No skulls, no wings, no faces.
+Row 1: a closed book tab seen from the front: a wide low frame of thin rail (about 3:1) with small carved top corners, open at the bottom where the two side rails end in flat cuts, the inside empty; the same tab but taller and with a small carved crest in the middle of the top edge, as the selected tab, open at the bottom with flat cuts, the inside empty; a horizontal divider centrepiece: a small carved diamond-shaped boss on a short thin rail that runs out to the left and right and ends in flat cuts.
+Row 2: a long horizontal gauge housing (about 6:1): two thin parallel horizontal rails with a small carved cap at the left and right ends, the long middle plain and straight, the inside empty; a toggle switch track: a long rounded slot (about 2:1) framed by thin rail, the inside empty; a toggle switch knob: a small round domed bronze knob with a few engraved lines, solid, not hollow.
+Row 3: a small round push button: a solid domed bronze disc with a raised bevelled rim and an empty flat centre (plain, no symbol); a small hanging sign plaque (about 3:1) with two tiny rings at the top corners and slightly pointed ends, the inside empty; a round wax seal in deep red wax with a cracked, uneven edge and a blank flat centre (no symbol, no letters).
+```
+
+### Wat al kan zonder nieuw beeld
+
+De middenlijn ("Ronde 1") kan nu al de rail van vel 16 krijgen, met `lijn-eind` aan beide uiteinden. Dan gebruikt het gevechtsscherm dezelfde lijnen als de panelen, ook vóór vel 17 en 18 er zijn.
 
 ## Sfeer (één beeld, geen raster)
 
@@ -377,6 +451,7 @@ Ruwe vellen staan in `art/ruw/` (niet in git); `python tools/beeld.py` knipt ze,
 | 14 | zwaard, schild, boog, staf in 4 graden (`-gewoon`, `-fijn`, `-magisch`, `-duister`) | gekoppeld aan zeldzaamheid (fijn = ongewoon, magisch = zeldzaam, duister = legendarisch) |
 | 15 | 9 treffer-effecten over een portret (`icoon/treffer-*`, zwart + wit = exacte doorzichtigheid) | gekoppeld: bij elke klap licht het effect kort op over het portret, gekozen uit de reden (vuur, ijs, gif, bliksem, wind, pijl, steen, magie; anders snee) |
 | 16 | 9 ornamenten voor de omlijsting (`rand/hoek-groot-boven` … `band-eind`, zwart + wit, strak bijgesneden) | gekoppeld in `stijl/nevel.css`: hoeken op elke `.lijst` (groot op panelen, kamp en monsterbeurt; klein op de rest), ring om de ronde icoonknoppen, tint brons/goud/rood. Kroon, edelsteen, lijn-eind en band-eind nog niet in gebruik |
+| 17, 18 | de rest van de interface in brons: portretlijsten, balken, knoppen, vakken, munt, cartouche, tabs, schakelaar, bordje, zegel | **ontbreekt** (zwart én wit) |
 | sfeer | perkament en mistachtergrond | gekoppeld (automatisch) |
 
 ## Volgorde van maken
