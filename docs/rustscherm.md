@@ -36,7 +36,7 @@ Eén omgeving = **achtergrond + tot 3 plekken + tijd van de dag**. Alles hergebr
 
 | Laag | Beelden | Variant |
 | --- | --- | --- |
-| Achtergrond | `sfeer/land-<naam>`: bergen, heuvels, woestijn, woud, kust, sneeuw, moeras, vlakte | tijd van de dag als kleurfilter: dag, schemer, nacht |
+| Achtergrond | `sfeer/land-<naam>`: bergen, heuvels, woestijn, woud, kust, sneeuw, moeras, vlakte (donker gegenereerd: schemer/maanlicht, randen vervagen naar zwart) | kleurfilter voor sfeer: schemer of diepe nacht; nooit lichter dan het beeld zelf |
 | Plekken | `plek/<naam>`: kampvuur, kasteel, grot, steiger, ruïne, tempel, smidse, winkel, herberg, toren, molen, waterput, tenten, mijn, brug, runestenen | links, midden of rechts op de grondlijn; spiegelen mag |
 | Licht | het kampvuur geeft 's nachts een warme gloed (CSS) | — |
 
@@ -73,10 +73,10 @@ De vraag stond nog open. **Standaard in dit plan: alleen in het rustscherm.** He
 
 ### Achtergronden (`art/ruw/sfeer-land-<naam>.jpeg`, één per beeld, geen raster)
 
-Breed beeld. De onderste strook moet een rustige, vlakke grond zijn, want daar komen de plekken op te staan. Neutraal daglicht, zodat de app er zelf schemer en nacht van kan maken.
+Breed beeld, **donker** (stijl Nevel: bijna-zwart #14100d met mist). Het landschap is een gedempt silhouet in schemer of maanlicht, dat aan de randen wegzakt in het donker. Zo loopt het naadloos over in de rest van het scherm. De onderste strook is een rustige, vlakke grond, want daar komen de plekken op te staan. Het warme licht komt straks van de plekken zelf: kampvuur en verlichte ramen.
 
 ```text
-A wide panoramic fantasy landscape background, 21:9, for a family tabletop game app. Hand-painted in the style of late-1990s classic computer RPGs: warm muted colours, soft painterly shading, calm and friendly. Neutral soft daylight, slightly overcast, no strong shadows, no sunset colours. The bottom quarter is an even, empty, gently lit ground strip running the full width (grass or the local ground), with nothing standing on it: no buildings, no people, no animals, no tents, no fire. Depth comes from the middle and far distance only. No text, no frame, no logos.
+A wide panoramic dark fantasy landscape background, 21:9, for a tabletop game app with a dark gothic interface. Hand-painted in the style of late-1990s classic computer RPGs, soft painterly shading. Low-key and moody: deep dusk turning to night, faint cool moonlight, drifting mist, desaturated muted colours (dark umber, slate, deep olive, smoky blue). The whole image is dark: nothing brighter than a dim grey-blue, no bright sky, no sun, no sunset glow. The top edge and the left and right edges fade smoothly into near-black (#14100d), like a vignette, so the image blends into a dark screen. Shapes in the distance read as soft silhouettes in the mist. The bottom quarter is an even, empty, dimly lit ground strip running the full width (grass or the local ground), with nothing standing on it: no buildings, no people, no animals, no tents, no fire, no lights. Depth comes from the middle and far distance only. No text, no frame, no logos.
 Landscape: <KIES ÉÉN>
 ```
 
@@ -92,12 +92,12 @@ Vul in, één per beeld:
 
 ### Plekken, vel A (`art/ruw/vel17_zwart.jpeg`, 3×3)
 
-Alle plekken in hetzelfde perspectief en dezelfde schaal, met de voet plat op de onderkant van het vak. Zo staan ze straks netjes op de grondlijn.
+Alle plekken in hetzelfde perspectief en dezelfde schaal, met de voet plat op de onderkant van het vak. Zo staan ze straks netjes op de grondlijn. Ze zijn **donker belicht, net als de achtergronden**: schemer en maanlicht, met hooguit kleine warme lichtpunten (vuur, een verlicht raam, een lantaarn).
 
 ```text
 A sprite sheet: a square image (1:1) divided into an even 3×3 grid of equal square cells, with generous empty black margin around each object so no object touches a cell edge or another object. One location per cell, all seen from the same slight three-quarter side view at eye level, each standing on its own small patch of ground whose flat bottom rests on the bottom of the cell, ordered row by row, left to right. No grid lines, no borders, no text, no labels, no people, no animals.
-Hand-painted fantasy RPG art in the style of late-1990s classic computer RPGs: warm muted colours, soft painterly shading, clear readable silhouette, cosy and friendly, neutral soft daylight.
-Plain flat pure black background (#000000). Light every object with a soft warm rim light along its edges. Nothing may spill onto the background: no cast shadows, no haze, no glow beyond the object itself.
+Hand-painted dark fantasy RPG art in the style of late-1990s classic computer RPGs: soft painterly shading, clear readable silhouette. Low-key night scene lighting: dim cool moonlight from above, desaturated muted colours (dark umber, slate, deep olive), deep shadows on the object itself. The only warm light comes from small sources on the object (fire, a lit window, a lantern), glowing softly in amber. No daylight, no bright colours.
+Plain flat pure black background (#000000). Give every object a faint cool rim light along its edges so its silhouette stays readable against the black. Nothing may spill onto the background: no cast shadows, no haze, no glow beyond the object itself.
 Row 1: a campfire ring of stones with logs and a small cooking pot on a tripod, fire burning; a small stone castle with two towers and a gate; the dark mouth of a cave in a rocky hillside.
 Row 2: a wooden jetty on posts with a small rowing boat tied to it; a crumbling overgrown stone ruin with broken arches; a small columned temple of pale stone with a domed roof, no religious symbols.
 Row 3: a village smithy with an open forge, anvil and chimney smoke; a small shop with a striped awning, crates and a hanging sign without text; a cosy timber inn with a lit window and a sign without text.
