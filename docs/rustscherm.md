@@ -71,6 +71,8 @@ De vraag stond nog open. **Standaard in dit plan: alleen in het rustscherm.** He
 
 ## Prompts
 
+**Stand (15 december 2026):** geknipt en klaar: alle 18 plekken (`img/plek/*`, vel 19 en 20) en de landschappen woud, kust en heuvels (`img/sfeer/land-*`). Nog te maken: bergen, woestijn, sneeuw, moeras en vlakte. Nog niet in de app gebruikt: dat komt met het nieuwe rustscherm (`docs/agenda.md`).
+
 ### Achtergronden (`art/ruw/sfeer-land-<naam>.jpeg`, één per beeld, geen raster)
 
 Breed beeld, **donker** (stijl Nevel: bijna-zwart #14100d met mist). Het landschap is een gedempt silhouet in schemer of maanlicht, dat aan de randen wegzakt in het donker. Zo loopt het naadloos over in de rest van het scherm. De onderste strook is een rustige, vlakke grond, want daar komen de plekken op te staan. Het warme licht komt straks van de plekken zelf: kampvuur en verlichte ramen.
@@ -90,7 +92,7 @@ Vul in, één per beeld:
 - `moeras`: misty marshland with reeds, still pools and twisted trees.
 - `vlakte`: open grassland under a big sky, a few distant farms.
 
-### Plekken, vel A (`art/ruw/vel17_zwart.jpeg`, 3×3)
+### Plekken, vel 19 (`art/ruw/vel19_zwart.jpeg`, 3×3)
 
 Alle plekken in hetzelfde perspectief en dezelfde schaal, met de voet plat op de onderkant van het vak. Zo staan ze straks netjes op de grondlijn. Ze zijn **donker belicht, net als de achtergronden**: schemer en maanlicht, met hooguit kleine warme lichtpunten (vuur, een verlicht raam, een lantaarn).
 
@@ -103,7 +105,7 @@ Row 2: a wooden jetty on posts with a small rowing boat tied to it; a crumbling 
 Row 3: a village smithy with an open forge, anvil and chimney smoke; a small shop with a striped awning, crates and a hanging sign without text; a cosy timber inn with a lit window and a sign without text.
 ```
 
-### Plekken, vel B (`art/ruw/vel18_zwart.jpeg`, 3×3)
+### Plekken, vel 20 (`art/ruw/vel20_zwart.jpeg`, 3×3)
 
 Zelfde prompt, alleen de rijen anders:
 

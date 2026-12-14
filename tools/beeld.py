@@ -253,7 +253,7 @@ def verwerk(naam: str) -> None:
     h, w = bron.shape[:2]
     doel = IMG / mapnaam
     doel.mkdir(parents=True, exist_ok=True)
-    onderaan = mapnaam == "wezen"
+    onderaan = mapnaam in ("wezen", "plek")
     vormen = losse_vormen(bron, cfg["vrij"]) if "vrij" in cfg else None
     beelden = []
     for i, beeldnaam in enumerate(cfg["namen"]):
@@ -266,7 +266,8 @@ def verwerk(naam: str) -> None:
         elif cfg.get("inkt"):
             rgba = inkt_uitknippen(bron[vak])
         else:
-            rgba = uitknippen(bron[vak], kleur, gaten=cfg.get("gaten", True), rond=cfg.get("rond", False))
+            gaten = cfg.get("gaten", True) and beeldnaam not in cfg.get("dicht", [])  # dicht: donkere opening (grot, mijn) blijft dekkend
+            rgba = uitknippen(bron[vak], kleur, gaten=gaten, rond=cfg.get("rond", False))
         im = strak(rgba) if cfg.get("strak") else plaatsen(rgba, px, onderaan)
         for uit in [beeldnaam, *cfg.get("ook", {}).get(beeldnaam, [])]:
             im.save(doel / f"{uit}.webp", "WEBP", quality=88, method=4)

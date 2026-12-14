@@ -649,5 +649,19 @@
       "leeg-hoek-ro": ["leeg-hoek", "spiegel-xy"],
       "lijn-eind-links": ["lijn-eind", "spiegel-x"]
     }
+  },
+  "vel19": {
+    "n": 3,
+    "map": "plek",
+    "px": 512,
+    "namen": ["kampvuur", "kasteel", "grot", "steiger", "ruine", "tempel", "smidse", "winkel", "herberg"],
+    "dicht": ["grot"]
+  },
+  "vel20": {
+    "n": 3,
+    "map": "plek",
+    "px": 512,
+    "namen": ["toren", "molen", "waterput", "tenten", "mijn", "brug", "runestenen", "eik", "wachttoren"],
+    "dicht": ["mijn"]
   }
 }
