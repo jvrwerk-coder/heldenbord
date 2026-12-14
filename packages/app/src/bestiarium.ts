@@ -68,7 +68,7 @@ function bouw(): { content: Content; groepen: Groep[] } {
     const { def } = toHeldenbord(s, standardBestiary, standaardContent);
     const k = bestiarySleutel(id);
     const wapen = def.wapen && { ...def.wapen, naam: bestiaryAttacksNl[def.wapen.naam] ?? def.wapen.naam };
-    wezens[k] = { ...def, ...(wapen ? { wapen } : {}), naam: bestiaryNamesNl[id] ?? s.name, beeld: beeldVoor(id, s) };
+    wezens[k] = { ...def, ...(wapen ? { wapen } : {}), naam: bestiaryNamesNl[id] ?? s.name, beeld: beeldVoor(id, s), bestiarium: id };
     (perGroep[groepVan(s)] ??= []).push(k);
   }
   const groepen = Object.keys(GROEP_NAMEN).filter((g) => perGroep[g]?.length).map((g) => ({ id: g, naam: GROEP_NAMEN[g]!, soorten: perGroep[g]! }));

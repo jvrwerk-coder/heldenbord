@@ -305,3 +305,579 @@ File: `packages/app/src/beeld/img/wezen/fire-elemental.webp`
 ```text
 large fire elemental. A roaring pillar of living flame that sets everything around it alight. features: body of flame. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
 ```
+
+## Banshee
+
+File: `packages/app/src/beeld/img/wezen/banshee.webp`
+
+```text
+banshee. A weeping spirit whose wail chills the blood and warns of misfortune. features: incorporeal. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Wight
+
+File: `packages/app/src/beeld/img/wezen/wight.webp`
+
+```text
+wight. An armoured dead warrior who rises from an old burial mound, cold-eyed and hungry for life. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Wraith
+
+File: `packages/app/src/beeld/img/wezen/wraith.webp`
+
+```text
+wraith. A hooded shape of darkness and hate whose touch withers the living. features: incorporeal. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Shadow
+
+File: `packages/app/src/beeld/img/wezen/shadow.webp`
+
+```text
+shadow. A living shadow that slides along walls and drains strength from whoever it touches. features: incorporeal. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Mummy
+
+File: `packages/app/src/beeld/img/wezen/mummy.webp`
+
+```text
+mummy. A bandaged ruler of a forgotten kingdom, guarding its tomb with a curse. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Ghoul
+
+File: `packages/app/src/beeld/img/wezen/ghoul.webp`
+
+```text
+ghoul. A grey, crouching graveyard scavenger whose claws make you go stiff. features: claws. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Revenant
+
+File: `packages/app/src/beeld/img/wezen/revenant.webp`
+
+```text
+revenant. Someone who came back from the grave for one purpose, and will not rest until it is done. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Chimera
+
+File: `packages/app/src/beeld/img/wezen/chimera.webp`
+
+```text
+large chimera. Lion, goat and serpent in one body, with wings and a fiery breath. features: wings, horns, claws. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Hydra
+
+File: `packages/app/src/beeld/img/wezen/hydra.webp`
+
+```text
+huge hydra. A many-headed water serpent; cut off one head and two grow back, unless you bring fire. features: many heads, scales, amphibious. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Manticore
+
+File: `packages/app/src/beeld/img/wezen/manticore.webp`
+
+```text
+large manticore. A lion with bat wings, a human-like face and a tail full of spikes it can throw. features: wings, claws. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Cockatrice
+
+File: `packages/app/src/beeld/img/wezen/cockatrice.webp`
+
+```text
+small cockatrice. A rooster-snake creature whose peck slowly turns you to stone. features: wings, feathers, beak. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Sphinx
+
+File: `packages/app/src/beeld/img/wezen/sphinx.webp`
+
+```text
+large sphinx. A wise lion with wings and a human face who guards secrets and asks riddles. features: wings, claws. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Roc
+
+File: `packages/app/src/beeld/img/wezen/roc.webp`
+
+```text
+gargantuan roc. A bird so large it carries off elephants and blots out the sun. features: wings, feathers, beak, claws. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Pegasus
+
+File: `packages/app/src/beeld/img/wezen/pegasus.webp`
+
+```text
+large pegasus. A white winged horse, proud and free, that lets only the worthy ride it. features: wings, feathers, four legs. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Hippogriff
+
+File: `packages/app/src/beeld/img/wezen/hippogriff.webp`
+
+```text
+large hippogriff. Half eagle, half horse: a proud flyer that bows to those who bow first. features: wings, feathers, beak, four legs. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Peryton
+
+File: `packages/app/src/beeld/img/wezen/peryton.webp`
+
+```text
+peryton. A stag with the wings of a great bird, casting the shadow of a man. features: wings, feathers, horns. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Kraken
+
+File: `packages/app/src/beeld/img/wezen/kraken.webp`
+
+```text
+gargantuan kraken. A sea monster with arms longer than ships, rising from the deep to drag sailors down. features: tentacles, fins and gills. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Dryad
+
+File: `packages/app/src/beeld/img/wezen/dryad.webp`
+
+```text
+dryad. A tree spirit in the shape of a woman, bound to one tree she protects with charm and thorns. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Satyr
+
+File: `packages/app/src/beeld/img/wezen/satyr.webp`
+
+```text
+satyr. Goat-legged forest folk who love music, wine and pranks. features: horns, fur. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Hag
+
+File: `packages/app/src/beeld/img/wezen/hag.webp`
+
+```text
+hag. An old, sly witch of the wilds who makes bargains and keeps them in the worst way. features: claws. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Will-o'-wisp
+
+File: `packages/app/src/beeld/img/wezen/will-o-wisp.webp`
+
+```text
+tiny will-o'-wisp. A floating light in the marsh that leads travellers astray. features: incorporeal. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Gargoyle
+
+File: `packages/app/src/beeld/img/wezen/gargoyle.webp`
+
+```text
+gargoyle. A stone statue on a roof that is not a statue at all. features: stone body, wings, claws. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Homunculus
+
+File: `packages/app/src/beeld/img/wezen/homunculus.webp`
+
+```text
+tiny homunculus. A tiny winged servant shaped by an alchemist from clay and a drop of blood. features: wings. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Scarecrow
+
+File: `packages/app/src/beeld/img/wezen/scarecrow.webp`
+
+```text
+scarecrow. A straw guardian of the fields brought to life, frightening birds and people alike. features: claws. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Doppelganger
+
+File: `packages/app/src/beeld/img/wezen/doppelganger.webp`
+
+```text
+doppelganger. A grey, faceless shapeshifter that can take the face of anyone you know. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Ettin
+
+File: `packages/app/src/beeld/img/wezen/ettin.webp`
+
+```text
+large ettin. A two-headed giant whose heads never agree on anything except smashing. features: many heads, thick hide. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Fomorian
+
+File: `packages/app/src/beeld/img/wezen/fomorian.webp`
+
+```text
+huge fomorian. A misshapen giant from the sea-caves whose evil eye can curse. features: thick hide. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Yeti
+
+File: `packages/app/src/beeld/img/wezen/yeti.webp`
+
+```text
+large yeti. A great white ape-man of the high snows, rarely seen and leaving huge footprints. features: fur, claws. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Oni
+
+File: `packages/app/src/beeld/img/wezen/oni.webp`
+
+```text
+large oni. A horned, brightly coloured ogre with an iron club and a few magic tricks. features: horns. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Naga
+
+File: `packages/app/src/beeld/img/wezen/naga.webp`
+
+```text
+large naga. A great serpent with a human face, wise in magic and fiercely protective of its realm. features: scales. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Lamia
+
+File: `packages/app/src/beeld/img/wezen/lamia.webp`
+
+```text
+large lamia. Half woman, half beast, who lures travellers with illusions. features: four legs, claws. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Gorgon
+
+File: `packages/app/src/beeld/img/wezen/gorgon.webp`
+
+```text
+gorgon. A woman with living snakes for hair whose gaze turns onlookers to stone. features: scales. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Genie
+
+File: `packages/app/src/beeld/img/wezen/genie.webp`
+
+```text
+large genie. A powerful spirit of air and fire who can grant wishes, if you word them very carefully. features: floating. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Air elemental
+
+File: `packages/app/src/beeld/img/wezen/air-elemental.webp`
+
+```text
+large air elemental. A howling whirlwind with a will of its own. features: floating. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Water elemental
+
+File: `packages/app/src/beeld/img/wezen/water-elemental.webp`
+
+```text
+large water elemental. A towering wave in the shape of a body that crashes down and drags under. features: fins and gills. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Earth elemental
+
+File: `packages/app/src/beeld/img/wezen/earth-elemental.webp`
+
+```text
+large earth elemental. A walking mound of rock and soil that rises out of the ground. features: stone body. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Raptor
+
+File: `packages/app/src/beeld/img/wezen/raptor.webp`
+
+```text
+raptor. A swift, clever hunting dinosaur that attacks in packs. features: feathers, claws. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Tyrannosaur
+
+File: `packages/app/src/beeld/img/wezen/tyrannosaur.webp`
+
+```text
+huge tyrannosaur. The king of the dinosaurs: tiny arms, enormous jaws. features: thick hide. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Nightmare
+
+File: `packages/app/src/beeld/img/wezen/nightmare.webp`
+
+```text
+large nightmare. A black horse with a mane of smoke and hooves of fire that gallops through bad dreams. features: four legs. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Mimic
+
+File: `packages/app/src/beeld/img/wezen/mimic.webp`
+
+```text
+mimic. A treasure chest with teeth. Or a door. Or a chair. Never trust the loot. features: amorphous. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Giant worm
+
+File: `packages/app/src/beeld/img/wezen/giant-worm.webp`
+
+```text
+gargantuan giant worm. A worm the size of a river that tunnels under the sand and swallows whatever stands above. features: thick hide. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Animated armour
+
+File: `packages/app/src/beeld/img/wezen/animated-armour.webp`
+
+```text
+animated armour. An empty suit of armour that still stands guard, and still swings its sword. features: plating. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Hyenafolk
+
+File: `packages/app/src/beeld/img/wezen/hyenafolk.webp`
+
+```text
+hyenafolk. Tall, cackling hyena-people who roam in hungry war bands. features: fur. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Birdfolk
+
+File: `packages/app/src/beeld/img/wezen/birdfolk.webp`
+
+```text
+birdfolk. Feathered, beaked people who nest high and see far. features: wings, feathers, beak. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Frogfolk
+
+File: `packages/app/src/beeld/img/wezen/frogfolk.webp`
+
+```text
+small frogfolk. Croaking frog-people of the swamps, fond of mud, bugs and long tongues. features: amphibious. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Fishfolk
+
+File: `packages/app/src/beeld/img/wezen/fishfolk.webp`
+
+```text
+fishfolk. Scaly, goggle-eyed people of the deep who raid coasts from sunken ruins. features: scales, amphibious. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Insectfolk
+
+File: `packages/app/src/beeld/img/wezen/insectfolk.webp`
+
+```text
+insectfolk. Many-armed mantis or ant people with a hard shell and a hive mind. features: shell. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Mushroomfolk
+
+File: `packages/app/src/beeld/img/wezen/mushroomfolk.webp`
+
+```text
+mushroomfolk. Quiet, walking mushrooms who talk with spores and share one dreamy mind. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Snakefolk
+
+File: `packages/app/src/beeld/img/wezen/snakefolk.webp`
+
+```text
+snakefolk. Scaled, hissing serpent-people with ancient temples and a hypnotic stare. features: scales. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Angel
+
+File: `packages/app/src/beeld/img/wezen/angel.webp`
+
+```text
+angel. A winged messenger of light from the higher realms, shining and stern. features: wings. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Demon
+
+File: `packages/app/src/beeld/img/wezen/demon.webp`
+
+```text
+large demon. A huge horned brute of the underworld, all fire, fury and roaring. features: horns, wings, claws. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Devil
+
+File: `packages/app/src/beeld/img/wezen/devil.webp`
+
+```text
+devil. A horned, smooth-talking schemer from below who loves contracts with small print. features: horns, tail sweep. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Hellhound
+
+File: `packages/app/src/beeld/img/wezen/hellhound.webp`
+
+```text
+hellhound. A black hound with glowing eyes that breathes fire and guards the gates below. features: four legs. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Feathered serpent
+
+File: `packages/app/src/beeld/img/wezen/feathered-serpent.webp`
+
+```text
+large feathered serpent. A shining winged serpent with rainbow feathers, wise and kind to the honest. features: wings, feathers. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Rakshasa
+
+File: `packages/app/src/beeld/img/wezen/rakshasa.webp`
+
+```text
+rakshasa. A tiger-headed trickster from the underworld, dressed in silk and living in lies. features: claws. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Titan
+
+File: `packages/app/src/beeld/img/wezen/titan.webp`
+
+```text
+gargantuan titan. A god-like giant from the first age of the world, as old as the mountains. features: thick hide. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Wolf
+
+File: `packages/app/src/beeld/img/wezen/wolf.webp`
+
+```text
+wolf. A grey hunter of the woods that never hunts alone. features: fur, four legs. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Bear
+
+File: `packages/app/src/beeld/img/wezen/bear.webp`
+
+```text
+large bear. A huge, shaggy forest giant: calm with honey, terrible when its cubs are near. features: fur, four legs, claws. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Rat
+
+File: `packages/app/src/beeld/img/wezen/rat.webp`
+
+```text
+tiny rat. The squeaking first enemy of every hero, found in every cellar in every world. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Snake
+
+File: `packages/app/src/beeld/img/wezen/snake.webp`
+
+```text
+small snake. A quiet, coiled snake with a poisoned bite. features: natural armour. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Constrictor
+
+File: `packages/app/src/beeld/img/wezen/constrictor.webp`
+
+```text
+large constrictor. A giant snake that wraps itself around its prey and squeezes. features: scales. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Boar
+
+File: `packages/app/src/beeld/img/wezen/boar.webp`
+
+```text
+boar. A stubborn wild pig with sharp tusks that charges first and thinks later. features: natural armour, four legs, tusks. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Bat
+
+File: `packages/app/src/beeld/img/wezen/bat.webp`
+
+```text
+tiny bat. A fluttering cave dweller that hears its way through the dark. features: wings. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Eagle
+
+File: `packages/app/src/beeld/img/wezen/eagle.webp`
+
+```text
+small eagle. A sharp-eyed bird of prey that sees a mouse from a mile up. features: wings, feathers, beak. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Raven
+
+File: `packages/app/src/beeld/img/wezen/raven.webp`
+
+```text
+tiny raven. A clever black bird that remembers faces and carries messages. features: wings, feathers, beak. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Crocodile
+
+File: `packages/app/src/beeld/img/wezen/crocodile.webp`
+
+```text
+large crocodile. An armoured river lurker with a grin full of teeth. features: scales, amphibious, four legs, tail sweep. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Shark
+
+File: `packages/app/src/beeld/img/wezen/shark.webp`
+
+```text
+large shark. A sleek hunter of the sea that smells a single drop from far away. features: fins and gills. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Lion
+
+File: `packages/app/src/beeld/img/wezen/lion.webp`
+
+```text
+large lion. A great maned cat, king of the plains, hunting with its pride. features: fur, four legs, claws. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Horse
+
+File: `packages/app/src/beeld/img/wezen/horse.webp`
+
+```text
+large horse. A strong, fast and loyal steed, the most important friend of any traveller. features: four legs. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Giant scorpion
+
+File: `packages/app/src/beeld/img/wezen/giant-scorpion.webp`
+
+```text
+large giant scorpion. A scorpion the size of a cart, with pincers and a sting. features: shell, claws. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Giant crab
+
+File: `packages/app/src/beeld/img/wezen/giant-crab.webp`
+
+```text
+giant crab. A beach crab as big as a dog, with pincers that snap shut like traps. features: shell, amphibious, claws. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```
+
+## Mammoth
+
+File: `packages/app/src/beeld/img/wezen/mammoth.webp`
+
+```text
+huge mammoth. A shaggy ice-age elephant with great curved tusks, herded by giants. features: fur, four legs, tusks. fantasy bestiary illustration, ink and muted watercolour on aged parchment, full body, plain background, single creature, three-quarter view, family-friendly, no text, no gore
+```

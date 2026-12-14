@@ -1,6 +1,6 @@
 # The Universal Bestiary
 
-*Design document — status: proposal, first seed of 38 species (13 December 2026).*
+*Design document — 110 species (38 on 13 December 2026, 72 more on 14 December 2026), shown in the Heldenbord monster carousel.*
 
 ## 1. Goal
 
@@ -21,7 +21,9 @@ Heldenbord ships no protected content from other games (CLAUDE.md §1). The best
 - **Entries are archetypes**, named with generic folklore or descriptive names (Orc, Troll, Ratfolk, Catfolk, Lizardfolk), never with a trademarked species name. Franchise-specific species are *merged into* the archetype they resemble; they do not get their own entry.
 - **Descriptions, numbers and traits are our own synthesis**, written fresh. Nothing is copied from a source (no stat blocks, no lore text).
 - **`sources`** lists only the names of the worlds or traditions in which the archetype appears, as provenance for the merge. That is a factual reference, not content.
-- **Family-friendly**, as everything in Heldenbord: no gore in descriptions; no religious symbols or terms (so: *Fiend* and *Spirit*, not demon or angel).
+- **Family-friendly**, as everything in Heldenbord: no gore in descriptions, nothing adult (so no succubus or incubus).
+- **Religious beings are in** (decided 14 December 2026): Angel, Demon, Devil, Hellhound, Feathered serpent, Rakshasa and Titan, as archetypes with the natures *celestial* and *fiend*. That is a choice for the catalogue; it does not change CLAUDE.md's rule that the grimoire shows no religious signs.
+- **Real animals are in** (decided 14 December 2026): wolf, bear, rat, snake, constrictor, boar, bat, eagle, raven, crocodile, shark, lion, horse, mammoth, raptor and tyrannosaur, plus the game staples giant scorpion and giant crab. Giant versions of animals are not separate species: make them with `hybrid()` and a larger `size`.
 
 ## 3. Stat scale: The Elder Scrolls
 
@@ -90,15 +92,29 @@ Three ranks — **domain → order → family** — so a species can be found by
 
 | Domain | Orders (families) |
 | --- | --- |
-| **Mortal** | Humanoid (Humankind, Elvenkind, Dwarvenkind, Smallfolk, Goblinkind, Giantkind) · Beastfolk (Reptilefolk, Mammalfolk, Avianfolk, Aquafolk, Hybridfolk) · Beast (Arachnid, Hybrid beast, Equine, Reptile) · Dragon (True dragon, Lesser dragon) |
-| **Undead** | Corporeal (Animated dead, Noble dead) · Incorporeal (Spirit dead) |
-| **Fey** | Small fey · Plantkind |
-| **Construct** | Animated (Golem) |
-| **Elemental** | Primal (Fire, …) |
+| **Mortal** | Humanoid (Humankind, Elvenkind, Dwarvenkind, Smallfolk, Goblinkind, Giantkind) · Beastfolk (Reptilefolk, Mammalfolk, Avianfolk, Aquafolk, Amphibianfolk, Insectfolk, Hybridfolk) · Plantfolk (Fungus) · Beast (Arachnid, Crustacean, Cephalopod, Worm, Hybrid beast, Equine, Avian, Reptile) · Dragon (True dragon, Lesser dragon) · **Animal** (Canine, Ursine, Feline, Rodent, Serpent, Suine, Chiropteran, Avian, Reptile, Fish, Equine, Proboscidean, Dinosaur) |
+| **Undead** | Corporeal (Animated dead, Barrow dead, Embalmed dead, Noble dead) · Incorporeal (Spirit dead) |
+| **Fey** | Small fey · Nymph · Woodfolk · Crone · Plantkind |
+| **Construct** | Animated (Golem, Gargoyle, Armour, Homunculus, Scarecrow) |
+| **Elemental** | Primal (Fire, Air, Water, Earth, Genie) |
 | **Ooze** | Amorphous (Slime) |
-| **Fiend** | Lesser fiend (Imp) |
+| **Aberration** | Mimics · Shapeshifters |
+| **Celestial** | Host (Angel, Feathered serpent, Titan) |
+| **Fiend** | Lesser fiend (Imp) · Greater fiend (Demon, Devil, Rakshasa) · Fiendish beast (Hellhound, Nightmare) |
 
-The domain follows from the creature's **nature** trait (living, undead, construct, elemental, spirit); orders and families are open lists that grow with the catalogue.
+The domain follows from the creature's **nature** trait (living, undead, construct, elemental, spirit, celestial, fiend); orders and families are open lists that grow with the catalogue. *Animal* means a real (or once real) animal; *Beast* a monstrous one.
+
+### 4.1 Merged creatures (aliases)
+
+A creature that closely matches an existing species is not a new entry: its name goes into that species' `aliases`, and `findSpecies(name)` finds it. Examples: specter → Ghost, sprite → Pixie, merrow → Merfolk, duergar → Dwarf, drow → Elf, the giant kinds → Giant, all dragon colours → Dragon, troglodyte → Lizardfolk, mephit → Imp, azer and salamander → Fire elemental, xorn → Earth elemental, wererat and werebear → Werewolf, warg → Wolf, gnoll → Hyenafolk, kenku and aarakocra → Birdfolk. The validator refuses a name that belongs to two species.
+
+### 4.2 Hybrids, not species
+
+Dracolich (dragon × lich), half-dragon, death knight, demilich, drider, owlbear (owl × bear), dragon turtle, faerie dragon, pseudodragon and jackalwere are not entries: they are what the construction kit (§8) is for.
+
+### 4.3 Left out
+
+Creatures owned by one game company and found nowhere else (for example the beholder and mind flayer of D&D) are not in the catalogue, nor are one-game oddities without a counterpart elsewhere. At most they inspire a trait.
 
 ## 5. Traits
 
@@ -192,6 +208,14 @@ Example: Troll × Dragon (weight 0.6) = a large, regenerating, fire-breathing br
 | Code (types, validation, derived pools, hybrid, adapter) | `packages/engine/src/bestiary.ts` |
 | Tests | `packages/engine/test/bestiary.test.ts` |
 | Image prompts | `docs/bestiary-prompts.md`, generated by `packages/engine/scripts/prompts.ts` |
+| Dutch names for the app (species and attacks) | `packages/engine/content/bestiary/names-nl.json`, `attacks-nl.json` |
+| In the app: carousel groups, images, Dutch names | `packages/app/src/bestiarium.ts` |
+
+### 10.1 In the app (14 December 2026)
+
+Every species is a monster in the carousel under the key `b-<id>` (so `b-troll` next to the original `trol`), with `bestiarium: <id>` so the loot lists (docs/loot.md) know what it drops. The carousel has tabs: **Heldenbord** (the original monsters), **Dieren**, **Volken**, **Beesten**, **Ondoden**, **Feeën**, **Geesten en bouwsels**, **Hemel en hel**; within a tab the cards are sorted by level and scroll sideways in one row.
+
+Images: if `img/wezen/<id>.webp` exists it is used; otherwise one of the shared silhouettes (warrior, witch, owl, troll) with a tint per nature (gold celestial, blood fiend, shadow undead, fire, ice, stone, poison, forest) and a size per `size`.
 
 ## 11. Prior art (researched 13 December 2026)
 
@@ -222,6 +246,6 @@ Every species gets one **base image**: a full-body creature in one shared art st
 ## 13. Next steps (to discuss)
 
 - Grow the catalogue in batches per domain (sea creatures, science-fiction aliens, LEGO and toy worlds, more undead and fey), each batch with its merge notes.
-- Show the bestiary in the monster carousel (CLAUDE.md §5.12), and let "Looks like…" choose from it.
+- Let "Looks like…" (photo monsters) choose from the bestiary, with search by name and alias.
 - A hybrid screen for the son: two species cards, a slider for the weight, tap traits on or off.
 - Replace the filler formulas once the real rules (engine.md §3.2) are decided.
