@@ -9,7 +9,7 @@ import {
   WAKKER_LEVEN, beginGevecht, eindeGevecht, gewonnen, telSoort, verloren, waarde, wapen, wapenSchade, zin, zoek,
 } from "@heldenbord/engine";
 import { Balk, VBalk, initialen, opVel, oud, st } from "./beelden.tsx";
-import { Beeld, wapenBeeld } from "./beeld/index.ts";
+import { Beeld, portret, wapenBeeld } from "./beeld/index.ts";
 import { content as c, sessie } from "./sessie.ts";
 import { Carrousel, Groei, Logboek, Rugzak, Spelleider } from "./panelen.tsx";
 import { ZwaarteLabel, useInschatting } from "./zwaarte.tsx";
@@ -236,7 +236,7 @@ export function App() {
             data-doel={m.id} onClick={(e) => { e.stopPropagation(); if (!opDoel(m) && dood) return; }}>
             {!dood && <span class="intentie"><Beeld r={intentie(c, m) === "aanval" ? wapenBeeld(m) : c.acties[intentie(c, m)]!.beeld} op="donker" kleur="#fbeee2" w={18} dik={2.6} /> {intentieTekst(s, m)}</span>}
             <div class="beeld" style={{ background: "radial-gradient(ellipse at 50% 30%,#5a2a1e,#1a100c)", overflow: "hidden" }}>
-              <Beeld r={m.beeld} standaard="wezen/trol" w={150} h={146} />
+              <Beeld r={portret(m)} standaard="wezen/trol" w={150} h={146} />
             </div>
             <p class="naam">{m.naam}</p>
             <div class="rij"><Balk nu={m.nu.leven} max={max} verlies={verlies(m, "leven")} w={118} /><span class="getal">{m.nu.leven}/{max}</span></div>
@@ -285,7 +285,7 @@ export function App() {
     <>
       <div class={`portret2 ${kiesbaar(held) ? "kiesbaar" : ""} ${levend(held) ? "" : "vaag"}`} style={st(32, 446, 190, 250)} data-doel={held.id}
         onClick={(e) => { e.stopPropagation(); if (!opDoel(held)) { setPaneelHeld(held.id); setPaneel("rugzak"); } }}>
-        <Beeld r={held.beeld} standaard="wezen/trol" w={190} h={250} gloed="rgba(240,198,118,.35)" />
+        <Beeld r={portret(held)} standaard="wezen/trol" w={190} h={250} gloed="rgba(240,198,118,.35)" />
         {!levend(held) && <span class="stempel klein">Verslagen</span>}
         <Zwevend naam={held.naam} />
       </div>
@@ -298,7 +298,7 @@ export function App() {
       {vrienden.slice(0, 3).map((v, i) => (
         <div key={v.id} class={`lijst kp vriend ${kiesbaar(v) ? "kiesbaar" : ""} ${levend(v) ? "" : "vaag"}`} style={st(290, 446 + i * 112, 96, 102)} data-doel={v.id}
           onClick={(e) => { e.stopPropagation(); if (!opDoel(v)) { setPaneelHeld(v.id); setPaneel("rugzak"); } }}>
-          <Beeld r={v.beeld} standaard="wezen/trol" w={92} h={66} gloed="rgba(240,198,118,.2)" />
+          <Beeld r={portret(v)} standaard="wezen/trol" w={92} h={66} gloed="rgba(240,198,118,.2)" />
           <p class="letter" style={{ fontSize: "14px" }}>{v.naam}</p>
           <div style={{ width: "80px" }}><Balk nu={v.nu.leven} max={waarde(v, "leven", c)} verlies={verlies(v, "leven")} /></div>
           {v.fx.some((a) => isSlecht(a.fx)) && <span class="mini-med">{c.effecten[v.fx.find((a) => isSlecht(a.fx))!.fx]!.naam}</span>}
@@ -349,7 +349,7 @@ export function App() {
 
   const monsterPaneel = monsterNu && (
     <div class="lijst rood monsterbeurt" style={st(32, 446, 980, 330)} onClick={(e) => { e.stopPropagation(); if (!sessie.netTerug) speelMonster(); }}>
-      <div class="mb-beeld"><Beeld r={monsterNu.beeld} standaard="wezen/trol" w={180} h={210} /></div>
+      <div class="mb-beeld"><Beeld r={portret(monsterNu)} standaard="wezen/trol" w={180} h={210} /></div>
       <p class="disp mb-kop">{monsterNu.naam} is aan de beurt</p>
       <p class="mb-tekst">{monsterZin(s, monsterNu)}</p>
       {sessie.netTerug
@@ -361,7 +361,7 @@ export function App() {
   // alle helden verslagen: het gevecht is voorbij. Niemand gaat dood (CLAUDE.md §2).
   const verlorenPaneel = (
     <div class="lijst rood monsterbeurt verloren" style={st(32, 446, 980, 330)} onClick={(e) => e.stopPropagation()}>
-      <div class="mb-beeld"><Beeld r={held.beeld} standaard="wezen/trol" w={180} h={210} vul="#2a2420" /></div>
+      <div class="mb-beeld"><Beeld r={portret(held)} standaard="wezen/trol" w={180} h={210} vul="#2a2420" /></div>
       <p class="disp mb-kop">De helden zijn verslagen</p>
       <p class="mb-tekst">Niemand gaat dood. De monsters trekken zich terug en de helden worden wakker met {WAKKER_LEVEN} leven; buit, goud en XP houden ze. In het kamp kunnen ze daarna rusten.</p>
       <div class="mb-knoppen">

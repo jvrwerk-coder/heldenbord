@@ -7,7 +7,7 @@ import {
 } from "@heldenbord/engine";
 import { Balk, opVel, oud, st } from "./beelden.tsx";
 import { NAAM_ZWAARTE, ZwaarteLabel, useInschatting } from "./zwaarte.tsx";
-import { Beeld, isFles } from "./beeld/index.ts";
+import { Beeld, isFles, portret } from "./beeld/index.ts";
 import { content as c, sessie } from "./sessie.ts";
 import { GROEPEN } from "./bestiarium.ts";
 import { doe, meld } from "./App.tsx";
@@ -134,7 +134,7 @@ export function Rugzak({ heldId, sluit, gooi }: { heldId: string; sluit: () => v
       <p class="disp pkop">{w.naam}</p>
       <p class="psub">● {s.goud} goud van de groep</p>
       {/* poppetje met draagplekken */}
-      <div class="abs" style={st(140, 236, 170, 210)}><Beeld r={w.beeld} standaard="wezen/trol" w={170} h={210} gloed="rgba(240,198,118,.18)" /></div>
+      <div class="abs" style={st(140, 236, 170, 210)}><Beeld r={portret(w)} standaard="wezen/trol" w={170} h={210} gloed="rgba(240,198,118,.18)" /></div>
       {(Object.keys(SLOTPLEK) as Slot[]).map((slot) => {
         const [x, y, label] = SLOTPLEK[slot];
         const item = w.slots[slot];
@@ -186,7 +186,7 @@ export function Rugzak({ heldId, sluit, gooi }: { heldId: string; sluit: () => v
       <p class="abs letter" style={st(X0, 534)}>geven aan · of tik om zijn rugzak te zien</p>
       {vrienden.map((v, i) => (
         <div key={v.id} class="lijst rond ik geef knop" data-drop={`held:${v.id}`} style={st(X0 + i * 112, 560, 80, 80)} onClick={() => { setWie(v.id); setKeuze(null); }}>
-          <Beeld r={v.beeld} standaard="wezen/trol" w={60} h={60} gloed="rgba(0,0,0,0)" vul="#3a3027" />
+          <Beeld r={portret(v)} standaard="wezen/trol" w={60} h={60} gloed="rgba(0,0,0,0)" vul="#3a3027" />
           <span class="geefnaam">{v.naam}</span>
         </div>
       ))}

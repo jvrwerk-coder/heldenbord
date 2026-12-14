@@ -5,7 +5,7 @@
  */
 import { type Wezen, eindeGevecht, rust, waarde } from "@heldenbord/engine";
 import { Balk, st } from "./beelden.tsx";
-import { Beeld } from "./beeld/index.ts";
+import { Beeld, portret } from "./beeld/index.ts";
 import { content as c, sessie } from "./sessie.ts";
 import { doe } from "./App.tsx";
 
@@ -50,7 +50,7 @@ function Lid({ w, open }: { w: Wezen; open: Open }) {
   const talent = (w.open ?? 0) > 0;
   return (
     <div class={`lijst kamp-lid knop ${talent ? "goud gloei" : ""}`} onClick={() => open(w.id, talent ? "groei" : "rugzak")}>
-      <Beeld r={w.beeld} standaard="wezen/trol" w={110} h={96} gloed="rgba(240,198,118,.2)" />
+      <Beeld r={portret(w)} standaard="wezen/trol" w={110} h={96} gloed="rgba(240,198,118,.2)" />
       <p class="letter naam">{w.naam}{w.niveau ? <small> niv. {w.niveau}</small> : null}</p>
       <div class="rij"><Balk nu={w.nu.leven} max={max} w={108} /><span class="getal">{w.nu.leven}/{max}</span></div>
       {mmax > 0 && <div class="rij"><Balk nu={w.nu.mana} max={mmax} soort="mana" w={108} /><span class="getal">{w.nu.mana}/{mmax}</span></div>}

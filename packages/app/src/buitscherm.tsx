@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { isHeld, raapOp, verdeelGrond, vrijeVakken } from "@heldenbord/engine";
 import { opVel, st } from "./beelden.tsx";
-import { Beeld } from "./beeld/index.ts";
+import { Beeld, portret } from "./beeld/index.ts";
 import { content as c, sessie } from "./sessie.ts";
 import { doe } from "./App.tsx";
 
@@ -73,7 +73,7 @@ export function Buitscherm({ sluit }: { sluit: () => void }) {
       <div class="buit-helden" style={st(560, 54, 640, 96)}>
         {helden.map((h) => (
           <div key={h.id} data-held={h.id} class={`buit-held knop ${h.id === wie?.id ? "gekozen" : ""} ${sleep?.bezig && sleep.doel === h.id ? "doel" : ""}`} onClick={() => setWie(h.id)}>
-            <span class="lijst rond ik"><Beeld r={h.beeld} standaard="wezen/trol" w={56} h={56} gloed="rgba(0,0,0,0)" vul="#3a3027" /></span>
+            <span class="lijst rond ik"><Beeld r={portret(h)} standaard="wezen/trol" w={56} h={56} gloed="rgba(0,0,0,0)" vul="#3a3027" /></span>
             <span class="buit-held-naam">{h.naam}</span>
             <span class="buit-held-vrij">{vrijeVakken(h, c)} vrij</span>
           </div>

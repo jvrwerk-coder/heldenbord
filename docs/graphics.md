@@ -49,6 +49,8 @@ Zo dragen nu **28 basisbeelden 71 dingen** (helden, monsters, voorwerpen, acties
 
 Eén bestand neerzetten verbetert dus alles wat op dat basisbeeld leunt, mét de varianten: `wezen/trol.webp` maakt in één keer Trol, Goblin (klein, groen) en Bergreus (groot, grijs) mooi. Sfeer werkt net zo: `sfeer/perkament.webp` wordt de textuur van alle kaarten, `sfeer/tafel.webp` de achtergrond.
 
+**Portretstanden** (gebouwd 15 december 2026). Een wezen toont, als het plaatje er is, een ander portret naar zijn stand: `wezen/<naam>-ko` bij 0 leven, `-gewond` onder een derde van zijn leven, `-groei` zolang er na een nieuw niveau een talent klaarligt. Die volgorde geldt ook als er meer tegelijk waar is. Is er geen plaatje voor de stand (monsters, eigen wezens), dan blijft het gewone portret; de variant (tint, maat, spiegel) blijft altijd. In de code: `portret(w)` in `app/src/beeld/index.ts`.
+
 **Wat eerst maken?** Open de app met `#beelden` achter de URL. Dat overzicht zet de basisbeelden op volgorde van gebruik en laat zien welke al een echt plaatje hebben. Bovenaan staat wat de meeste impact heeft.
 
 **In de code.** Alleen `<Beeld r={…} w={…} />` (`app/src/beeld/Beeld.tsx`) tekent beelden; de rest van de app weet niet of iets een tekening of een plaatje is. De engine kent alleen het veld `beeld` (type `BeeldRef`) en kijkt er nooit naar.

@@ -368,7 +368,7 @@ Ruwe vellen staan in `art/ruw/` (niet in git); `python tools/beeld.py` knipt ze,
 | 4 | 16 toestand-medaillons (`icoon/toestand-*`) | gekoppeld aan de effecten |
 | 5 | drankjes | gekoppeld |
 | 6, 6b, 7 | helden, volken, familiars | helden en uil gekoppeld |
-| 6-groei, 6-gewond, 6-ko, 7-ko | helden bij niveau omhoog (stralend, met gloed), gewond, bewusteloos; familiars bewusteloos (`wezen/<naam>-groei`, `-gewond`, `-ko`) | **nog niet**: de app kent nog geen portretstanden |
+| 6-groei, 6-gewond, 6-ko, 7-ko | helden bij niveau omhoog (stralend, met gloed), gewond, bewusteloos; familiars bewusteloos (`wezen/<naam>-groei`, `-gewond`, `-ko`) | gekoppeld: `-ko` bij 0 leven, `-gewond` onder 1/3 leven, `-groei` zolang een talent klaarligt |
 | 8 – 11b | monsters | gekoppeld via het bestiarium |
 | 12 (5 vellen) | 80 sigils, 10 scholen × 8 (`icoon/sigil-<school>-<spreuk>`), inkt | **nog niet**: de grimoire is er nog niet |
 | 13 | 81 uitrustingsvarianten in oplopende pracht (`icoon/zwaard-1` … `buidel-8`) | **nog niet** |
