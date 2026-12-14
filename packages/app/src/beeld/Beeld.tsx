@@ -30,6 +30,17 @@ export interface BeeldProps {
 
 const STANDAARD_LIJN: Record<Ondergrond, string> = { papier: "#24170c", donker: "#d8cfbf" };
 
+/**
+ * Zachte schaduw onder echte plaatjes (een vleugje ambient occlusion): een strakke donkere rand
+ * vlak onder het beeld plus een wijde zachte. Zo liggen alle AI-beelden op dezelfde manier op de
+ * ondergrond, ook al heeft de generator er zelf geen schaduw in getekend (dat vragen de prompts).
+ * Wezens staan altijd in een donker venster; zij krijgen daarnaast een schaduwplek onder de voeten.
+ */
+const SCHADUW: Record<Ondergrond, string> = {
+  papier: "drop-shadow(0 1px 1px rgba(36,23,12,.45)) drop-shadow(0 3px 5px rgba(36,23,12,.22))",
+  donker: "drop-shadow(0 1px 1px rgba(0,0,0,.75)) drop-shadow(0 4px 7px rgba(0,0,0,.5))",
+};
+
 export function Beeld({ r, w, h = w, op = "papier", kleur, dik = 2.2, gloed, vul = "#14100d", draai = 0, standaard, class: cls }: BeeldProps) {
   const v = variant(r, standaard);
   const t = v.tint ? TINTEN[v.tint] : undefined;
@@ -41,9 +52,13 @@ export function Beeld({ r, w, h = w, op = "papier", kleur, dik = 2.2, gloed, vul
 
   let binnen: preact.ComponentChildren = null;
   if (b.vorm === "plaatje") {
+    const filter = [t?.filter, SCHADUW[wezen ? "donker" : op]].filter(Boolean).join(" ");
     binnen = (
-      <img src={b.url} alt="" draggable={false} class="bld-img"
-        style={{ transform: `scale(${sx}, ${m})`, transformOrigin: wezen ? "50% 100%" : "50% 50%", filter: t?.filter }} />
+      <>
+        {wezen && <span class="bld-grond" style={{ width: `${Math.round(w * 0.6 * m)}px`, height: `${Math.round(w * 0.6 * m * 0.16)}px` }} />}
+        <img src={b.url} alt="" draggable={false} class="bld-img"
+          style={{ transform: `scale(${sx}, ${m})`, transformOrigin: wezen ? "50% 100%" : "50% 50%", filter }} />
+      </>
     );
   } else if (b.vorm === "lijn") {
     const lijn = t ? (op === "papier" ? t.inkt : t.licht) : (kleur ?? STANDAARD_LIJN[op]);
