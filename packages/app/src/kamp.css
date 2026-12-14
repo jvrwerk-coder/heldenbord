@@ -16,3 +16,60 @@
 .kamp-hint { position: absolute; left: 30px; bottom: 16px; font-size: 15px; color: #a59884; font-style: italic; }
 .mb-knoppen .goudknop.rel { position: relative; height: 64px; padding: 0 30px; display: flex; align-items: center; font-size: 22px; }
 .kamp-start { font-size: 21px !important; white-space: nowrap; }
+
+/* ---- het kamp als omgeving (docs/rustscherm.md) ---- */
+/* landschap achter het hele scherm; de mist drijft erover */
+.kamp-land { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.kamp-land-beeld { position: absolute; left: 0; top: 0; width: 1280px; height: 660px; background: center 70% / cover no-repeat; filter: brightness(.82) saturate(.9); animation: kamp-in 1.2s ease-out; }
+.kamp-land.nacht .kamp-land-beeld { filter: brightness(.68) saturate(.72) hue-rotate(8deg); }
+/* boven donkerder (monsters blijven leesbaar), onder vloeit het over in de groepsbalk */
+.kamp-land-waas { position: absolute; inset: 0; background:
+  linear-gradient(180deg, rgba(20,16,13,.55) 0%, rgba(20,16,13,.15) 30%, rgba(20,16,13,0) 55%, rgba(20,16,13,.35) 74%, #14100d 84%); }
+@keyframes kamp-in { from { opacity: 0; } to { opacity: 1; } }
+
+.kamp-scene { position: absolute; inset: 0; pointer-events: none; }
+.kamp-scene > * { pointer-events: auto; }
+.kamp-uitslag { position: absolute; left: 40px; top: 436px; max-width: 760px; font-size: 17px; font-style: italic; color: #cbbfa9; text-shadow: 0 1px 3px #000, 0 0 10px rgba(0,0,0,.9); pointer-events: none !important; }
+
+.kamp-plek { position: absolute; display: flex; align-items: flex-end; justify-content: center; transition: transform .15s ease-out, filter .15s; }
+.kamp-plek img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 6px 8px rgba(0,0,0,.7)); pointer-events: none; }
+.kamp-plek:hover, .kamp-plek:active { transform: translateY(-3px); filter: brightness(1.12); }
+.kamp-land.nacht ~ * .kamp-plek img { filter: brightness(.8) drop-shadow(0 6px 8px rgba(0,0,0,.7)); }
+.kamp-plek-naam { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); white-space: nowrap; font-family: 'IM Fell English SC', serif; font-size: 16px; color: #d4ae6a; text-shadow: 0 1px 2px #000, 0 0 8px #000; pointer-events: none; }
+.kamp-plek-leeg { width: 80%; height: 50%; display: flex; align-items: center; justify-content: center; border: 1px dashed #6b5636; color: #a59884; }
+/* het kampvuur gloeit en flakkert */
+.kamp-gloed { position: absolute; left: 50%; bottom: 8%; width: 170%; height: 120%; transform: translateX(-50%); pointer-events: none;
+  background: radial-gradient(ellipse 50% 45% at 50% 70%, rgba(255,160,70,.28), rgba(255,120,40,.1) 45%, transparent 70%);
+  mix-blend-mode: screen; animation: flakker 2.6s ease-in-out infinite alternate; }
+.kamp-land.nacht ~ * .kamp-gloed { opacity: 1.4; }
+@keyframes flakker { 0% { opacity: .75; } 30% { opacity: 1; } 55% { opacity: .82; } 80% { opacity: .97; } 100% { opacity: .86; } }
+@media (prefers-reduced-motion: reduce) { .kamp-gloed { animation: none; } }
+
+.kamp-buit { position: absolute; display: flex; align-items: flex-end; justify-content: center; }
+.kamp-buit-tal { position: absolute; right: 2px; top: 4px; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; background: #6b4a1c; border: 1px solid #cfa95e; color: #f0dca8; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+
+.kamp-knoppen { position: absolute; right: 32px; top: 662px; display: flex; flex-direction: column; gap: 10px; align-items: stretch; width: 200px; }
+.kamp-knoppen .goudknop.rust { position: relative; right: auto; top: auto; width: auto; height: 62px; font-size: 22px; }
+.kamp-knoppen .lijnknop.omgeving { position: relative; height: 52px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+
+/* de kiezer */
+.omgeving-kiezer { z-index: 20; }
+.ok-kop { position: relative; margin: 92px 36px 10px; font-size: 20px; color: #d4ae6a; }
+.ok-kop + .ok-rij + .ok-kop { margin-top: 22px; }
+.ok-kop small { font-family: Spectral; font-size: 14px; color: #a59884; margin-left: 10px; }
+.ok-rij { display: flex; gap: 12px; padding: 0 36px; flex-wrap: wrap; }
+.ok-land { width: 150px; text-align: center; color: #cbbfa9; font-size: 15px; }
+.ok-land-beeld { height: 64px; border: 1px solid #5a4630; background: #14100d center / cover; margin-bottom: 4px; }
+.ok-land-beeld.geen { background: radial-gradient(ellipse at 50% 60%, #3a3530, #14100d); }
+.ok-land.aan .ok-land-beeld { border: 2px solid #e3c07a; box-shadow: 0 0 10px rgba(227,192,122,.4); }
+.ok-land.aan { color: #f0c676; }
+.ok-plekken { display: grid; grid-template-columns: repeat(9, 92px); gap: 6px 6px; padding: 0 36px; }
+.ok-plek { position: relative; height: 112px; text-align: center; font-size: 13px; color: #a59884; border: 1px solid transparent; border-radius: 3px; }
+.ok-plek img { width: 84px; height: 84px; object-fit: contain; display: block; margin: 0 auto; opacity: .75; }
+.ok-plek.aan { border-color: #cfa95e; background: rgba(207,169,94,.08); color: #f0c676; }
+.ok-plek.aan img { opacity: 1; }
+.ok-nr { position: absolute; right: 4px; top: 4px; width: 22px; height: 22px; border-radius: 11px; background: #cfa95e; color: #24170c; font-style: normal; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.ok-onder { position: absolute; left: 36px; right: 36px; bottom: 30px; display: flex; align-items: center; gap: 10px; }
+.ok-onder .letter { font-size: 20px; color: #d4ae6a; margin-right: 6px; }
+.ok-onder .lijnknop, .ok-onder .goudknop { position: relative; height: 52px; padding: 0 24px; display: flex; align-items: center; font-size: 20px; }
+.ok-verras { margin-left: auto; }

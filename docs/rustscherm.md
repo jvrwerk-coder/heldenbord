@@ -1,4 +1,10 @@
-# Rustscherm: plan (voorstel, 15 december 2026)
+# Rustscherm (gebouwd 15 december 2026)
+
+**Gebouwd:** `packages/app/src/kamp.tsx` + `omgeving.ts`. Landschap achter het hele scherm (mist erover), tot drie plekken op de grondlijn, buit als buidel, rechtsonder **Rusten** en **Omgeving**. De kiezer toont vanzelf alle beelden in `img/sfeer/land-*` en `img/plek/*`; de keuze staat per toestel in localStorage (`heldenbord-omgeving`), los van het spel. Kampvuur = rusten, andere plekken melden "komt later".
+
+---
+
+Het oorspronkelijke plan:
 
 Het kamp tussen de gevechten wordt opnieuw opgebouwd: een **omgeving** in het midden, de **groep als kaarten onderin**, en alles met één tik bereikbaar.
 
