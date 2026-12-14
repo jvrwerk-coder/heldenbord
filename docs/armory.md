@@ -1,6 +1,6 @@
 # The Universal Armory
 
-*Design document — status: proposal for discussion, nothing built yet (14 December 2026).*
+*Design document — agreed 14 December 2026 (§12); first version built in `packages/engine/src/armory.ts`.*
 
 Companion to `docs/bestiary.md`. Same principles, same shape: an English, ruleset-neutral catalogue, plus an adapter that turns its records into Heldenbord items.
 
@@ -274,15 +274,14 @@ Claws, fangs, hide and scales use the same types and materials (Natural family, 
 
 Fits the image layer exactly (CLAUDE.md §6: few images, many variants). One drawing per **type** (≈60) is enough; the material becomes a **tint** (iron → `ijzer`, mithril → `lucht`, dragonbone → `steen`, starmetal → `goud`…; the ten existing tints are enough to start, new ones are one line in `tinten.ts`), the strongest enchantment a **sign** on top (`teken: icoon/vuur`), rarity a **frame colour** on the card, and quality maybe a few scratches or a gleam. A Frost Mithril Longsword is then the longsword drawing, tinted light blue-white with a frost sign, without a single new image.
 
-## 12. Open questions
+## 12. Decisions (14 December 2026)
 
-1. **Armour slots in Heldenbord.** Today a hero has 4 slots: weapon, body, other hand, jewellery. The armory has head, torso, hands, legs, feet, shield, cloak, ring, amulet. Options:
-   - **a.** Heldenbord keeps 4 slots; the adapter folds head, hands, legs and feet into "body" pieces (only one worn at a time). Simple, but sets mean little.
-   - **b.** Heldenbord gets more slots (MM7 has helmet, armour, cloak, gloves, boots, belt, amulet, two rings): sets become meaningful, the hero sheet gets a paper-doll. More to keep track of at the table.
-   - **c.** In between: weapon, other hand, head, body, feet, jewellery (6).
-2. **Two enchantments on Common?** The table says Common carries none. Some worlds have small charms on ordinary gear; fine to keep it strict?
-3. **Where it lives.** Proposal, mirroring the bestiary: `packages/engine/content/armory/` (`types.json`, `materials.json`, `qualities.json`, `enchantments.json`, `rarities.json`, `legendary.json`, `sets.json`, `names-nl.json`) and `packages/engine/src/armory.ts` (derive, name, generate, toHeldenbord), with tests. The current 21 hand-made items stay; they can later be rewritten as armory items.
-4. **Invulscherm.** CLAUDE.md §13 wants items to be makeable by the son. The six-axis model makes that a form of six pickers plus a name field; build it after the catalogue?
+1. **Six equipment slots in Heldenbord** (option c): `wapen`, `hand` (other hand), `hoofd`, `lichaam`, `voeten`, `sieraad`. The adapter folds the finer armory slots onto them: head → `hoofd`; torso, hands and cloak → `lichaam`; legs and feet → `voeten`; shield → `hand`; ring and amulet → `sieraad`. The armory itself keeps its fine slots, so sets still count pieces per fine slot.
+2. **Common items may carry one small enchantment** (power 1). They keep their standard name with an "of" phrase: *Iron Dagger of Fire*. Uncommon and up get an enchanted name (§7.2).
+3. **Where it lives:** in the project, next to the bestiary: `packages/engine/content/armory/*.json` and `packages/engine/src/armory.ts`, with tests in `packages/engine/test/armory.test.ts`.
+4. **Invulscherm:** not now.
+
+**Honest limits of the adapter.** Heldenbord's rules know stats (defence, health, mana, speed, damage reduction) but not damage types or on-hit effects. Enchantments that only change stats (Sharpness, Warding, Fortitude, Clarity, Swiftness, Magic Resistance as damage reduction) work at the table at once. Elemental and on-hit enchantments (Fire, Frost, Lightning, Poison, Soul Drain, elemental resistances, Regeneration, Invisibility) are named on the card but do nothing in Heldenbord yet: the adapter lists them under `notYet`. Making them count is a rules decision for later, not something the adapter decides.
 
 ## 13. Next steps
 

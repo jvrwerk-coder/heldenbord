@@ -19,6 +19,8 @@ Een **companion-app voor tafelrollenspel**, voor een gezin dat samen speelt (twe
 - Stijl: **fantasy-spelbord**, donker hout en goud, zoals een videogame-menu (zie het prototype). Monsterbeurten krijgen een rode kaart.
 - Niemand gaat dood: bij 0 hartjes ben je verslagen en word je later weer wakker. Geen gore. Zijn **alle** helden verslagen, dan stopt het gevecht (niemand meer aan de beurt) en kies je "Wakker worden" (monsters van tafel, verslagen helden staan op met 1 leven, buit/goud/XP blijven) of Terug. Ook "Einde gevecht" maakt verslagen helden wakker.
 
+**Universele uitrusting** (besloten 14 december 2026, `docs/armory.md`): wapens en bepantsering bestaan uit zes onafhankelijke keuzes (type, materiaal, kwaliteit, betoveringen, zeldzaamheid; de klasse volgt uit het type), net als het bestiarium een Engelse catalogus die de regels niet kent (`packages/engine/content/armory/`, `src/armory.ts`). Namen: gewoon beschrijvend (*Stalen langzwaard*), betoverd naar de sterkste betovering (*Vlammenkling*), legendarisch altijd een eigen naam. Een gewoon voorwerp mag één kleine betovering hebben. De vertaalstap naar Heldenbord laat betoveringen zonder regel (vuur, vorst, gif, bestendigheden…) zien als "nog zonder regel"; ze laten meetellen is een regelbesluit voor later. Geen invulscherm voor nu.
+
 **Tussen de gevechten: het kamp** (besloten 14 december 2026). Na elk gevecht (gewonnen, verslagen of gestopt via Einde gevecht) komt de groep in het kamp: een venster met de helden (leven, mana, talent kiezen), buit op de grond, en de knop **Rusten** (leven en mana vol, tijdelijke effecten weg). Monsters die je in het kamp op tafel zet staan klaar maar vallen niet aan; de middenlijn toont al de inschatting en de knop **Gevecht beginnen** start het gevecht. Ook events tussen gevechten horen in dit venster.
 - Slimme of grappige oplossingen worden net zo beloond als vechten (knop "Goed idee!").
 - **Indeling: kaartentafel** (besloten 13 december 2026, variant C in `prototype/indeling.html`): monsters als grote kaarten in de bovenhelft met hun intentie erboven, een smalle middenlijn met ronde, goud, beurtvolgorde en "Beurt klaar", en in de onderhelft de held die aan de beurt is met zijn acties als hand kaarten.
@@ -104,7 +106,7 @@ Per beurt: lopen tot je snelheid (aan tafel) + **één actie, vast** (een tweede
 - **Monsters schalen** met het groepsniveau (gemiddelde, afgerond): +2 max hartjes per niveau boven 1, +1 kracht per 2 niveaus. XP-beloning: basis + 2 per niveau boven 1.
 
 ### 5.10 Inventaris
-- **Uitrusting:** wapen, lichaam, andere hand, sieraad. Dragen geeft een blijvend effect met bron `slot:<plek>`; afdoen haalt het weg. Wisselen zet het oude voorwerp in de rugzak.
+- **Uitrusting:** zes plekken (besloten 14 december 2026): wapen, andere hand, hoofd, lichaam, voeten, sieraad. Dragen geeft een blijvend effect met bron `slot:<plek>`; afdoen haalt het weg. Wisselen zet het oude voorwerp in de rugzak.
 - **Rugzak:** het MM7-raster van 40 vakken (8 × 5); voorwerpen hebben een vorm. Past het niet, dan **weigert** de rugzak met een melding.
 - **Voorwerpen:** draagbaar (`slot`), verbruikbaar (`use`, op jezelf) of te gooien (`aim`, op een doelwit).
 - **Goud** is van de hele groep. Kopen voor de prijs, verkopen voor de halve prijs.

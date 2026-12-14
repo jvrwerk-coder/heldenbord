@@ -112,7 +112,7 @@ export interface BeeldVariant {
 }
 
 // ---------- voorwerpen ----------
-export const SLOTS = ["wapen", "lichaam", "hand", "sieraad"] as const;
+export const SLOTS = ["wapen", "hand", "hoofd", "lichaam", "voeten", "sieraad"] as const;
 export type Slot = (typeof SLOTS)[number];
 export interface Wapen {
   id?: string;

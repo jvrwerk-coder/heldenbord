@@ -1,0 +1,66 @@
+{
+ "blade": [
+  "brand",
+  "edge",
+  "fang",
+  "bite",
+  "song"
+ ],
+ "axe": [
+  "cleaver",
+  "bite",
+  "fall"
+ ],
+ "blunt": [
+  "crusher",
+  "fall",
+  "strike",
+  "breaker"
+ ],
+ "polearm": [
+  "reach",
+  "lance",
+  "thorn"
+ ],
+ "ranged": [
+  "string",
+  "wing",
+  "caller",
+  "sting"
+ ],
+ "thrown": [
+  "dart",
+  "sting",
+  "wing"
+ ],
+ "arcane": [
+  "spark",
+  "heart",
+  "eye"
+ ],
+ "natural": [
+  "claw",
+  "fang"
+ ],
+ "armour": [
+  "guard",
+  "ward",
+  "shell",
+  "mail"
+ ],
+ "shield": [
+  "ward",
+  "wall",
+  "bulwark"
+ ],
+ "cloak": [
+  "cloak",
+  "veil",
+  "mantle"
+ ],
+ "jewellery": [
+  "band",
+  "charm",
+  "heart"
+ ]
+}

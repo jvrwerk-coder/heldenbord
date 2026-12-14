@@ -1,0 +1,56 @@
+{
+ "common": {
+  "name": "Common",
+  "maxEnchantments": 1,
+  "budget": 1,
+  "enchantChance": 0.15,
+  "frequency": 60,
+  "naming": "standard",
+  "generated": true
+ },
+ "uncommon": {
+  "name": "Uncommon",
+  "maxEnchantments": 1,
+  "budget": 2,
+  "enchantChance": 1,
+  "frequency": 25,
+  "naming": "enchanted",
+  "generated": true
+ },
+ "rare": {
+  "name": "Rare",
+  "maxEnchantments": 2,
+  "budget": 4,
+  "enchantChance": 1,
+  "frequency": 10,
+  "naming": "enchanted",
+  "generated": true
+ },
+ "epic": {
+  "name": "Epic",
+  "maxEnchantments": 3,
+  "budget": 7,
+  "enchantChance": 1,
+  "frequency": 4,
+  "naming": "enchanted",
+  "generated": true
+ },
+ "legendary": {
+  "name": "Legendary",
+  "maxEnchantments": 4,
+  "budget": 10,
+  "enchantChance": 1,
+  "frequency": 0.9,
+  "naming": "unique",
+  "generated": false
+ },
+ "artifact": {
+  "name": "Artifact",
+  "maxEnchantments": 5,
+  "budget": 15,
+  "enchantChance": 1,
+  "frequency": 0.1,
+  "naming": "unique",
+  "generated": false
+ }
+}

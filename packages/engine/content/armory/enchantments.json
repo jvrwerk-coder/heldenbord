@@ -1,0 +1,267 @@
+{
+ "fire": {
+  "name": "Fire",
+  "on": "weapon",
+  "category": "element",
+  "maxPower": 5,
+  "roots": [
+   "Flame",
+   "Ember",
+   "Blaze"
+  ],
+  "text": "Extra fire damage on a hit; may set the target burning.",
+  "element": "fire",
+  "icon": "vlam"
+ },
+ "frost": {
+  "name": "Frost",
+  "on": "weapon",
+  "category": "element",
+  "maxPower": 5,
+  "roots": [
+   "Frost",
+   "Rime",
+   "Winter"
+  ],
+  "text": "Extra frost damage on a hit; may slow or freeze.",
+  "element": "frost",
+  "icon": "ijs"
+ },
+ "lightning": {
+  "name": "Lightning",
+  "on": "weapon",
+  "category": "element",
+  "maxPower": 5,
+  "roots": [
+   "Storm",
+   "Thunder",
+   "Spark"
+  ],
+  "text": "Extra shock damage on a hit; may leap to a second target.",
+  "element": "shock",
+  "icon": "groei"
+ },
+ "poison": {
+  "name": "Poison",
+  "on": "weapon",
+  "category": "body",
+  "maxPower": 5,
+  "roots": [
+   "Venom",
+   "Blight"
+  ],
+  "text": "Poisons the target: damage over time.",
+  "element": "poison",
+  "icon": "blad"
+ },
+ "soul-drain": {
+  "name": "Soul Drain",
+  "on": "weapon",
+  "category": "soul",
+  "maxPower": 5,
+  "roots": [
+   "Soul",
+   "Hollow"
+  ],
+  "text": "Heals the wielder for part of the damage dealt.",
+  "element": "magic",
+  "icon": "edelsteen"
+ },
+ "sharpness": {
+  "name": "Sharpness",
+  "on": "weapon",
+  "category": "utility",
+  "maxPower": 5,
+  "roots": [
+   "Keen",
+   "Razor"
+  ],
+  "text": "More base damage.",
+  "icon": "zwaard",
+  "heldenbord": {
+   "damagePerPower": 0.5
+  }
+ },
+ "swiftness": {
+  "name": "Swiftness",
+  "on": "both",
+  "category": "utility",
+  "maxPower": 5,
+  "roots": [
+   "Swift",
+   "Quick"
+  ],
+  "text": "Faster attacks and movement.",
+  "icon": "groei",
+  "heldenbord": {
+   "mods": [
+    {
+     "stat": "aanvalssnelheid",
+     "op": "add",
+     "perPower": 0.5
+    }
+   ]
+  }
+ },
+ "fire-resistance": {
+  "name": "Fire Resistance",
+  "on": "armour",
+  "category": "element",
+  "maxPower": 5,
+  "roots": [
+   "Ember",
+   "Flame"
+  ],
+  "text": "Less fire damage.",
+  "element": "fire",
+  "icon": "vlam"
+ },
+ "frost-resistance": {
+  "name": "Frost Resistance",
+  "on": "armour",
+  "category": "element",
+  "maxPower": 5,
+  "roots": [
+   "Frost",
+   "Rime"
+  ],
+  "text": "Less frost damage.",
+  "element": "frost",
+  "icon": "ijs"
+ },
+ "shock-resistance": {
+  "name": "Shock Resistance",
+  "on": "armour",
+  "category": "element",
+  "maxPower": 5,
+  "roots": [
+   "Storm",
+   "Thunder"
+  ],
+  "text": "Less shock damage.",
+  "element": "shock",
+  "icon": "groei"
+ },
+ "poison-resistance": {
+  "name": "Poison Resistance",
+  "on": "armour",
+  "category": "body",
+  "maxPower": 5,
+  "roots": [
+   "Venom",
+   "Antidote"
+  ],
+  "text": "Less poison damage; poison wears off sooner.",
+  "element": "poison",
+  "icon": "blad"
+ },
+ "magic-resistance": {
+  "name": "Magic Resistance",
+  "on": "armour",
+  "category": "mind",
+  "maxPower": 5,
+  "roots": [
+   "Rune",
+   "Spell"
+  ],
+  "text": "Less damage and shorter effects from magic.",
+  "element": "magic",
+  "icon": "edelsteen",
+  "heldenbord": {
+   "mods": [
+    {
+     "stat": "reductie",
+     "op": "reduce",
+     "perPower": 0.08
+    }
+   ]
+  }
+ },
+ "regeneration": {
+  "name": "Regeneration",
+  "on": "armour",
+  "category": "body",
+  "maxPower": 5,
+  "roots": [
+   "Life",
+   "Bloom"
+  ],
+  "text": "Heals a little every round.",
+  "icon": "blad"
+ },
+ "invisibility": {
+  "name": "Invisibility",
+  "on": "armour",
+  "category": "utility",
+  "maxPower": 5,
+  "roots": [
+   "Shadow",
+   "Veil"
+  ],
+  "text": "Harder to see and to hit; can hide.",
+  "icon": "mantel"
+ },
+ "fortitude": {
+  "name": "Fortitude",
+  "on": "armour",
+  "category": "body",
+  "maxPower": 5,
+  "roots": [
+   "Stout",
+   "Oak"
+  ],
+  "text": "More health.",
+  "icon": "schild",
+  "heldenbord": {
+   "mods": [
+    {
+     "stat": "leven",
+     "op": "add",
+     "perPower": 1
+    }
+   ]
+  }
+ },
+ "warding": {
+  "name": "Warding",
+  "on": "armour",
+  "category": "utility",
+  "maxPower": 5,
+  "roots": [
+   "Ward",
+   "Bastion"
+  ],
+  "text": "More protection.",
+  "icon": "schild",
+  "heldenbord": {
+   "mods": [
+    {
+     "stat": "verdediging",
+     "op": "add",
+     "perPower": 0.5
+    }
+   ]
+  }
+ },
+ "clarity": {
+  "name": "Clarity",
+  "on": "both",
+  "category": "mind",
+  "maxPower": 5,
+  "roots": [
+   "Star",
+   "Clear"
+  ],
+  "text": "More magicka.",
+  "icon": "edelsteen",
+  "heldenbord": {
+   "mods": [
+    {
+     "stat": "mana",
+     "op": "add",
+     "perPower": 2
+    }
+   ]
+  }
+ }
+}

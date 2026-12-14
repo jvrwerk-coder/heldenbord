@@ -105,6 +105,28 @@
     }
    ]
   },
+  "helm": {
+   "naam": "IJzeren helm",
+   "verborgen": true,
+   "mods": [
+    {
+     "stat": "verdediging",
+     "op": "add",
+     "v": 1
+    }
+   ]
+  },
+  "laarzen": {
+   "naam": "Leren laarzen",
+   "verborgen": true,
+   "mods": [
+    {
+     "stat": "verdediging",
+     "op": "add",
+     "v": 1
+    }
+   ]
+  },
   "schild": {
    "naam": "Schild",
    "verborgen": true,
@@ -384,6 +406,38 @@
    "fx": "malie",
    "prijs": 20,
    "tekst": "+2 verdediging, −1 snelheid"
+  },
+  "helm": {
+   "naam": "IJzeren helm",
+   "beeld": {
+    "van": "icoon/schild",
+    "tint": "ijzer",
+    "maat": 0.8
+   },
+   "vorm": [
+    2,
+    2
+   ],
+   "slot": "hoofd",
+   "fx": "helm",
+   "prijs": 10,
+   "tekst": "+1 verdediging"
+  },
+  "laarzen": {
+   "naam": "Leren laarzen",
+   "beeld": {
+    "van": "icoon/mantel",
+    "tint": "woud",
+    "maat": 0.7
+   },
+   "vorm": [
+    2,
+    2
+   ],
+   "slot": "voeten",
+   "fx": "laarzen",
+   "prijs": 3,
+   "tekst": "+1 verdediging"
   },
   "schild": {
    "naam": "Schild",
@@ -1137,7 +1191,8 @@
     "leven1",
     "leven2",
     "gifpijl",
-    "bijl"
+    "bijl",
+    "helm"
    ],
    "gordel": [
     "leven1",
@@ -1175,7 +1230,8 @@
     "dolk",
     "leven1",
     "leven1",
-    "kikkerrol"
+    "kikkerrol",
+    "laarzen"
    ],
    "gordel": [
     "leven1",

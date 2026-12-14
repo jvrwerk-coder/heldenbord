@@ -1,0 +1,443 @@
+{
+ "types": {
+  "dagger": [
+   "dolk",
+   "de"
+  ],
+  "shortsword": [
+   "kort zwaard",
+   "het"
+  ],
+  "longsword": [
+   "langzwaard",
+   "het"
+  ],
+  "greatsword": [
+   "slagzwaard",
+   "het"
+  ],
+  "sabre": [
+   "sabel",
+   "de"
+  ],
+  "scimitar": [
+   "kromzwaard",
+   "het"
+  ],
+  "rapier": [
+   "rapier",
+   "het"
+  ],
+  "curved-longsword": [
+   "krom langzwaard",
+   "het"
+  ],
+  "hatchet": [
+   "handbijl",
+   "de"
+  ],
+  "battleaxe": [
+   "strijdbijl",
+   "de"
+  ],
+  "greataxe": [
+   "grote bijl",
+   "de"
+  ],
+  "club": [
+   "knots",
+   "de"
+  ],
+  "mace": [
+   "strijdknots",
+   "de"
+  ],
+  "flail": [
+   "vlegel",
+   "de"
+  ],
+  "warhammer": [
+   "strijdhamer",
+   "de"
+  ],
+  "maul": [
+   "moker",
+   "de"
+  ],
+  "quarterstaff": [
+   "staf",
+   "de"
+  ],
+  "spear": [
+   "speer",
+   "de"
+  ],
+  "pike": [
+   "piek",
+   "de"
+  ],
+  "glaive": [
+   "glaive",
+   "de"
+  ],
+  "halberd": [
+   "hellebaard",
+   "de"
+  ],
+  "trident": [
+   "drietand",
+   "de"
+  ],
+  "shortbow": [
+   "korte boog",
+   "de"
+  ],
+  "longbow": [
+   "langboog",
+   "de"
+  ],
+  "crossbow": [
+   "kruisboog",
+   "de"
+  ],
+  "sling": [
+   "slinger",
+   "de"
+  ],
+  "throwing-knife": [
+   "werpmes",
+   "het"
+  ],
+  "javelin": [
+   "werpspeer",
+   "de"
+  ],
+  "throwing-axe": [
+   "werpbijl",
+   "de"
+  ],
+  "wand": [
+   "toverstokje",
+   "het"
+  ],
+  "rod": [
+   "toverroede",
+   "de"
+  ],
+  "orb": [
+   "toverbol",
+   "de"
+  ],
+  "spellbook": [
+   "spreukenboek",
+   "het"
+  ],
+  "claw": [
+   "klauw",
+   "de"
+  ],
+  "fang": [
+   "slagtand",
+   "de"
+  ],
+  "horn": [
+   "hoorn",
+   "de"
+  ],
+  "tail": [
+   "staart",
+   "de"
+  ],
+  "fist": [
+   "vuist",
+   "de"
+  ],
+  "hood": [
+   "kap",
+   "de"
+  ],
+  "cap": [
+   "muts",
+   "de"
+  ],
+  "helmet": [
+   "helm",
+   "de"
+  ],
+  "greathelm": [
+   "topfhelm",
+   "de"
+  ],
+  "circlet": [
+   "diadeem",
+   "de"
+  ],
+  "robe": [
+   "gewaad",
+   "het"
+  ],
+  "tunic": [
+   "tuniek",
+   "de"
+  ],
+  "jerkin": [
+   "harnas",
+   "het"
+  ],
+  "brigandine": [
+   "brigantijn",
+   "de"
+  ],
+  "chainmail": [
+   "maliënkolder",
+   "de"
+  ],
+  "breastplate": [
+   "borstkuras",
+   "het"
+  ],
+  "full-plate": [
+   "plaatharnas",
+   "het"
+  ],
+  "gloves": [
+   "handschoenen",
+   "de"
+  ],
+  "bracers": [
+   "armstukken",
+   "de"
+  ],
+  "gauntlets": [
+   "pantserhandschoenen",
+   "de"
+  ],
+  "leggings": [
+   "beenkappen",
+   "de"
+  ],
+  "greaves": [
+   "scheenplaten",
+   "de"
+  ],
+  "shoes": [
+   "schoenen",
+   "de"
+  ],
+  "boots": [
+   "laarzen",
+   "de"
+  ],
+  "sabatons": [
+   "ijzeren schoenen",
+   "de"
+  ],
+  "buckler": [
+   "vuistschild",
+   "het"
+  ],
+  "round-shield": [
+   "rondschild",
+   "het"
+  ],
+  "kite-shield": [
+   "druppelschild",
+   "het"
+  ],
+  "tower-shield": [
+   "torenschild",
+   "het"
+  ],
+  "cloak": [
+   "mantel",
+   "de"
+  ],
+  "mantle": [
+   "schoudermantel",
+   "de"
+  ],
+  "ring": [
+   "ring",
+   "de"
+  ],
+  "amulet": [
+   "amulet",
+   "de"
+  ],
+  "hide": [
+   "huid",
+   "de"
+  ],
+  "scales": [
+   "schubben",
+   "de"
+  ],
+  "shell": [
+   "schild",
+   "het"
+  ],
+  "bark": [
+   "schors",
+   "de"
+  ],
+  "stone-skin": [
+   "stenen huid",
+   "de"
+  ]
+ },
+ "materials": {
+  "cloth": "linnen",
+  "leather": "leren",
+  "wood": "houten",
+  "bronze": "bronzen",
+  "iron": "ijzeren",
+  "steel": "stalen",
+  "silver": "zilveren",
+  "bone": "benen",
+  "elvenwood": "elfenhouten",
+  "obsidian": "obsidiaan",
+  "mithril": "mithril",
+  "adamantium": "adamantium",
+  "dragonbone": "drakenbenen",
+  "dragonscale": "drakenschubben",
+  "starmetal": "sterrenmetalen",
+  "crystal": "kristallen",
+  "shadowsilk": "schaduwzijden"
+ },
+ "qualities": {
+  "crude": [
+   "ruw",
+   "ruwe"
+  ],
+  "common": [
+   "",
+   ""
+  ],
+  "fine": [
+   "fijn",
+   "fijne"
+  ],
+  "superior": [
+   "voortreffelijk",
+   "voortreffelijke"
+  ],
+  "exquisite": [
+   "verfijnd",
+   "verfijnde"
+  ],
+  "masterwork": [
+   "meesterlijk",
+   "meesterlijke"
+  ]
+ },
+ "enchantments": {
+  "fire": "vuur",
+  "frost": "vorst",
+  "lightning": "bliksem",
+  "poison": "gif",
+  "soul-drain": "zielenroof",
+  "sharpness": "scherpte",
+  "swiftness": "snelheid",
+  "fire-resistance": "vuurbestendigheid",
+  "frost-resistance": "vorstbestendigheid",
+  "shock-resistance": "bliksembestendigheid",
+  "poison-resistance": "gifbestendigheid",
+  "magic-resistance": "magiebestendigheid",
+  "regeneration": "herstel",
+  "invisibility": "onzichtbaarheid",
+  "fortitude": "taaiheid",
+  "warding": "bescherming",
+  "clarity": "helderheid"
+ },
+ "roots": {
+  "Flame": "Vlammen",
+  "Ember": "Gloed",
+  "Blaze": "Laaien",
+  "Frost": "Vorst",
+  "Rime": "Rijp",
+  "Winter": "Winter",
+  "Storm": "Storm",
+  "Thunder": "Donder",
+  "Spark": "Vonk",
+  "Venom": "Gif",
+  "Blight": "Pest",
+  "Soul": "Ziel",
+  "Hollow": "Hol",
+  "Keen": "Scherp",
+  "Razor": "Scheer",
+  "Swift": "Snel",
+  "Quick": "Vlug",
+  "Antidote": "Tegengif",
+  "Rune": "Runen",
+  "Spell": "Spreuk",
+  "Life": "Levens",
+  "Bloom": "Bloei",
+  "Shadow": "Schaduw",
+  "Veil": "Sluier",
+  "Stout": "Taai",
+  "Oak": "Eiken",
+  "Ward": "Weer",
+  "Bastion": "Burcht",
+  "Star": "Sterren",
+  "Clear": "Helder"
+ },
+ "suffixes": {
+  "brand": "kling",
+  "edge": "snede",
+  "fang": "tand",
+  "bite": "beet",
+  "song": "zang",
+  "cleaver": "klieving",
+  "fall": "val",
+  "crusher": "breker",
+  "strike": "slag",
+  "breaker": "breker",
+  "reach": "reik",
+  "lance": "lans",
+  "thorn": "doorn",
+  "string": "pees",
+  "wing": "vleugel",
+  "caller": "roeper",
+  "sting": "angel",
+  "dart": "schicht",
+  "spark": "vonk",
+  "heart": "hart",
+  "eye": "oog",
+  "claw": "klauw",
+  "guard": "hoede",
+  "ward": "wacht",
+  "shell": "schaal",
+  "mail": "maliën",
+  "wall": "muur",
+  "bulwark": "bolwerk",
+  "cloak": "mantel",
+  "veil": "sluier",
+  "mantle": "mantel",
+  "band": "band",
+  "charm": "bedel"
+ },
+ "classes": {
+  "one-handed": "eenhandig",
+  "two-handed": "tweehandig",
+  "dual-wield": "voor twee handen tegelijk",
+  "ranged": "op afstand",
+  "thrown": "werpwapen",
+  "focus": "toverfocus",
+  "natural": "natuurlijk",
+  "clothing": "kleding",
+  "light": "licht",
+  "medium": "middelzwaar",
+  "heavy": "zwaar",
+  "jewellery": "sieraad"
+ },
+ "rarities": {
+  "common": "gewoon",
+  "uncommon": "ongewoon",
+  "rare": "zeldzaam",
+  "epic": "episch",
+  "legendary": "legendarisch",
+  "artifact": "artefact"
+ },
+ "of": "van",
+ "and": "en"
+}

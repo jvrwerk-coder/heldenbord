@@ -18,8 +18,12 @@ function Sluit({ sluit }: { sluit: () => void }) {
 // ================================================================ rugzak
 const CEL = 86;
 const X0 = 470, Y0 = 92;
+/** zes draagplekken rond het poppetje (docs/armory.md §12): hoofd boven, voeten onder */
 const SLOTPLEK: Record<Slot, [number, number, string]> = {
-  wapen: [56, 180, "wapen"], hand: [326, 180, "andere hand"], lichaam: [56, 340, "lichaam"], sieraad: [326, 340, "sieraad"],
+  hoofd: [187, 146, "hoofd"],
+  wapen: [56, 196, "wapen"], hand: [326, 196, "andere hand"],
+  lichaam: [56, 340, "lichaam"], sieraad: [326, 340, "sieraad"],
+  voeten: [187, 462, "voeten"],
 };
 
 /** wat er in de rugzak gekozen is: een stuk in het raster, een draagplek of een gordelvak */
@@ -128,7 +132,7 @@ export function Rugzak({ heldId, sluit, gooi }: { heldId: string; sluit: () => v
       <p class="disp pkop">{w.naam}</p>
       <p class="psub">● {s.goud} goud van de groep</p>
       {/* poppetje met draagplekken */}
-      <div class="abs" style={st(140, 250, 170, 210)}><Beeld r={w.beeld} standaard="wezen/trol" w={170} h={210} gloed="rgba(240,198,118,.18)" /></div>
+      <div class="abs" style={st(140, 236, 170, 210)}><Beeld r={w.beeld} standaard="wezen/trol" w={170} h={210} gloed="rgba(240,198,118,.18)" /></div>
       {(Object.keys(SLOTPLEK) as Slot[]).map((slot) => {
         const [x, y, label] = SLOTPLEK[slot];
         const item = w.slots[slot];

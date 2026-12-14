@@ -1,0 +1,165 @@
+{
+ "dawn-regalia": {
+  "name": "Dawn Regalia",
+  "nl": "Dageraadsornaat",
+  "pieces": [
+   {
+    "item": "sunwake"
+   },
+   {
+    "item": "dawnhelm"
+   },
+   {
+    "item": "dawnplate"
+   }
+  ],
+  "bonuses": {
+   "2": [
+    {
+     "enchantment": "fortitude",
+     "power": 2
+    }
+   ],
+   "3": [
+    {
+     "enchantment": "fire-resistance",
+     "power": 5,
+     "text": "Immune to burning."
+    }
+   ]
+  }
+ },
+ "full-dragonscale": {
+  "name": "Full Dragonscale",
+  "nl": "Volledig drakenschub",
+  "pieces": [
+   {
+    "slot": "head",
+    "match": {
+     "material": "dragonscale"
+    }
+   },
+   {
+    "slot": "torso",
+    "match": {
+     "material": "dragonscale"
+    }
+   },
+   {
+    "slot": "hands",
+    "match": {
+     "material": "dragonscale"
+    }
+   },
+   {
+    "slot": "legs",
+    "match": {
+     "material": "dragonscale"
+    }
+   },
+   {
+    "slot": "feet",
+    "match": {
+     "material": "dragonscale"
+    }
+   }
+  ],
+  "bonuses": {
+   "2": [
+    {
+     "enchantment": "warding",
+     "power": 1
+    }
+   ],
+   "3": [
+    {
+     "enchantment": "fire-resistance",
+     "power": 2
+    }
+   ],
+   "5": [
+    {
+     "enchantment": "fortitude",
+     "power": 3
+    }
+   ]
+  }
+ },
+ "emberguard": {
+  "name": "Emberguard",
+  "nl": "Gloedhoede",
+  "pieces": [
+   {
+    "slot": "head",
+    "match": {
+     "enchantment": "fire-resistance"
+    }
+   },
+   {
+    "slot": "torso",
+    "match": {
+     "enchantment": "fire-resistance"
+    }
+   },
+   {
+    "slot": "hands",
+    "match": {
+     "enchantment": "fire-resistance"
+    }
+   }
+  ],
+  "bonuses": {
+   "2": [
+    {
+     "enchantment": "fire-resistance",
+     "power": 1
+    }
+   ],
+   "3": [
+    {
+     "enchantment": "fire-resistance",
+     "power": 2,
+     "text": "Immune to burning."
+    }
+   ]
+  }
+ },
+ "shadow-walker": {
+  "name": "Shadow Walker",
+  "nl": "Schaduwloper",
+  "pieces": [
+   {
+    "slot": "cloak",
+    "match": {
+     "material": "shadowsilk"
+    }
+   },
+   {
+    "slot": "feet",
+    "match": {
+     "enchantment": "invisibility"
+    }
+   },
+   {
+    "slot": "hands",
+    "match": {
+     "enchantment": "swiftness"
+    }
+   }
+  ],
+  "bonuses": {
+   "2": [
+    {
+     "enchantment": "swiftness",
+     "power": 1
+    }
+   ],
+   "3": [
+    {
+     "enchantment": "invisibility",
+     "power": 2
+    }
+   ]
+  }
+ }
+}

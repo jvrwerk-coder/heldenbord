@@ -1,0 +1,1627 @@
+{
+ "dagger": {
+  "name": "Dagger",
+  "kind": "weapon",
+  "family": "blade",
+  "classes": [
+   "one-handed",
+   "dual-wield",
+   "thrown"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic"
+  ],
+  "damage": 4,
+  "speed": 1.5,
+  "reach": 0.5,
+  "weight": 2,
+  "value": 10,
+  "size": [
+   1,
+   2
+  ],
+  "icon": "zwaard",
+  "iconScale": 0.72
+ },
+ "shortsword": {
+  "name": "Shortsword",
+  "kind": "weapon",
+  "family": "blade",
+  "classes": [
+   "one-handed",
+   "dual-wield"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic"
+  ],
+  "damage": 7,
+  "speed": 1.25,
+  "reach": 0.8,
+  "weight": 6,
+  "value": 20,
+  "size": [
+   1,
+   2
+  ],
+  "icon": "zwaard",
+  "iconScale": 0.85
+ },
+ "longsword": {
+  "name": "Longsword",
+  "kind": "weapon",
+  "family": "blade",
+  "classes": [
+   "one-handed",
+   "two-handed"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic"
+  ],
+  "damage": 9,
+  "speed": 1.0,
+  "reach": 1.0,
+  "weight": 10,
+  "value": 30,
+  "size": [
+   1,
+   3
+  ],
+  "icon": "zwaard"
+ },
+ "greatsword": {
+  "name": "Greatsword",
+  "kind": "weapon",
+  "family": "blade",
+  "classes": [
+   "two-handed"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic"
+  ],
+  "damage": 15,
+  "speed": 0.75,
+  "reach": 1.3,
+  "weight": 18,
+  "value": 50,
+  "size": [
+   1,
+   4
+  ],
+  "icon": "zwaard",
+  "iconScale": 1.15
+ },
+ "sabre": {
+  "name": "Sabre",
+  "kind": "weapon",
+  "family": "blade",
+  "classes": [
+   "one-handed"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic"
+  ],
+  "damage": 8,
+  "speed": 1.1,
+  "reach": 0.9,
+  "weight": 8,
+  "value": 28,
+  "size": [
+   1,
+   3
+  ],
+  "icon": "zwaard",
+  "iconMirror": true
+ },
+ "scimitar": {
+  "name": "Scimitar",
+  "kind": "weapon",
+  "family": "blade",
+  "classes": [
+   "one-handed",
+   "dual-wield"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic"
+  ],
+  "damage": 8,
+  "speed": 1.1,
+  "reach": 0.9,
+  "weight": 8,
+  "value": 28,
+  "size": [
+   1,
+   3
+  ],
+  "icon": "zwaard",
+  "iconScale": 0.95,
+  "iconMirror": true
+ },
+ "rapier": {
+  "name": "Rapier",
+  "kind": "weapon",
+  "family": "blade",
+  "classes": [
+   "one-handed"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic"
+  ],
+  "damage": 6,
+  "speed": 1.35,
+  "reach": 1.1,
+  "weight": 5,
+  "value": 35,
+  "size": [
+   1,
+   3
+  ],
+  "icon": "zwaard",
+  "iconScale": 0.9
+ },
+ "curved-longsword": {
+  "name": "Curved Longsword",
+  "kind": "weapon",
+  "family": "blade",
+  "classes": [
+   "two-handed",
+   "one-handed"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic"
+  ],
+  "damage": 10,
+  "speed": 1.1,
+  "reach": 1.1,
+  "weight": 8,
+  "value": 60,
+  "size": [
+   1,
+   3
+  ],
+  "icon": "zwaard",
+  "iconMirror": true
+ },
+ "hatchet": {
+  "name": "Hatchet",
+  "kind": "weapon",
+  "family": "axe",
+  "classes": [
+   "one-handed",
+   "dual-wield",
+   "thrown"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic",
+   "wood"
+  ],
+  "damage": 6,
+  "speed": 1.2,
+  "reach": 0.6,
+  "weight": 4,
+  "value": 12,
+  "size": [
+   1,
+   2
+  ],
+  "icon": "zwaard",
+  "iconScale": 0.8
+ },
+ "battleaxe": {
+  "name": "Battleaxe",
+  "kind": "weapon",
+  "family": "axe",
+  "classes": [
+   "two-handed"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic",
+   "wood"
+  ],
+  "damage": 13,
+  "speed": 0.5,
+  "reach": 1.0,
+  "weight": 20,
+  "value": 55,
+  "size": [
+   2,
+   3
+  ],
+  "icon": "zwaard",
+  "iconScale": 1.1
+ },
+ "greataxe": {
+  "name": "Greataxe",
+  "kind": "weapon",
+  "family": "axe",
+  "classes": [
+   "two-handed"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic",
+   "wood"
+  ],
+  "damage": 16,
+  "speed": 0.6,
+  "reach": 1.2,
+  "weight": 24,
+  "value": 70,
+  "size": [
+   2,
+   4
+  ],
+  "icon": "zwaard",
+  "iconScale": 1.2
+ },
+ "club": {
+  "name": "Club",
+  "kind": "weapon",
+  "family": "blunt",
+  "classes": [
+   "one-handed"
+  ],
+  "accepts": [
+   "wood",
+   "bone"
+  ],
+  "damage": 5,
+  "speed": 1.1,
+  "reach": 0.8,
+  "weight": 4,
+  "value": 3,
+  "size": [
+   1,
+   2
+  ],
+  "icon": "staf",
+  "iconScale": 0.7
+ },
+ "mace": {
+  "name": "Mace",
+  "kind": "weapon",
+  "family": "blunt",
+  "classes": [
+   "one-handed"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic",
+   "wood"
+  ],
+  "damage": 8,
+  "speed": 0.9,
+  "reach": 0.9,
+  "weight": 12,
+  "value": 25,
+  "size": [
+   1,
+   3
+  ],
+  "icon": "staf",
+  "iconScale": 0.85
+ },
+ "flail": {
+  "name": "Flail",
+  "kind": "weapon",
+  "family": "blunt",
+  "classes": [
+   "one-handed"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic",
+   "wood"
+  ],
+  "damage": 9,
+  "speed": 0.85,
+  "reach": 1.0,
+  "weight": 12,
+  "value": 30,
+  "size": [
+   1,
+   3
+  ],
+  "icon": "staf",
+  "iconScale": 0.85
+ },
+ "warhammer": {
+  "name": "Warhammer",
+  "kind": "weapon",
+  "family": "blunt",
+  "classes": [
+   "two-handed"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic",
+   "wood"
+  ],
+  "damage": 17,
+  "speed": 0.55,
+  "reach": 1.0,
+  "weight": 26,
+  "value": 70,
+  "size": [
+   2,
+   3
+  ],
+  "icon": "staf",
+  "iconScale": 1.1
+ },
+ "maul": {
+  "name": "Maul",
+  "kind": "weapon",
+  "family": "blunt",
+  "classes": [
+   "two-handed"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic",
+   "wood"
+  ],
+  "damage": 19,
+  "speed": 0.5,
+  "reach": 1.2,
+  "weight": 30,
+  "value": 60,
+  "size": [
+   2,
+   4
+  ],
+  "icon": "staf",
+  "iconScale": 1.2
+ },
+ "quarterstaff": {
+  "name": "Quarterstaff",
+  "kind": "weapon",
+  "family": "blunt",
+  "classes": [
+   "two-handed"
+  ],
+  "accepts": [
+   "wood",
+   "bone",
+   "metal",
+   "exotic"
+  ],
+  "damage": 5,
+  "speed": 1.0,
+  "reach": 1.5,
+  "weight": 4,
+  "value": 8,
+  "size": [
+   1,
+   4
+  ],
+  "icon": "staf"
+ },
+ "spear": {
+  "name": "Spear",
+  "kind": "weapon",
+  "family": "polearm",
+  "classes": [
+   "two-handed",
+   "one-handed",
+   "thrown"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic",
+   "wood"
+  ],
+  "damage": 8,
+  "speed": 1.0,
+  "reach": 2.0,
+  "weight": 6,
+  "value": 15,
+  "size": [
+   1,
+   4
+  ],
+  "icon": "staf"
+ },
+ "pike": {
+  "name": "Pike",
+  "kind": "weapon",
+  "family": "polearm",
+  "classes": [
+   "two-handed"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic",
+   "wood"
+  ],
+  "damage": 10,
+  "speed": 0.7,
+  "reach": 3.5,
+  "weight": 10,
+  "value": 20,
+  "size": [
+   1,
+   5
+  ],
+  "icon": "staf",
+  "iconScale": 1.2
+ },
+ "glaive": {
+  "name": "Glaive",
+  "kind": "weapon",
+  "family": "polearm",
+  "classes": [
+   "two-handed"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic",
+   "wood"
+  ],
+  "damage": 12,
+  "speed": 0.75,
+  "reach": 2.5,
+  "weight": 12,
+  "value": 40,
+  "size": [
+   1,
+   4
+  ],
+  "icon": "staf"
+ },
+ "halberd": {
+  "name": "Halberd",
+  "kind": "weapon",
+  "family": "polearm",
+  "classes": [
+   "two-handed"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic",
+   "wood"
+  ],
+  "damage": 14,
+  "speed": 0.65,
+  "reach": 2.5,
+  "weight": 16,
+  "value": 50,
+  "size": [
+   2,
+   4
+  ],
+  "icon": "staf",
+  "iconScale": 1.1
+ },
+ "trident": {
+  "name": "Trident",
+  "kind": "weapon",
+  "family": "polearm",
+  "classes": [
+   "two-handed",
+   "one-handed",
+   "thrown"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic",
+   "wood"
+  ],
+  "damage": 9,
+  "speed": 0.9,
+  "reach": 1.8,
+  "weight": 8,
+  "value": 35,
+  "size": [
+   1,
+   4
+  ],
+  "icon": "staf"
+ },
+ "shortbow": {
+  "name": "Shortbow",
+  "kind": "weapon",
+  "family": "ranged",
+  "classes": [
+   "ranged"
+  ],
+  "accepts": [
+   "wood",
+   "bone",
+   "exotic"
+  ],
+  "damage": 5,
+  "speed": 1.25,
+  "reach": 0,
+  "weight": 3,
+  "value": 25,
+  "size": [
+   2,
+   3
+  ],
+  "icon": "boog",
+  "range": 40,
+  "iconScale": 0.9
+ },
+ "longbow": {
+  "name": "Longbow",
+  "kind": "weapon",
+  "family": "ranged",
+  "classes": [
+   "ranged"
+  ],
+  "accepts": [
+   "wood",
+   "bone",
+   "exotic"
+  ],
+  "damage": 8,
+  "speed": 1.0,
+  "reach": 0,
+  "weight": 4,
+  "value": 45,
+  "size": [
+   2,
+   4
+  ],
+  "icon": "boog",
+  "range": 60,
+  "iconScale": 1.1
+ },
+ "crossbow": {
+  "name": "Crossbow",
+  "kind": "weapon",
+  "family": "ranged",
+  "classes": [
+   "ranged"
+  ],
+  "accepts": [
+   "wood",
+   "metal",
+   "exotic"
+  ],
+  "damage": 11,
+  "speed": 0.7,
+  "reach": 0,
+  "weight": 8,
+  "value": 60,
+  "size": [
+   2,
+   3
+  ],
+  "icon": "boog",
+  "range": 50
+ },
+ "sling": {
+  "name": "Sling",
+  "kind": "weapon",
+  "family": "ranged",
+  "classes": [
+   "ranged"
+  ],
+  "accepts": [
+   "hide",
+   "cloth"
+  ],
+  "damage": 3,
+  "speed": 1.2,
+  "reach": 0,
+  "weight": 0.3,
+  "value": 3,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "rol",
+  "range": 30,
+  "iconScale": 0.7
+ },
+ "throwing-knife": {
+  "name": "Throwing Knife",
+  "kind": "weapon",
+  "family": "thrown",
+  "classes": [
+   "thrown",
+   "dual-wield"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic"
+  ],
+  "damage": 3,
+  "speed": 1.5,
+  "reach": 0,
+  "weight": 0.5,
+  "value": 6,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "zwaard",
+  "range": 15,
+  "iconScale": 0.55
+ },
+ "javelin": {
+  "name": "Javelin",
+  "kind": "weapon",
+  "family": "thrown",
+  "classes": [
+   "thrown"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic",
+   "wood"
+  ],
+  "damage": 7,
+  "speed": 1.0,
+  "reach": 0,
+  "weight": 3,
+  "value": 10,
+  "size": [
+   1,
+   3
+  ],
+  "icon": "staf",
+  "range": 25,
+  "iconScale": 0.9
+ },
+ "throwing-axe": {
+  "name": "Throwing Axe",
+  "kind": "weapon",
+  "family": "thrown",
+  "classes": [
+   "thrown"
+  ],
+  "accepts": [
+   "metal",
+   "bone",
+   "crystal",
+   "exotic",
+   "wood"
+  ],
+  "damage": 6,
+  "speed": 1.1,
+  "reach": 0,
+  "weight": 2,
+  "value": 12,
+  "size": [
+   1,
+   2
+  ],
+  "icon": "zwaard",
+  "range": 15,
+  "iconScale": 0.7
+ },
+ "wand": {
+  "name": "Wand",
+  "kind": "weapon",
+  "family": "arcane",
+  "classes": [
+   "focus"
+  ],
+  "accepts": [
+   "wood",
+   "bone",
+   "crystal",
+   "exotic"
+  ],
+  "damage": 2,
+  "speed": 1.2,
+  "reach": 0.3,
+  "weight": 0.5,
+  "value": 30,
+  "size": [
+   1,
+   2
+  ],
+  "icon": "staf",
+  "iconScale": 0.6
+ },
+ "rod": {
+  "name": "Rod",
+  "kind": "weapon",
+  "family": "arcane",
+  "classes": [
+   "focus"
+  ],
+  "accepts": [
+   "metal",
+   "crystal",
+   "exotic"
+  ],
+  "damage": 3,
+  "speed": 1.0,
+  "reach": 0.6,
+  "weight": 2,
+  "value": 40,
+  "size": [
+   1,
+   2
+  ],
+  "icon": "staf",
+  "iconScale": 0.75
+ },
+ "orb": {
+  "name": "Orb",
+  "kind": "weapon",
+  "family": "arcane",
+  "classes": [
+   "focus"
+  ],
+  "accepts": [
+   "crystal",
+   "exotic"
+  ],
+  "damage": 1,
+  "speed": 1.0,
+  "reach": 0,
+  "weight": 2,
+  "value": 50,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "edelsteen"
+ },
+ "spellbook": {
+  "name": "Spellbook",
+  "kind": "weapon",
+  "family": "arcane",
+  "classes": [
+   "focus"
+  ],
+  "accepts": [
+   "cloth",
+   "hide",
+   "exotic"
+  ],
+  "damage": 1,
+  "speed": 1.0,
+  "reach": 0,
+  "weight": 2,
+  "value": 40,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "boek"
+ },
+ "claw": {
+  "name": "Claw",
+  "kind": "weapon",
+  "family": "natural",
+  "classes": [
+   "natural"
+  ],
+  "accepts": [
+   "bone",
+   "exotic"
+  ],
+  "damage": 5,
+  "speed": 1.2,
+  "reach": 0.5,
+  "weight": 0,
+  "value": 0,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "zwaard",
+  "iconScale": 0.6,
+  "natural": true
+ },
+ "fang": {
+  "name": "Fang",
+  "kind": "weapon",
+  "family": "natural",
+  "classes": [
+   "natural"
+  ],
+  "accepts": [
+   "bone",
+   "exotic"
+  ],
+  "damage": 7,
+  "speed": 1.0,
+  "reach": 0.3,
+  "weight": 0,
+  "value": 0,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "zwaard",
+  "iconScale": 0.5,
+  "natural": true
+ },
+ "horn": {
+  "name": "Horn",
+  "kind": "weapon",
+  "family": "natural",
+  "classes": [
+   "natural"
+  ],
+  "accepts": [
+   "bone",
+   "crystal",
+   "exotic"
+  ],
+  "damage": 8,
+  "speed": 0.8,
+  "reach": 0.6,
+  "weight": 0,
+  "value": 0,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "zwaard",
+  "iconScale": 0.6,
+  "natural": true
+ },
+ "tail": {
+  "name": "Tail",
+  "kind": "weapon",
+  "family": "natural",
+  "classes": [
+   "natural"
+  ],
+  "accepts": [
+   "bone",
+   "hide",
+   "exotic"
+  ],
+  "damage": 6,
+  "speed": 0.8,
+  "reach": 1.5,
+  "weight": 0,
+  "value": 0,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "staf",
+  "iconScale": 0.7,
+  "natural": true
+ },
+ "fist": {
+  "name": "Fist",
+  "kind": "weapon",
+  "family": "natural",
+  "classes": [
+   "natural"
+  ],
+  "accepts": [
+   "hide",
+   "bone",
+   "crystal",
+   "exotic"
+  ],
+  "damage": 3,
+  "speed": 1.2,
+  "reach": 0.4,
+  "weight": 0,
+  "value": 0,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "schild",
+  "iconScale": 0.5,
+  "natural": true
+ },
+ "hood": {
+  "name": "Hood",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "head",
+  "minClass": "clothing",
+  "accepts": [
+   "cloth",
+   "hide"
+  ],
+  "rating": 2,
+  "weight": 0.5,
+  "value": 5,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "mantel",
+  "iconScale": 0.7
+ },
+ "cap": {
+  "name": "Cap",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "head",
+  "minClass": "light",
+  "accepts": [
+   "hide",
+   "cloth"
+  ],
+  "rating": 5,
+  "weight": 1,
+  "value": 10,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "schild",
+  "iconScale": 0.7
+ },
+ "helmet": {
+  "name": "Helmet",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "head",
+  "minClass": "light",
+  "accepts": [
+   "metal",
+   "bone",
+   "hide"
+  ],
+  "rating": 10,
+  "weight": 4,
+  "value": 30,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "schild",
+  "iconScale": 0.8
+ },
+ "greathelm": {
+  "name": "Greathelm",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "head",
+  "minClass": "heavy",
+  "accepts": [
+   "metal",
+   "bone"
+  ],
+  "rating": 15,
+  "weight": 7,
+  "value": 50,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "schild",
+  "iconScale": 0.9
+ },
+ "circlet": {
+  "name": "Circlet",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "head",
+  "minClass": "clothing",
+  "accepts": [
+   "metal",
+   "crystal",
+   "exotic"
+  ],
+  "rating": 1,
+  "weight": 0.3,
+  "value": 40,
+  "size": [
+   2,
+   1
+  ],
+  "icon": "ring",
+  "iconScale": 0.8
+ },
+ "robe": {
+  "name": "Robe",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "torso",
+  "minClass": "clothing",
+  "accepts": [
+   "cloth",
+   "exotic"
+  ],
+  "rating": 3,
+  "weight": 2,
+  "value": 15,
+  "size": [
+   2,
+   3
+  ],
+  "icon": "mantel"
+ },
+ "tunic": {
+  "name": "Tunic",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "torso",
+  "minClass": "clothing",
+  "accepts": [
+   "cloth",
+   "hide"
+  ],
+  "rating": 2,
+  "weight": 1.5,
+  "value": 6,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "mantel",
+  "iconScale": 0.9
+ },
+ "jerkin": {
+  "name": "Jerkin",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "torso",
+  "minClass": "light",
+  "accepts": [
+   "hide"
+  ],
+  "rating": 10,
+  "weight": 6,
+  "value": 25,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "mantel"
+ },
+ "brigandine": {
+  "name": "Brigandine",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "torso",
+  "minClass": "medium",
+  "accepts": [
+   "hide",
+   "metal"
+  ],
+  "rating": 16,
+  "weight": 14,
+  "value": 60,
+  "size": [
+   2,
+   3
+  ],
+  "icon": "mantel",
+  "iconScale": 1.05
+ },
+ "chainmail": {
+  "name": "Chainmail",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "torso",
+  "minClass": "medium",
+  "accepts": [
+   "metal"
+  ],
+  "rating": 18,
+  "weight": 18,
+  "value": 70,
+  "size": [
+   2,
+   3
+  ],
+  "icon": "mantel",
+  "iconScale": 1.1
+ },
+ "breastplate": {
+  "name": "Breastplate",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "torso",
+  "minClass": "heavy",
+  "accepts": [
+   "metal",
+   "bone"
+  ],
+  "rating": 22,
+  "weight": 22,
+  "value": 90,
+  "size": [
+   2,
+   3
+  ],
+  "icon": "schild",
+  "iconScale": 1.1
+ },
+ "full-plate": {
+  "name": "Full Plate",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "torso",
+  "minClass": "heavy",
+  "accepts": [
+   "metal",
+   "bone"
+  ],
+  "rating": 28,
+  "weight": 30,
+  "value": 140,
+  "size": [
+   2,
+   4
+  ],
+  "icon": "schild",
+  "iconScale": 1.2
+ },
+ "gloves": {
+  "name": "Gloves",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "hands",
+  "minClass": "clothing",
+  "accepts": [
+   "cloth",
+   "hide"
+  ],
+  "rating": 2,
+  "weight": 0.5,
+  "value": 6,
+  "size": [
+   2,
+   1
+  ],
+  "icon": "mantel",
+  "iconScale": 0.6
+ },
+ "bracers": {
+  "name": "Bracers",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "hands",
+  "minClass": "light",
+  "accepts": [
+   "hide",
+   "metal",
+   "bone"
+  ],
+  "rating": 4,
+  "weight": 1.5,
+  "value": 15,
+  "size": [
+   2,
+   1
+  ],
+  "icon": "schild",
+  "iconScale": 0.6
+ },
+ "gauntlets": {
+  "name": "Gauntlets",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "hands",
+  "minClass": "medium",
+  "accepts": [
+   "metal",
+   "bone",
+   "hide"
+  ],
+  "rating": 6,
+  "weight": 3,
+  "value": 25,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "schild",
+  "iconScale": 0.65
+ },
+ "leggings": {
+  "name": "Leggings",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "legs",
+  "minClass": "light",
+  "accepts": [
+   "cloth",
+   "hide"
+  ],
+  "rating": 4,
+  "weight": 2,
+  "value": 12,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "mantel",
+  "iconScale": 0.8
+ },
+ "greaves": {
+  "name": "Greaves",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "legs",
+  "minClass": "medium",
+  "accepts": [
+   "metal",
+   "bone"
+  ],
+  "rating": 8,
+  "weight": 6,
+  "value": 30,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "schild",
+  "iconScale": 0.75
+ },
+ "shoes": {
+  "name": "Shoes",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "feet",
+  "minClass": "clothing",
+  "accepts": [
+   "cloth",
+   "hide"
+  ],
+  "rating": 1,
+  "weight": 0.5,
+  "value": 4,
+  "size": [
+   2,
+   1
+  ],
+  "icon": "mantel",
+  "iconScale": 0.6
+ },
+ "boots": {
+  "name": "Boots",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "feet",
+  "minClass": "light",
+  "accepts": [
+   "hide",
+   "metal"
+  ],
+  "rating": 5,
+  "weight": 2,
+  "value": 15,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "mantel",
+  "iconScale": 0.7
+ },
+ "sabatons": {
+  "name": "Sabatons",
+  "kind": "armour",
+  "family": "armour",
+  "slot": "feet",
+  "minClass": "heavy",
+  "accepts": [
+   "metal",
+   "bone"
+  ],
+  "rating": 8,
+  "weight": 5,
+  "value": 30,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "schild",
+  "iconScale": 0.7
+ },
+ "buckler": {
+  "name": "Buckler",
+  "kind": "armour",
+  "family": "shield",
+  "slot": "shield",
+  "minClass": "light",
+  "accepts": [
+   "metal",
+   "wood"
+  ],
+  "rating": 6,
+  "weight": 3,
+  "value": 15,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "schild",
+  "iconScale": 0.75
+ },
+ "round-shield": {
+  "name": "Round Shield",
+  "kind": "armour",
+  "family": "shield",
+  "slot": "shield",
+  "minClass": "light",
+  "accepts": [
+   "wood",
+   "metal",
+   "hide",
+   "bone"
+  ],
+  "rating": 10,
+  "weight": 6,
+  "value": 20,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "schild"
+ },
+ "kite-shield": {
+  "name": "Kite Shield",
+  "kind": "armour",
+  "family": "shield",
+  "slot": "shield",
+  "minClass": "medium",
+  "accepts": [
+   "metal",
+   "wood",
+   "exotic"
+  ],
+  "rating": 14,
+  "weight": 9,
+  "value": 40,
+  "size": [
+   2,
+   3
+  ],
+  "icon": "schild",
+  "iconScale": 1.1
+ },
+ "tower-shield": {
+  "name": "Tower Shield",
+  "kind": "armour",
+  "family": "shield",
+  "slot": "shield",
+  "minClass": "heavy",
+  "accepts": [
+   "metal",
+   "wood"
+  ],
+  "rating": 20,
+  "weight": 15,
+  "value": 60,
+  "size": [
+   2,
+   4
+  ],
+  "icon": "schild",
+  "iconScale": 1.25
+ },
+ "cloak": {
+  "name": "Cloak",
+  "kind": "armour",
+  "family": "cloak",
+  "slot": "cloak",
+  "minClass": "clothing",
+  "accepts": [
+   "cloth",
+   "hide",
+   "exotic"
+  ],
+  "rating": 2,
+  "weight": 1.5,
+  "value": 12,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "mantel"
+ },
+ "mantle": {
+  "name": "Mantle",
+  "kind": "armour",
+  "family": "cloak",
+  "slot": "cloak",
+  "minClass": "clothing",
+  "accepts": [
+   "cloth",
+   "exotic"
+  ],
+  "rating": 1,
+  "weight": 1,
+  "value": 20,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "mantel",
+  "iconScale": 0.9
+ },
+ "ring": {
+  "name": "Ring",
+  "kind": "armour",
+  "family": "jewellery",
+  "slot": "ring",
+  "minClass": "jewellery",
+  "accepts": [
+   "metal",
+   "crystal",
+   "exotic"
+  ],
+  "rating": 0,
+  "weight": 0.1,
+  "value": 30,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "ring"
+ },
+ "amulet": {
+  "name": "Amulet",
+  "kind": "armour",
+  "family": "jewellery",
+  "slot": "amulet",
+  "minClass": "jewellery",
+  "accepts": [
+   "metal",
+   "crystal",
+   "exotic"
+  ],
+  "rating": 0,
+  "weight": 0.2,
+  "value": 40,
+  "size": [
+   1,
+   1
+  ],
+  "icon": "edelsteen"
+ },
+ "hide": {
+  "name": "Hide",
+  "kind": "armour",
+  "family": "natural",
+  "slot": "torso",
+  "minClass": "natural",
+  "accepts": [
+   "hide"
+  ],
+  "rating": 8,
+  "weight": 0,
+  "value": 0,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "mantel",
+  "natural": true
+ },
+ "scales": {
+  "name": "Scales",
+  "kind": "armour",
+  "family": "natural",
+  "slot": "torso",
+  "minClass": "natural",
+  "accepts": [
+   "hide",
+   "bone"
+  ],
+  "rating": 14,
+  "weight": 0,
+  "value": 0,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "schild",
+  "natural": true
+ },
+ "shell": {
+  "name": "Shell",
+  "kind": "armour",
+  "family": "natural",
+  "slot": "torso",
+  "minClass": "natural",
+  "accepts": [
+   "bone",
+   "crystal"
+  ],
+  "rating": 18,
+  "weight": 0,
+  "value": 0,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "schild",
+  "natural": true
+ },
+ "bark": {
+  "name": "Bark",
+  "kind": "armour",
+  "family": "natural",
+  "slot": "torso",
+  "minClass": "natural",
+  "accepts": [
+   "wood"
+  ],
+  "rating": 10,
+  "weight": 0,
+  "value": 0,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "blad",
+  "natural": true
+ },
+ "stone-skin": {
+  "name": "Stone Skin",
+  "kind": "armour",
+  "family": "natural",
+  "slot": "torso",
+  "minClass": "natural",
+  "accepts": [
+   "crystal",
+   "exotic"
+  ],
+  "rating": 16,
+  "weight": 0,
+  "value": 0,
+  "size": [
+   2,
+   2
+  ],
+  "icon": "schild",
+  "natural": true
+ }
+}

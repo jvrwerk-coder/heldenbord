@@ -1,0 +1,174 @@
+{
+ "excalibur": {
+  "kind": "weapon",
+  "type": "longsword",
+  "material": "starmetal",
+  "quality": "masterwork",
+  "enchantments": [
+   {
+    "id": "sharpness",
+    "power": 4
+   },
+   {
+    "id": "swiftness",
+    "power": 2
+   }
+  ],
+  "rarity": "artifact",
+  "name": "Excalibur",
+  "nl": "Excalibur",
+  "legend": "The sword from the lake, given to a rightful ruler.",
+  "legendNl": "Het zwaard uit het meer, gegeven aan een rechtmatige vorst."
+ },
+ "gram": {
+  "kind": "weapon",
+  "type": "longsword",
+  "material": "steel",
+  "quality": "masterwork",
+  "enchantments": [
+   {
+    "id": "sharpness",
+    "power": 3
+   },
+   {
+    "id": "fire",
+    "power": 2
+   }
+  ],
+  "rarity": "legendary",
+  "name": "Gram",
+  "nl": "Gram",
+  "legend": "Reforged from two halves; it cut an anvil in two.",
+  "legendNl": "Uit twee helften opnieuw gesmeed; het kliefde een aambeeld."
+ },
+ "sunwake": {
+  "kind": "weapon",
+  "type": "greatsword",
+  "material": "dragonbone",
+  "quality": "masterwork",
+  "enchantments": [
+   {
+    "id": "fire",
+    "power": 4
+   },
+   {
+    "id": "clarity",
+    "power": 2
+   }
+  ],
+  "rarity": "legendary",
+  "name": "Sunwake",
+  "nl": "Zonnewaak",
+  "legend": "Carved from the bone of a dragon that slept in the sun for a thousand years.",
+  "legendNl": "Gesneden uit het bot van een draak die duizend jaar in de zon sliep."
+ },
+ "greywater": {
+  "kind": "weapon",
+  "type": "longbow",
+  "material": "elvenwood",
+  "quality": "masterwork",
+  "enchantments": [
+   {
+    "id": "frost",
+    "power": 3
+   },
+   {
+    "id": "swiftness",
+    "power": 2
+   }
+  ],
+  "rarity": "legendary",
+  "name": "Greywater",
+  "nl": "Grijswater",
+  "legend": "Its string was spun from river mist.",
+  "legendNl": "De pees is gesponnen uit rivierdamp."
+ },
+ "dawnhelm": {
+  "kind": "armour",
+  "type": "greathelm",
+  "material": "dragonbone",
+  "quality": "masterwork",
+  "enchantments": [
+   {
+    "id": "fire-resistance",
+    "power": 3
+   },
+   {
+    "id": "fortitude",
+    "power": 2
+   }
+  ],
+  "rarity": "legendary",
+  "name": "Dawnhelm",
+  "nl": "Dageraadshelm",
+  "legend": "Part of the Dawn Regalia.",
+  "legendNl": "Deel van het Dageraadsornaat."
+ },
+ "dawnplate": {
+  "kind": "armour",
+  "type": "full-plate",
+  "material": "dragonbone",
+  "quality": "masterwork",
+  "enchantments": [
+   {
+    "id": "fire-resistance",
+    "power": 3
+   },
+   {
+    "id": "warding",
+    "power": 3
+   }
+  ],
+  "rarity": "legendary",
+  "name": "Dawnplate",
+  "nl": "Dageraadsharnas",
+  "legend": "Part of the Dawn Regalia.",
+  "legendNl": "Deel van het Dageraadsornaat."
+ },
+ "the-ninth-ember": {
+  "kind": "armour",
+  "type": "amulet",
+  "material": "starmetal",
+  "quality": "masterwork",
+  "enchantments": [
+   {
+    "id": "fire-resistance",
+    "power": 3
+   },
+   {
+    "id": "regeneration",
+    "power": 3
+   },
+   {
+    "id": "clarity",
+    "power": 2
+   }
+  ],
+  "rarity": "legendary",
+  "name": "The Ninth Ember",
+  "nl": "De Negende Gloed",
+  "legend": "Eight embers went out; this one never did.",
+  "legendNl": "Acht gloeien doofden; deze nooit."
+ },
+ "aegis": {
+  "kind": "armour",
+  "type": "round-shield",
+  "material": "bronze",
+  "quality": "masterwork",
+  "enchantments": [
+   {
+    "id": "warding",
+    "power": 4
+   },
+   {
+    "id": "magic-resistance",
+    "power": 4
+   }
+  ],
+  "rarity": "artifact",
+  "name": "Aegis",
+  "nl": "Aegis",
+  "legend": "The shield of old myth that no blow could pierce.",
+  "legendNl": "Het schild uit de oude mythen dat geen slag doorliet."
+ }
+}

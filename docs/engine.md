@@ -288,7 +288,7 @@ Hier is "bijMislukt" = het doelwit weerstond niet.
 
 ### 8.2 Uitrusting
 
-Uitrusting werkt zoals in §5.10: vier plekken die een blijvend effect geven met bron `slot:<plek>`. Afdoen zet het voorwerp op de eerste vrije plek in het raster; is er geen plek, dan weigert het (test 10).
+Uitrusting werkt zoals in §5.10: zes plekken (wapen, andere hand, hoofd, lichaam, voeten, sieraad; besloten 14 december 2026, zie `docs/armory.md` §12) die een blijvend effect geven met bron `slot:<plek>`. Afdoen zet het voorwerp op de eerste vrije plek in het raster; is er geen plek, dan weigert het (test 10).
 
 ### 8.3 Gordel
 
