@@ -1,0 +1,57 @@
+{
+  "_uitleg": "Per vel: raster (n), map in packages/app/src/beeld/img, formaat in px, en de namen rij voor rij. 'ook' geeft extra namen voor hetzelfde beeld (bv. de raaf ook als bestiarium-soort 'raven'). Zie docs/beeld-catalogi.md.",
+  "vel01": { "n": 4, "map": "icoon", "px": 256, "namen": [
+    "zwaard", "schild", "boog", "staf",
+    "ring", "edelsteen", "mantel", "kroon",
+    "rol", "boek", "sleutel", "rugzak",
+    "brood", "blad", "vlam", "ijs"] },
+  "vel02": { "n": 4, "map": "icoon", "px": 256, "namen": [
+    "dolk", "bijl", "hamer", "speer",
+    "toverstok", "kruisboog", "pijlkoker", "knots",
+    "helm", "harnas", "malien", "handschoen",
+    "laarzen", "amulet", "gordel", "buidel"] },
+  "vel03": { "n": 4, "map": "icoon", "px": 256, "namen": [
+    "aanval", "vuurbal", "ijspijl", "bliksem",
+    "genees", "zegen", "beschermen", "schildslag",
+    "strijdkreet", "teleport", "kikker", "gif",
+    "wind", "aarde", "schaduw", "groei"] },
+  "vel05": { "n": 3, "map": "fles", "px": 256, "namen": [
+    "leven1", "leven2", "leven3",
+    "mana1", "mana2", "mana3",
+    "gif", "kracht", "snelheid"],
+    "ook": { "leven2": ["leven"], "mana2": ["mana"] } },
+  "vel06": { "n": 3, "map": "wezen", "px": 512, "namen": [
+    "tovenaar", "strijder", "heks",
+    "jager", "genezer", "dief",
+    "druide", "ridder", "bard"] },
+  "vel06b": { "n": 3, "map": "wezen", "px": 512, "namen": [
+    "volk-elf", "volk-dwerg", "volk-halfling",
+    "volk-gnoom", "volk-halfork", "volk-hagedis",
+    "volk-kat", "volk-meermens", "volk-centaur"] },
+  "vel07": { "n": 3, "map": "wezen", "px": 512, "namen": [
+    "uil", "kat", "raaf",
+    "vos", "pad", "slang",
+    "draakje", "geestlicht", "wolfwelp"],
+    "ook": { "raaf": ["raven"], "slang": ["snake"] } },
+  "vel08": { "n": 3, "map": "wezen", "px": 512, "namen": [
+    "human", "elf", "dwarf",
+    "halfling", "gnome", "goblin",
+    "hobgoblin", "orc", "kobold"] },
+  "vel09": { "n": 3, "map": "wezen", "px": 512, "namen": [
+    "ogre", "troll", "giant",
+    "cyclops", "lizardfolk", "ratfolk",
+    "catfolk", "minotaur", "centaur"],
+    "ook": { "troll": ["trol"] } },
+  "vel10": { "n": 3, "map": "wezen", "px": 512, "namen": [
+    "merfolk", "harpy", "werewolf",
+    "dragon", "wyvern", "gryphon",
+    "unicorn", "basilisk", "giant-spider"] },
+  "vel11": { "n": 3, "map": "wezen", "px": 512, "namen": [
+    "skeleton", "zombie", "ghost",
+    "vampire", "lich", "pixie",
+    "treant", "golem", "slime"] },
+  "vel11b": { "n": 3, "map": "wezen", "px": 512, "namen": [
+    "imp", "fire-elemental", "ice-elemental",
+    "bat", "rat", "giant-beetle",
+    "wolf", "bear", "boar"] }
+}

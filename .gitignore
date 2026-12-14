@@ -11,3 +11,7 @@ android/.gradle/
 referentie/hud-screenshots/*
 !referentie/hud-screenshots/scripts/
 __pycache__/
+
+# ruwe AI-vellen en controlevellen: alleen lokaal (groot); de geknipte beelden staan in packages/app/src/beeld/img
+art/ruw/
+art/voorbeeld/

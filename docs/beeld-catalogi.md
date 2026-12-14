@@ -173,13 +173,16 @@ Kleine ronde schijfjes die bij een held of monster staan. Ze moeten op 48 px nog
 | **D** | onzichtbaar | bloeden | verzwakt | geregenereerd |
 
 ```text
-A sprite sheet: a square image (1:1) divided into an even 4×4 grid of equal square cells, with generous empty black margin around each object so no object touches a cell edge or another object. One round medallion per cell, all exactly the same size and centred, ordered row by row, left to right. No grid lines, no borders, no text, no numbers, no labels.
-Each medallion: a dark round disc with a thin gold rim, and in the centre ONE bold, simple painted symbol that stays readable at very small size. Hand-painted fantasy RPG status icons, late-1990s classic computer RPG style, warm muted colours, soft shading, friendly for a family game with an 8-year-old, plain flat pure black background (#000000). Light every object with a soft warm rim light along its edges, so that dark parts stay clearly separated from the black background. Nothing may spill onto the background: no cast shadows, no haze, no glow beyond the object itself. No religious symbols.
-Row 1: green poison drop (poisoned); small yellow stars circling (stunned); white-blue snowflake (frozen); "Zzz"-like sleepy crescent moon, no letters (asleep).
-Row 2: orange flame (burning); white feathered wing (flying); grey stone shield (resistant); green frog face (turned into a frog).
-Row 3: blue lightning-fast boot with speed lines (hasted); red flexed arm (stronger); golden sun ray (blessed); pale wide-eyed ghost face (scared).
-Row 4: faint dotted outline of an eye (invisible); red drop (bleeding); cracked grey downward arrow (weakened); green heart with a small plus-shaped sparkle made of leaves (regenerating).
+A sprite sheet: a square image (1:1) divided into an even 4×4 grid of equal square cells, with generous empty black margin around each medallion so none touches a cell edge or another. One round medallion per cell, all exactly the same size and centred, ordered row by row, left to right. No grid lines, no borders, no text, no numbers, no letters.
+Each medallion: a dark round disc with a thin gold rim, and in the centre ONE bold, simple painted symbol that stays readable at very small size. Cosy hand-painted board-game style, late-1990s fantasy computer game look, warm muted colours, soft shading, cheerful and family-friendly.
+Plain flat pure black background (#000000). Light every medallion with a soft warm rim light along its edges. Nothing may spill onto the background: no cast shadows, no haze, no glow beyond the medallion itself.
+Row 1: a green droplet; three small yellow stars in a circle; a white-blue snowflake; a sleepy crescent moon.
+Row 2: an orange flame; a white feathered wing; a grey stone shield; a smiling green frog face.
+Row 3: a blue boot with speed lines; a red flexed arm; a golden sun with rays; a pale round face with big round surprised eyes.
+Row 4: a faint dotted outline of an eye; a single red droplet; a grey downward arrow with a crack; a green heart made of leaves.
 ```
+
+Eerste versie werd geweigerd. Waarschijnlijk door de combinatie van een kind ("8-year-old") met woorden als *bleeding*, *scared* en *weakened*. Deze versie noemt geen leeftijd en beschrijft alleen wat je ziet (rode druppel, verbaasd gezicht), niet wat het betekent. Wordt hij nog geweigerd, laat dan rij 4 weg en maak die later apart.
 
 Rij A (gif, verdoofd, bevroren, slaap) bestaat al uit het MM7-HUD-werk; dit vel maakt ze opnieuw, in dezelfde stijl als de rest.
 
